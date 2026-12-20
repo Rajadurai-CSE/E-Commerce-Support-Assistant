@@ -21,7 +21,7 @@ from ecommerce_api.config import Settings
 from ecommerce_api.support_client import SupportClient, SupportError
 
 logger = logging.getLogger(__name__)
-WORKFLOW_VERSION = "phase5-v1"
+WORKFLOW_VERSION = "architecture2-v2"
 
 
 def _accepted_history(session: Session, conversation: dict, message: dict) -> list[dict]:
@@ -285,12 +285,9 @@ def _run_workflow(settings, tools, model, conversation, text, history, message):
         scope = {key: conversation.get(key) for key in ("customer_id", "order_id")}
         same_scope = previous_state.get("memory_scope", scope) == scope
         memory = prepare_memory(settings, model, conversation, history, previous_state)
-        pending_check = (
-            previous_state.get("pending_check") if same_lifecycle and same_scope else None
-        )
-        pending_item = (
-            previous_state.get("pending_item_name") if same_lifecycle and same_scope else None
-        )
+        # Legacy checkpoints may hold inferred flags. Only Support records verification.
+        pending_check = conversation.get("confirmation_action")
+        pending_item = None
         case = refresh_case(
             conversation,
             previous_state.get("case_state", {}) if same_lifecycle and same_scope else {},

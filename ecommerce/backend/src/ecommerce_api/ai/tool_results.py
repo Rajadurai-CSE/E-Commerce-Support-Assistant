@@ -11,8 +11,9 @@ def available_tools(conversation: dict) -> list[ToolName]:
     names: list[ToolName] = ["list_customer_orders", "view_order_details", "search_policies"]
     if conversation.get("ticket_id"):
         names.append("get_ticket_details")
-    if conversation.get("escalation_eligible") is True:
-        names.append("escalate_to_human")
+    else:
+        names.append("create_support_ticket")
+    names.append("escalate_to_human")
     return names
 
 
@@ -94,7 +95,7 @@ def ticket_result(
     elif response == "pending" and ticket.get("response_due_at"):
         guidance.append("Give the saved response deadline and remaining time.")
     allowed = available_tools(conversation)
-    if "escalate_to_human" in allowed:
+    if conversation.get("escalation_eligible"):
         guidance.append("Offer a choice. Only an explicit customer request permits a transfer.")
     elif response == "pending":
         guidance.append("Encourage waiting for an update. Do not offer immediate escalation.")
@@ -103,7 +104,7 @@ def ticket_result(
         data={
             **result.data,
             "ticket": sanitize_value(public),
-            "escalation_eligible": "escalate_to_human" in allowed,
+            "escalation_eligible": bool(conversation.get("escalation_eligible")),
         },
         evidence=[*result.evidence, Evidence(kind="ticket", id=ticket["id"])],
         guidance=guidance,

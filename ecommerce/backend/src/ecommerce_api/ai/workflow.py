@@ -8,18 +8,18 @@ from time import perf_counter
 from typing import TypedDict
 
 from ecommerce_guardrails import sanitize_value
-from ecommerce_guardrails.signals import confirms_checks, fraud_report, human_request
 from langgraph.graph import END, START, StateGraph
 from pydantic import ValidationError
 
 from ecommerce_api.ai.guardrails import GuardUnavailable
 from ecommerce_api.ai.memory import remember_case
 from ecommerce_api.ai.model import ChatModel, FinalAnswer
-from ecommerce_api.ai.support_actions import SupportActions
+from ecommerce_api.ai.support_actions import ticket_answer
 from ecommerce_api.ai.tool_contracts import TOOLS
 from ecommerce_api.ai.tool_registry import ToolRegistry
 from ecommerce_api.ai.tools import AssistantTools
 from ecommerce_api.knowledge.retrieval import terms
+from ecommerce_api.support_client import SupportError
 
 logger = logging.getLogger(__name__)
 
@@ -61,30 +61,36 @@ def policy_query(text: str, query: str) -> str:
     return text
 
 
-def reported_fraud(text: str) -> bool:
-    return (
-        fraud_report(text)
-        and bool(re.search(r"\b(i|my|our|me|there['’]s|reported)\b", text, re.I))
-        and not re.search(
-            r"\b(prevent|avoid|protect|policy|what if|how (?:do|can) i)\b", text, re.I
+def order_choices(numbers):
+    if not numbers:
+        return "You don't have any orders yet."
+    return f"Your recent orders include {', '.join(numbers)}. Which one do you mean?"
+
+
+def order_answer(order: dict, response: str | None) -> str:
+    """Render fresh commerce fields. Model prose cannot confirm a transaction."""
+    if response not in {"tracking", "refund", "details"}:
+        return UNKNOWN
+    lines = [f"Order {order['order_number']} is {order['status'].replace('_', ' ')}."]
+    if response == "details":
+        lines.extend(
+            f"• {item['title_snapshot']} × {item.get('quantity', 1)}" for item in order["items"]
         )
-    )
-
-
-def required_focus(text: str) -> str | None:
-    """Catch explicit status checks even if the agent skips an order read."""
-    if re.search(r"\b(?:policy|eligibility|can i return|how (?:do|can) i)\b", text, re.I):
-        return None
-    status = re.search(
-        r"\b(?:where(?:'s| is| are)|late|overdue|delayed|track|status)\b", text, re.I
-    )
-    if status and re.search(r"\b(?:my|the|our)\s+refund\b", text, re.I):
-        return "refund"
-    if status and re.search(
-        r"\b(?:my|the|our)\s+(?:order|delivery|parcel|package|shipment)\b", text, re.I
-    ):
-        return "tracking"
-    return None
+    records = order["refunds"] if response == "refund" else order["shipments"]
+    if response == "refund" and not records:
+        lines.append("There is no refund recorded on this order.")
+    for row in records:
+        refund = response == "refund"
+        label = row.get("reference") if refund else row.get("tracking_number")
+        status = row["status"].replace("_", " ")
+        line = f"{'Refund' if refund else 'Parcel'} {label or ''}".strip() + f" is {status}."
+        date = row.get("promised_by") if refund else row.get("promised_delivery_at")
+        if date:
+            line += f" Promised date: {date[:10]}."
+        if row.get("overdue") or row.get("delivery_overdue"):
+            line += " The promised date has passed."
+        lines.append(line)
+    return "\n".join(lines)
 
 
 class AssistantWorkflow:
@@ -99,7 +105,6 @@ class AssistantWorkflow:
         self.tools = tools
         self.model = model
         self.registry = ToolRegistry(tools)
-        self.actions = SupportActions(self.registry)
         self.max_rounds = max_rounds
         self.max_tool_calls = max_tool_calls
 
@@ -122,32 +127,15 @@ class AssistantWorkflow:
             state["text"], state["history"], context, definitions, state.get("results", [])
         )
         update = {"rounds": rounds, "calls": [], "results": []}
-        calls = [] if isinstance(reply, FinalAnswer) else reply
-
-        # A model cannot suppress an explicit support request with a direct reply.
-        text = state["text"]
-        focus = required_focus(text)
-        if rounds == 1 and not any(c["name"] == "view_order_details" for c in calls):
-            fraud = reported_fraud(text)
-            pending = state.get("pending_check")
-            confirmed = pending in {"delivery_checks", "missing_item_checks"} and confirms_checks(
-                text
-            )
-            if focus or (fraud and conv.get("order_id")) or confirmed:
-                calls = [
-                    *calls,
-                    {
-                        "id": None,
-                        "name": "view_order_details",
-                        "args": {"focus": focus or "details"},
-                    },
-                ]
-            elif not calls and (human_request(text) or fraud):
-                # The controller handles these even after a direct model reply.
-                return update
-        if not calls:
+        if isinstance(reply, FinalAnswer):
             return {**update, **self._answer(state, reply)}
-
+        calls = reply
+        text = state["text"]
+        if not calls or any(not c.get("id") for c in calls):
+            return {**update, "answer": UNKNOWN}
+        writes = {"create_support_ticket", "escalate_to_human"}
+        if len(calls) > 1 and any(c["name"] in writes for c in calls):
+            return {**update, "answer": UNKNOWN}
         seen = list(state.get("seen", []))
         if len(calls) + len(seen) > self.max_tool_calls:
             return {**update, "answer": UNKNOWN}
@@ -170,8 +158,6 @@ class AssistantWorkflow:
                     return {**update, "answer": "Please confirm the order number."}
                 if any(c["name"] == name for c in valid):
                     return {**update, "answer": "Which order would you like help with first?"}
-                if focus and args["focus"] == "details":
-                    args["focus"] = focus
             if name == "search_policies":
                 args["query"] = policy_query(text, args["query"])
             key = hashlib.sha256(json.dumps([name, args], sort_keys=True).encode()).hexdigest()
@@ -185,105 +171,87 @@ class AssistantWorkflow:
         results = []
         passages = {row["chunk_id"]: row for row in state.get("passages", [])}
         update = {"results": results, "calls": []}
-        ticket = listing = error = None
-        args = {}
-        handoff = False
-        # Independent reads share a SQLAlchemy session. Finish them in order
-        # before any case mutation, regardless of the proposed call order.
         for call in state["calls"]:
             name = call["name"]
-            if name == "escalate_to_human":
-                handoff = True
-                continue
-            result = self.registry.execute(name, call["args"])
+            result = self.registry.execute(name, call["args"], order=state.get("order"))
             if result.error:
-                if result.error.code == "guard_unavailable":
-                    raise GuardUnavailable("prompt_guard_not_ready")
-                if name != "search_policies":
-                    return self.actions.support_failure(result)
                 error = result.error
-            elif name == "view_order_details":
-                if result.status == "not_found":
-                    return {"answer": "I couldn't find that order. Please check the order number."}
-                if result.status == "clarification_required":
-                    labels = ", ".join(result.data["order_numbers"])
-                    return {
-                        "answer": "Which order would you like help with? "
-                        + (
-                            f"Your recent orders include {labels}."
-                            if labels
-                            else "You don't have any orders yet."
-                        )
-                    }
+                if error.code == "guard_unavailable":
+                    raise GuardUnavailable("prompt_guard_not_ready")
+                if error.code == "conversation_changed":
+                    raise SupportError(409, error.code, error.message)
+                return {"answer": error.message}
+            if result.status == "clarification_required":
+                if "question" in result.data:
+                    return {"answer": result.data["question"]}
+                return {"answer": order_choices(result.data["order_numbers"])}
+            if result.status == "not_found":
+                return {
+                    "answer": "I couldn't find that order. Please check the order number."
+                    if name == "view_order_details"
+                    else UNKNOWN
+                }
+            if "handoff_queued" in result.completed_actions:
+                return {"handed_off": True}
+            if "ticket" in result.data:
+                missed = name == "create_support_ticket" and result.data["ticket"][
+                    "issue_type"
+                ] in {"delivery_delay", "refund_delay"}
+                return {"answer": ticket_answer(result, missed_promise=missed)}
+            if name == "view_order_details":
                 update["order"] = result.data["order"]
-                args = call["args"]
+                update["case_update"] = {
+                    "issue_type": self.tools.conversation.get("issue_type"),
+                    "item_name": call["args"]["item_name"],
+                }
             elif name == "search_policies":
                 passages.update({row["chunk_id"]: row for row in result.data["passages"]})
-            elif name == "get_ticket_details":
-                ticket = result
-            elif name == "list_customer_orders":
-                listing = result.data["items"]
-            if call["id"] is not None:
-                results.append(
-                    {"id": call["id"], "name": name, "result": result.model_dump(mode="json")}
-                )
-
-        update["passages"] = list(passages.values())
-        text = state["text"]
-        request = human_request(text) if not state.get("case_update") else None
-        fraud = reported_fraud(text)
-        if handoff and not request:
-            return {"answer": UNKNOWN}
-        if args or request or fraud or ticket:
-            update.update(
-                self.actions.apply(
-                    {**state, **update}, args, request=request, fraud=fraud, ticket=ticket
-                )
+            elif name == "list_customer_orders" and len(state["calls"]) == 1:
+                return {
+                    "answer": order_choices([row["order_number"] for row in result.data["items"]])
+                }
+            results.append(
+                {"id": call["id"], "name": name, "result": result.model_dump(mode="json")}
             )
-        if update.get("handed_off") or update.get("answer"):
-            return update
-        if listing is not None and len(results) == 1:
-            labels = ", ".join(row["order_number"] for row in listing)
-            return {
-                "answer": f"Your recent orders include {labels}. Which one do you mean?"
-                if labels
-                else "You don't have any orders yet."
-            }
-        if error:
-            return {"answer": error.message}
-        if not passages and any(c["name"] == "search_policies" for c in state["calls"]):
-            # Order evidence cannot replace a missing policy source.
-            return {"answer": UNKNOWN}
-        if (
-            state["rounds"] >= self.max_rounds
-            or all(call["id"] is None for call in state["calls"])
-            or not (passages or update.get("order") or state.get("order"))
-        ):
+        if update.get("order") and not self.tools.conversation.get("order_id"):
+            self.tools.context(
+                str(update["order"]["id"]), self.tools.conversation.get("issue_type") or "other"
+            )
+        update["passages"] = list(passages.values())
+        if state["rounds"] >= self.max_rounds:
             update["answer"] = UNKNOWN
         return update
 
     def _answer(self, state, result: FinalAnswer):
         passages = state.get("passages", [])
-        # Ticket and handoff confirmations always come from SupportActions.
-        if re.search(
-            r"\b(?:SUP-[\w-]+|(?:created|opened|reopened|filed|submitted) (?:a |your )?"
-            r"(?:support )?(?:ticket|case)|(?:connected|transferred|connecting|transferring) "
-            r"(?:you )?to (?:a |an )?(?:human|agent|representative))\b",
-            result.answer,
-            re.I,
-        ):
-            return {"answer": UNKNOWN}
         if result.kind in {"social", "clarification"}:
             if result.cited_chunk_ids or (result.kind == "social" and state.get("results")):
                 return {"answer": UNKNOWN}
-            return {"answer": result.answer, "citations": []}
+            options = {
+                "social": {
+                    "greeting": "Hi! How can I help?",
+                    "thanks": "You're welcome!",
+                    "acknowledge": "Sure! Let me know if you need more help.",
+                },
+                "clarification": {
+                    "ask_item": "Which item do you mean?",
+                    "ask_order": "Which order would you like help with?",
+                    "ask_issue": "What do you need help with?",
+                },
+            }
+            return {"answer": options[result.kind].get(result.response, UNKNOWN), "citations": []}
         sources = {str(row["chunk_id"]): row for row in passages}
         cited = [sources[key] for key in dict.fromkeys(result.cited_chunk_ids) if key in sources]
         citations_valid = all(key in sources for key in result.cited_chunk_ids)
         supported = (
             result.kind == "grounded"
             and citations_valid
-            and (bool(cited) if passages else bool(state.get("order")))
+            and (
+                bool(cited)
+                if passages
+                else bool(state.get("order"))
+                and result.response in {"tracking", "details", "refund"}
+            )
         )
         logger.info(
             "ai.answer_validated",
@@ -306,8 +274,18 @@ class AssistantWorkflow:
             if supported
             else []
         )
+        answer = UNKNOWN
+        if supported and cited:
+            chunks = [row.get("content") or row["text"] for row in cited]
+            answer = (
+                result.answer
+                if result.answer and any(result.answer in s for s in chunks)
+                else "\n".join(chunks)[:4000]
+            )
+        elif supported:
+            answer = order_answer(state["order"], result.response)
         return {
-            "answer": result.answer if supported else UNKNOWN,
+            "answer": answer,
             "citations": citations,
             "tool_steps": self.tools.steps,
         }

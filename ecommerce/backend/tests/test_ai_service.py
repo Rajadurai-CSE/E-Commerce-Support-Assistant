@@ -100,30 +100,11 @@ class FakeSupport:
         return deepcopy(self.view)
 
     def ticket(self, payload):
-        assert payload["checks_confirmed"] and payload["order_item_id"] == "item-1"
-        assert payload["source_message_id"] == self.view["messages"][-1]["id"]
-        self.view.update(
-            escalation_eligible=True, ticket_id=str(uuid4()), version=self.view["version"] + 1
-        )
-        return {
-            "conversation": deepcopy(self.view),
-            "action": "created",
-            "ticket": {
-                "id": self.view["ticket_id"],
-                "ticket_number": "SUP-TEST",
-                "issue_type": payload["issue_type"],
-                "response_status": "pending",
-                "status": "open",
-            },
-        }
+        raise AssertionError("An order read must never create a ticket")
 
     def handoff(self, payload):
-        assert payload["expected_version"] == self.view["version"]
         self.handoffs.append(payload)
-        self.view["mode"] = "waiting_for_human"
-        self.view["ticket_id"] = str(uuid4())
-        self.view["version"] += 1
-        return deepcopy(self.view)
+        raise AssertionError("No handoff was requested")
 
     def request(self, method, path, payload=None):
         assert method == "POST" and path.endswith("/messages")
@@ -176,9 +157,9 @@ def test_greeting_then_policy_on_same_checkpoint_does_not_reuse_old_answer(
 ):
     support = FakeSupport(seeded_order.customer_id)
     model = ScriptedModel(
-        FinalAnswer(kind="social", answer="Hi! How can I help?"),
+        FinalAnswer(kind="social", response="greeting"),
         [{"name": "search_policies", "id": "p", "args": {"query": "returns"}}],
-        FinalAnswer(kind="social", answer="You're welcome!"),
+        FinalAnswer(kind="social", response="thanks"),
     )
     monkeypatch.setattr(
         tools,
@@ -200,7 +181,7 @@ def test_greeting_then_policy_on_same_checkpoint_does_not_reuse_old_answer(
     greeting = first["messages"][-1]["content"]
     second, _, second_run = turn(pg_session, support, model, "What is the return policy?")
     assert second["messages"][-1]["content"] != greeting
-    assert "seven-day" in second["messages"][-1]["content"]
+    assert "seven days" in second["messages"][-1]["content"]
     assert second_run.status == "completed"
     assert model.initial_calls == 2 and model.answer_calls == 1
     assert support.publications[-1]["citations"][0]["chunk_id"] == "test-chunk"
@@ -238,7 +219,7 @@ def test_human_lifecycle_update_clears_unfinished_checks(
     assert state["pending_item_name"] is None
 
 
-def test_pending_checks_and_item_name_survive_service_checkpoint(
+def test_item_name_survives_but_text_alone_cannot_authorize_ticket(
     pg_session, seeded_order, memory_checkpoints, monkeypatch
 ):
     support = FakeSupport(seeded_order.customer_id, order_id=str(seeded_order.id))
@@ -275,11 +256,16 @@ def test_pending_checks_and_item_name_survive_service_checkpoint(
         ),
     )
     first, _, _ = turn(pg_session, support, model, "The T-shirt is missing")
-    assert "parcel contents" in first["messages"][-1]["content"]
+    assert first["ticket_id"] is None
+    graph = AssistantWorkflow(
+        AssistantTools(pg_session, support, support.view, str(uuid4())), model
+    ).graph(memory_checkpoints)
+    state = graph.get_state({"configurable": {"thread_id": support.view["id"]}}).values
+    assert state["case_state"]["affected_item"] == "T-shirt"
     second, _, second_run = turn(pg_session, support, model, "yes")
-    assert second["mode"] == "ai" and second["escalation_eligible"]
+    assert second["mode"] == "ai" and not second.get("ticket_id")
     assert second_run.status == "completed"
-    assert not support.handoffs and "SUP-TEST" in second["messages"][-1]["content"]
+    assert not support.handoffs and "SUP-TEST" not in second["messages"][-1]["content"]
     assert len(support.publications) == 2
 
 

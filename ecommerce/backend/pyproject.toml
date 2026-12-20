@@ -19,6 +19,7 @@ dependencies = [
     "rank-bm25>=0.2.2,<0.3",
     "sqlalchemy>=2.0,<3",
     "uvicorn>=0.32,<1",
+    "nemoguardrails>=0.18,<1",
 ]
 
 [project.optional-dependencies]

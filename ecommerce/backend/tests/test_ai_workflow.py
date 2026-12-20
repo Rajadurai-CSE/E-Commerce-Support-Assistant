@@ -32,7 +32,7 @@ def policy():
 
 
 def clarify():
-    return FinalAnswer(kind="clarification", answer="What do you need help with?")
+    return FinalAnswer(kind="clarification", response="ask_issue")
 
 
 class FakeModel:
@@ -87,22 +87,13 @@ class FakeTools:
     def list_customer_orders(self, *, limit, offset):
         return {"items": [{"order_number": self.order["order_number"], "id": self.order["id"]}]}
 
-    def context(self, order_id, issue_type, *, human_request=None):
+    def context(self, order_id, issue_type):
         if self.conversation["ticket_id"]:
             assert issue_type == self.conversation["issue_type"], "Case issue changed"
             assert order_id == self.conversation["order_id"], "Case order changed"
-        self.context_calls.append((order_id, issue_type, human_request))
+        self.context_calls.append((order_id, issue_type))
         self.conversation.update(order_id=order_id, issue_type=issue_type)
         self.conversation["version"] += 1
-        if human_request:
-            if self.conversation.get("request_state") or (
-                self.ticket and human_request == "refuse_wait"
-            ):
-                self.conversation.update(request_state="insisted", escalation_eligible=True)
-            elif self.ticket:
-                self.conversation.update(request_state="requested", escalation_eligible=True)
-            else:
-                self.conversation.update(request_state="asked")
         return self.conversation
 
     def view_order_details(self, order_id):
@@ -120,9 +111,6 @@ class FakeTools:
         if self.ticket is None:
             self.ticket = make_ticket(issue_type)
         self.conversation["ticket_id"] = self.ticket["id"]
-        if subject.get("checks_confirmed") or issue_type == "payment_fraud":
-            self.conversation["escalation_eligible"] = True
-        self.steps.append({"tool": "create_support_ticket"})
         return ticket_result(self.ticket, self.conversation, action=action, order=order)
 
     def refresh(self):
@@ -131,11 +119,19 @@ class FakeTools:
     def get_ticket_details(self):
         return {**self.ticket, "customer_id": self.customer_id}
 
-    def escalate_to_human(self):
-        self.handoffs.append(self.message_id)
-        self.conversation["ticket_id"] = self.conversation["ticket_id"] or str(uuid4())
-        self.conversation["mode"] = "waiting_for_human"
+    def escalate_to_human(self, **kwargs):
+        self.handoffs.append(kwargs)
+        self.conversation.update(
+            confirmation_id=str(uuid4()), confirmation_question="Confirm live assistance?"
+        )
         return self.conversation
+
+    def verification_result(self):
+        return AssistantTools.verification_result(self)
+
+
+def ticket_call(issue, **args):
+    return [call("create_support_ticket", issue_type=issue, description="Customer report", **args)]
 
 
 def make_order(*, overdue=False, refund=False, split=False):
@@ -189,22 +185,18 @@ def run_turn(workflow, text, previous=None):
 
 
 @pytest.mark.parametrize(
-    "message,reply",
+    "message,response,reply",
     [
-        ("Hello!", "Hi! What can I help you with?"),
-        ("how are you", "I'm here and ready to help. How can I help you today?"),
-        ("Thank you", "You're welcome!"),
-        ("ok", "Sure! Let me know if you need anything else."),
-        ("What can you do?", "I can check orders and explain store policies."),
-        ("hey there, hope you're doing well", "Hi! How can I help?"),
-        ("Bye for now", "Goodbye!"),
+        ("Hello!", "greeting", "Hi! How can I help?"),
+        ("Thank you", "thanks", "You're welcome!"),
+        ("ok", "acknowledge", "Sure! Let me know if you need more help."),
     ],
 )
 def test_model_social_reply_ends_graph_before_evidence_actions_or_answer(
-    message, reply, monkeypatch
+    message, response, reply, monkeypatch
 ):
     tools = FakeTools(None)
-    model = FakeModel(FinalAnswer(kind="social", answer=reply))
+    model = FakeModel(FinalAnswer(kind="social", response=response))
     workflow = AssistantWorkflow(tools, model)
 
     def forbidden_step(_state):
@@ -223,7 +215,7 @@ def test_social_acknowledgement_preserves_open_case_and_pending_work(pending):
     tools = FakeTools(make_order(overdue=True), ticket=make_ticket())
     tools.conversation["escalation_choice"] = "offered"
     before = deepcopy(tools.conversation)
-    model = FakeModel(FinalAnswer(kind="social", answer="You're welcome!"))
+    model = FakeModel(FinalAnswer(kind="social", response="thanks"))
     previous = {"pending_check": pending, "pending_item_name": "T-shirt"}
     result = run_turn(AssistantWorkflow(tools, model), "ok thanks", previous)
     assert result["answer"] == "You're welcome!"
@@ -238,30 +230,10 @@ def test_social_acknowledgement_preserves_open_case_and_pending_work(pending):
     assert context["escalation_choice"] == "offered"
 
 
-def test_greeting_during_troubleshooting_preserves_check_for_next_confirmation():
-    tools = FakeTools(make_order())
-    workflow = AssistantWorkflow(
-        tools,
-        FakeModel(
-            order_call("delivery_dispute"),
-            FinalAnswer(kind="social", answer="Hi again!"),
-            order_call(),
-        ),
-    )
-    first = run_turn(workflow, "My parcel says delivered but it is not here")
-    greeting = run_turn(workflow, "Hey again", first)
-    assert greeting["pending_check"] == "delivery_checks"
-    assert tools.handoffs == []
-    result = run_turn(workflow, "Yes, I checked", greeting)
-    assert not result["handed_off"]
-    assert tools.ticket_calls[0]["checks_confirmed"]
-
-
 @pytest.mark.parametrize(
     "fields",
     [
-        {},
-        {"answer": "   "},
+        {"answer": "Hi", "response": "handoff_queued"},
         {"answer": "Hi", "tools": ["search_policies"]},
         {"answer": "Hi", "tools": ["escalate_to_human"]},
         {"answer": "Hi", "issue_type": "policy_question"},
@@ -287,7 +259,9 @@ def test_ungrounded_reply_cannot_bypass_evidence():
 @pytest.mark.parametrize("issue", ["delivery_delay", "refund_delay"])
 def test_verified_missed_promise_creates_ticket_without_offering_handoff(issue):
     tools = FakeTools(make_order(overdue=issue == "delivery_delay", refund=issue == "refund_delay"))
-    model = FakeModel(order_call("refund" if issue == "refund_delay" else "tracking"))
+    model = FakeModel(
+        order_call("refund" if issue == "refund_delay" else "tracking"), answer=ticket_call(issue)
+    )
     result = run_turn(AssistantWorkflow(tools, model), "My order is late")
     assert len(tools.ticket_calls) == 1
     assert tools.ticket_calls[0]["subject_kind"] == (
@@ -299,12 +273,12 @@ def test_verified_missed_promise_creates_ticket_without_offering_handoff(issue):
     assert "It is open" in result["answer"]
     assert "being reviewed" not in result["answer"]
     assert "wait" in result["answer"] and "human" not in result["answer"]
-    assert model.answer_calls == 0
+    assert model.answer_calls == 1
 
 
 def test_model_delay_label_cannot_create_ticket_before_verified_deadline():
     tools = FakeTools(make_order())
-    model = FakeModel(order_call("tracking"))
+    model = FakeModel(order_call("tracking"), answer=ticket_call("delivery_delay"))
     run_turn(AssistantWorkflow(tools, model), "Where is my late parcel?")
     assert tools.ticket_calls == []
 
@@ -320,6 +294,8 @@ def test_list_orders_is_a_read_even_when_delivery_is_late():
         "list_customer_orders",
         "view_order_details",
         "search_policies",
+        "create_support_ticket",
+        "escalate_to_human",
     }
 
 
@@ -342,7 +318,7 @@ def test_ticket_followup_does_not_repeat_order_read_or_write():
     assert not tools.ticket_calls and not model.answer_calls
 
 
-def test_optional_search_outage_does_not_cancel_verified_delay(monkeypatch):
+def test_search_outage_does_not_trigger_unrequested_ticket(monkeypatch):
     tools = FakeTools(make_order(overdue=True))
 
     def unavailable(**_kwargs):
@@ -351,7 +327,7 @@ def test_optional_search_outage_does_not_cancel_verified_delay(monkeypatch):
     monkeypatch.setattr(tools, "search_policies", unavailable)
     plan = order_call("tracking") + policy()
     result = run_turn(AssistantWorkflow(tools, FakeModel(plan)), "My order is late. What now?")
-    assert "SUP-TEST" in result["answer"] and len(tools.ticket_calls) == 1
+    assert "unavailable" in result["answer"] and not tools.ticket_calls
     assert tools.steps[1]["error_code"] == "retrieval_unavailable"
 
 
@@ -387,74 +363,20 @@ def test_multiple_delays_wait_for_reference_before_writing(issue, collection, fi
     records[0][field] = "REFERENCE-A"
     records.append({**records[0], "id": str(uuid4()), field: "REFERENCE-B"})
     tools = FakeTools(order)
-    workflow = AssistantWorkflow(
-        tools,
-        FakeModel(order_call("refund" if issue == "refund_delay" else "tracking"), order_call()),
-    )
+    workflow = AssistantWorkflow(tools, FakeModel(order_call(), answer=ticket_call(issue)))
     first = run_turn(workflow, "Where is it?")
-    assert first["pending_check"] == "delay_subject"
-    assert "REFERENCE-B" in first["answer"]
-    assert not tools.ticket_calls
-    second = run_turn(workflow, "Reference-B", first)
-    assert second["pending_check"] is None
+    assert "REFERENCE-B" in first["answer"] and not tools.ticket_calls
+    for ref in ["unrelated", "REFERENCE-B"]:
+        model = FakeModel(order_call(), answer=ticket_call(issue, reference=ref))
+        run_turn(AssistantWorkflow(tools, model), ref)
     assert len(tools.ticket_calls) == 1
     assert tools.ticket_calls[0]["subject_id"] == records[1]["id"]
-    assert tools.ticket_calls[0]["issue_type"] == issue
-
-
-def test_unrecognized_reply_cannot_select_an_unrelated_late_parcel():
-    tools = FakeTools(make_order(overdue=True))
-    model = FakeModel(order_call("tracking", item_name="shoes"), order_call(), order_call())
-    workflow = AssistantWorkflow(tools, model)
-    first = run_turn(workflow, "Where are my shoes?")
-    second = run_turn(workflow, "I am not sure", first)
-    assert second["pending_check"] == "delay_subject"
-    assert not tools.ticket_calls
-    third = run_turn(workflow, "Blue T-shirt", second)
-    assert third["pending_check"] is None
-    assert len(tools.ticket_calls) == 1
-
-
-@pytest.mark.parametrize("intent", ["No, connect me now", "I refuse to wait"])
-def test_second_insistence_hands_off_same_case_without_another_ticket(intent):
-    tools = FakeTools(make_order(overdue=True))
-    workflow = AssistantWorkflow(
-        tools,
-        FakeModel(
-            order_call("tracking"),
-            clarify(),
-            clarify(),
-        ),
-    )
-    first = run_turn(workflow, "Delivery is overdue")
-    second = run_turn(workflow, "I need a person", first)
-    assert "continue waiting" in second["answer"] and not tools.handoffs
-    result = run_turn(workflow, intent, second)
-    assert result["handed_off"]
-    assert len(tools.handoffs) == len(tools.ticket_calls) == 1
-    assert tools.conversation["issue_type"] == "delivery_delay"
-    assert tools.conversation["mode"] == "waiting_for_human"
-
-
-def test_first_generic_human_request_asks_for_issue_and_second_connects():
-    tools = FakeTools(None)
-    workflow = AssistantWorkflow(
-        tools,
-        FakeModel(
-            clarify(),
-            clarify(),
-        ),
-    )
-    first = run_turn(workflow, "I need a person")
-    assert "What do you need help with" in first["answer"]
-    assert not tools.handoffs
-    assert run_turn(workflow, "Connect me", first)["handed_off"]
 
 
 def test_existing_case_followup_preserves_issue_and_reports_missed_support_deadline():
     tools = FakeTools(make_order(), ticket=make_ticket(due="2000-01-01T00:00:00Z"))
     result = run_turn(
-        AssistantWorkflow(tools, FakeModel(order_call("tracking"))),
+        AssistantWorkflow(tools, FakeModel([call("get_ticket_details")])),
         "Any update on my order?",
     )
     assert "support response deadline has passed" in result["answer"]
@@ -476,97 +398,27 @@ def test_followup_reads_current_progress_without_another_write_or_offer():
     assert not tools.ticket_calls and not tools.handoffs
 
 
-def test_suspected_fraud_can_open_a_general_case_without_an_order():
+@pytest.mark.parametrize("reason", ["payment_fraud", "account_compromise", "customer_requested"])
+def test_agent_requests_verification_without_ticket_or_order(reason):
     tools = FakeTools(None)
-    model = FakeModel(clarify())
-    result = run_turn(AssistantWorkflow(tools, model), "I see an unauthorized charge")
-    assert "connect to a human" in result["answer"] and not tools.handoffs
-    assert tools.ticket_calls[0]["subject_kind"] == "general"
-    assert model.answer_calls == 0
+    model = FakeModel([call("escalate_to_human", reason=reason, summary="help")])
+    result = run_turn(AssistantWorkflow(tools, model), "I need help")
+    assert result["answer"] == "Confirm live assistance?"
+    assert not result["handed_off"] and not tools.ticket_calls
+    assert tools.handoffs == [{"reason": reason, "summary": "help"}]
 
 
-def test_explicit_request_for_same_dispute_carries_across_checks():
+@pytest.mark.parametrize("issue", ["missing_item", "wrong_product", "damaged_product"])
+def test_item_requests_need_an_order_and_unique_item(issue):
     tools = FakeTools(make_order())
-    model = FakeModel(order_call("delivery_dispute"), order_call())
-    workflow = AssistantWorkflow(tools, model)
-    first = run_turn(workflow, "It says delivered. I can't find it and want a human.")
-    assert first["pending_check"] == "delivery_checks" and not tools.handoffs
-    second = run_turn(workflow, "Yes", first)
-    assert second["handed_off"] and len(tools.ticket_calls) == len(tools.handoffs) == 1
-
-
-def test_existing_refund_case_wins_over_unrelated_late_delivery_on_generic_followup():
-    tools = FakeTools(make_order(overdue=True), ticket=make_ticket("refund_delay"))
-    result = run_turn(
-        AssistantWorkflow(tools, FakeModel(order_call("tracking"))),
-        "Any update?",
-    )
-    assert "SUP-TEST" in result["answer"]
-    assert tools.conversation["issue_type"] == "refund_delay"
-    assert tools.ticket_calls == []
-
-
-def test_different_issue_cannot_mutate_linked_case():
-    tools = FakeTools(make_order(), ticket=make_ticket())
-    result = run_turn(
-        AssistantWorkflow(tools, FakeModel(order_call("refund"))),
-        "My refund is late",
-    )
-    assert "new chat" in result["answer"]
-    assert tools.context_calls == tools.ticket_calls == []
-
-
-def test_bare_yes_after_delivery_checks_creates_case_without_consent():
-    tools = FakeTools(make_order())
-    workflow = AssistantWorkflow(
-        tools,
-        FakeModel(
-            order_call("delivery_dispute"),
-            order_call(),
-        ),
-    )
-    first = run_turn(workflow, "It says delivered but I did not receive it")
-    assert first["pending_check"] == "delivery_checks"
-    result = run_turn(workflow, "yes", first)
-    assert not result["handed_off"] and result["pending_check"] is None
-    assert tools.ticket_calls[0]["checks_confirmed"]
-    assert "connect to a human" in result["answer"]
-    assert not tools.handoffs
-
-
-def test_yes_without_pending_question_cannot_confirm_a_dispute():
-    tools = FakeTools(make_order())
-    plan = order_call("delivery_dispute")
-    result = run_turn(AssistantWorkflow(tools, FakeModel(plan)), "yes")
-    assert result["pending_check"] == "delivery_checks"
-    assert not tools.ticket_calls and not tools.handoffs
-
-
-def test_missing_item_name_survives_short_check_confirmation():
-    tools = FakeTools(make_order())
-    workflow = AssistantWorkflow(
-        tools,
-        FakeModel(
-            order_call("missing_item", item_name="T-shirt"),
-            order_call(),
-        ),
-    )
-    first = run_turn(workflow, "The T-shirt is missing")
-    assert first["pending_item_name"] == "T-shirt"
-    result = run_turn(workflow, "Yes", first)
-    assert not result["handed_off"] and result["pending_item_name"] is None
+    model = FakeModel(ticket_call(issue, item_name="T-shirt"))
+    run_turn(AssistantWorkflow(tools, model), "help")
+    assert not tools.ticket_calls
+    for name in [None, "unknown", "T-shirt"]:
+        model = FakeModel(order_call(), answer=ticket_call(issue, item_name=name))
+        run_turn(AssistantWorkflow(tools, model), "T-shirt")
+    assert len(tools.ticket_calls) == 1
     assert tools.ticket_calls[0]["subject_id"] == tools.order["items"][0]["id"]
-    assert tools.ticket_calls[0]["checks_confirmed"] and not tools.handoffs
-
-
-def test_missing_item_question_accepts_item_name_on_next_turn():
-    tools = FakeTools(make_order())
-    workflow = AssistantWorkflow(tools, FakeModel(order_call("missing_item"), order_call()))
-    first = run_turn(workflow, "An item is missing")
-    assert first["pending_check"] == "missing_item_name"
-    result = run_turn(workflow, "T-shirt", first)
-    assert result["pending_check"] == "missing_item_checks"
-    assert tools.handoffs == []
 
 
 def test_item_in_separate_undelivered_parcel_is_explained_before_escalation():
@@ -576,6 +428,7 @@ def test_item_in_separate_undelivered_parcel_is_explained_before_escalation():
             tools,
             FakeModel(
                 order_call("missing_item", item_name="T-shirt"),
+                answer=ticket_call("missing_item", item_name="T-shirt"),
             ),
         ),
         "The T-shirt is missing",
@@ -632,7 +485,7 @@ def test_ok_after_policy_does_not_fetch_again_or_offer_handoff():
     )
     model = FakeModel(
         policy(),
-        FinalAnswer(kind="social", answer="Sure! Let me know if you need more help."),
+        FinalAnswer(kind="social", response="acknowledge"),
         answer=FinalAnswer(kind="grounded", answer="Seven days.", cited_chunk_ids=["source-1"]),
     )
     workflow = AssistantWorkflow(tools, model)
@@ -846,22 +699,24 @@ def test_limits_and_duplicate_calls_stop_agent(rounds, limit, expected_reads):
     assert result["rounds"] == min(rounds, 2)
 
 
-def test_agent_cannot_hide_verified_delay_or_invent_a_transfer():
+@pytest.mark.parametrize(
+    "message", ["Where is my order?", "Yes, I checked", "Speak to a person", "My card was stolen"]
+)
+def test_workflow_never_injects_calls(message):
     tools = FakeTools(make_order(overdue=True))
-    result = run_turn(AssistantWorkflow(tools, FakeModel(clarify())), "Where is my order?")
-    assert "SUP-TEST" in result["answer"] and len(tools.ticket_calls) == 1
-    tools.conversation.update(escalation_eligible=True)
-    model = FakeModel([call("escalate_to_human")])
-    result = run_turn(AssistantWorkflow(tools, model), "I'll wait")
-    assert not tools.handoffs and not result["handed_off"]
+    result = run_turn(AssistantWorkflow(tools, FakeModel(clarify())), message)
+    assert result["answer"] == "What do you need help with?"
+    assert not tools.steps and not tools.ticket_calls and not tools.handoffs
 
 
-def test_eligible_customer_request_stops_the_agent_after_one_round():
-    tools = FakeTools(make_order(), ticket=make_ticket(due="2000-01-01T00:00:00Z"))
-    model = FakeModel([call("escalate_to_human")])
-    result = run_turn(AssistantWorkflow(tools, model), "Connect me now")
-    assert result["handed_off"] and not result["answer"]
-    assert len(tools.handoffs) == 1 and not model.answer_calls
+def test_reject_competing_valid_actions_before_execution():
+    tools = FakeTools(make_order(overdue=True))
+    batch = ticket_call("delivery_delay") + [
+        call("escalate_to_human", reason="customer_requested", summary="help")
+    ]
+    result = run_turn(AssistantWorkflow(tools, FakeModel(batch)), "Help")
+    assert result["answer"] == UNKNOWN
+    assert not tools.steps and not tools.handoffs and not tools.ticket_calls
 
 
 def test_gemini_sdk_pairs_signed_calls_and_uses_fresh_schemas_without_network(
@@ -918,7 +773,13 @@ def test_gemini_sdk_pairs_signed_calls_and_uses_fresh_schemas_without_network(
     result = run_turn(AssistantWorkflow(tools, ChatModel(model_settings)), "Can I return this?")
     assert len(requests) == 2 and result["answer"] == "Seven days."
     names = [f.name for t in requests[0]["config"].tools for f in t.function_declarations]
-    assert set(names) == {"view_order_details", "list_customer_orders", "search_policies"}
+    assert set(names) == {
+        "view_order_details",
+        "list_customer_orders",
+        "search_policies",
+        "create_support_ticket",
+        "escalate_to_human",
+    }
     assistant, responses = requests[1]["contents"][-2:]
     assert assistant.parts[0].thought_signature == b"test-signature"
     assert [part.function_response.name for part in responses.parts] == [
@@ -962,25 +823,114 @@ def test_model_prose_cannot_confirm_a_fabricated_ticket(kind):
     assert result["answer"] == UNKNOWN and not tools.ticket_calls
 
 
-def test_backend_recognizes_pending_confirmation_when_agent_omits_tool():
+@pytest.mark.parametrize(
+    "kind,response",
+    [("social", "greeting"), ("clarification", "ask_order"), ("grounded", "tracking")],
+)
+def test_arbitrary_model_prose_is_never_used_as_confirmation(kind, response):
     tools = FakeTools(make_order())
-    model = FakeModel(order_call("delivery_dispute"), clarify())
-    workflow = AssistantWorkflow(tools, model)
-    first = run_turn(workflow, "Marked delivered but missing")
-    second = run_turn(workflow, "Yes, I checked", first)
-    assert len(tools.ticket_calls) == 1 and "SUP-TEST" in second["answer"]
-    assert not model.answer_calls and not tools.handoffs
+    draft = FinalAnswer(kind=kind, response=response, answer="Your complaint has been registered.")
+    model = FakeModel(order_call(), answer=draft) if kind == "grounded" else FakeModel(draft)
+    result = run_turn(AssistantWorkflow(tools, model), "Please check")
+    assert result["answer"] != UNKNOWN
+    assert "registered" not in result["answer"]
+    assert not tools.ticket_calls
 
 
-def test_corrected_item_requires_its_own_confirmation():
-    tools = FakeTools(make_order())
-    item = {"id": str(uuid4()), "title_snapshot": "Red shoes"}
-    tools.order["items"].append(item)
-    tools.order["shipments"][0]["items"].append({"order_item_id": item["id"]})
-    model = FakeModel(order_call("missing_item", "T-shirt"), order_call(), order_call())
-    workflow = AssistantWorkflow(tools, model)
-    first = run_turn(workflow, "The T-shirt is missing", None)
-    second = run_turn(workflow, "Yes, I checked but it is the Red shoes instead", first)
-    assert not tools.ticket_calls and second["pending_item_name"] == "Red shoes"
-    run_turn(workflow, "Yes", second)
-    assert tools.ticket_calls[0]["subject_id"] == item["id"]
+@pytest.mark.parametrize("tracking", [None, "IN-TRANSIT", "OTHER", "DELIVERED"])
+def test_dispute_scoped_to_customer_parcel(tracking):
+    order = make_order(split=True)
+    order["shipments"][0]["tracking_number"] = "IN-TRANSIT"
+    delivered_id = str(uuid4())
+    order["shipments"].append(
+        {
+            "id": delivered_id,
+            "status": "delivered",
+            "tracking_number": "DELIVERED",
+            "delivery_overdue": False,
+            "items": [],
+        }
+    )
+    tools = FakeTools(order)
+    model = FakeModel(
+        order_call("delivery_dispute"),
+        answer=[
+            call(
+                "escalate_to_human",
+                reason="delivered_not_received",
+                summary="Reported missing parcel",
+                tracking_number=tracking,
+            )
+        ],
+    )
+    result = run_turn(AssistantWorkflow(tools, model), "It says delivered but I don't have it.")
+    assert not tools.ticket_calls
+    assert not result["handed_off"]
+    if tracking == "DELIVERED":
+        assert tools.handoffs[0]["shipment_id"] == delivered_id
+    else:
+        assert not tools.handoffs
+        assert "Which parcel" in result["answer"] or "not marked as delivered" in result["answer"]
+
+
+@pytest.mark.parametrize("scenario", ["fraud", "delay", "tracking", "policy", "ticket", "dispute"])
+def test_live_agent_route(request, scenario):
+    """Opt-in live Gemini, with synthetic records and no database or support service."""
+    if not request.config.getoption("--live-agent"):
+        pytest.skip("Use --live-agent with a configured Gemini key for synthetic tool selection")
+    from ecommerce_api.config import Settings
+
+    settings = Settings(environment="test", llm_log_responses=False)
+    if not settings.google_api_key:
+        pytest.fail("Load the e-commerce environment for --live-agent")
+    model = ChatModel(settings)
+    order = make_order(overdue=scenario == "delay", split=scenario == "tracking")
+    if scenario == "delay":
+        order["promised_delivery_at"] = order["shipments"][0]["promised_delivery_at"] = (
+            "2020-01-01T00:00:00Z"
+        )
+    if scenario == "dispute":
+        order["status"] = "delivered"
+    tools = FakeTools(
+        order if scenario not in {"fraud", "policy"} else None,
+        ticket=make_ticket() if scenario == "ticket" else None,
+        passages=[
+            {
+                "document_id": "demo-doc",
+                "chunk_id": "demo-chunk",
+                "title": "Returns",
+                "reference": "Demo policy",
+                "content": "Unused shoes can be returned within seven days.",
+            }
+        ],
+    )
+    text, expected = {
+        "fraud": (
+            "I did not authorize this payment. Please get urgent help.",
+            ["escalate_to_human"],
+        ),
+        "delay": (
+            "The selected delivery is overdue. Please investigate.",
+            ["view_order_details", "create_support_ticket"],
+        ),
+        "tracking": ("Where is my package?", ["view_order_details"]),
+        "policy": ("How long do I have to return unused shoes?", ["search_policies"]),
+        "ticket": ("What is the status of my existing ticket?", ["get_ticket_details"]),
+        "dispute": (
+            "My order is marked delivered but I haven't received it.",
+            ["view_order_details", "escalate_to_human"],
+        ),
+    }[scenario]
+    result = run_turn(AssistantWorkflow(tools, model, max_rounds=3), text)
+    actual = [step["tool"] for step in tools.steps]
+    print(scenario, actual, "rounds", result["rounds"], model.usage)
+    assert actual == expected
+    assert result["answer"] and result["answer"] != UNKNOWN
+    assert not result["handed_off"]
+    assert bool(tools.ticket_calls) == (scenario == "delay")
+    if scenario in {"fraud", "dispute"}:
+        assert tools.handoffs[0]["reason"] == (
+            "payment_fraud" if scenario == "fraud" else "delivered_not_received"
+        )
+    if scenario == "policy":
+        assert [c["chunk_id"] for c in result["citations"]] == ["demo-chunk"]

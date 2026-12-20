@@ -11,10 +11,10 @@ from support_api.models import Handoff, Message, Notification, Ticket, TicketEve
 
 from .conftest import (
     CUSTOMER,
-    DELIVERED_ORDER,
     LATE_ORDER,
     ONTIME_ORDER,
     OTHER_CUSTOMER,
+    REFUND_ORDER,
     identifier,
 )
 
@@ -278,7 +278,7 @@ def test_human_chat_and_stale_ai_rejection(support_client: TestClient, support_c
 
 def test_only_one_live_conversation_and_release(support_client: TestClient, support_clock) -> None:
     first, conv1 = create_case(support_client)
-    second, conv2 = create_case(support_client, DELIVERED_ORDER, "missing_item")
+    second, conv2 = create_case(support_client, REFUND_ORDER, "refund_delay")
     support_clock[0] += timedelta(hours=24)
     connect(support_client, conv1)
     connect(support_client, conv2)

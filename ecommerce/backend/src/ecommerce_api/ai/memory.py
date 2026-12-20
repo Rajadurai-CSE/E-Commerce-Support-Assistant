@@ -212,11 +212,6 @@ def remember_case(state: dict, conversation: dict) -> dict:
             case.update(
                 affected_item=item, affected_item_source_message_id=state.get("current_message_id")
             )
-        if update.get("checks_confirmed"):
-            case.update(
-                customer_confirmed_checks=True,
-                checks_source_message_id=state.get("current_message_id"),
-            )
     case = sanitize_value(CaseState.model_validate(case).model_dump())
     logger.info(
         "memory.case_updated",

@@ -5,7 +5,7 @@ from uuid import uuid4
 
 import pytest
 
-from .conftest import CUSTOMER, DELIVERED_ORDER, identifier
+from .conftest import CUSTOMER, DELIVERED_ORDER, LATE_ORDER, identifier
 from .test_support import action, connect, create_case, create_conversation, ticket_payload
 
 CUSTOMER_API = f"/api/v1/customers/{CUSTOMER}"
@@ -18,23 +18,6 @@ def customer_message(client, conv, text):
     )
     assert result.status_code == 200, result.text
     return result.json()["conversation"]
-
-
-def request_person(client, conv, text, intent="request"):
-    conv = customer_message(client, conv, text)
-    result = client.post(
-        f"/api/v1/internal/conversations/{conv['id']}/context",
-        json={
-            "customer_id": str(CUSTOMER),
-            "order_id": conv["order_id"],
-            "issue_type": conv["issue_type"],
-            "expected_version": conv["version"],
-            "human_request": intent,
-            "source_message_id": conv["messages"][-1]["id"],
-        },
-    )
-    assert result.status_code == 200, result.text
-    return result.json()
 
 
 def internal_connect(client, conv):
@@ -108,96 +91,153 @@ def test_urgent_review_offers_but_does_not_connect(support_client):
     assert reviewed["conversation"]["mode"] == "ai"
 
 
-def test_first_request_and_insistence_are_distinct_and_message_bound(support_client):
-    conv = create_conversation(support_client, issue="other")
-    invalid = request_person(support_client, conv, "Where is my order?")
-    assert not invalid["request_state"]
-    first = request_person(support_client, invalid, "I would like a human")
-    assert first["request_state"] == "asked" and not first["escalation_eligible"]
-    assert internal_connect(support_client, first).status_code == 409
-    repeated = request_person(support_client, first, "Connect me now")
-    assert repeated["escalation_reason"] == "customer_insisted"
-    assert internal_connect(support_client, repeated).json()["mode"] == "waiting_for_human"
+def propose_live(client, reason="payment_fraud", order=None, existing=None):
+    conv = (
+        existing
+        or client.post(
+            f"{CUSTOMER_API}/conversations", json={"order_id": str(order) if order else None}
+        ).json()
+    )
+    conv = customer_message(client, conv, "I need help")
+    response = client.post(
+        "/api/v1/internal/handoffs",
+        json={
+            "customer_id": str(CUSTOMER),
+            "conversation_id": conv["id"],
+            "expected_version": conv["version"],
+            "source_message_id": conv["messages"][-1]["id"],
+            "operation_key": str(uuid4()),
+            "reason": reason,
+            "summary": "Reported issue",
+        },
+    )
+    return response
 
 
-def test_refusal_after_ticket_can_skip_hidden_button(support_client):
-    case, conv = create_case(support_client)
-    refusal = request_person(support_client, conv, "I can't wait any longer", "refuse_wait")
-    assert refusal["escalation_reason"] == "customer_insisted"
-    result = internal_connect(support_client, refusal).json()
-    assert result["ticket_id"] == case["id"] and result["mode"] == "waiting_for_human"
+def choose(client, conv, choice, key=None):
+    return client.post(
+        f"{CUSTOMER_API}/conversations/{conv['id']}/choice",
+        json={
+            "choice": choice,
+            "request_id": str(key or uuid4()),
+            "confirmation_id": conv["confirmation_id"],
+            "handoff_id": conv["handoff_id"],
+        },
+    )
 
 
-def test_first_request_on_pending_ticket_explains_window_before_connect(support_client):
-    _, conv = create_case(support_client)
-    first = request_person(support_client, conv, "I want a person")
-    assert first["escalation_reason"] == "customer_requested" and first["mode"] == "ai"
-    assert internal_connect(support_client, first).status_code == 409
-    cancelled = customer_message(support_client, first, "I'll wait")
-    assert not cancelled["escalation_eligible"]
-    assert connect(support_client, cancelled).status_code == 409
-
-
-@pytest.mark.parametrize("cancel", [True, False])
-def test_explicit_same_case_request_can_be_withdrawn_during_checks(support_client, cancel):
+@pytest.mark.parametrize(
+    "reason",
+    [
+        "payment_fraud",
+        "account_compromise",
+        "unauthorized_order",
+        "delivered_not_received",
+        "customer_requested",
+        "suspected_fraud",
+    ],
+)
+def test_direct_handoff_needs_scoped_choice_and_no_ticket(support_client, reason):
     client = support_client
-    conv = create_conversation(client, DELIVERED_ORDER, "delivered_not_received")
-    conv = request_person(client, conv, "My package never arrived. I need a human.")
-    conv = customer_message(client, conv, "I haven't checked yet")
+    order = DELIVERED_ORDER if reason in {"delivered_not_received", "unauthorized_order"} else None
+    offered = propose_live(client, reason, order).json()
+    assert offered["confirmation_action"] == "handoff" and offered["mode"] == "ai"
+    assert offered["confirmation_question"] and not offered["ticket_id"]
+    assert (
+        choose(client, {**offered, "confirmation_id": str(uuid4())}, "confirm").status_code == 409
+    )
+    assert not client.get("/api/v1/handoffs").json()["items"]
+    key = uuid4()
+    queued = choose(client, offered, "confirm", key).json()
+    assert queued["mode"] == "waiting_for_human" and queued["ticket_id"] is None
+    assert choose(client, offered, "confirm", key).json() == queued
+    assert choose(client, offered, "confirm").status_code == 409
+    (row,) = client.get("/api/v1/handoffs").json()["items"]
+    assert row["id"] == queued["handoff_id"] and row["reason"] == reason
+    base = "/api/v1/handoffs/" + row["id"]
+    details = client.get(base).json()["conversation"]
+    assert details["completed_checks"][0]["check"] == reason
+    for name, mode in [("live", "human"), ("updates", "human"), ("end-live", "closed")]:
+        payload = {"request_id": str(uuid4())}
+        if name == "updates":
+            payload["content"] = "How can I help?"
+        response = client.post(base + "/" + name, json=payload)
+        assert response.status_code == 200, response.text
+        assert response.json()["conversation"]["mode"] == mode
+        assert client.post(base + "/" + name, json=payload).json() == response.json()
+    assert not client.get("/api/v1/handoffs").json()["total"]
+    assert not client.get("/api/v1/tickets").json()["total"]
 
-    def confirm(view):
-        return client.post(
-            "/api/v1/internal/tickets",
-            json={
-                **ticket_payload(view),
-                "checks_confirmed": True,
-                "source_message_id": view["messages"][-1]["id"],
-            },
-        )
 
-    assert confirm(conv).status_code == 422
-    conv = customer_message(client, conv, "Yes, but don't connect me" if cancel else "Yes")
-    view = confirm(conv).json()["conversation"]
-    assert view["escalation_eligible"]
-    assert internal_connect(client, view).status_code == (409 if cancel else 200)
+def test_live_order_checks_and_overdue_eligibility(support_client):
+    client = support_client
+    assert propose_live(client, "delivered_not_received", LATE_ORDER).status_code == 422
+    assert propose_live(client, "unauthorized_order").status_code == 422
+    case, conv = create_case(client)
+    assert propose_live(client, "overdue_ticket", existing=conv).status_code == 409
+    offered = propose_live(client, "customer_requested", existing=conv).json()
+    assert choose(client, offered, "confirm").json()["ticket_id"] == case["id"]
+    assert client.get("/api/v1/tickets").json()["total"] == 1
 
 
-@pytest.mark.parametrize("issue", ["missing_item", "delivered_not_received"])
-def test_confirmed_checks_offer_without_consent_and_supply_handoff_context(support_client, issue):
-    conv = create_conversation(support_client, DELIVERED_ORDER, issue)
-    conv = customer_message(support_client, conv, "Yes, I checked")
-    payload = {
-        **ticket_payload(conv),
-        "checks_confirmed": True,
-        "source_message_id": conv["messages"][-1]["id"],
-    }
-    if issue == "missing_item":
-        assert support_client.post("/api/v1/internal/tickets", json=payload).status_code == 422
+def test_new_message_supersedes_choice_and_decline_never_queues(support_client):
+    pending = propose_live(support_client).json()
+    customer_message(support_client, pending, "Yes, actually I recognize it")
+    assert choose(support_client, pending, "confirm").status_code == 409
+    pending = propose_live(support_client).json()
+    assert choose(support_client, pending, "decline").json()["confirmation_id"] is None
+    assert choose(support_client, pending, "confirm").status_code == 409
+    assert not support_client.get("/api/v1/handoffs").json()["total"]
+
+
+@pytest.mark.parametrize("choice", ["cancel", "keep_waiting", "ticket"])
+def test_timeout_is_exclusive_and_retry_safe(support_client, support_clock, choice):
+    client = support_client
+    queued = choose(client, propose_live(client).json(), "confirm").json()
+    assert choose(client, queued, "ticket").status_code == 409
+    support_clock[0] += timedelta(seconds=3)
+    key = uuid4()
+    result = choose(client, queued, choice, key)
+    assert result.status_code == 200, result.text
+    view = result.json()
+    assert choose(client, queued, choice, key).json() == view
+    assert bool(view["ticket_id"]) == (choice == "ticket")
+    assert bool(view["handoff_id"]) == (choice == "keep_waiting")
+    assert client.get("/api/v1/tickets").json()["total"] == int(choice == "ticket")
+    if choice == "keep_waiting":
+        assert view["wait_expires_at"] > queued["wait_expires_at"]
+
+
+@pytest.mark.parametrize(
+    "issue", ["missing_item", "wrong_product", "damaged_product", "duplicate_payment"]
+)
+def test_item_and_payment_reports_require_verified_choice(support_client, issue):
+    client = support_client
+    conv = customer_message(client, create_conversation(client, DELIVERED_ORDER, issue), "Issue")
+    payload = {**ticket_payload(conv), "source_message_id": conv["messages"][-1]["id"]}
+    if issue != "duplicate_payment":
         payload.update(
             subject_kind="order_item", order_item_id=str(identifier(f"item:{DELIVERED_ORDER}"))
         )
-    response = support_client.post("/api/v1/internal/tickets", json=payload)
+    assert (
+        client.post(
+            "/api/v1/internal/tickets", json={**payload, "checks_confirmed": True}
+        ).status_code
+        == 422
+    )
+    response = client.post("/api/v1/internal/tickets", json=payload)
     assert response.status_code == 200, response.text
-    created = response.json()
-    view = created["conversation"]
-    assert view["escalation_reason"] == issue and view["mode"] == "ai"
-    assert internal_connect(support_client, view).status_code == 409
-    pending = connect(support_client, view).json()
-    assert pending["mode"] == "waiting_for_human" and not pending["handoff_summary"]
-    operator = support_client.get(f"/api/v1/tickets/{pending['ticket_id']}").json()["conversation"]
-    assert "TEST-ORDER" in operator["handoff_summary"]
-    assert operator["completed_checks"][0]["result"] == "customer_confirmed"
+    verify = response.json()["conversation"]
+    assert verify["confirmation_action"] == "ticket" and not verify["ticket_id"]
+    result = choose(client, verify, "confirm")
+    assert result.status_code == 200, result.text
+    assert result.json()["ticket_id"] and not result.json()["handoff_id"]
+    assert not client.get("/api/v1/handoffs").json()["items"]
 
 
-def test_payment_concern_requires_an_actual_report(support_client):
+def test_fraud_cannot_be_opened_as_a_ticket(support_client):
     conv = create_conversation(support_client, DELIVERED_ORDER, "payment_fraud")
-    for text, expected in [
-        ("Where is my order?", 422),
-        ("There is an unauthorized charge on my card", 200),
-    ]:
-        conv = customer_message(support_client, conv, text)
-        payload = {**ticket_payload(conv), "source_message_id": conv["messages"][-1]["id"]}
-        result = support_client.post("/api/v1/internal/tickets", json=payload)
-        assert result.status_code == expected, result.text
-    view = result.json()["conversation"]
-    assert view["escalation_reason"] == "payment_fraud" and view["mode"] == "ai"
+    assert (
+        support_client.post("/api/v1/internal/tickets", json=ticket_payload(conv)).status_code
+        == 422
+    )

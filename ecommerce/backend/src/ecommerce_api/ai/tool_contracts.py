@@ -10,6 +10,7 @@ ToolName = Literal[
     "view_order_details",
     "search_policies",
     "get_ticket_details",
+    "create_support_ticket",
     "escalate_to_human",
 ]
 Topic = Literal["shipping", "refunds", "returns", "seller", "general"]
@@ -42,6 +43,37 @@ class SearchPolicies(NoArguments):
     topic: Topic | None = None
 
 
+class CreateTicket(NoArguments):
+    issue_type: Literal[
+        "delivery_delay",
+        "refund_delay",
+        "missing_item",
+        "damaged_product",
+        "wrong_product",
+        "duplicate_payment",
+    ]
+    description: str = Field(min_length=1, max_length=1000)
+    item_name: str | None = Field(default=None, min_length=1, max_length=160)
+    reference: str | None = Field(default=None, min_length=1, max_length=100)
+
+
+class RequestHandoff(NoArguments):
+    reason: Literal[
+        "delivered_not_received",
+        "unauthorized_order",
+        "payment_fraud",
+        "account_compromise",
+        "suspected_fraud",
+        "customer_requested",
+        "overdue_ticket",
+    ]
+    summary: str = Field(min_length=1, max_length=1000)
+    tracking_number: str | None = Field(
+        default=None, min_length=1, max_length=100,
+        description="For a delivery dispute, select the affected parcel from this order.",
+    )
+
+
 @dataclass(frozen=True)
 class ToolSpec:
     description: str
@@ -61,8 +93,15 @@ TOOLS: dict[ToolName, ToolSpec] = {
     "get_ticket_details": ToolSpec(
         "Read the linked ticket's status, progress and response commitment.", NoArguments
     ),
+    "create_support_ticket": ToolSpec(
+        "After an order lookup, request asynchronous investigation. Supply the customer's "
+        "item name for missing, damaged or incorrect goods.",
+        CreateTicket,
+    ),
     "escalate_to_human": ToolSpec(
-        "Request a live handoff only with explicit customer consent.", NoArguments
+        "Offer live help for urgent reports or an explicit request. The customer confirms "
+        "before queueing. No ticket is created.",
+        RequestHandoff,
     ),
 }
 

@@ -28,6 +28,13 @@ Issue = Literal[
     "delivered_not_received",
     "missing_item",
     "payment_fraud",
+    "unauthorized_order",
+    "account_compromise",
+    "suspected_fraud",
+    "damaged_product",
+    "wrong_product",
+    "duplicate_payment",
+    "customer_requested",
     "other",
 ]
 
@@ -66,6 +73,10 @@ class ConversationView(Record):
     request_state: str | None
     response_status: str | None
     response_due_at: datetime | None
+    handoff_id: UUID | None = None
+    confirmation_id: UUID | None = None
+    confirmation_question: str | None = None
+    confirmation_action: Literal["ticket", "handoff"] | None = None
     handoff_summary: str | None = None
     completed_checks: list[dict[str, Any]] = Field(default_factory=list)
     can_send_message: bool
@@ -119,8 +130,6 @@ class InternalContext(BaseModel):
     order_id: UUID | None = None
     issue_type: Issue
     expected_version: int = Field(ge=1)
-    human_request: Literal["request", "refuse_wait"] | None = None
-    source_message_id: UUID | None = None
 
 
 class AssistantMessage(CustomerMessage):
@@ -146,7 +155,7 @@ class TicketCreate(BaseModel):
     ]
     description: Content
     operation_key: UUID
-    checks_confirmed: bool = False
+    model_config = ConfigDict(extra="forbid")
     source_message_id: UUID | None = None
     response_due_at: datetime | None = None
     expected_version: int = Field(ge=1)
@@ -155,16 +164,39 @@ class TicketCreate(BaseModel):
 class HandoffCreate(BaseModel):
     customer_id: UUID
     conversation_id: UUID
-    reason: Literal["delivery_dispute", "missing_item", "customer_requested", "outside_capability"]
+    model_config = ConfigDict(extra="forbid")
+    reason: Literal[
+        "delivered_not_received",
+        "payment_fraud",
+        "unauthorized_order",
+        "account_compromise",
+        "suspected_fraud",
+        "customer_requested",
+        "overdue_ticket",
+    ]
+    source_message_id: UUID | None = None
+    shipment_id: UUID | None = None
     summary: Content
-    completed_checks: list[dict[str, Any]] = Field(default_factory=list, max_length=20)
     operation_key: UUID
     expected_version: int = Field(ge=1)
 
 
 class Choice(BaseModel):
-    choice: Literal["wait", "connect"]
+    choice: Literal["wait", "connect", "confirm", "decline", "keep_waiting", "ticket", "cancel"]
+    confirmation_id: UUID | None = None
+    handoff_id: UUID | None = None
     request_id: UUID
+
+
+class HandoffView(Record):
+    id: UUID
+    conversation_id: UUID
+    ticket_id: UUID | None
+    status: str
+    reason: str
+    summary: str
+    queued_at: datetime
+    conversation: ConversationView | None = None
 
 
 class Action(BaseModel):

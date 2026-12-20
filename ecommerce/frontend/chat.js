@@ -49,20 +49,33 @@ export function createChat(getCustomer) {
     $("#chat-send").disabled = !allowed;
     $("#chat-order").disabled = busy;
     const mode = conversation?.mode;
-    const eligible = mode === "ai" && conversation.escalation_eligible === true;
+    const pending = mode === "ai" && Boolean(conversation.confirmation_id);
+    const eligible = !pending && mode === "ai" && conversation.escalation_eligible === true;
     const linked = Boolean(conversation?.ticket_id);
-    $("#chat-choices").hidden = busy || (!eligible && !linked);
+    const waiting = mode === "waiting_for_human" || (mode === "follow_up" && conversation?.handoff_id);
+    const expired = waiting && mode === "follow_up";
+    $("#chat-choices").hidden = busy || !(pending || waiting || eligible || linked);
+    const confirm = $('[data-choice="confirm"]');
+    confirm.hidden = !pending;
+    confirm.textContent = conversation?.confirmation_action === "ticket" ? "Confirm and open ticket" : "Confirm and join queue";
+    $('[data-choice="decline"]').hidden = !pending;
+    $('[data-choice="keep_waiting"]').hidden = !expired;
+    $('[data-choice="ticket"]').hidden = !expired;
+    $('[data-choice="ticket"]').textContent = linked ? "Return to ticket" : "Switch to ticket";
+    $('[data-choice="cancel"]').hidden = !waiting || (linked && expired);
     $("#chat-ticket").hidden = !linked;
     $('[data-choice="connect"]').hidden = !eligible;
     $('[data-choice="wait"]').hidden = !eligible || !linked || conversation.escalation_choice === "wait";
     if (conversation && [...$("#chat-order").options].some(option => option.value === (conversation.order_id || ""))) $("#chat-order").value = conversation.order_id || "";
-    $("#chat-subtitle").textContent = ({ ai: "STILL. customer care", human: "Connected to human support", waiting_for_human: "Waiting for a support agent", follow_up: "Your request is saved for follow-up", closed: "This conversation is closed" })[mode] || "STILL. customer care";
+    $("#chat-subtitle").textContent = ({ ai: "STILL. customer care", human: "Connected to human support", waiting_for_human: "Waiting for a support agent", follow_up: expired ? "Choose how to continue" : "Waiting for an update", closed: "This conversation is closed" })[mode] || "STILL. customer care";
     if (busy) status("One moment…");
+    else if (pending) status("Use the buttons to confirm, or send a new message to change your request.");
+    else if (expired) status("No agent has joined yet. Choose how to continue.");
     else if (mode === "waiting_for_human") {
       const remaining = conversation.wait_expires_at ? Math.max(0, Math.ceil((new Date(conversation.wait_expires_at) - Date.now()) / 1000)) : null;
       status(remaining === null ? "Your request is pending. We’ll update you here." : `Your request is pending. Checking availability · ${Math.floor(remaining / 60)}:${String(remaining % 60).padStart(2, "0")}`);
     } else if (mode === "follow_up") status("Your case is saved for follow-up. We’ll notify you here when support posts an update.");
-    else if (mode === "closed") status("This case is closed. You can follow up from your support tickets if the issue remains unresolved.");
+    else if (mode === "closed") status(linked ? "This case is closed. You can follow up from your tickets." : "Live chat ended. Open a new chat if you need help.");
     else if (eligible && conversation.response_status === "overdue") status("The ticket response deadline has passed. You can keep waiting or connect to support.");
     else if (mode === "ai" && conversation.response_status === "pending" && conversation.response_due_at) status(`Support response due by ${date(conversation.response_due_at)}.`);
     else status("");
@@ -119,7 +132,7 @@ export function createChat(getCustomer) {
     if (!customer) return toast("Please choose a customer first.");
     $("#chat-panel").hidden = false;
     $("#chat-launcher").setAttribute("aria-expanded", "true");
-    if (conversation && (orderId === undefined || (conversation.order_id || null) === orderId)) {
+    if (conversation && conversation.mode !== "closed" && (orderId === undefined || (conversation.order_id || null) === orderId)) {
       const ownGeneration = generation;
       await loadOrderOptions(conversation.order_id);
       if (!isCurrent(customer, ownGeneration)) return;
@@ -214,7 +227,11 @@ export function createChat(getCustomer) {
     const endpoint = path() + "/choice";
     setBusy(true);
     try {
-      const result = await postOnce(endpoint, { choice: value });
+      const result = await postOnce(endpoint, {
+        choice: value,
+        confirmation_id: conversation.confirmation_id,
+        handoff_id: conversation.handoff_id,
+      });
       if (ownGeneration !== generation) return;
       conversation = result;
       render();

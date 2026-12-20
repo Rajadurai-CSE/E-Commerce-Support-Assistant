@@ -156,7 +156,7 @@ Saved payment profiles support dummy checkout, not the AI tools. Keep profile da
 | View order details | Optional selected order ID; server may return the customer's order choices when selection is missing | Order, items, shipments/events, refunds, related ticket summaries from the support API, verified deadlines, snapshot time | Ownership check; read-only; ambiguity produces choices, not an arbitrary order |
 | Fetch documents | Query, policy topic, optional seller/product context | Relevant passages with document version, chunk ID, title, and reference | Filter applicable policies; no unsupported answer if evidence is absent |
 | Create support ticket | Conversation reference, issue type, selected subject, description, stable operation key | Ticket ID/number, status, whether created/reused/reopened, actual response deadline | Validate scope and missed-promise eligibility where applicable; deduplicate transactionally |
-| Connect to human | Conversation reference, reason, stable operation key | Ticket ID, handoff ID, queue state, waiting deadline | Create/reuse case, preserve history, lock customer input, enqueue for manual pick; never auto-assign |
+| Connect to human | Conversation reference, reason, stable operation key | Confirmation ID, then handoff ID and waiting deadline | Confirm and queue a live conversation. An existing ticket link is optional. |
 
 The model can propose a summary. Original messages and tool facts remain available so a human does not depend solely on that summary.
 
@@ -170,7 +170,7 @@ Each backend uses `/api/v1`; exact implemented paths/payloads are in [api-contra
 | Commerce | List products/reviews/seller ratings; list own sample addresses and dummy payment profiles; create/read dummy orders | Structured product attributes, source reviews, seller rating/count, display-only payment profiles, checkout snapshots, shipments, refunds |
 | Conversations | Create/list/read; submit message; poll complete small-demo history | Conversation ID, scope, mode, ordered messages, ticket, can_send_message, waiting deadline, permitted UI actions |
 | Tickets | List/read own cases | Ticket number, status, customer-visible updates, factual response deadline |
-| Support choice | Submit wait/connect action | Persisted choice and resulting handoff state; validates the offered action |
+| Support choice | Submit confirmation, live queue or ticket choice | Persisted choice and resulting handoff state; validates the offered action |
 | Agent workspace | List all tickets; pick for review; start/end one live conversation; post update; resolve | Default operator claim, conversation context, lifecycle, latest record version; no login or auto-assignment |
 | Notifications | List and mark read | Type, customer-safe text, target conversation/ticket, read timestamp |
 
@@ -188,7 +188,7 @@ Shared conventions:
 
 ## 9. Support state and workflow
 
-Conversation mode: **AI → Waiting for human → Human or Follow-up → Closed**. The follow_up mode represents a queued offline follow-up or an agent investigating asynchronously. Customer text submission is enabled only in ai and human modes. History, ticket tracking, and notifications remain readable in every mode.
+Conversation mode: **AI → Waiting for human → Human or Follow-up → Closed**. When the live waiting period expires, follow_up allows a customer to keep waiting, cancel or switch to a ticket. Customer text submission is enabled only in ai and human modes. History, ticket tracking, and notifications remain readable in every mode.
 
 Ticket lifecycle: **Open → In review → Resolved**. Only an agent starting review changes a ticket to In review. Reopening changes Resolved to Open and records the reason. A delay alone never implies that a ticket has been reviewed.
 

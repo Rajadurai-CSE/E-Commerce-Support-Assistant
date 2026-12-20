@@ -14,3 +14,8 @@ def pytest_addoption(parser: pytest.Parser) -> None:
         action="store_true",
         help="Run live local Prompt Guard checks using explicitly prepared cached weights",
     )
+    parser.addoption(
+        "--live-agent",
+        action="store_true",
+        help="Use Gemini on six synthetic support scenarios, at most three agent calls each",
+    )

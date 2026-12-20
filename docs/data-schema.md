@@ -58,7 +58,7 @@ erDiagram
     conversations ||--o{ messages : contains
     agents |o--o{ messages : authors
     tickets ||--o{ ticket_events : records
-    tickets ||--o{ handoffs : escalates
+    tickets |o--o{ handoffs : contextualizes
     conversations ||--o{ handoffs : queues
     agents |o--o{ handoffs : handles
     conversations |o--o{ notifications : updates

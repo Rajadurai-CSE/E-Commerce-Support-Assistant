@@ -10,7 +10,7 @@ from support_api import service
 from support_api.commerce_client import Commerce
 from support_api.config import Settings
 from support_api.database import DatabaseSession
-from support_api.models import Conversation, Notification, Ticket
+from support_api.models import Conversation, Handoff, Notification, Ticket
 from support_api.schemas import (
     Action,
     AssistantMessage,
@@ -19,6 +19,7 @@ from support_api.schemas import (
     ConversationView,
     CustomerMessage,
     HandoffCreate,
+    HandoffView,
     InternalContext,
     NotificationView,
     Page,
@@ -124,7 +125,15 @@ def choice(
     commerce: Commerce,
 ):
     return service.choose(
-        session, settings, commerce, customer_id, identifier, payload.choice, payload.request_id
+        session,
+        settings,
+        commerce,
+        customer_id,
+        identifier,
+        payload.choice,
+        payload.request_id,
+        payload.confirmation_id,
+        payload.handoff_id,
     )
 
 
@@ -269,6 +278,48 @@ def read_notification(customer_id: UUID, identifier: UUID, session: DatabaseSess
     item.read_at = item.read_at or service.now()
     session.flush()
     return item
+
+
+@router.get("/handoffs", response_model=Page[HandoffView], tags=["Operator workspace"])
+def list_handoffs(session: DatabaseSession, limit: Limit = 100, offset: Offset = 0):
+    active = Handoff.status.in_(["queued", "assigned"])
+    query = select(Handoff).where(active).order_by(Handoff.status, Handoff.queued_at)
+    total = session.scalar(select(func.count()).select_from(Handoff).where(active))
+    return Page[HandoffView](
+        items=list(session.scalars(query.limit(limit).offset(offset))),
+        total=total,
+        limit=limit,
+        offset=offset,
+    )
+
+
+@router.get("/handoffs/{identifier}", response_model=HandoffView, tags=["Operator workspace"])
+def get_handoff(identifier: UUID, session: DatabaseSession, settings: Configuration):
+    service.serialize(session)
+    handoff = session.get(Handoff, identifier)
+    if not handoff:
+        service.fail("not_found", "Live request was not found.", 404)
+    return service.handoff_view(session, settings, handoff)
+
+
+@router.post("/handoffs/{identifier}/updates", tags=["Operator workspace"])
+def reply_live(
+    identifier: UUID, payload: Update, session: DatabaseSession, settings: Configuration
+):
+    return service.operator_handoff(
+        session, settings, identifier, "updates", payload.request_id, payload.content
+    )
+
+
+@router.post("/handoffs/{identifier}/{action}", tags=["Operator workspace"])
+def manage_live(
+    identifier: UUID,
+    action: Literal["live", "end-live"],
+    payload: Action,
+    session: DatabaseSession,
+    settings: Configuration,
+):
+    return service.operator_handoff(session, settings, identifier, action, payload.request_id)
 
 
 @router.get("/tickets", response_model=Page[TicketView], tags=["Operator workspace"])

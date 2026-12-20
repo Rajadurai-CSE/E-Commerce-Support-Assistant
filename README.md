@@ -2,15 +2,15 @@
 
 A local portfolio project for **Still**, with two independent applications: a storefront with embedded AI support, and a public workspace where a human operator handles tickets and live conversations. Customers stay on the storefront throughout their support experience.
 
-[Phase 5 security](docs/phase-5-security.md) screens messages before the [Phase 4 LangGraph agent](docs/phase-4-agent.md) can use the [tool registry](docs/phase-3-agent-tools.md). Existing installations need the [Phase 2 support migration](docs/phase-2-ticket-escalation.md). Start with the [demo guide](docs/demo-guide.md), [verification results](docs/verification.md), [module map](MODULES.md), and [API contracts](docs/api-contracts.md). Earlier module notes describe historical checkpoints.
+[Phase 5 security](docs/phase-5-security.md) screens messages before the [Phase 4 LangGraph agent](docs/phase-4-agent.md) can use the [tool registry](docs/phase-3-agent-tools.md). Existing installations need the [Architecture 2 support migration](docs/phase-2-ticket-escalation.md#upgrade). Start with the [demo guide](docs/demo-guide.md), [verification results](docs/verification.md), [module map](MODULES.md), and [API contracts](docs/api-contracts.md). Earlier module notes describe historical checkpoints.
 
 ## Included functionality
 
 - A catalog of 30 products across eight categories, product reviews, seller ratings, customer selection, and customer-scoped shopping bags.
 - Still checkout using saved sample addresses and dummy payment methods, persisted orders, purchase-time snapshots, shipments, and refund records. No money is collected.
-- The embedded assistant can list orders, view order details, search policies, check a linked ticket and request an eligible human handoff.
-- Automatic tickets for verified delays, case reuse, delivery checks and conditional live support. The customer decides whether to connect.
-- A public support queue with manual claims, one live conversation at a time, asynchronous updates, resolution/reopening, and in-app notifications.
+- Gemini can list orders, view order details, search policies, check a linked ticket, request a ticket or offer live assistance.
+- Support validates deadlines and ownership. Customers confirm sensitive reports and live support with scoped buttons. Direct handoffs work without a ticket.
+- Separate ticket and live queues with manual claims, one live conversation at a time, asynchronous updates, resolution/reopening, and in-app notifications.
 - Versioned policy retrieval, source citations, LangGraph checkpoints, and saved AI execution traces. Unsupported questions acknowledge missing evidence.
 
 ## Architecture and stack

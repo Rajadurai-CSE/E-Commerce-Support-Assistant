@@ -26,6 +26,7 @@ from support_api.schemas import (
     ConversationCreate,
     ConversationView,
     HandoffCreate,
+    HandoffView,
     InternalContext,
     MessageView,
     TicketCreate,
@@ -127,7 +128,7 @@ def event(
 
 def notify(
     session: Session,
-    value: Ticket,
+    value: Ticket | None,
     conv: Conversation,
     kind: str,
     content: str,
@@ -139,16 +140,16 @@ def notify(
     sequence = (
         session.scalar(
             select(func.max(Notification.sequence)).where(
-                Notification.customer_id == value.customer_id
+                Notification.customer_id == conv.customer_id
             )
         )
         or 0
     ) + 1
     session.add(
         Notification(
-            customer_id=value.customer_id,
+            customer_id=conv.customer_id,
             sequence=sequence,
-            ticket_id=value.id,
+            ticket_id=value.id if value else None,
             conversation_id=conv.id,
             message_id=message.id if message else None,
             type=kind,
@@ -178,31 +179,19 @@ def expire_waiting(session: Session, settings: Settings, conv: Conversation) -> 
         and handoff.timed_out_at is None
     ):
         handoff.timed_out_at = now()
+        if handoff.ticket_id:
+            event(
+                session,
+                ticket(session, handoff.ticket_id),
+                "live_wait_expired",
+                "Live wait expired. The customer can choose how to continue.",
+            )
         conv.mode = "follow_up"
-        message = append_message(
+        append_message(
             session,
             conv,
             "system",
-            "A live support agent is not available right now. "
-            "Your ticket remains queued for follow-up. "
-            "We will notify you here when support posts an update.",
-        )
-        value = ticket(session, handoff.ticket_id)
-        item = event(
-            session,
-            value,
-            "live_wait_expired",
-            "Live waiting ended; the ticket remains queued.",
-            key=uuid5(NAMESPACE_URL, f"support-timeout:{handoff.id}"),
-        )
-        notify(
-            session,
-            value,
-            conv,
-            "ticket_updated",
-            "Your request remains queued for support follow-up.",
-            str(item.id),
-            message,
+            "No agent has joined yet. Keep waiting, switch to a ticket, or cancel live support.",
         )
 
 
@@ -229,6 +218,10 @@ def conversation_view(
         request_state=value.request_state,
         response_status=escalation.response_status(case, at) if case else None,
         response_due_at=case.response_due_at if case else None,
+        handoff_id=handoff.id if handoff else None,
+        confirmation_id=(value.pending_action or {}).get("id"),
+        confirmation_question=(value.pending_action or {}).get("question"),
+        confirmation_action=(value.pending_action or {}).get("action"),
         handoff_summary=handoff.summary if operator and handoff else None,
         completed_checks=handoff.completed_checks if operator and handoff else [],
         can_send_message=value.mode in {"ai", "human"},
@@ -361,9 +354,8 @@ def customer_message(
             "conversation_read_only",
             "This conversation is pending support or closed. Track its status here.",
         )
-    if conv.mode == "ai" and escalation.declines_connection(content):
-        conv.request_state, conv.human_request_id = None, None
-        conv.escalation_choice = "not_offered"
+    # Any new text supersedes a previous choice. Only the scoped UI action can commit it.
+    conv.pending_action = None
     message = append_message(session, conv, "customer", content, client_id=message_id)
     return {
         "message": MessageView.model_validate(message),
@@ -407,14 +399,7 @@ def update_context(
     if conv.order_id != payload.order_id or conv.issue_type != payload.issue_type:
         conv.request_state, conv.human_request_id = None, None
     conv.order_id, conv.issue_type = payload.order_id, payload.issue_type
-    if payload.human_request:
-        source = current_customer_message(session, conv, payload.source_message_id)
-        if conv.human_request_id != source.id:
-            state = escalation.request_state(conv, payload.human_request, source.content)
-            if state:
-                conv.request_state, conv.human_request_id = state, source.id
-                if state == "requested":
-                    conv.escalation_choice, conv.choice_offered_at = "offered", now()
+    conv.pending_action = None
     conv.version += 1
     return conversation_view(session, settings, conv)
 
@@ -522,21 +507,22 @@ def validate_subject(
                 "The source does not show a missed pending refund promise.",
                 422,
             )
-    if payload.checks_confirmed:
-        delivered = [row for row in order["shipments"] if row["status"] == "delivered"]
-        if payload.issue_type == "missing_item":
-            if payload.subject_kind != "order_item" or not any(
-                str(item["order_item_id"]) == str(identifier)
-                for row in delivered
-                for item in row.get("items", [])
-            ):
-                fail("invalid_subject", "Choose an item in a delivered parcel.", 422)
-        elif (
-            payload.issue_type != "delivered_not_received"
-            or payload.subject_kind != "order"
-            or not delivered
+    if payload.issue_type in {"missing_item", "wrong_product", "damaged_product"}:
+        parcels = [
+            row
+            for row in order["shipments"]
+            if any(str(item["order_item_id"]) == str(identifier) for item in row.get("items", []))
+        ]
+        if (
+            payload.subject_kind != "order_item"
+            or not parcels
+            or any(row["status"] != "delivered" for row in parcels)
         ):
-            fail("invalid_subject", "A delivered parcel is required.", 422)
+            fail("invalid_subject", "Choose an item from a delivered parcel.", 422)
+    if payload.issue_type == "duplicate_payment" and (
+        payload.subject_kind != "order" or order.get("payment_status") != "simulated_paid"
+    ):
+        fail("invalid_subject", "Select the order with the reported duplicate charge.", 422)
     customer = commerce.get_customer(payload.customer_id)
     return f"{payload.subject_kind}:{identifier}", {
         "customer_name": customer.get("display_name"),
@@ -585,8 +571,25 @@ def _reopen(
     )
 
 
+def propose(conv: Conversation, payload: TicketCreate | HandoffCreate, question: str) -> None:
+    conv.version += 1
+    conv.pending_action = {
+        "id": str(uuid4()),
+        "action": "ticket" if isinstance(payload, TicketCreate) else "handoff",
+        "question": question,
+        "payload": payload.model_dump(mode="json"),
+        "order_id": str(conv.order_id),
+    }
+
+
 def create_ticket(
-    session: Session, settings: Settings, commerce: CommerceClient, payload: TicketCreate
+    session: Session,
+    settings: Settings,
+    commerce: CommerceClient,
+    payload: TicketCreate,
+    *,
+    verified: bool = False,
+    fallback: bool = False,
 ) -> dict:
     serialize(session)
     conv = conversation(session, payload.conversation_id, payload.customer_id)
@@ -607,20 +610,27 @@ def create_ticket(
             "conversation": conversation_view(session, settings, conv),
         }
     check_ai(conv, payload.expected_version)
-    subject_key, source = validate_subject(commerce, payload, conv)
-    priority = None
-    if payload.checks_confirmed or payload.issue_type == "payment_fraud":
-        message = current_customer_message(session, conv, payload.source_message_id)
-        if payload.issue_type == "payment_fraud":
-            if not escalation.fraud_report(message.content):
-                fail("unverified_report", "Please describe the suspected payment issue.", 422)
-            priority = "payment_fraud"
-        elif payload.issue_type in {"missing_item", "delivered_not_received"}:
-            if not escalation.confirms_checks(message.content):
-                fail("checks_unverified", "Please confirm completion of the checks.", 422)
-            priority = payload.issue_type
     if conv.ticket_id and conv.issue_type != payload.issue_type:
         fail("conversation_scope_fixed", "Start another conversation for a different issue.")
+    if session.scalar(select(Handoff.id).where(Handoff.operation_key == payload.operation_key)):
+        fail("idempotency_conflict", "Operation key belongs to another support action.")
+    if not fallback and payload.issue_type not in {
+        "refund_delay",
+        "delivery_delay",
+        *escalation.TICKET_CHECKS,
+    }:
+        fail("invalid_route", "Use live assistance for this issue.", 422)
+    if not fallback and not payload.order_id:
+        fail("invalid_subject", "Select an order first.", 422)
+    subject_key, source = validate_subject(commerce, payload, conv)
+    question = escalation.TICKET_CHECKS.get(payload.issue_type)
+    if question and not verified:
+        current_customer_message(session, conv, payload.source_message_id)
+        if source.get("item"):
+            question = f"{source['item']} — {question}"
+        propose(conv, payload, question)
+        return {"action": "verify", "conversation": conversation_view(session, settings, conv)}
+    conv.pending_action = None
     value = (
         ticket(session, conv.ticket_id, payload.customer_id)
         if conv.ticket_id
@@ -688,14 +698,14 @@ def create_ticket(
                 f"Ticket {value.ticket_number} was created.",
                 str(item.id),
             )
-    if priority:
-        value.priority_reason = priority
-        # A prior explicit request can carry through the checks for this same issue.
-        if conv.request_state == "asked" and payload.checks_confirmed:
-            conv.human_request_id = message.id
-    elif conv.request_state == "asked":
-        conv.request_state = "requested"
-        conv.escalation_choice, conv.choice_offered_at = "offered", now()
+    if fallback and conv.issue_type in {
+        "payment_fraud",
+        "suspected_fraud",
+        "account_compromise",
+        "unauthorized_order",
+        "delivered_not_received",
+    }:
+        value.priority_reason = conv.issue_type
     return {
         "ticket": ticket_view(session, settings, value),
         "action": action,
@@ -727,68 +737,62 @@ def request_handoff(
         return conversation_view(session, settings, conv)
     check_ai(conv, payload.expected_version)
     linked = ticket(session, conv.ticket_id, conv.customer_id) if conv.ticket_id else None
-    reason = escalation.eligibility(conv, linked, now())
-    if not reason:
-        fail("escalation_unavailable", "Human support is not available for this case yet.")
-    if not from_choice:
-        if reason == "customer_requested" or conv.request_state not in {
-            "insisted",
-            "requested",
-            "asked",
-        }:
-            fail("consent_required", "The customer must request a connection.")
-        current_customer_message(session, conv, conv.human_request_id)
-    if conv.ticket_id is None:
-        create_ticket(
-            session,
-            settings,
-            commerce,
-            TicketCreate(
-                customer_id=conv.customer_id,
-                conversation_id=conv.id,
-                order_id=conv.order_id,
-                issue_type="other",
-                subject_kind="order" if conv.order_id else "general",
-                title="Human support requested",
-                description=payload.summary,
-                operation_key=uuid5(NAMESPACE_URL, f"handoff-case:{payload.operation_key}"),
-                expected_version=conv.version,
-            ),
-        )
-    value = ticket(session, conv.ticket_id)
-    another = session.scalar(
-        select(Handoff).where(
-            Handoff.ticket_id == value.id, Handoff.status.in_(["queued", "assigned"])
-        )
-    )
-    if another and another.conversation_id != conv.id:
-        return conversation_view(session, settings, conversation(session, another.conversation_id))
-    queued_at = now()
-    checks = []
-    if value.priority_reason in {"missing_item", "delivered_not_received"}:
-        checks = [
-            {"check": "brief_delivery_or_missing_item_checks", "result": "customer_confirmed"}
-        ]
-    context = value.commerce_context
-    parts = [value.ticket_number, value.title, value.description]
-    for field in (
-        "order_number",
-        "tracking_number",
-        "shipment_id",
-        "item",
-        "order_item_id",
-        "refund_reference",
-        "refund_id",
+    reason = payload.reason
+    if reason == "overdue_ticket" and (
+        not linked or escalation.response_status(linked, now()) != "overdue"
     ):
-        if context.get(field):
-            parts.append(f"{field.replace('_', ' ')} {context[field]}")
-    if value.progress_summary:
-        parts.append(value.progress_summary)
-    parts.extend([reason.replace("_", " "), payload.summary])
+        fail("escalation_unavailable", "The ticket response is not overdue.")
+    question = escalation.LIVE_CHECKS[reason]
+    if payload.shipment_id and reason != "delivered_not_received":
+        fail("invalid_subject", "This reason does not accept a parcel.", 422)
+    if reason in {"delivered_not_received", "unauthorized_order"}:
+        if not conv.order_id:
+            fail("invalid_subject", "Select an order first.", 422)
+        order = commerce.get_order(conv.customer_id, conv.order_id)
+        if str(order.get("customer_id")) != str(conv.customer_id):
+            fail("invalid_scope", "Wrong order owner.", 404)
+        if reason == "delivered_not_received":
+            parcels = order["shipments"]
+            if payload.shipment_id:
+                parcels = [p for p in parcels if str(p["id"]) == str(payload.shipment_id)]
+            if len(parcels) != 1 or parcels[0]["status"] != "delivered":
+                fail("invalid_subject", "Select a delivered parcel from this order.", 422)
+            parcel = parcels[0]
+            # Pin even the single-parcel default before the customer sees the question.
+            payload = payload.model_copy(update={"shipment_id": UUID(str(parcel["id"]))})
+            if parcel.get("tracking_number"):
+                question = f"Parcel {parcel['tracking_number']} — {question}"
+    if not from_choice:
+        current_customer_message(session, conv, payload.source_message_id)
+        propose(conv, payload, question)
+        return conversation_view(session, settings, conv)
+    if linked:
+        another = session.scalar(
+            select(Handoff).where(
+                Handoff.ticket_id == linked.id, Handoff.status.in_(["queued", "assigned"])
+            )
+        )
+        if another:
+            return conversation_view(
+                session, settings, conversation(session, another.conversation_id)
+            )
+    else:
+        conv.issue_type = reason
+    queued_at = now()
+    checks = [{"check": reason, "result": "customer_confirmed"}]
+    parts = [payload.summary]
+    if payload.shipment_id:
+        checks[0]["shipment_id"] = str(payload.shipment_id)
+        parts.append(parcel.get("tracking_number") or str(payload.shipment_id))
+    if linked:
+        parts.extend([linked.ticket_number, linked.title, linked.description])
+        if linked.progress_summary:
+            parts.append(linked.progress_summary)
+    conv.pending_action = None
     session.add(
         Handoff(
             conversation_id=conv.id,
-            ticket_id=value.id,
+            ticket_id=conv.ticket_id,
             reason=reason,
             status="queued",
             summary=redact_payment(" · ".join(dict.fromkeys(parts))),
@@ -807,16 +811,17 @@ def request_handoff(
         session,
         conv,
         "system",
-        "Your request is queued for a support agent. Please wait here; "
-        "you can track this ticket while we look for live support.",
+        "Your request is queued for live support. You can cancel while waiting.",
+        client_id=payload.operation_key,
     )
-    event(
-        session,
-        value,
-        "handoff_requested",
-        "Customer requested a human support agent.",
-        key=payload.operation_key,
-    )
+    if linked:
+        event(
+            session,
+            linked,
+            "handoff_requested",
+            "Customer requested live support.",
+            key=payload.operation_key,
+        )
     return conversation_view(session, settings, conv)
 
 
@@ -828,24 +833,11 @@ def choose(
     identifier: UUID,
     choice: str,
     key: UUID,
+    confirmation_id: UUID | None = None,
+    handoff_id: UUID | None = None,
 ) -> ConversationView:
     serialize(session)
     conv = conversation(session, identifier, customer_id)
-    if choice == "connect":
-        return request_handoff(
-            session,
-            settings,
-            commerce,
-            HandoffCreate(
-                customer_id=customer_id,
-                conversation_id=identifier,
-                reason="customer_requested",
-                summary="Customer selected human support.",
-                operation_key=key,
-                expected_version=conv.version,
-            ),
-            from_choice=True,
-        )
     previous = session.scalar(
         select(Message).where(Message.conversation_id == conv.id, Message.client_message_id == key)
     )
@@ -853,22 +845,160 @@ def choose(
         if previous.sender_type != "system":
             fail("idempotency_conflict", "Request ID belongs to another message.")
         return conversation_view(session, settings, conv)
-    if (
-        conv.mode != "ai"
-        or conv.ticket_id is None
-        or not escalation.eligibility(conv, ticket(session, conv.ticket_id, customer_id), now())
-    ):
-        fail("invalid_choice", "Waiting is available while an AI support case is open.")
-    conv.escalation_choice, conv.choice_selected_at = "wait", now()
-    conv.request_state, conv.human_request_id = None, None
-    append_message(
-        session,
-        conv,
-        "system",
-        "You chose to wait for a ticket update. We will notify you here when support posts one.",
-        client_id=key,
-    )
+    expire_waiting(session, settings, conv)
+    if choice in {"keep_waiting", "ticket", "cancel"}:
+        handoff = active_handoff(session, conv)
+        if not handoff or handoff.id != handoff_id or handoff.status != "queued":
+            fail("invalid_choice", "This live request is no longer waiting.")
+        if choice != "cancel" and conv.mode != "follow_up":
+            fail("invalid_choice", "The live wait has not expired.")
+        if choice == "keep_waiting":
+            handoff.timed_out_at = None
+            handoff.wait_expires_at = now() + timedelta(seconds=settings.live_wait_seconds)
+            conv.mode = "waiting_for_human"
+            message = "You chose to keep waiting for live support."
+        else:
+            handoff.status, handoff.ended_at = "cancelled", now()
+            conv.mode, conv.escalation_choice = "ai", "not_offered"
+            message = "Live support was cancelled. You can continue chatting here."
+            if choice == "ticket":
+                if conv.ticket_id:
+                    case = ticket(session, conv.ticket_id, customer_id)
+                else:
+                    # Cancel and convert in one transaction. Roll back both on failure.
+                    issue = conv.issue_type or "other"
+                    result = create_ticket(
+                        session,
+                        settings,
+                        commerce,
+                        TicketCreate(
+                            customer_id=customer_id,
+                            conversation_id=identifier,
+                            order_id=conv.order_id,
+                            issue_type=issue,
+                            subject_kind="order" if conv.order_id else "general",
+                            title=issue.replace("_", " ").capitalize(),
+                            description=handoff.summary,
+                            operation_key=key,
+                            expected_version=conv.version,
+                        ),
+                        verified=True,
+                        fallback=True,
+                    )
+                    case = result["ticket"]
+                message = f"Live waiting ended. Follow up on ticket {case.ticket_number}."
+    elif choice in {"confirm", "decline"}:
+        pending = conv.pending_action
+        if (
+            conv.mode != "ai"
+            or not pending
+            or pending["id"] != str(confirmation_id)
+            or pending["order_id"] != str(conv.order_id)
+        ):
+            fail("stale_request", "This verification is no longer pending.")
+        conv.pending_action = None
+        if choice == "decline":
+            message = "No action was taken. You can continue chatting here."
+        else:
+            data = {**pending["payload"], "expected_version": conv.version, "operation_key": key}
+            if pending["action"] == "handoff":
+                return request_handoff(
+                    session,
+                    settings,
+                    commerce,
+                    HandoffCreate.model_validate(data),
+                    from_choice=True,
+                )
+            result = create_ticket(
+                session, settings, commerce, TicketCreate.model_validate(data), verified=True
+            )
+            number = result["ticket"].ticket_number
+            message = f"Your ticket is {number}. You can track its status here."
+    else:
+        case = ticket(session, conv.ticket_id, customer_id) if conv.ticket_id else None
+        if not escalation.eligibility(conv, case, now()) or conv.pending_action:
+            fail("invalid_choice", "Live support is not currently offered.")
+        if choice == "connect":
+            return request_handoff(
+                session,
+                settings,
+                commerce,
+                HandoffCreate(
+                    customer_id=customer_id,
+                    conversation_id=identifier,
+                    reason="customer_requested",
+                    summary="Customer selected human support.",
+                    operation_key=key,
+                    expected_version=conv.version,
+                ),
+                from_choice=True,
+            )
+        conv.escalation_choice, conv.choice_selected_at = "wait", now()
+        message = "You chose to wait for a ticket update."
+    append_message(session, conv, "system", message, client_id=key)
     return conversation_view(session, settings, conv)
+
+
+def handoff_view(session, settings, handoff: Handoff) -> HandoffView:
+    view = HandoffView.model_validate(handoff)
+    view.conversation = conversation_view(
+        session, settings, conversation(session, handoff.conversation_id), operator=True
+    )
+    return view
+
+
+def operator_handoff(session, settings, identifier, action, key, content=None) -> HandoffView:
+    serialize(session)
+    handoff = session.get(Handoff, identifier)
+    if not handoff:
+        fail("not_found", "Live request was not found.", 404)
+    conv = conversation(session, handoff.conversation_id)
+    existing = session.scalar(
+        select(Message).where(Message.conversation_id == conv.id, Message.client_message_id == key)
+    )
+    if existing:
+        recorded = session.scalar(
+            select(Notification.id).where(
+                Notification.dedupe_key == f"live:{handoff.id}:{action}:{key}"
+            )
+        )
+        if not recorded or (action == "updates" and existing.content != content):
+            fail("idempotency_conflict", "Request ID belongs to another message.")
+        return handoff_view(session, settings, handoff)
+    if session.get(Agent, DEFAULT_AGENT_ID) is None:
+        fail("operator_not_configured", "Seed the default support operator first.", 503)
+    if action == "live":
+        if handoff.status != "queued" or conv.mode not in {"waiting_for_human", "follow_up"}:
+            fail("invalid_state", "This request is no longer waiting.")
+        if session.scalar(select(Handoff.id).where(Handoff.status == "assigned")):
+            fail("live_slot_busy", "Finish the active chat first.")
+        handoff.status, handoff.assigned_agent_id, handoff.assigned_at = (
+            "assigned",
+            DEFAULT_AGENT_ID,
+            now(),
+        )
+        conv.mode = "human"
+        content = "A support agent has joined. You can send messages now."
+    elif handoff.status != "assigned" or conv.mode != "human":
+        fail("invalid_state", "Start live chat first.")
+    elif action == "end-live":
+        handoff.status, handoff.ended_at = "completed", now()
+        conv.mode = "ai" if conv.ticket_id else "closed"
+        conv.closed_at = None if conv.ticket_id else now()
+        content = "The live conversation has ended."
+    message = append_message(
+        session, conv, "agent" if action == "updates" else "system", content, client_id=key
+    )
+    case = ticket(session, handoff.ticket_id) if handoff.ticket_id else None
+    kind, summary = {
+        "live": ("agent_assigned", "A support agent joined your conversation."),
+        "updates": ("agent_reply", "Support sent a message in your live chat."),
+        "end-live": ("live_session_ended", "Your live conversation ended."),
+    }[action]
+    if case:
+        event(session, case, kind, summary, key=key, actor="agent", details={"action": action})
+    notify(session, case, conv, kind, summary, f"live:{handoff.id}:{action}:{key}", message)
+    return handoff_view(session, settings, handoff)
 
 
 def reopen_ticket(
@@ -936,32 +1066,13 @@ def operator_action(
         "ticket_updated",
     )
     message = None
-    if action == "live":
-        busy = session.scalar(
-            select(Handoff).where(Handoff.status == "assigned", Handoff.conversation_id != conv.id)
-        )
-        if busy:
-            fail("live_slot_busy", "Finish the active live conversation before starting another.")
+    if action in {"live", "end-live"}:
+        # Legacy ticket endpoints share the handoff state machine.
         handoff = active_handoff(session, conv)
-        if handoff is None or handoff.status != "queued":
+        if not handoff:
             fail("consent_required", "Live chat requires a customer request.")
-        handoff.status, handoff.assigned_agent_id, handoff.assigned_at = (
-            "assigned",
-            DEFAULT_AGENT_ID,
-            now(),
-        )
-        conv.mode, conv.closed_at = "human", None
-        message = append_message(
-            session,
-            conv,
-            "system",
-            "A support agent has joined this conversation. You can send messages now.",
-        )
-        kind, summary, notification = (
-            "live_started",
-            "Support started a live conversation.",
-            "agent_assigned",
-        )
+        operator_handoff(session, settings, handoff.id, action, key)
+        return ticket_view(session, settings, value, operator=True)
     elif action == "updates":
         if urgent and not value.priority_reason:
             value.priority_reason = "urgent_review"
@@ -969,20 +1080,6 @@ def operator_action(
             value.progress_at, value.progress_summary = now(), content
         message = append_message(session, conv, "agent", content)
         kind, summary, notification = "note", "Support posted a public update.", "agent_reply"
-    elif action == "end-live":
-        handoff = active_handoff(session, conv)
-        if not handoff or handoff.status != "assigned":
-            fail("invalid_state", "There is no live conversation to end.")
-        handoff.status, handoff.ended_at = "completed", now()
-        conv.mode = "follow_up"
-        message = append_message(
-            session,
-            conv,
-            "system",
-            "Live chat has ended while support investigates. Your ticket stays open; "
-            "updates will appear here.",
-        )
-        kind, summary = "live_session_ended", "Live chat ended; investigation continues."
     elif action == "resolve":
         value.status, value.resolved_at = "resolved", now()
         for linked in session.scalars(

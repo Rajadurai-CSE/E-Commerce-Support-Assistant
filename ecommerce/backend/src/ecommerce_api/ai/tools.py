@@ -100,17 +100,13 @@ class AssistantTools:
         )
 
     @trace_tool
-    def context(
-        self, order_id: str | None, issue_type: str, *, human_request: str | None = None
-    ) -> dict:
+    def context(self, order_id: str | None, issue_type: str) -> dict:
         payload = {
             "customer_id": self.customer_id,
             "order_id": order_id,
             "issue_type": issue_type,
             "expected_version": self.conversation["version"],
         }
-        if human_request:
-            payload.update(human_request=human_request, source_message_id=self.message_id)
         self.conversation = self.support.context(str(self.conversation["id"]), payload)
         return self.conversation
 
@@ -160,29 +156,22 @@ class AssistantTools:
     @trace_tool
     def create_support_ticket(
         self,
-        order: dict | None,
+        order: dict,
         issue_type: str,
         *,
         subject_kind: str,
         subject_id: str | None,
         description: str,
-        checks_confirmed: bool = False,
     ) -> ToolResult:
         """Caller supplies only a subject selected from verified order records."""
-        permitted = (
-            {
-                "order": {str(order["id"])},
-                "shipment": {str(row["id"]) for row in order["shipments"]},
-                "order_item": {str(row["id"]) for row in order["items"]},
-                "refund": {str(row["id"]) for row in order["refunds"]},
-            }
-            if order
-            else {"general": {None}}
-        )
+        permitted = {
+            "order": {str(order["id"])},
+            "shipment": {str(row["id"]) for row in order["shipments"]},
+            "order_item": {str(row["id"]) for row in order["items"]},
+            "refund": {str(row["id"]) for row in order["refunds"]},
+        }
         if subject_kind not in permitted or subject_id not in permitted[subject_kind]:
             raise ValueError("Ticket subject was not verified against this customer's order")
-        if not order and issue_type != "payment_fraud":
-            raise ValueError("An order is required for this issue")
         if issue_type == "delivery_delay":
             if subject_kind not in {"order", "shipment"}:
                 raise ValueError("A delivery delay needs a verified order or parcel subject")
@@ -206,15 +195,13 @@ class AssistantTools:
         payload = {
             "customer_id": self.customer_id,
             "conversation_id": str(self.conversation["id"]),
-            "order_id": str(order["id"]) if order else None,
+            "order_id": str(order["id"]),
             "issue_type": issue_type,
             "subject_kind": subject_kind,
             "shipment_id": subject_id if subject_kind == "shipment" else None,
             "order_item_id": subject_id if subject_kind == "order_item" else None,
             "refund_id": subject_id if subject_kind == "refund" else None,
-            "title": issue_type.replace("_", " ").capitalize()
-            + (f" — {order['order_number']}" if order else ""),
-            "checks_confirmed": checks_confirmed,
+            "title": issue_type.replace("_", " ").capitalize() + f" — {order['order_number']}",
             "source_message_id": self.message_id,
             "description": redact_payment(description),
             "operation_key": self.operation_key(f"ticket:{issue_type}:{subject_id}"),
@@ -222,35 +209,32 @@ class AssistantTools:
         }
         result = self.support.ticket(payload)
         self.conversation = result["conversation"]
-        self.steps.append(
-            {
-                "tool": "create_support_ticket",
-                "ticket_id": result["ticket"]["id"],
-                "outcome": result["action"],
-            }
-        )
+        if result["action"] == "verify":
+            return self.verification_result()
         return ticket_result(
             result["ticket"], self.conversation, action=result["action"], order=order
         )
 
-    def escalate_to_human(self) -> dict:
-        # Support verifies eligibility, request provenance and version in one transaction.
-        messages = self.conversation.get("messages")
-        if not messages or self.conversation.get("request_state") not in {
-            "requested",
-            "insisted",
-            "asked",
-        }:
-            raise SupportError(409, "consent_required", "A customer request is required.")
-        latest = messages[-1]
-        if latest["id"] != self.message_id or latest["sender_type"] != "customer":
-            raise SupportError(409, "consent_required", "A current customer request is required.")
+    def verification_result(self) -> ToolResult:
+        return ToolResult(
+            status="clarification_required",
+            data={
+                "confirmation_id": self.conversation["confirmation_id"],
+                "question": self.conversation["confirmation_question"],
+            },
+        )
+
+    def escalate_to_human(
+        self, *, reason: str, summary: str, shipment_id: str | None = None
+    ) -> dict:
         self.conversation = self.support.handoff(
             {
                 "customer_id": self.customer_id,
                 "conversation_id": str(self.conversation["id"]),
-                "reason": "customer_requested",
-                "summary": redact_payment(latest["content"]),
+                "reason": reason,
+                "shipment_id": shipment_id,
+                "summary": redact_payment(summary),
+                "source_message_id": self.message_id,
                 "operation_key": self.operation_key("handoff"),
                 "expected_version": self.conversation["version"],
             }

@@ -15,12 +15,22 @@ function showError(error) {
   $("#action-error").hidden = false;
 }
 
+// Adapt the two independent resources to the same list and detail components.
+function liveRow(row) {
+  return {
+    ...row, isHandoff: true, ticket_number: "Live · " + row.id.slice(0, 8),
+    title: humanize(row.reason), issue_type: row.reason, description: row.summary,
+    created_at: row.queued_at, customer_id: row.conversation?.customer_id,
+    order_id: row.conversation?.order_id,
+  };
+}
+
 function renderQueue() {
   const matching = state.tickets.filter(ticket => `${ticket.ticket_number} ${ticket.title} ${ticket.description}`.toLowerCase().includes(state.search));
   const queue = $("#ticket-queue");
   if (!matching.length) {
     const empty = el("div", "queue-empty");
-    empty.append(el("span", "", "○"), el("h3", "", state.search ? "No matching tickets" : "All clear here."), el("p", "", state.search ? "Try another search." : "Customer support requests will appear in this queue."));
+    empty.append(el("span", "", "○"), el("h3", "", state.search ? "No matching requests" : "All clear here."), el("p", "", state.search ? "Try another search." : "Customer support requests will appear in this queue."));
     queue.replaceChildren(empty);
     return;
   }
@@ -42,11 +52,18 @@ async function refresh() {
   const requestedStatus = state.status;
   try {
     const params = new URLSearchParams({ limit: "100" });
-    if (requestedStatus) params.set("status", requestedStatus);
-    const result = await api(`/tickets?${params}`);
+    const live = requestedStatus === "live";
+    if (requestedStatus && !live) params.set("status", requestedStatus);
+    const [result, handoffs] = await Promise.all([
+      live ? null : api('/tickets?' + params),
+      api('/handoffs?limit=100'),
+    ]);
     if (requestedStatus !== state.status) return;
-    state.tickets = result.items || [];
-    $("#queue-count").textContent = `${result.total ?? state.tickets.length} ${(result.total ?? state.tickets.length) === 1 ? "ticket" : "tickets"}${state.status ? ` · ${humanize(state.status)}` : " in the queue"}`;
+    $('[data-status="live"]').textContent = 'Live (' + handoffs.total + ')';
+    state.tickets = live ? handoffs.items.map(liveRow) : result.items;
+    $("#queue-count").textContent = live
+      ? handoffs.total + (handoffs.total === 1 ? " live request" : " live requests")
+      : result.total + (result.total === 1 ? " ticket" : " tickets") + (state.status ? " · " + humanize(state.status) : "");
     $("#queue-error").hidden = true;
     setConnection(true);
     renderQueue();
@@ -87,7 +104,9 @@ async function loadSelected() {
   const request = ++state.detailRequest;
   const current = () => state.selected === id && state.generation === generation && request === state.detailRequest;
   try {
-    const detail = await api(`/tickets/${id}`);
+    const live = state.status === "live";
+    const raw = await api(`/${live ? "handoffs" : "tickets"}/${id}`);
+    const detail = live ? liveRow(raw) : raw;
     if (!current()) return;
     if (!detail.conversation && detail.conversation_id) detail.conversation = await api(`/conversations/${detail.conversation_id}`);
     if (!current()) return;
@@ -104,7 +123,11 @@ function renderDetail() {
     return;
   }
   const conversation = ticket.conversation;
-  const resolved = ticket.status === "resolved";
+  const handoff = Boolean(ticket.isHandoff);
+  const resolved = ["resolved", "completed", "cancelled"].includes(ticket.status);
+  $("#claim-button").hidden = handoff;
+  $("#meaningful").closest("label").hidden = $("#urgent").closest("label").hidden = handoff;
+  $("#case-events").closest("section").hidden = handoff;
   const live = conversation?.mode === "human";
   $("#case-reference").textContent = ticket.ticket_number;
   $("#case-title").textContent = ticket.title;
@@ -114,13 +137,13 @@ function renderDetail() {
   $("#case-description").textContent = ticket.description;
   $("#claim-button").disabled = state.actionPending || resolved || Boolean(ticket.claimed_at);
   $("#claim-button").textContent = ticket.claimed_at ? "Picked for review ✓" : "Pick for review";
-  $("#live-button").hidden = live || resolved || !conversation?.wait_expires_at;
+  $("#live-button").hidden = !handoff || ticket.status !== "queued";
   $("#live-button").disabled = state.actionPending || !conversation;
-  $("#end-live-button").hidden = !live;
+  $("#end-live-button").hidden = !handoff || !live;
   $("#end-live-button").disabled = state.actionPending;
-  $("#conversation-state").textContent = ({ ai: "Assistant conversation", waiting_for_human: "Customer waiting · input paused", follow_up: "Asynchronous follow-up · customer input paused", human: "Live conversation · customer can reply", closed: "Conversation closed" })[conversation?.mode] || "No conversation attached";
-  $("#update-form").hidden = resolved || !conversation;
-  $("#resolution-section").hidden = resolved;
+  $("#conversation-state").textContent = ({ ai: "Assistant conversation", waiting_for_human: "Customer waiting · input paused", follow_up: "Waiting for customer choice", human: "Live conversation · customer can reply", closed: "Conversation closed" })[conversation?.mode] || "No conversation attached";
+  $("#update-form").hidden = resolved || !conversation || (handoff ? !live : Boolean(conversation.handoff_id));
+  $("#resolution-section").hidden = resolved || handoff || Boolean(conversation?.handoff_id);
   $("#send-update").disabled = state.actionPending;
   $("#resolve-button").disabled = state.actionPending;
   $("#update-input").disabled = $("#meaningful").disabled = $("#urgent").disabled = state.actionPending || resolved;
@@ -132,11 +155,11 @@ function renderDetail() {
   for (const [label, value] of [
     ["Customer", context.customer_name || context.customer?.display_name || ticket.customer_id],
     ["Order", context.order_number || context.order?.order_number || ticket.order_id || "General inquiry"],
-    ["Response", humanize(ticket.response_status)],
-    ...(conversation?.handoff_summary ? [["Handoff", conversation.handoff_summary]] : []),
+    ...(handoff ? [] : [["Response", humanize(ticket.response_status)]]),
+    ...(!handoff && conversation?.handoff_summary ? [["Handoff", conversation.handoff_summary]] : []),
     ...(conversation?.completed_checks || []).map(item => [humanize(item.check), humanize(item.result)]),
-    ["Original response deadline", ticket.response_due_at ? date(ticket.response_due_at) : "Not specified"],
-    ["Picked for review", ticket.claimed_at ? date(ticket.claimed_at) : "Not yet picked"],
+    ...(handoff ? [["Queued", date(ticket.queued_at)]] : [["Original response deadline", ticket.response_due_at ? date(ticket.response_due_at) : "Not specified"],
+    ["Picked for review", ticket.claimed_at ? date(ticket.claimed_at) : "Not yet picked"]]),
   ]) {
     const row = el("div", "fact"); row.append(el("span", "muted", label), el("p", "", value)); facts.append(row);
   }
@@ -183,7 +206,7 @@ async function action(name, payload = {}) {
   const fingerprint = JSON.stringify({ id, name, ...payload });
   if (!actionKeys.has(fingerprint)) actionKeys.set(fingerprint, crypto.randomUUID());
   try {
-    await post(`/tickets/${id}/${name}`, { ...payload, request_id: actionKeys.get(fingerprint) });
+    await post(`/${state.detail.isHandoff ? "handoffs" : "tickets"}/${id}/${name}`, { ...payload, request_id: actionKeys.get(fingerprint) });
     actionKeys.delete(fingerprint);
     if (name === "updates") {
       $("#update-input").value = "";
@@ -191,7 +214,7 @@ async function action(name, payload = {}) {
     }
     if (name === "resolve") $("#resolution-input").value = "";
     await loadSelected();
-    toast(({ claim: "Ticket picked for review.", live: "Live conversation started.", "end-live": "Live chat ended. Investigation can continue here.", updates: "Update posted to the customer.", resolve: "Ticket resolved and customer notified." })[name]);
+    toast(({ claim: "Ticket picked for review.", live: "Live conversation started.", "end-live": "Live chat ended.", updates: "Update posted to the customer.", resolve: "Ticket resolved and customer notified." })[name]);
   } catch (error) { showError(error); }
   finally {
     state.actionPending = false;
@@ -205,7 +228,14 @@ $("#queue-search").addEventListener("input", event => { state.search = event.tar
 document.querySelectorAll("[data-status]").forEach(button => {
   button.setAttribute("aria-pressed", String(button.dataset.status === state.status));
   button.addEventListener("click", () => {
+    if (state.actionPending) return;
+    state.generation++;
     state.status = button.dataset.status;
+    state.selected = state.detail = null;
+    state.tickets = [];
+    $("#case-panel").hidden = true;
+    $("#no-case").hidden = false;
+    $("#ticket-queue").replaceChildren();
     document.querySelectorAll("[data-status]").forEach(item => {
       item.classList.toggle("selected", item === button);
       item.setAttribute("aria-pressed", String(item === button));

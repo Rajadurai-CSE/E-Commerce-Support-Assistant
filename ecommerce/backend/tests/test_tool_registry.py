@@ -68,11 +68,11 @@ def link_ticket(registry):
 
 
 def test_schema_and_dynamic_permissions(registry):
-    assert names(registry) == READS
+    assert names(registry) == READS | {"create_support_ticket", "escalate_to_human"}
     link_ticket(registry)
-    assert names(registry) == READS | {"get_ticket_details"}
+    assert names(registry) == READS | {"get_ticket_details", "escalate_to_human"}
     registry.tools.conversation["escalation_eligible"] = True
-    assert names(registry) == set(TOOLS) == READS | {"get_ticket_details", "escalate_to_human"}
+    assert names(registry) == set(TOOLS) - {"create_support_ticket"}
     for spec in registry.definitions():
         assert spec["parameters"]["additionalProperties"] is False
         assert spec["description"]
@@ -116,7 +116,7 @@ def test_model_arguments_cannot_set_scope_or_permission(registry, name, args):
     assert "private" not in result.model_dump_json() + str(registry.tools.steps)
 
 
-@pytest.mark.parametrize("name", ["context", "create_support_ticket", "reopen", "private input"])
+@pytest.mark.parametrize("name", ["context", "delete_ticket", "reopen", "private input"])
 def test_no_dynamic_dispatch_to_internal_operations(registry, name):
     result = registry.execute(name, {})
     assert result.error.code == "unknown_tool"
@@ -144,7 +144,7 @@ def test_policy_evidence_is_screened_citable_and_separate_from_guidance(registry
     result = registry.execute("search_policies", {"query": "private query"})
     assert result.status == "success" and result.data["passages"] == [passage]
     assert [e.id for e in result.evidence] == ["c1"]
-    assert not result.completed_actions and set(result.allowed_actions) == READS
+    assert not result.completed_actions and set(result.allowed_actions) == names(registry)
     assert "private" not in str(result.guidance) + str(registry.tools.steps)
     assert registry.tools.steps[-1]["source_ids"] == ["c1"]
     assert ToolResult.model_validate_json(result.model_dump_json()) == result
@@ -169,7 +169,7 @@ def test_ticket_is_linked_and_customer_visible_only(registry):
     assert result.status == "success" and not result.completed_actions
     assert result.data["ticket"]["remaining_minutes"] == 320
     assert "private" not in result.model_dump_json()
-    assert "escalate_to_human" not in result.allowed_actions
+    assert not result.data["escalation_eligible"]
     assert any("waiting" in line for line in result.guidance)
     registry.tools.support.request.assert_called_once_with(
         "GET", f"/api/v1/customers/{ticket['customer_id']}/tickets/{ticket['id']}"
@@ -256,7 +256,6 @@ def test_disabled_guard_still_sanitizes_and_requires_citable_policy_data(registr
         {"version": 2},
         {"ticket_id": str(uuid4())},
         {"customer_id": str(uuid4())},
-        {"escalation_eligible": False},
     ],
 )
 def test_handoff_rechecks_after_binding(registry, change):
@@ -265,7 +264,9 @@ def test_handoff_rechecks_after_binding(registry, change):
     current.update(escalation_eligible=True, request_state="insisted")
     assert "escalate_to_human" in names(registry)
     registry.tools.support.conversation.side_effect = lambda *_: {**current, **change}
-    result = registry.execute("escalate_to_human", {})
+    result = registry.execute(
+        "escalate_to_human", {"reason": "customer_requested", "summary": "help"}
+    )
     assert result.status == "denied" and "escalate_to_human" not in result.allowed_actions
     registry.tools.support.handoff.assert_not_called()
 
@@ -273,22 +274,31 @@ def test_handoff_rechecks_after_binding(registry, change):
 def test_handoff_needs_request_and_backend_acceptance(registry):
     link_ticket(registry)
     support = registry.tools.support
-    assert registry.execute("escalate_to_human", {}).status == "denied"
-    registry.tools.conversation.update(escalation_eligible=True)
-    assert registry.execute("escalate_to_human", {}).status == "denied"
+    assert registry.execute("escalate_to_human", {}).status == "error"
     support.handoff.assert_not_called()
-    registry.tools.conversation["request_state"] = "insisted"
-    support.conversation.side_effect = lambda *_: deepcopy(registry.tools.conversation)
     support.handoff.side_effect = SupportError(409, "consent_required", "private reason")
-    failed = registry.execute("escalate_to_human", {})
+    failed = registry.execute(
+        "escalate_to_human", {"reason": "customer_requested", "summary": "help"}
+    )
     assert failed.status == "denied" and "private" not in failed.model_dump_json()
     assert not failed.completed_actions
     support.handoff.side_effect = None
-    support.handoff.return_value = {**registry.tools.conversation, "mode": "waiting_for_human"}
-    result = registry.execute("escalate_to_human", {})
+    support.handoff.return_value = {
+        **registry.tools.conversation,
+        "mode": "waiting_for_human",
+        "handoff_id": str(uuid4()),
+    }
+    result = registry.execute(
+        "escalate_to_human", {"reason": "customer_requested", "summary": "help"}
+    )
     assert result.completed_actions == ["handoff_queued"]
     assert not result.allowed_actions and not registry.definitions()
-    assert registry.execute("escalate_to_human", {}).status == "denied"
+    assert (
+        registry.execute(
+            "escalate_to_human", {"reason": "customer_requested", "summary": "help"}
+        ).status
+        == "denied"
+    )
     assert support.handoff.call_count == 2
     assert support.handoff.call_args_list[0] == support.handoff.call_args_list[1]
 

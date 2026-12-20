@@ -43,7 +43,7 @@ class Model:
 
     def agent(self, text, history, context, definitions, results):
         self.initial_calls.append((text, deepcopy(history), deepcopy(context)))
-        return FinalAnswer(kind="social", answer="Hello!")
+        return FinalAnswer(kind="social", response="greeting")
 
 
 def conversation():
@@ -341,7 +341,7 @@ def test_process_turn_excludes_current_message_and_recovers_from_summary_failure
         session, Support(), settings, deepcopy(view), current, model=model
     )
     assert session.run.status == "completed"
-    assert result["messages"][-1]["content"] == "Hello!"
+    assert result["messages"][-1]["content"] == "Hi! How can I help?"
     assert model.initial_calls[0][0] == "Hello now"
     assert all(row["id"] != current["id"] for row in model.initial_calls[0][1])
     assert model.summary_calls

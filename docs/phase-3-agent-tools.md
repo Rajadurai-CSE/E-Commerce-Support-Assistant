@@ -9,10 +9,11 @@ The registry validates each call independently and exposes the tools for the cur
 | Tool | Model inputs | Availability and effect |
 |---|---|---|
 | `list_customer_orders` | Optional limit and offset | In AI mode, return up to ten recent owned orders per page. The default is six. |
-| `view_order_details` | Optional order number | In AI mode, resolve a selected or owned order. Ask for clarification when multiple orders match the request. Include items, shipments, refunds and recorded promises. |
+| `view_order_details` | Optional order number, focus and item name | In AI mode, resolve a selected or owned order. Ask for clarification when multiple orders match the request. Include items, shipments, refunds and recorded promises. |
 | `search_policies` | Query and optional topic | In AI mode, search current store policies. Optionally screen passage text and metadata. Only citable results reach the answer step. |
 | `get_ticket_details` | None | An AI conversation with a linked case can read its status, response deadline, remaining time and progress timestamp. Customer and ticket identifiers come from the conversation. |
-| `escalate_to_human` | None | Available only when Support reports eligibility. The request also requires current customer consent. Success queues the request and ends AI execution. |
+| `create_support_ticket` | Issue type, description and optional item or reference | Requires screened order evidence from this turn. A linked case enables ticket lookup instead. |
+| `escalate_to_human` | Reason and summary | Requests customer confirmation. Live support works without an existing ticket. |
 
 All tools are unavailable in human, waiting, follow-up and closed modes. The registry refreshes the conversation before ticket reads and live handoffs. A changed version or scope invalidates the current turn. Support checks consent and eligibility again in its own transaction. The separate customer Connect button continues to use the Support choice endpoint.
 
@@ -33,8 +34,8 @@ The registry exposes `names()`, `definitions()` and `execute(name, arguments)`. 
 ## How an overdue order works
 
 1. The registry reads the selected order. Looking up a return policy for a late order has no ticket side effect.
-2. For a tracking or delay request, the workflow asks the [order service](../ecommerce/backend/src/ecommerce_api/commerce/order_support.py) to identify the relevant missed promise. Ambiguity leads to a question about the affected item or reference.
-3. The backend applies the required operation using a stable message and subject key. Support verifies ownership and deadlines and returns the actual outcome. The model cannot directly create, reopen or deduplicate tickets.
+2. When Gemini requests a delay ticket, the registry asks the [order service](../ecommerce/backend/src/ecommerce_api/commerce/order_support.py) to identify the relevant missed promise. Ambiguity leads to a question about the affected item or reference.
+3. The backend applies the requested operation using a stable message and subject key. Support verifies ownership and deadlines and returns the actual outcome. The model cannot directly create, reopen or deduplicate tickets.
 4. The [result builder](../ecommerce/backend/src/ecommerce_api/ai/tool_results.py) combines order and ticket evidence, records what happened and supplies guidance. A new ordinary ticket calls for the recorded deadline and a wait recommendation. An eligible case can offer live support. An accepted handoff terminates the turn.
 5. Ticket and handoff responses remain deterministic. For grounded answers, the workflow sends tool guidance separately from passage text. It resets guidance on each new turn. No extra generative model call is required.
 
@@ -44,4 +45,4 @@ The registry logs tool name, outcome, elapsed time and evidence IDs. Failed call
 
 [Independent tool tests](../ecommerce/backend/tests/test_tool_registry.py) check schemas, scoped reads, screening, stale permissions, consent and actual PostgreSQL order records. [Graph tests](../ecommerce/backend/tests/test_ai_workflow.py) exercise the agent using scripted responses. Run `python -m pytest` in the project environment, adding `--postgres` for database integration tests against a migrated and seeded test database.
 
-Phase 3 needs no new migration, model or dependency. Restart the commerce backend to load these changes. Existing installations still need the Phase 2 support schema. The security layer and customer interface are unchanged in this phase.
+See the [support migration](phase-2-ticket-escalation.md#upgrade).

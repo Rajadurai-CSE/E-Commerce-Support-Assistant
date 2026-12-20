@@ -21,7 +21,7 @@ Checkout: `POST /api/v1/customers/{customer_id}/orders`, header `Idempotency-Key
 
 Message: `{id, sequence, sender_type, content, citations:[], created_at}` with sender_type `customer|assistant|agent|system`. Source citations may include `{document_id,chunk_id,title,reference}`.
 
-ConversationView: `{id,customer_id,order_id,issue_type,ticket_id,mode,version,escalation_choice,escalation_eligible,escalation_reason,request_state,response_status,response_due_at,can_send_message,wait_expires_at,messages:[]}`. Nullable references are null; modes `ai|waiting_for_human|follow_up|human|closed`. Messages are ordered by sequence. The View includes full history for the small demo.
+ConversationView: `{id,customer_id,order_id,issue_type,ticket_id,handoff_id,confirmation_id,confirmation_question,confirmation_action,mode,version,escalation_choice,escalation_eligible,escalation_reason,request_state,response_status,response_due_at,can_send_message,wait_expires_at,messages:[]}`. Nullable references are null; modes `ai|waiting_for_human|follow_up|human|closed`. Messages are ordered by sequence. The View includes full history for the small demo.
 
 TicketView: `{id,ticket_number,customer_id,order_id,issue_type,title,description,status,response_due_at,response_status,remaining_minutes,progress_at,progress_summary,claimed_at,created_at,updated_at,conversation_id,events:[]}`. Status `open|in_review|resolved`. Detail may include `conversation: ConversationView|null`. Public customer events exclude internal notes. Events include `{id,event_type,summary,created_at}`.
 
@@ -33,7 +33,7 @@ Lists use `{items,total,limit,offset}`. Notification polling may instead return 
 - `GET /api/v1/customers/{customer_id}/conversations` → Page[ConversationView].
 - `GET /api/v1/customers/{customer_id}/conversations/{conversation_id}` → ConversationView.
 - `POST /api/v1/customers/{customer_id}/conversations/{conversation_id}/messages` body `{content,client_message_id:UUID}`. Support persists/reuses the customer message and returns `{message,conversation,reused}`. The e-commerce gateway then runs AI only when the conversation mode is ai; its customer-facing response is the final ConversationView. In human mode, save and return without calling the model. Reject customer submissions while waiting/follow_up/closed.
-- `POST /api/v1/customers/{customer_id}/conversations/{conversation_id}/choice` body `{choice:"wait"|"connect",request_id:UUID}` → ConversationView. Support rechecks eligibility and returns 409 for an unavailable choice. Connect queues a request and locks input. Wait keeps AI chat available. See [Phase 2](phase-2-ticket-escalation.md).
+- `POST /api/v1/customers/{customer_id}/conversations/{conversation_id}/choice` body `{choice,request_id:UUID,confirmation_id?:UUID,handoff_id?:UUID}` → ConversationView. Support rechecks eligibility and returns 409 for an unavailable choice. Connect queues a request and locks input. Wait keeps AI chat available. Use `confirm` or `decline` with the pending confirmation ID. Use `cancel`, `keep_waiting` or `ticket` with the active handoff ID. The last two require a timeout. See [Phase 2](phase-2-ticket-escalation.md).
 - `GET /api/v1/customers/{customer_id}/tickets` → Page[TicketView].
 - `GET /api/v1/customers/{customer_id}/tickets/{ticket_id}` → TicketView.
 - `POST /api/v1/customers/{customer_id}/tickets/{ticket_id}/reopen` body `{request_id:UUID}` → ConversationView in AI mode, retaining the case and past messages.
@@ -44,22 +44,24 @@ All routes validate their customer references. E-commerce's plain existing order
 
 ## Support internal actions (coordinator AI client calls these)
 
-- `POST /api/v1/internal/conversations/{id}/context` body `{customer_id,order_id,issue_type,expected_version,human_request?:"request"|"refuse_wait",source_message_id?:UUID}` → ConversationView. Enforce one order/issue once a case is linked. Support verifies any human request against the latest customer message. The caller cannot set eligibility.
+- `POST /api/v1/internal/conversations/{id}/context` body `{customer_id,order_id,issue_type,expected_version}` → ConversationView. Enforce one order/issue once a case is linked. The caller cannot set eligibility.
 - `POST /api/v1/internal/conversations/{id}/assistant` body `{customer_id,content,citations:[],client_message_id:UUID,expected_version}` → ConversationView. Reject stale version/non-AI ownership; retries with the same message ID return the original result before changing anything.
-- `POST /api/v1/internal/tickets` body `{customer_id,conversation_id,order_id,issue_type,subject_kind,shipment_id:null|UUID,order_item_id:null|UUID,refund_id:null|UUID,title,description,operation_key:UUID,checks_confirmed?:bool,source_message_id?:UUID,expected_version}` → `{ticket:TicketView,action:"created"|"reused"|"reopened",conversation:ConversationView}`. Dedupe by subject and issue, replay by operation key, reopen a resolved linked case. The backend validates scope and safe deadlines; it must not trust LLM-generated record ownership. Issue-specific subjects are order/shipment/order_item/refund/general.
-- `POST /api/v1/internal/handoffs` body `{customer_id,conversation_id,reason,summary,completed_checks:[],operation_key:UUID,expected_version}` → ConversationView. Create/reuse a ticket if needed, save a system pending message, and return waiting state and deadline. Support validates consent and derives the reason and completed checks from stored evidence.
+- `POST /api/v1/internal/tickets` body `{customer_id,conversation_id,order_id,issue_type,subject_kind,shipment_id:null|UUID,order_item_id:null|UUID,refund_id:null|UUID,title,description,operation_key:UUID,source_message_id?:UUID,expected_version}` → `{ticket:TicketView,action:"created"|"reused"|"reopened",conversation:ConversationView}`. Reports needing confirmation return `{action:"verify",conversation}` first. Dedupe by subject and issue, replay by operation key, reopen a resolved linked case. The backend validates scope and safe deadlines; it must not trust LLM-generated record ownership. Issue-specific subjects are order/shipment/order_item/refund/general.
+- `POST /api/v1/internal/handoffs` body `{customer_id,conversation_id,reason,summary,source_message_id:UUID,operation_key:UUID,expected_version}` → ConversationView. Propose live assistance against the current customer message. A customer confirmation queues a handoff with an optional link to an existing ticket.
 
 expected_version is optimistic state protection; a successful mutation returns the new version for subsequent actions. No late AI response may appear after human ownership. A human choice/handoff status is a backend-authored system message, without another model call.
 
 ## Public operator APIs (support frontend only)
 
+- `GET /api/v1/handoffs` lists queued and assigned requests. `GET /api/v1/handoffs/{id}` includes the conversation and verified checks.
+- `POST /api/v1/handoffs/{id}/live`, `/updates` and `/end-live` accept a request ID. Updates also require content. The ID in the path is the handoff ID.
 - `GET /api/v1/tickets?status=...` → Page[TicketView].
 - `GET /api/v1/tickets/{id}` → TicketView with conversation if available.
 - `GET /api/v1/conversations/{id}` → ConversationView.
 - `POST /api/v1/tickets/{id}/claim` body `{request_id:UUID}` → TicketView. Manual investigation, not automatic live chat.
 - `POST /api/v1/tickets/{id}/live` body `{request_id:UUID}` → TicketView. Accept a queued request and enable customer input. A missing request or busy live slot returns 409.
 - `POST /api/v1/tickets/{id}/updates` body `{content,request_id:UUID,meaningful?:bool,urgent?:bool}` → TicketView. Save a public reply and notification. Both flags default to false. Meaningful progress satisfies the first response commitment. Urgent review enables an offer of human help.
-- `POST /api/v1/tickets/{id}/end-live` body `{request_id:UUID}` → TicketView. Release the slot; investigation continues in read-only follow_up.
+- `POST /api/v1/tickets/{id}/end-live` body `{request_id:UUID}` → TicketView. Release the slot and return the linked conversation to AI mode.
 - `POST /api/v1/tickets/{id}/resolve` body `{resolution,request_id:UUID}` → TicketView. Save resolution/notification, end active handoff, close conversation.
 
 No support login. One seeded default operator, one live conversation globally; manual review can cover multiple tickets. Server-owned deadline defaults to 180 seconds (`SUPPORT_LIVE_WAIT_SECONDS`). Expiry evaluated on reads/actions survives browser closure and emits one timeout update while keeping the same request/case. No real callback/SMS/email.

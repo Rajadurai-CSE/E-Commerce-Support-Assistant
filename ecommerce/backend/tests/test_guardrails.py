@@ -101,7 +101,11 @@ class SocialModel:
 
     def agent(self, *args):
         self.calls.append(args)
-        return FinalAnswer(kind="social", answer="Contact a@example.com; card 4111111111111111")
+        return FinalAnswer(
+            kind="social",
+            response="greeting",
+            answer="Contact a@example.com; card 4111111111111111",
+        )
 
 
 def test_security_failure_cannot_publish_over_a_newer_customer_turn(monkeypatch):
@@ -225,7 +229,7 @@ def test_redaction_precedes_classifier_provider_publication_and_checkpoints(monk
         # LangGraph generates random channel versions that can contain "4111".
         # Inspect all persisted state, including the input and generated plan.
         assert "4111" not in str(checkpoint.checkpoint["channel_values"])
-    assert "a@example.com" in result["messages"][-1]["content"]
+    assert result["messages"][-1]["content"] == "Hi! How can I help?"
 
 
 def test_passage_metadata_and_body_are_screened_and_excluded_together():

@@ -50,5 +50,5 @@ def schema_ready(engine: Engine) -> bool:
             return False
         return (
             connection.scalar(text("SELECT version_num FROM support.alembic_version"))
-            == "0002_response_window"
+            == "0003_direct_handoff"
         )

@@ -65,6 +65,7 @@ class FakeCommerce:
             "id": str(order_id),
             "customer_id": str(CUSTOMER),
             "order_number": "TEST-ORDER",
+            "payment_status": "simulated_paid",
             "status": "delivered" if delivered else "shipped",
             "promised_delivery_at": promise.isoformat(),
             "shipments": [

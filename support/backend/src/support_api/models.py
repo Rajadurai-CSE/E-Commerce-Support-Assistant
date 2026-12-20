@@ -102,6 +102,7 @@ class Conversation(Entity, Base):
     escalation_choice: Mapped[str] = mapped_column(String(20), default="not_offered")
     choice_offered_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     choice_selected_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    pending_action: Mapped[dict | None] = mapped_column(JSONB)
     human_request_id: Mapped[UUID | None]
     request_state: Mapped[str | None] = mapped_column(String(20))
     closed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
@@ -156,7 +157,7 @@ class Handoff(Entity, Base):
     conversation_id: Mapped[UUID] = mapped_column(
         ForeignKey("support.conversations.id"), index=True
     )
-    ticket_id: Mapped[UUID] = mapped_column(ForeignKey("support.tickets.id"), index=True)
+    ticket_id: Mapped[UUID | None] = mapped_column(ForeignKey("support.tickets.id"), index=True)
     reason: Mapped[str] = mapped_column(String(40))
     status: Mapped[str] = mapped_column(String(20), default="queued")
     assigned_agent_id: Mapped[UUID | None] = mapped_column(ForeignKey("support.agents.id"))

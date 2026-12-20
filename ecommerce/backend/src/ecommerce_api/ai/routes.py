@@ -36,7 +36,9 @@ class MessageCreate(BaseModel):
 
 
 class ChoiceCreate(BaseModel):
-    choice: Literal["wait", "connect"]
+    choice: Literal["wait", "connect", "confirm", "decline", "keep_waiting", "ticket", "cancel"]
+    confirmation_id: UUID | None = None
+    handoff_id: UUID | None = None
     request_id: UUID
 
 

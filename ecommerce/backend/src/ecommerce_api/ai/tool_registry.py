@@ -15,6 +15,7 @@ from ecommerce_api.ai.guardrails import (
     order_text_blocked,
     screen_passages,
 )
+from ecommerce_api.ai.support_actions import request_ticket
 from ecommerce_api.ai.tool_contracts import TOOLS, Evidence, ToolName, ToolResult
 from ecommerce_api.ai.tool_results import available_tools, failure, order_result, ticket_result
 from ecommerce_api.ai.tools import AssistantTools
@@ -49,7 +50,7 @@ class ToolRegistry:
             for name in self.names()
         ]
 
-    def execute(self, name: str, arguments: dict) -> ToolResult:
+    def execute(self, name: str, arguments: dict, *, order: dict | None = None) -> ToolResult:
         started = perf_counter()
         # No model-supplied names, arguments, transcript or result text in traces.
         step = {"tool": name if isinstance(name, str) and name in TOOLS else "unknown"}
@@ -60,7 +61,7 @@ class ToolRegistry:
         }
         logger.info("ai.tool_started", extra={"fields": fields})
         try:
-            result = self._execute(step["tool"], arguments, step)
+            result = self._execute(step["tool"], arguments, step, order)
         except GuardUnavailable:
             result = failure("guard_unavailable", "The safety check is unavailable.")
         except SupportError as exc:
@@ -116,7 +117,7 @@ class ToolRegistry:
             extra={"fields": {**fields, **metadata}},
         )
 
-    def _execute(self, name: str, arguments: dict, step: dict) -> ToolResult:
+    def _execute(self, name: str, arguments: dict, step: dict, order: dict | None) -> ToolResult:
         if name not in TOOLS:
             return failure("unknown_tool", "Unknown tool.", denied=True)
         if name not in self.names():
@@ -125,7 +126,7 @@ class ToolRegistry:
             args = TOOLS[name].arguments.model_validate(arguments).model_dump()
         except ValidationError:
             return failure("invalid_arguments", "Check the tool arguments.")
-        if name in {"get_ticket_details", "escalate_to_human"}:
+        if name in {"get_ticket_details", "create_support_ticket", "escalate_to_human"}:
             self.tools.refresh()
             if name not in self.names():
                 return failure("permission_denied", "This action is unavailable.", denied=True)
@@ -206,21 +207,45 @@ class ToolRegistry:
             ):
                 return failure("permission_denied", "This ticket is unavailable.", denied=True)
             return ticket_result(ticket, conv)
+        if name == "create_support_ticket":
+            return request_ticket(self.tools, order, **args)
         if name == "escalate_to_human":
             original = self.tools.conversation
-            conv = self.tools.escalate_to_human()
-            if (
-                conv["mode"] != "waiting_for_human"
-                or not conv.get("ticket_id")
-                or conv["id"] != original["id"]
-                or conv["customer_id"] != original["customer_id"]
-                or (original.get("ticket_id") and original["ticket_id"] != conv["ticket_id"])
+            tracking = args.pop("tracking_number")
+            if args["reason"] == "delivered_not_received":
+                if not order or str(order["id"]) != str(original.get("order_id")):
+                    return failure("missing_order", "Please select the order first.", denied=True)
+                parcels = order["shipments"]
+                if tracking:
+                    parcels = [p for p in parcels if p.get("tracking_number") == tracking]
+                if len(parcels) != 1:
+                    refs = [
+                        p["tracking_number"] for p in order["shipments"] if p.get("tracking_number")
+                    ]
+                    question = "Which parcel do you mean? " + ", ".join(refs)
+                    return ToolResult(
+                        status="clarification_required", data={"question": question.strip()}
+                    )
+                if parcels[0]["status"] != "delivered":
+                    return failure("not_delivered", "This parcel is not marked as delivered.")
+                args["shipment_id"] = parcels[0]["id"]
+            elif tracking:
+                return failure(
+                    "invalid_subject", "A parcel reference is only for delivery disputes."
+                )
+            conv = self.tools.escalate_to_human(**args)
+            if any(
+                conv.get(k) != original.get(k)
+                for k in ("id", "customer_id", "ticket_id", "order_id")
             ):
+                return failure("conversation_changed", "Refresh the conversation.", denied=True)
+            if conv["mode"] == "ai" and conv.get("confirmation_id"):
+                return self.tools.verification_result()
+            if conv["mode"] != "waiting_for_human" or not conv.get("handoff_id"):
                 return failure("conversation_changed", "Refresh the conversation.", denied=True)
             return ToolResult(
                 status="success",
                 data={"mode": conv["mode"], "wait_expires_at": conv.get("wait_expires_at")},
-                evidence=[Evidence(kind="ticket", id=conv["ticket_id"])],
                 completed_actions=["handoff_queued"],
                 guidance=["Stop AI execution. The request is queued. No agent is assigned yet."],
             )
