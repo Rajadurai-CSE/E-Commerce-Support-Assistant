@@ -1,0 +1,20 @@
+{
+  "request_sha256": "94db11e397614ded2ebdf87b4f94ffe142960176c83afe3452d210fedccfd417",
+  "finish_reason": "stop",
+  "usage": {
+    "queue_time": 0.153093354,
+    "prompt_tokens": 1210,
+    "prompt_time": 0.054244205,
+    "completion_tokens": 155,
+    "completion_time": 0.444430269,
+    "total_tokens": 1365,
+    "total_time": 0.498674474,
+    "prompt_tokens_details": {
+      "cached_tokens": 768
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 102
+    }
+  },
+  "content": "{\"labels\":{\"Q0086\":{\"C016\":[2,\"Footwear | 14 calendar days from delivery | Tried on indoors only, clean soles, tags and original shoe box\",\"clean soles and original box\"]}}}"
+}

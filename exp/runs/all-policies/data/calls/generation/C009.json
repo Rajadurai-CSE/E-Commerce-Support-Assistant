@@ -1,0 +1,51 @@
+{
+  "request_sha256": "eac9e1d052fcdf150102a13ef776fe3e7a8cd59de9b755c0a1dc173505ea8d88",
+  "created_at": "2026-12-17T15:46:11.026187+00:00",
+  "output": {
+    "questions": [
+      {
+        "question": "What determines the refund amount for a returned item?",
+        "question_type": "direct",
+        "evidence_quotes": [
+          "The refund is based on the amount paid for the approved item or adjustment, rather than its current selling price."
+        ]
+      },
+      {
+        "question": "Does a partial order refund include the original delivery charges?",
+        "question_type": "direct",
+        "evidence_quotes": [
+          "Original delivery charges and any agreed return transport charges are considered separately.",
+          "A full delivery-charge refund is not automatic when only part of an order is returned."
+        ]
+      },
+      {
+        "question": "If I return only part of my order, will I automatically get my delivery fee back?",
+        "question_type": "paraphrase",
+        "evidence_quotes": [
+          "A full delivery-charge refund is not automatic when only part of an order is returned."
+        ]
+      },
+      {
+        "question": "Can the discount I received on my purchase be turned into extra cash when I request a refund?",
+        "question_type": "paraphrase",
+        "evidence_quotes": [
+          "An order discount is allocated to the affected items; it does not turn into a cash payment above the amount originally paid."
+        ]
+      },
+      {
+        "question": "I have a partially approved item that I need to return; what refund will I receive for that specific item?",
+        "question_type": "scenario",
+        "evidence_quotes": [
+          "A partial order refund covers only the approved items and quantities."
+        ]
+      },
+      {
+        "question": "My return includes a deduction for a service fee; what must Still do before I accept the resolution?",
+        "question_type": "scenario",
+        "evidence_quotes": [
+          "Any deduction or charge must be explained before the resolution is accepted."
+        ]
+      }
+    ]
+  }
+}

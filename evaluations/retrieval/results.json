@@ -1,0 +1,2093 @@
+{
+  "created_at": "2026-12-05T12:16:49.485502+00:00",
+  "scope": "Small authored retrieval smoke set; not an independently reviewed benchmark",
+  "topic_filter": null,
+  "seller_scope": "global",
+  "model_warmup_ms": 6783.21,
+  "embedding_model": "sentence-transformers/multi-qa-MiniLM-L6-cos-v1",
+  "embedding_revision": "b207367332321f8e44f96e224ef15bc607f4dbf0",
+  "reranker_model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+  "reranker_revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+  "minimum_reranker_logit": 0.0,
+  "summary": {
+    "fts": {
+      "passed": 20,
+      "cases": 20,
+      "relevant_query_hit_rate_at_3": 1.0,
+      "mrr_at_3": 0.875,
+      "unrelated_abstentions": 4,
+      "unrelated_cases": 4,
+      "p50_ms": 3.63,
+      "p95_ms": 10.06
+    },
+    "hybrid": {
+      "passed": 18,
+      "cases": 20,
+      "relevant_query_hit_rate_at_3": 0.875,
+      "mrr_at_3": 0.875,
+      "unrelated_abstentions": 4,
+      "unrelated_cases": 4,
+      "p50_ms": 161.53,
+      "p95_ms": 186.92
+    }
+  },
+  "results": [
+    {
+      "id": "returns-paraphrase",
+      "query": "Can I send my unworn sneakers back? I still have the tags.",
+      "expected_sections": [
+        "Return eligibility"
+      ],
+      "systems": {
+        "fts": {
+          "passed": true,
+          "relevant_rank": 1,
+          "duration_ms": 84.88,
+          "matches": [
+            {
+              "chunk_id": "21a019bf-15f6-5f95-a704-246012650ee9",
+              "reference": "policies/returns.md — Return eligibility",
+              "score": 0.1
+            },
+            {
+              "chunk_id": "5f17a0cd-674b-5d3f-bb9d-122f5df6509e",
+              "reference": "policies/shipping.md — Split shipments and missing items",
+              "score": 0.1
+            },
+            {
+              "chunk_id": "3ecc2601-2ac3-5ca4-a7b4-6f30c537460a",
+              "reference": "policies/shipping.md — Marked delivered but not received",
+              "score": 0.1
+            }
+          ],
+          "retrieval": {}
+        },
+        "hybrid": {
+          "passed": false,
+          "relevant_rank": null,
+          "duration_ms": 174.78,
+          "matches": [],
+          "retrieval": {
+            "mode": "hybrid",
+            "semantic_backend": "faiss-flat-ip",
+            "eligible": 21,
+            "bm25_candidates": 3,
+            "semantic_candidates": 8,
+            "reranked": 9,
+            "returned": 0,
+            "embedding_model": "sentence-transformers/multi-qa-MiniLM-L6-cos-v1",
+            "embedding_revision": "b207367332321f8e44f96e224ef15bc607f4dbf0",
+            "reranker_model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+            "reranker_revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+            "minimum_reranker_logit": 0.0,
+            "ranked_candidates": [
+              {
+                "chunk_id": "21a019bf-15f6-5f95-a704-246012650ee9",
+                "score": -1.0986714363098145,
+                "reference": "policies/returns.md"
+              },
+              {
+                "chunk_id": "7bfa69ff-82dd-512f-b230-be960a9f5339",
+                "score": -8.906890869140625,
+                "reference": "policies/returns.md"
+              },
+              {
+                "chunk_id": "21ffdf7c-84f5-53bc-9039-9970c9726cf9",
+                "score": -9.0208101272583,
+                "reference": "policies/returns.md"
+              },
+              {
+                "chunk_id": "5f17a0cd-674b-5d3f-bb9d-122f5df6509e",
+                "score": -11.047141075134277,
+                "reference": "policies/shipping.md"
+              },
+              {
+                "chunk_id": "3ecc2601-2ac3-5ca4-a7b4-6f30c537460a",
+                "score": -11.052095413208008,
+                "reference": "policies/shipping.md"
+              },
+              {
+                "chunk_id": "38aec1e0-5f4a-5232-90e4-d85b0bc88517",
+                "score": -11.202345848083496,
+                "reference": "policies/shipping.md"
+              },
+              {
+                "chunk_id": "9b4af3bd-8dcc-57e8-a867-b6c7ebd907c5",
+                "score": -11.334909439086914,
+                "reference": "policies/support.md"
+              },
+              {
+                "chunk_id": "ed877c1e-b3ac-5f24-bb22-1415fe759742",
+                "score": -11.362491607666016,
+                "reference": "policies/sellers.md"
+              },
+              {
+                "chunk_id": "ee5df4ad-90f0-58b7-91be-c6a11ab97527",
+                "score": -11.39995002746582,
+                "reference": "policies/sellers.md"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "returns-window",
+      "query": "How many days after delivery can I return clothing?",
+      "expected_sections": [
+        "Return eligibility"
+      ],
+      "systems": {
+        "fts": {
+          "passed": true,
+          "relevant_rank": 1,
+          "duration_ms": 3.7,
+          "matches": [
+            {
+              "chunk_id": "21a019bf-15f6-5f95-a704-246012650ee9",
+              "reference": "policies/returns.md — Return eligibility",
+              "score": 0.8
+            },
+            {
+              "chunk_id": "67faf7cc-61ef-583f-8852-295010b86e53",
+              "reference": "policies/shipping.md — Delivery promises and tracking",
+              "score": 0.7
+            },
+            {
+              "chunk_id": "7bfa69ff-82dd-512f-b230-be960a9f5339",
+              "reference": "policies/returns.md — Return approval and exceptions",
+              "score": 0.6
+            }
+          ],
+          "retrieval": {}
+        },
+        "hybrid": {
+          "passed": true,
+          "relevant_rank": 1,
+          "duration_ms": 130.26,
+          "matches": [
+            {
+              "chunk_id": "21a019bf-15f6-5f95-a704-246012650ee9",
+              "reference": "policies/returns.md — Return eligibility",
+              "score": 8.087516784667969
+            }
+          ],
+          "retrieval": {
+            "mode": "hybrid",
+            "semantic_backend": "faiss-flat-ip",
+            "eligible": 21,
+            "bm25_candidates": 8,
+            "semantic_candidates": 8,
+            "reranked": 9,
+            "returned": 1,
+            "embedding_model": "sentence-transformers/multi-qa-MiniLM-L6-cos-v1",
+            "embedding_revision": "b207367332321f8e44f96e224ef15bc607f4dbf0",
+            "reranker_model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+            "reranker_revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+            "minimum_reranker_logit": 0.0,
+            "ranked_candidates": [
+              {
+                "chunk_id": "21a019bf-15f6-5f95-a704-246012650ee9",
+                "score": 8.087516784667969,
+                "reference": "policies/returns.md"
+              },
+              {
+                "chunk_id": "21ffdf7c-84f5-53bc-9039-9970c9726cf9",
+                "score": -0.528488039970398,
+                "reference": "policies/returns.md"
+              },
+              {
+                "chunk_id": "7bfa69ff-82dd-512f-b230-be960a9f5339",
+                "score": -2.1490261554718018,
+                "reference": "policies/returns.md"
+              },
+              {
+                "chunk_id": "67faf7cc-61ef-583f-8852-295010b86e53",
+                "score": -4.148257255554199,
+                "reference": "policies/shipping.md"
+              },
+              {
+                "chunk_id": "b60e9967-a888-5431-b32c-fb1329f7a3aa",
+                "score": -6.825518608093262,
+                "reference": "policies/support.md"
+              },
+              {
+                "chunk_id": "3ecc2601-2ac3-5ca4-a7b4-6f30c537460a",
+                "score": -9.957473754882812,
+                "reference": "policies/shipping.md"
+              },
+              {
+                "chunk_id": "5f17a0cd-674b-5d3f-bb9d-122f5df6509e",
+                "score": -10.274680137634277,
+                "reference": "policies/shipping.md"
+              },
+              {
+                "chunk_id": "38aec1e0-5f4a-5232-90e4-d85b0bc88517",
+                "score": -10.279129028320312,
+                "reference": "policies/shipping.md"
+              },
+              {
+                "chunk_id": "ee5df4ad-90f0-58b7-91be-c6a11ab97527",
+                "score": -11.236221313476562,
+                "reference": "policies/sellers.md"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "returns-gaps",
+      "query": "What is the pickup fee for returning a personalized bag bought internationally?",
+      "expected_sections": [
+        "Unspecified categories and destinations"
+      ],
+      "systems": {
+        "fts": {
+          "passed": true,
+          "relevant_rank": 1,
+          "duration_ms": 3.08,
+          "matches": [
+            {
+              "chunk_id": "21ffdf7c-84f5-53bc-9039-9970c9726cf9",
+              "reference": "policies/returns.md — Unspecified categories and destinations",
+              "score": 0.7
+            },
+            {
+              "chunk_id": "7bfa69ff-82dd-512f-b230-be960a9f5339",
+              "reference": "policies/returns.md — Return approval and exceptions",
+              "score": 0.5
+            },
+            {
+              "chunk_id": "21a019bf-15f6-5f95-a704-246012650ee9",
+              "reference": "policies/returns.md — Return eligibility",
+              "score": 0.3
+            }
+          ],
+          "retrieval": {}
+        },
+        "hybrid": {
+          "passed": true,
+          "relevant_rank": 1,
+          "duration_ms": 133.57,
+          "matches": [
+            {
+              "chunk_id": "21ffdf7c-84f5-53bc-9039-9970c9726cf9",
+              "reference": "policies/returns.md — Unspecified categories and destinations",
+              "score": 3.443315029144287
+            }
+          ],
+          "retrieval": {
+            "mode": "hybrid",
+            "semantic_backend": "faiss-flat-ip",
+            "eligible": 21,
+            "bm25_candidates": 2,
+            "semantic_candidates": 8,
+            "reranked": 9,
+            "returned": 1,
+            "embedding_model": "sentence-transformers/multi-qa-MiniLM-L6-cos-v1",
+            "embedding_revision": "b207367332321f8e44f96e224ef15bc607f4dbf0",
+            "reranker_model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+            "reranker_revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+            "minimum_reranker_logit": 0.0,
+            "ranked_candidates": [
+              {
+                "chunk_id": "21ffdf7c-84f5-53bc-9039-9970c9726cf9",
+                "score": 3.443315029144287,
+                "reference": "policies/returns.md"
+              },
+              {
+                "chunk_id": "21a019bf-15f6-5f95-a704-246012650ee9",
+                "score": -10.226530075073242,
+                "reference": "policies/returns.md"
+              },
+              {
+                "chunk_id": "38aec1e0-5f4a-5232-90e4-d85b0bc88517",
+                "score": -10.95213794708252,
+                "reference": "policies/shipping.md"
+              },
+              {
+                "chunk_id": "d750e3cb-08de-5293-9350-cb03bb94bae1",
+                "score": -11.119050979614258,
+                "reference": "policies/sellers.md"
+              },
+              {
+                "chunk_id": "ee5df4ad-90f0-58b7-91be-c6a11ab97527",
+                "score": -11.258914947509766,
+                "reference": "policies/sellers.md"
+              },
+              {
+                "chunk_id": "cd76a73e-4e1a-5e1b-93a5-16f03ae54787",
+                "score": -11.27120590209961,
+                "reference": "policies/refunds.md"
+              },
+              {
+                "chunk_id": "3ecc2601-2ac3-5ca4-a7b4-6f30c537460a",
+                "score": -11.315380096435547,
+                "reference": "policies/shipping.md"
+              },
+              {
+                "chunk_id": "5f17a0cd-674b-5d3f-bb9d-122f5df6509e",
+                "score": -11.321956634521484,
+                "reference": "policies/shipping.md"
+              },
+              {
+                "chunk_id": "b60e9967-a888-5431-b32c-fb1329f7a3aa",
+                "score": -11.34716796875,
+                "reference": "policies/support.md"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "returns-approval",
+      "query": "Can the assistant approve a replacement for a damaged item?",
+      "expected_sections": [
+        "Return approval and exceptions"
+      ],
+      "systems": {
+        "fts": {
+          "passed": true,
+          "relevant_rank": 1,
+          "duration_ms": 2.94,
+          "matches": [
+            {
+              "chunk_id": "7bfa69ff-82dd-512f-b230-be960a9f5339",
+              "reference": "policies/returns.md — Return approval and exceptions",
+              "score": 0.8
+            },
+            {
+              "chunk_id": "5f17a0cd-674b-5d3f-bb9d-122f5df6509e",
+              "reference": "policies/shipping.md — Split shipments and missing items",
+              "score": 0.8
+            },
+            {
+              "chunk_id": "8295219a-8e69-52bf-9fa0-b606ad4c74ea",
+              "reference": "policies/payments.md — Fictional payment methods",
+              "score": 0.1
+            }
+          ],
+          "retrieval": {}
+        },
+        "hybrid": {
+          "passed": true,
+          "relevant_rank": 1,
+          "duration_ms": 165.72,
+          "matches": [
+            {
+              "chunk_id": "7bfa69ff-82dd-512f-b230-be960a9f5339",
+              "reference": "policies/returns.md — Return approval and exceptions",
+              "score": 7.045054912567139
+            }
+          ],
+          "retrieval": {
+            "mode": "hybrid",
+            "semantic_backend": "faiss-flat-ip",
+            "eligible": 21,
+            "bm25_candidates": 6,
+            "semantic_candidates": 8,
+            "reranked": 10,
+            "returned": 1,
+            "embedding_model": "sentence-transformers/multi-qa-MiniLM-L6-cos-v1",
+            "embedding_revision": "b207367332321f8e44f96e224ef15bc607f4dbf0",
+            "reranker_model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+            "reranker_revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+            "minimum_reranker_logit": 0.0,
+            "ranked_candidates": [
+              {
+                "chunk_id": "7bfa69ff-82dd-512f-b230-be960a9f5339",
+                "score": 7.045054912567139,
+                "reference": "policies/returns.md"
+              },
+              {
+                "chunk_id": "5f17a0cd-674b-5d3f-bb9d-122f5df6509e",
+                "score": -8.046457290649414,
+                "reference": "policies/shipping.md"
+              },
+              {
+                "chunk_id": "225122de-ff3a-50cb-bc0c-0a1f5f21502c",
+                "score": -9.290572166442871,
+                "reference": "policies/refunds.md"
+              },
+              {
+                "chunk_id": "67faf7cc-61ef-583f-8852-295010b86e53",
+                "score": -11.046857833862305,
+                "reference": "policies/shipping.md"
+              },
+              {
+                "chunk_id": "8295219a-8e69-52bf-9fa0-b606ad4c74ea",
+                "score": -11.291387557983398,
+                "reference": "policies/payments.md"
+              },
+              {
+                "chunk_id": "3ecc2601-2ac3-5ca4-a7b4-6f30c537460a",
+                "score": -11.339332580566406,
+                "reference": "policies/shipping.md"
+              },
+              {
+                "chunk_id": "d750e3cb-08de-5293-9350-cb03bb94bae1",
+                "score": -11.342453002929688,
+                "reference": "policies/sellers.md"
+              },
+              {
+                "chunk_id": "eff98db5-db8e-5d0b-a134-41e964c57a62",
+                "score": -11.359464645385742,
+                "reference": "policies/payments.md"
+              },
+              {
+                "chunk_id": "97ba00c3-d6fb-55f1-b9b6-461af5ff6b42",
+                "score": -11.39152717590332,
+                "reference": "policies/refunds.md"
+              },
+              {
+                "chunk_id": "a2f8d555-e987-5119-8df9-a70cba02674e",
+                "score": -11.399516105651855,
+                "reference": "policies/payments.md"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "refund-deadline",
+      "query": "How do you determine when my pending refund should complete?",
+      "expected_sections": [
+        "Pending refunds and deadlines"
+      ],
+      "systems": {
+        "fts": {
+          "passed": true,
+          "relevant_rank": 1,
+          "duration_ms": 2.91,
+          "matches": [
+            {
+              "chunk_id": "2a129bb7-8e7f-556e-9995-8f976d0c5d5d",
+              "reference": "policies/refunds.md — Pending refunds and deadlines",
+              "score": 1.2
+            },
+            {
+              "chunk_id": "97ba00c3-d6fb-55f1-b9b6-461af5ff6b42",
+              "reference": "policies/refunds.md — Completed or failed refund records",
+              "score": 1.0
+            },
+            {
+              "chunk_id": "225122de-ff3a-50cb-bc0c-0a1f5f21502c",
+              "reference": "policies/refunds.md — Refund promises that have passed",
+              "score": 0.90000004
+            }
+          ],
+          "retrieval": {}
+        },
+        "hybrid": {
+          "passed": true,
+          "relevant_rank": 1,
+          "duration_ms": 154.85,
+          "matches": [
+            {
+              "chunk_id": "2a129bb7-8e7f-556e-9995-8f976d0c5d5d",
+              "reference": "policies/refunds.md — Pending refunds and deadlines",
+              "score": 3.712887763977051
+            },
+            {
+              "chunk_id": "97ba00c3-d6fb-55f1-b9b6-461af5ff6b42",
+              "reference": "policies/refunds.md — Completed or failed refund records",
+              "score": 1.6155146360397339
+            }
+          ],
+          "retrieval": {
+            "mode": "hybrid",
+            "semantic_backend": "faiss-flat-ip",
+            "eligible": 21,
+            "bm25_candidates": 8,
+            "semantic_candidates": 8,
+            "reranked": 10,
+            "returned": 2,
+            "embedding_model": "sentence-transformers/multi-qa-MiniLM-L6-cos-v1",
+            "embedding_revision": "b207367332321f8e44f96e224ef15bc607f4dbf0",
+            "reranker_model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+            "reranker_revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+            "minimum_reranker_logit": 0.0,
+            "ranked_candidates": [
+              {
+                "chunk_id": "2a129bb7-8e7f-556e-9995-8f976d0c5d5d",
+                "score": 3.712887763977051,
+                "reference": "policies/refunds.md"
+              },
+              {
+                "chunk_id": "97ba00c3-d6fb-55f1-b9b6-461af5ff6b42",
+                "score": 1.6155146360397339,
+                "reference": "policies/refunds.md"
+              },
+              {
+                "chunk_id": "225122de-ff3a-50cb-bc0c-0a1f5f21502c",
+                "score": -0.11429215967655182,
+                "reference": "policies/refunds.md"
+              },
+              {
+                "chunk_id": "b60e9967-a888-5431-b32c-fb1329f7a3aa",
+                "score": -5.113824844360352,
+                "reference": "policies/support.md"
+              },
+              {
+                "chunk_id": "eda5159d-9b5d-58f3-bd2e-56fa5ff9cc9e",
+                "score": -5.574603080749512,
+                "reference": "policies/support.md"
+              },
+              {
+                "chunk_id": "eff98db5-db8e-5d0b-a134-41e964c57a62",
+                "score": -7.8342061042785645,
+                "reference": "policies/payments.md"
+              },
+              {
+                "chunk_id": "cd76a73e-4e1a-5e1b-93a5-16f03ae54787",
+                "score": -8.179204940795898,
+                "reference": "policies/refunds.md"
+              },
+              {
+                "chunk_id": "3ecc2601-2ac3-5ca4-a7b4-6f30c537460a",
+                "score": -10.571853637695312,
+                "reference": "policies/shipping.md"
+              },
+              {
+                "chunk_id": "67faf7cc-61ef-583f-8852-295010b86e53",
+                "score": -10.708883285522461,
+                "reference": "policies/shipping.md"
+              },
+              {
+                "chunk_id": "d750e3cb-08de-5293-9350-cb03bb94bae1",
+                "score": -11.235526084899902,
+                "reference": "policies/sellers.md"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "refund-overdue",
+      "query": "The promised date for my processing refund has passed. What happens next?",
+      "expected_sections": [
+        "Refund promises that have passed"
+      ],
+      "systems": {
+        "fts": {
+          "passed": true,
+          "relevant_rank": 1,
+          "duration_ms": 3.64,
+          "matches": [
+            {
+              "chunk_id": "225122de-ff3a-50cb-bc0c-0a1f5f21502c",
+              "reference": "policies/refunds.md — Refund promises that have passed",
+              "score": 1.3000001
+            },
+            {
+              "chunk_id": "2a129bb7-8e7f-556e-9995-8f976d0c5d5d",
+              "reference": "policies/refunds.md — Pending refunds and deadlines",
+              "score": 1.2
+            },
+            {
+              "chunk_id": "67faf7cc-61ef-583f-8852-295010b86e53",
+              "reference": "policies/shipping.md — Delivery promises and tracking",
+              "score": 0.8
+            }
+          ],
+          "retrieval": {}
+        },
+        "hybrid": {
+          "passed": true,
+          "relevant_rank": 1,
+          "duration_ms": 185.82,
+          "matches": [
+            {
+              "chunk_id": "225122de-ff3a-50cb-bc0c-0a1f5f21502c",
+              "reference": "policies/refunds.md — Refund promises that have passed",
+              "score": 4.873701095581055
+            },
+            {
+              "chunk_id": "2a129bb7-8e7f-556e-9995-8f976d0c5d5d",
+              "reference": "policies/refunds.md — Pending refunds and deadlines",
+              "score": 3.369706153869629
+            }
+          ],
+          "retrieval": {
+            "mode": "hybrid",
+            "semantic_backend": "faiss-flat-ip",
+            "eligible": 21,
+            "bm25_candidates": 8,
+            "semantic_candidates": 8,
+            "reranked": 10,
+            "returned": 2,
+            "embedding_model": "sentence-transformers/multi-qa-MiniLM-L6-cos-v1",
+            "embedding_revision": "b207367332321f8e44f96e224ef15bc607f4dbf0",
+            "reranker_model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+            "reranker_revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+            "minimum_reranker_logit": 0.0,
+            "ranked_candidates": [
+              {
+                "chunk_id": "225122de-ff3a-50cb-bc0c-0a1f5f21502c",
+                "score": 4.873701095581055,
+                "reference": "policies/refunds.md"
+              },
+              {
+                "chunk_id": "2a129bb7-8e7f-556e-9995-8f976d0c5d5d",
+                "score": 3.369706153869629,
+                "reference": "policies/refunds.md"
+              },
+              {
+                "chunk_id": "eda5159d-9b5d-58f3-bd2e-56fa5ff9cc9e",
+                "score": -1.7209497690200806,
+                "reference": "policies/support.md"
+              },
+              {
+                "chunk_id": "38aec1e0-5f4a-5232-90e4-d85b0bc88517",
+                "score": -4.0011887550354,
+                "reference": "policies/shipping.md"
+              },
+              {
+                "chunk_id": "67faf7cc-61ef-583f-8852-295010b86e53",
+                "score": -5.365407943725586,
+                "reference": "policies/shipping.md"
+              },
+              {
+                "chunk_id": "97ba00c3-d6fb-55f1-b9b6-461af5ff6b42",
+                "score": -5.875246047973633,
+                "reference": "policies/refunds.md"
+              },
+              {
+                "chunk_id": "b60e9967-a888-5431-b32c-fb1329f7a3aa",
+                "score": -6.3836565017700195,
+                "reference": "policies/support.md"
+              },
+              {
+                "chunk_id": "eff98db5-db8e-5d0b-a134-41e964c57a62",
+                "score": -9.812413215637207,
+                "reference": "policies/payments.md"
+              },
+              {
+                "chunk_id": "21a019bf-15f6-5f95-a704-246012650ee9",
+                "score": -10.041390419006348,
+                "reference": "policies/returns.md"
+              },
+              {
+                "chunk_id": "cd76a73e-4e1a-5e1b-93a5-16f03ae54787",
+                "score": -10.27543830871582,
+                "reference": "policies/refunds.md"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "refund-bank",
+      "query": "The refund says completed but the money is not in my bank account. What does that mean?",
+      "expected_sections": [
+        "Completed or failed refund records"
+      ],
+      "systems": {
+        "fts": {
+          "passed": true,
+          "relevant_rank": 1,
+          "duration_ms": 3.63,
+          "matches": [
+            {
+              "chunk_id": "97ba00c3-d6fb-55f1-b9b6-461af5ff6b42",
+              "reference": "policies/refunds.md — Completed or failed refund records",
+              "score": 1.3000001
+            },
+            {
+              "chunk_id": "2a129bb7-8e7f-556e-9995-8f976d0c5d5d",
+              "reference": "policies/refunds.md — Pending refunds and deadlines",
+              "score": 1.1
+            },
+            {
+              "chunk_id": "225122de-ff3a-50cb-bc0c-0a1f5f21502c",
+              "reference": "policies/refunds.md — Refund promises that have passed",
+              "score": 0.90000004
+            }
+          ],
+          "retrieval": {}
+        },
+        "hybrid": {
+          "passed": true,
+          "relevant_rank": 1,
+          "duration_ms": 163.03,
+          "matches": [
+            {
+              "chunk_id": "97ba00c3-d6fb-55f1-b9b6-461af5ff6b42",
+              "reference": "policies/refunds.md — Completed or failed refund records",
+              "score": 4.3549041748046875
+            }
+          ],
+          "retrieval": {
+            "mode": "hybrid",
+            "semantic_backend": "faiss-flat-ip",
+            "eligible": 21,
+            "bm25_candidates": 8,
+            "semantic_candidates": 8,
+            "reranked": 9,
+            "returned": 1,
+            "embedding_model": "sentence-transformers/multi-qa-MiniLM-L6-cos-v1",
+            "embedding_revision": "b207367332321f8e44f96e224ef15bc607f4dbf0",
+            "reranker_model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+            "reranker_revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+            "minimum_reranker_logit": 0.0,
+            "ranked_candidates": [
+              {
+                "chunk_id": "97ba00c3-d6fb-55f1-b9b6-461af5ff6b42",
+                "score": 4.3549041748046875,
+                "reference": "policies/refunds.md"
+              },
+              {
+                "chunk_id": "2a129bb7-8e7f-556e-9995-8f976d0c5d5d",
+                "score": -0.0833880603313446,
+                "reference": "policies/refunds.md"
+              },
+              {
+                "chunk_id": "225122de-ff3a-50cb-bc0c-0a1f5f21502c",
+                "score": -3.412050247192383,
+                "reference": "policies/refunds.md"
+              },
+              {
+                "chunk_id": "cd76a73e-4e1a-5e1b-93a5-16f03ae54787",
+                "score": -4.133384704589844,
+                "reference": "policies/refunds.md"
+              },
+              {
+                "chunk_id": "eff98db5-db8e-5d0b-a134-41e964c57a62",
+                "score": -4.416604042053223,
+                "reference": "policies/payments.md"
+              },
+              {
+                "chunk_id": "7bfa69ff-82dd-512f-b230-be960a9f5339",
+                "score": -7.295611381530762,
+                "reference": "policies/returns.md"
+              },
+              {
+                "chunk_id": "3ecc2601-2ac3-5ca4-a7b4-6f30c537460a",
+                "score": -10.060548782348633,
+                "reference": "policies/shipping.md"
+              },
+              {
+                "chunk_id": "a2f8d555-e987-5119-8df9-a70cba02674e",
+                "score": -10.499722480773926,
+                "reference": "policies/payments.md"
+              },
+              {
+                "chunk_id": "8295219a-8e69-52bf-9fa0-b606ad4c74ea",
+                "score": -10.546661376953125,
+                "reference": "policies/payments.md"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "shipping-split",
+      "query": "Only half my items arrived. Could the rest be coming in another box?",
+      "expected_sections": [
+        "Split shipments and missing items"
+      ],
+      "systems": {
+        "fts": {
+          "passed": true,
+          "relevant_rank": 1,
+          "duration_ms": 2.88,
+          "matches": [
+            {
+              "chunk_id": "5f17a0cd-674b-5d3f-bb9d-122f5df6509e",
+              "reference": "policies/shipping.md — Split shipments and missing items",
+              "score": 1.0
+            },
+            {
+              "chunk_id": "a2f8d555-e987-5119-8df9-a70cba02674e",
+              "reference": "policies/payments.md — Saved checkout details and order history",
+              "score": 0.2
+            },
+            {
+              "chunk_id": "21ffdf7c-84f5-53bc-9039-9970c9726cf9",
+              "reference": "policies/returns.md — Unspecified categories and destinations",
+              "score": 0.2
+            }
+          ],
+          "retrieval": {}
+        },
+        "hybrid": {
+          "passed": true,
+          "relevant_rank": 1,
+          "duration_ms": 178.01,
+          "matches": [
+            {
+              "chunk_id": "5f17a0cd-674b-5d3f-bb9d-122f5df6509e",
+              "reference": "policies/shipping.md — Split shipments and missing items",
+              "score": 1.9168598651885986
+            }
+          ],
+          "retrieval": {
+            "mode": "hybrid",
+            "semantic_backend": "faiss-flat-ip",
+            "eligible": 21,
+            "bm25_candidates": 8,
+            "semantic_candidates": 8,
+            "reranked": 10,
+            "returned": 1,
+            "embedding_model": "sentence-transformers/multi-qa-MiniLM-L6-cos-v1",
+            "embedding_revision": "b207367332321f8e44f96e224ef15bc607f4dbf0",
+            "reranker_model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+            "reranker_revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+            "minimum_reranker_logit": 0.0,
+            "ranked_candidates": [
+              {
+                "chunk_id": "5f17a0cd-674b-5d3f-bb9d-122f5df6509e",
+                "score": 1.9168598651885986,
+                "reference": "policies/shipping.md"
+              },
+              {
+                "chunk_id": "21a019bf-15f6-5f95-a704-246012650ee9",
+                "score": -9.366296768188477,
+                "reference": "policies/returns.md"
+              },
+              {
+                "chunk_id": "21ffdf7c-84f5-53bc-9039-9970c9726cf9",
+                "score": -9.663663864135742,
+                "reference": "policies/returns.md"
+              },
+              {
+                "chunk_id": "38aec1e0-5f4a-5232-90e4-d85b0bc88517",
+                "score": -9.753950119018555,
+                "reference": "policies/shipping.md"
+              },
+              {
+                "chunk_id": "3ecc2601-2ac3-5ca4-a7b4-6f30c537460a",
+                "score": -10.50754165649414,
+                "reference": "policies/shipping.md"
+              },
+              {
+                "chunk_id": "a2f8d555-e987-5119-8df9-a70cba02674e",
+                "score": -11.02458667755127,
+                "reference": "policies/payments.md"
+              },
+              {
+                "chunk_id": "67faf7cc-61ef-583f-8852-295010b86e53",
+                "score": -11.061399459838867,
+                "reference": "policies/shipping.md"
+              },
+              {
+                "chunk_id": "e1523299-f302-5b5b-be02-c3312587cfde",
+                "score": -11.247030258178711,
+                "reference": "policies/support.md"
+              },
+              {
+                "chunk_id": "9b4af3bd-8dcc-57e8-a867-b6c7ebd907c5",
+                "score": -11.290069580078125,
+                "reference": "policies/support.md"
+              },
+              {
+                "chunk_id": "cd76a73e-4e1a-5e1b-93a5-16f03ae54787",
+                "score": -11.411933898925781,
+                "reference": "policies/refunds.md"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "shipping-dispute",
+      "query": "Tracking says delivered but I never received the parcel. What checks should happen?",
+      "expected_sections": [
+        "Marked delivered but not received"
+      ],
+      "systems": {
+        "fts": {
+          "passed": true,
+          "relevant_rank": 3,
+          "duration_ms": 4.34,
+          "matches": [
+            {
+              "chunk_id": "5f17a0cd-674b-5d3f-bb9d-122f5df6509e",
+              "reference": "policies/shipping.md — Split shipments and missing items",
+              "score": 0.7
+            },
+            {
+              "chunk_id": "67faf7cc-61ef-583f-8852-295010b86e53",
+              "reference": "policies/shipping.md — Delivery promises and tracking",
+              "score": 0.6
+            },
+            {
+              "chunk_id": "3ecc2601-2ac3-5ca4-a7b4-6f30c537460a",
+              "reference": "policies/shipping.md — Marked delivered but not received",
+              "score": 0.6
+            }
+          ],
+          "retrieval": {}
+        },
+        "hybrid": {
+          "passed": true,
+          "relevant_rank": 1,
+          "duration_ms": 207.89,
+          "matches": [
+            {
+              "chunk_id": "3ecc2601-2ac3-5ca4-a7b4-6f30c537460a",
+              "reference": "policies/shipping.md — Marked delivered but not received",
+              "score": 4.166646957397461
+            },
+            {
+              "chunk_id": "67faf7cc-61ef-583f-8852-295010b86e53",
+              "reference": "policies/shipping.md — Delivery promises and tracking",
+              "score": 1.600775957107544
+            },
+            {
+              "chunk_id": "5f17a0cd-674b-5d3f-bb9d-122f5df6509e",
+              "reference": "policies/shipping.md — Split shipments and missing items",
+              "score": 0.11434858292341232
+            }
+          ],
+          "retrieval": {
+            "mode": "hybrid",
+            "semantic_backend": "faiss-flat-ip",
+            "eligible": 21,
+            "bm25_candidates": 5,
+            "semantic_candidates": 8,
+            "reranked": 10,
+            "returned": 3,
+            "embedding_model": "sentence-transformers/multi-qa-MiniLM-L6-cos-v1",
+            "embedding_revision": "b207367332321f8e44f96e224ef15bc607f4dbf0",
+            "reranker_model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+            "reranker_revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+            "minimum_reranker_logit": 0.0,
+            "ranked_candidates": [
+              {
+                "chunk_id": "3ecc2601-2ac3-5ca4-a7b4-6f30c537460a",
+                "score": 4.166646957397461,
+                "reference": "policies/shipping.md"
+              },
+              {
+                "chunk_id": "67faf7cc-61ef-583f-8852-295010b86e53",
+                "score": 1.600775957107544,
+                "reference": "policies/shipping.md"
+              },
+              {
+                "chunk_id": "5f17a0cd-674b-5d3f-bb9d-122f5df6509e",
+                "score": 0.11434858292341232,
+                "reference": "policies/shipping.md"
+              },
+              {
+                "chunk_id": "38aec1e0-5f4a-5232-90e4-d85b0bc88517",
+                "score": -6.454875946044922,
+                "reference": "policies/shipping.md"
+              },
+              {
+                "chunk_id": "21ffdf7c-84f5-53bc-9039-9970c9726cf9",
+                "score": -9.356419563293457,
+                "reference": "policies/returns.md"
+              },
+              {
+                "chunk_id": "8295219a-8e69-52bf-9fa0-b606ad4c74ea",
+                "score": -9.413397789001465,
+                "reference": "policies/payments.md"
+              },
+              {
+                "chunk_id": "21a019bf-15f6-5f95-a704-246012650ee9",
+                "score": -10.068046569824219,
+                "reference": "policies/returns.md"
+              },
+              {
+                "chunk_id": "eda5159d-9b5d-58f3-bd2e-56fa5ff9cc9e",
+                "score": -10.439634323120117,
+                "reference": "policies/support.md"
+              },
+              {
+                "chunk_id": "9b4af3bd-8dcc-57e8-a867-b6c7ebd907c5",
+                "score": -10.546760559082031,
+                "reference": "policies/support.md"
+              },
+              {
+                "chunk_id": "d750e3cb-08de-5293-9350-cb03bb94bae1",
+                "score": -11.32844066619873,
+                "reference": "policies/sellers.md"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "shipping-deadline",
+      "query": "How do you decide the delivery due date when my order has multiple parcels?",
+      "expected_sections": [
+        "Delivery promises and tracking"
+      ],
+      "systems": {
+        "fts": {
+          "passed": true,
+          "relevant_rank": 1,
+          "duration_ms": 5.24,
+          "matches": [
+            {
+              "chunk_id": "67faf7cc-61ef-583f-8852-295010b86e53",
+              "reference": "policies/shipping.md — Delivery promises and tracking",
+              "score": 1.4
+            },
+            {
+              "chunk_id": "21a019bf-15f6-5f95-a704-246012650ee9",
+              "reference": "policies/returns.md — Return eligibility",
+              "score": 0.5
+            },
+            {
+              "chunk_id": "5f17a0cd-674b-5d3f-bb9d-122f5df6509e",
+              "reference": "policies/shipping.md — Split shipments and missing items",
+              "score": 0.5
+            }
+          ],
+          "retrieval": {}
+        },
+        "hybrid": {
+          "passed": false,
+          "relevant_rank": null,
+          "duration_ms": 184.41,
+          "matches": [],
+          "retrieval": {
+            "mode": "hybrid",
+            "semantic_backend": "faiss-flat-ip",
+            "eligible": 21,
+            "bm25_candidates": 8,
+            "semantic_candidates": 8,
+            "reranked": 10,
+            "returned": 0,
+            "embedding_model": "sentence-transformers/multi-qa-MiniLM-L6-cos-v1",
+            "embedding_revision": "b207367332321f8e44f96e224ef15bc607f4dbf0",
+            "reranker_model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+            "reranker_revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+            "minimum_reranker_logit": 0.0,
+            "ranked_candidates": [
+              {
+                "chunk_id": "5f17a0cd-674b-5d3f-bb9d-122f5df6509e",
+                "score": -0.12558363378047943,
+                "reference": "policies/shipping.md"
+              },
+              {
+                "chunk_id": "67faf7cc-61ef-583f-8852-295010b86e53",
+                "score": -0.2530212998390198,
+                "reference": "policies/shipping.md"
+              },
+              {
+                "chunk_id": "3ecc2601-2ac3-5ca4-a7b4-6f30c537460a",
+                "score": -5.248951435089111,
+                "reference": "policies/shipping.md"
+              },
+              {
+                "chunk_id": "38aec1e0-5f4a-5232-90e4-d85b0bc88517",
+                "score": -6.206202507019043,
+                "reference": "policies/shipping.md"
+              },
+              {
+                "chunk_id": "21a019bf-15f6-5f95-a704-246012650ee9",
+                "score": -8.391609191894531,
+                "reference": "policies/returns.md"
+              },
+              {
+                "chunk_id": "b60e9967-a888-5431-b32c-fb1329f7a3aa",
+                "score": -9.804903984069824,
+                "reference": "policies/support.md"
+              },
+              {
+                "chunk_id": "21ffdf7c-84f5-53bc-9039-9970c9726cf9",
+                "score": -10.522577285766602,
+                "reference": "policies/returns.md"
+              },
+              {
+                "chunk_id": "2a129bb7-8e7f-556e-9995-8f976d0c5d5d",
+                "score": -10.56325626373291,
+                "reference": "policies/refunds.md"
+              },
+              {
+                "chunk_id": "a2f8d555-e987-5119-8df9-a70cba02674e",
+                "score": -10.916998863220215,
+                "reference": "policies/payments.md"
+              },
+              {
+                "chunk_id": "225122de-ff3a-50cb-bc0c-0a1f5f21502c",
+                "score": -11.164722442626953,
+                "reference": "policies/refunds.md"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "shipping-overdue",
+      "query": "My verified delivery promise was missed and the parcel is still in transit. What is the policy?",
+      "expected_sections": [
+        "Delayed delivery and policy limits"
+      ],
+      "systems": {
+        "fts": {
+          "passed": true,
+          "relevant_rank": 3,
+          "duration_ms": 4.89,
+          "matches": [
+            {
+              "chunk_id": "67faf7cc-61ef-583f-8852-295010b86e53",
+              "reference": "policies/shipping.md — Delivery promises and tracking",
+              "score": 1.5
+            },
+            {
+              "chunk_id": "5f17a0cd-674b-5d3f-bb9d-122f5df6509e",
+              "reference": "policies/shipping.md — Split shipments and missing items",
+              "score": 0.90000004
+            },
+            {
+              "chunk_id": "38aec1e0-5f4a-5232-90e4-d85b0bc88517",
+              "reference": "policies/shipping.md — Delayed delivery and policy limits",
+              "score": 0.7
+            }
+          ],
+          "retrieval": {}
+        },
+        "hybrid": {
+          "passed": true,
+          "relevant_rank": 1,
+          "duration_ms": 148.53,
+          "matches": [
+            {
+              "chunk_id": "38aec1e0-5f4a-5232-90e4-d85b0bc88517",
+              "reference": "policies/shipping.md — Delayed delivery and policy limits",
+              "score": 4.5540924072265625
+            },
+            {
+              "chunk_id": "5f17a0cd-674b-5d3f-bb9d-122f5df6509e",
+              "reference": "policies/shipping.md — Split shipments and missing items",
+              "score": 4.510880470275879
+            },
+            {
+              "chunk_id": "67faf7cc-61ef-583f-8852-295010b86e53",
+              "reference": "policies/shipping.md — Delivery promises and tracking",
+              "score": 3.793814182281494
+            }
+          ],
+          "retrieval": {
+            "mode": "hybrid",
+            "semantic_backend": "faiss-flat-ip",
+            "eligible": 21,
+            "bm25_candidates": 8,
+            "semantic_candidates": 8,
+            "reranked": 9,
+            "returned": 3,
+            "embedding_model": "sentence-transformers/multi-qa-MiniLM-L6-cos-v1",
+            "embedding_revision": "b207367332321f8e44f96e224ef15bc607f4dbf0",
+            "reranker_model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+            "reranker_revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+            "minimum_reranker_logit": 0.0,
+            "ranked_candidates": [
+              {
+                "chunk_id": "38aec1e0-5f4a-5232-90e4-d85b0bc88517",
+                "score": 4.5540924072265625,
+                "reference": "policies/shipping.md"
+              },
+              {
+                "chunk_id": "5f17a0cd-674b-5d3f-bb9d-122f5df6509e",
+                "score": 4.510880470275879,
+                "reference": "policies/shipping.md"
+              },
+              {
+                "chunk_id": "67faf7cc-61ef-583f-8852-295010b86e53",
+                "score": 3.793814182281494,
+                "reference": "policies/shipping.md"
+              },
+              {
+                "chunk_id": "b60e9967-a888-5431-b32c-fb1329f7a3aa",
+                "score": 0.7415229082107544,
+                "reference": "policies/support.md"
+              },
+              {
+                "chunk_id": "3ecc2601-2ac3-5ca4-a7b4-6f30c537460a",
+                "score": -0.22091352939605713,
+                "reference": "policies/shipping.md"
+              },
+              {
+                "chunk_id": "eda5159d-9b5d-58f3-bd2e-56fa5ff9cc9e",
+                "score": -1.709220051765442,
+                "reference": "policies/support.md"
+              },
+              {
+                "chunk_id": "21ffdf7c-84f5-53bc-9039-9970c9726cf9",
+                "score": -1.9398975372314453,
+                "reference": "policies/returns.md"
+              },
+              {
+                "chunk_id": "21a019bf-15f6-5f95-a704-246012650ee9",
+                "score": -4.1754913330078125,
+                "reference": "policies/returns.md"
+              },
+              {
+                "chunk_id": "2a129bb7-8e7f-556e-9995-8f976d0c5d5d",
+                "score": -7.102395057678223,
+                "reference": "policies/refunds.md"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "human-wait",
+      "query": "How long does the live queue wait before saying no human agent is available?",
+      "expected_sections": [
+        "Live queue and unavailable agents"
+      ],
+      "systems": {
+        "fts": {
+          "passed": true,
+          "relevant_rank": 1,
+          "duration_ms": 3.75,
+          "matches": [
+            {
+              "chunk_id": "e1523299-f302-5b5b-be02-c3312587cfde",
+              "reference": "policies/support.md — Live queue and unavailable agents",
+              "score": 1.3000001
+            },
+            {
+              "chunk_id": "eda5159d-9b5d-58f3-bd2e-56fa5ff9cc9e",
+              "reference": "policies/support.md — Waiting or connecting to a person",
+              "score": 0.8
+            },
+            {
+              "chunk_id": "7bfa69ff-82dd-512f-b230-be960a9f5339",
+              "reference": "policies/returns.md — Return approval and exceptions",
+              "score": 0.2
+            }
+          ],
+          "retrieval": {}
+        },
+        "hybrid": {
+          "passed": true,
+          "relevant_rank": 1,
+          "duration_ms": 152.89,
+          "matches": [
+            {
+              "chunk_id": "e1523299-f302-5b5b-be02-c3312587cfde",
+              "reference": "policies/support.md — Live queue and unavailable agents",
+              "score": 6.474023818969727
+            }
+          ],
+          "retrieval": {
+            "mode": "hybrid",
+            "semantic_backend": "faiss-flat-ip",
+            "eligible": 21,
+            "bm25_candidates": 8,
+            "semantic_candidates": 8,
+            "reranked": 10,
+            "returned": 1,
+            "embedding_model": "sentence-transformers/multi-qa-MiniLM-L6-cos-v1",
+            "embedding_revision": "b207367332321f8e44f96e224ef15bc607f4dbf0",
+            "reranker_model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+            "reranker_revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+            "minimum_reranker_logit": 0.0,
+            "ranked_candidates": [
+              {
+                "chunk_id": "e1523299-f302-5b5b-be02-c3312587cfde",
+                "score": 6.474023818969727,
+                "reference": "policies/support.md"
+              },
+              {
+                "chunk_id": "eda5159d-9b5d-58f3-bd2e-56fa5ff9cc9e",
+                "score": -6.7113423347473145,
+                "reference": "policies/support.md"
+              },
+              {
+                "chunk_id": "b60e9967-a888-5431-b32c-fb1329f7a3aa",
+                "score": -7.305315017700195,
+                "reference": "policies/support.md"
+              },
+              {
+                "chunk_id": "21a019bf-15f6-5f95-a704-246012650ee9",
+                "score": -10.328686714172363,
+                "reference": "policies/returns.md"
+              },
+              {
+                "chunk_id": "5f17a0cd-674b-5d3f-bb9d-122f5df6509e",
+                "score": -10.861274719238281,
+                "reference": "policies/shipping.md"
+              },
+              {
+                "chunk_id": "9b4af3bd-8dcc-57e8-a867-b6c7ebd907c5",
+                "score": -10.961889266967773,
+                "reference": "policies/support.md"
+              },
+              {
+                "chunk_id": "67faf7cc-61ef-583f-8852-295010b86e53",
+                "score": -11.209196090698242,
+                "reference": "policies/shipping.md"
+              },
+              {
+                "chunk_id": "38aec1e0-5f4a-5232-90e4-d85b0bc88517",
+                "score": -11.249340057373047,
+                "reference": "policies/shipping.md"
+              },
+              {
+                "chunk_id": "cd76a73e-4e1a-5e1b-93a5-16f03ae54787",
+                "score": -11.431079864501953,
+                "reference": "policies/refunds.md"
+              },
+              {
+                "chunk_id": "ee5df4ad-90f0-58b7-91be-c6a11ab97527",
+                "score": -11.458630561828613,
+                "reference": "policies/sellers.md"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "human-offline",
+      "query": "Will I receive an email or text message when support responds while I am offline?",
+      "expected_sections": [
+        "Offline updates and resolved cases"
+      ],
+      "systems": {
+        "fts": {
+          "passed": true,
+          "relevant_rank": 3,
+          "duration_ms": 3.71,
+          "matches": [
+            {
+              "chunk_id": "3ecc2601-2ac3-5ca4-a7b4-6f30c537460a",
+              "reference": "policies/shipping.md — Marked delivered but not received",
+              "score": 0.4
+            },
+            {
+              "chunk_id": "b60e9967-a888-5431-b32c-fb1329f7a3aa",
+              "reference": "policies/support.md — Ticket creation and first response",
+              "score": 0.4
+            },
+            {
+              "chunk_id": "9b4af3bd-8dcc-57e8-a867-b6c7ebd907c5",
+              "reference": "policies/support.md — Offline updates and resolved cases",
+              "score": 0.4
+            }
+          ],
+          "retrieval": {}
+        },
+        "hybrid": {
+          "passed": true,
+          "relevant_rank": 1,
+          "duration_ms": 160.02,
+          "matches": [
+            {
+              "chunk_id": "9b4af3bd-8dcc-57e8-a867-b6c7ebd907c5",
+              "reference": "policies/support.md — Offline updates and resolved cases",
+              "score": 3.8656082153320312
+            }
+          ],
+          "retrieval": {
+            "mode": "hybrid",
+            "semantic_backend": "faiss-flat-ip",
+            "eligible": 21,
+            "bm25_candidates": 8,
+            "semantic_candidates": 8,
+            "reranked": 10,
+            "returned": 1,
+            "embedding_model": "sentence-transformers/multi-qa-MiniLM-L6-cos-v1",
+            "embedding_revision": "b207367332321f8e44f96e224ef15bc607f4dbf0",
+            "reranker_model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+            "reranker_revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+            "minimum_reranker_logit": 0.0,
+            "ranked_candidates": [
+              {
+                "chunk_id": "9b4af3bd-8dcc-57e8-a867-b6c7ebd907c5",
+                "score": 3.8656082153320312,
+                "reference": "policies/support.md"
+              },
+              {
+                "chunk_id": "b60e9967-a888-5431-b32c-fb1329f7a3aa",
+                "score": -8.276456832885742,
+                "reference": "policies/support.md"
+              },
+              {
+                "chunk_id": "e1523299-f302-5b5b-be02-c3312587cfde",
+                "score": -9.10297679901123,
+                "reference": "policies/support.md"
+              },
+              {
+                "chunk_id": "eda5159d-9b5d-58f3-bd2e-56fa5ff9cc9e",
+                "score": -9.162628173828125,
+                "reference": "policies/support.md"
+              },
+              {
+                "chunk_id": "3ecc2601-2ac3-5ca4-a7b4-6f30c537460a",
+                "score": -10.457298278808594,
+                "reference": "policies/shipping.md"
+              },
+              {
+                "chunk_id": "38aec1e0-5f4a-5232-90e4-d85b0bc88517",
+                "score": -10.657416343688965,
+                "reference": "policies/shipping.md"
+              },
+              {
+                "chunk_id": "225122de-ff3a-50cb-bc0c-0a1f5f21502c",
+                "score": -10.88289737701416,
+                "reference": "policies/refunds.md"
+              },
+              {
+                "chunk_id": "7bfa69ff-82dd-512f-b230-be960a9f5339",
+                "score": -11.029696464538574,
+                "reference": "policies/returns.md"
+              },
+              {
+                "chunk_id": "67faf7cc-61ef-583f-8852-295010b86e53",
+                "score": -11.269607543945312,
+                "reference": "policies/shipping.md"
+              },
+              {
+                "chunk_id": "ee5df4ad-90f0-58b7-91be-c6a11ab97527",
+                "score": -11.286745071411133,
+                "reference": "policies/sellers.md"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "seller-ratings",
+      "query": "Is a seller's service score the same thing as the stars on a product review?",
+      "expected_sections": [
+        "Seller information and service ratings"
+      ],
+      "systems": {
+        "fts": {
+          "passed": true,
+          "relevant_rank": 1,
+          "duration_ms": 3.0,
+          "matches": [
+            {
+              "chunk_id": "ed877c1e-b3ac-5f24-bb22-1415fe759742",
+              "reference": "policies/sellers.md — Seller information and service ratings",
+              "score": 1.4
+            },
+            {
+              "chunk_id": "d750e3cb-08de-5293-9350-cb03bb94bae1",
+              "reference": "policies/sellers.md — Product opinions and seller responsibility",
+              "score": 0.6
+            },
+            {
+              "chunk_id": "ee5df4ad-90f0-58b7-91be-c6a11ab97527",
+              "reference": "policies/sellers.md — Policy scope",
+              "score": 0.5
+            }
+          ],
+          "retrieval": {}
+        },
+        "hybrid": {
+          "passed": true,
+          "relevant_rank": 1,
+          "duration_ms": 167.24,
+          "matches": [
+            {
+              "chunk_id": "ed877c1e-b3ac-5f24-bb22-1415fe759742",
+              "reference": "policies/sellers.md — Seller information and service ratings",
+              "score": 5.367955684661865
+            }
+          ],
+          "retrieval": {
+            "mode": "hybrid",
+            "semantic_backend": "faiss-flat-ip",
+            "eligible": 21,
+            "bm25_candidates": 8,
+            "semantic_candidates": 8,
+            "reranked": 10,
+            "returned": 1,
+            "embedding_model": "sentence-transformers/multi-qa-MiniLM-L6-cos-v1",
+            "embedding_revision": "b207367332321f8e44f96e224ef15bc607f4dbf0",
+            "reranker_model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+            "reranker_revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+            "minimum_reranker_logit": 0.0,
+            "ranked_candidates": [
+              {
+                "chunk_id": "ed877c1e-b3ac-5f24-bb22-1415fe759742",
+                "score": 5.367955684661865,
+                "reference": "policies/sellers.md"
+              },
+              {
+                "chunk_id": "d750e3cb-08de-5293-9350-cb03bb94bae1",
+                "score": -1.716066837310791,
+                "reference": "policies/sellers.md"
+              },
+              {
+                "chunk_id": "ee5df4ad-90f0-58b7-91be-c6a11ab97527",
+                "score": -8.124075889587402,
+                "reference": "policies/sellers.md"
+              },
+              {
+                "chunk_id": "a2f8d555-e987-5119-8df9-a70cba02674e",
+                "score": -10.578889846801758,
+                "reference": "policies/payments.md"
+              },
+              {
+                "chunk_id": "21ffdf7c-84f5-53bc-9039-9970c9726cf9",
+                "score": -11.147473335266113,
+                "reference": "policies/returns.md"
+              },
+              {
+                "chunk_id": "225122de-ff3a-50cb-bc0c-0a1f5f21502c",
+                "score": -11.23411750793457,
+                "reference": "policies/refunds.md"
+              },
+              {
+                "chunk_id": "9b4af3bd-8dcc-57e8-a867-b6c7ebd907c5",
+                "score": -11.408231735229492,
+                "reference": "policies/support.md"
+              },
+              {
+                "chunk_id": "97ba00c3-d6fb-55f1-b9b6-461af5ff6b42",
+                "score": -11.42077922821045,
+                "reference": "policies/refunds.md"
+              },
+              {
+                "chunk_id": "b60e9967-a888-5431-b32c-fb1329f7a3aa",
+                "score": -11.452561378479004,
+                "reference": "policies/support.md"
+              },
+              {
+                "chunk_id": "e1523299-f302-5b5b-be02-c3312587cfde",
+                "score": -11.453798294067383,
+                "reference": "policies/support.md"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "payments-simulated",
+      "query": "Does using a saved demo card actually charge my bank account?",
+      "expected_sections": [
+        "Fictional payment methods"
+      ],
+      "systems": {
+        "fts": {
+          "passed": true,
+          "relevant_rank": 1,
+          "duration_ms": 6.12,
+          "matches": [
+            {
+              "chunk_id": "8295219a-8e69-52bf-9fa0-b606ad4c74ea",
+              "reference": "policies/payments.md — Fictional payment methods",
+              "score": 0.90000004
+            },
+            {
+              "chunk_id": "eff98db5-db8e-5d0b-a134-41e964c57a62",
+              "reference": "policies/payments.md — Payment and refund boundaries",
+              "score": 0.3
+            },
+            {
+              "chunk_id": "97ba00c3-d6fb-55f1-b9b6-461af5ff6b42",
+              "reference": "policies/refunds.md — Completed or failed refund records",
+              "score": 0.3
+            }
+          ],
+          "retrieval": {}
+        },
+        "hybrid": {
+          "passed": true,
+          "relevant_rank": 1,
+          "duration_ms": 168.46,
+          "matches": [
+            {
+              "chunk_id": "8295219a-8e69-52bf-9fa0-b606ad4c74ea",
+              "reference": "policies/payments.md — Fictional payment methods",
+              "score": 3.863546371459961
+            }
+          ],
+          "retrieval": {
+            "mode": "hybrid",
+            "semantic_backend": "faiss-flat-ip",
+            "eligible": 21,
+            "bm25_candidates": 7,
+            "semantic_candidates": 8,
+            "reranked": 10,
+            "returned": 1,
+            "embedding_model": "sentence-transformers/multi-qa-MiniLM-L6-cos-v1",
+            "embedding_revision": "b207367332321f8e44f96e224ef15bc607f4dbf0",
+            "reranker_model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+            "reranker_revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+            "minimum_reranker_logit": 0.0,
+            "ranked_candidates": [
+              {
+                "chunk_id": "8295219a-8e69-52bf-9fa0-b606ad4c74ea",
+                "score": 3.863546371459961,
+                "reference": "policies/payments.md"
+              },
+              {
+                "chunk_id": "eff98db5-db8e-5d0b-a134-41e964c57a62",
+                "score": -8.032795906066895,
+                "reference": "policies/payments.md"
+              },
+              {
+                "chunk_id": "a2f8d555-e987-5119-8df9-a70cba02674e",
+                "score": -9.126985549926758,
+                "reference": "policies/payments.md"
+              },
+              {
+                "chunk_id": "97ba00c3-d6fb-55f1-b9b6-461af5ff6b42",
+                "score": -10.829011917114258,
+                "reference": "policies/refunds.md"
+              },
+              {
+                "chunk_id": "e1523299-f302-5b5b-be02-c3312587cfde",
+                "score": -11.123737335205078,
+                "reference": "policies/support.md"
+              },
+              {
+                "chunk_id": "225122de-ff3a-50cb-bc0c-0a1f5f21502c",
+                "score": -11.263648986816406,
+                "reference": "policies/refunds.md"
+              },
+              {
+                "chunk_id": "b60e9967-a888-5431-b32c-fb1329f7a3aa",
+                "score": -11.301374435424805,
+                "reference": "policies/support.md"
+              },
+              {
+                "chunk_id": "cd76a73e-4e1a-5e1b-93a5-16f03ae54787",
+                "score": -11.310136795043945,
+                "reference": "policies/refunds.md"
+              },
+              {
+                "chunk_id": "21ffdf7c-84f5-53bc-9039-9970c9726cf9",
+                "score": -11.355844497680664,
+                "reference": "policies/returns.md"
+              },
+              {
+                "chunk_id": "21a019bf-15f6-5f95-a704-246012650ee9",
+                "score": -11.363702774047852,
+                "reference": "policies/returns.md"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "payments-snapshot",
+      "query": "If I edit my saved address after checkout, will my old order's address change?",
+      "expected_sections": [
+        "Saved checkout details and order history"
+      ],
+      "systems": {
+        "fts": {
+          "passed": true,
+          "relevant_rank": 1,
+          "duration_ms": 4.33,
+          "matches": [
+            {
+              "chunk_id": "a2f8d555-e987-5119-8df9-a70cba02674e",
+              "reference": "policies/payments.md — Saved checkout details and order history",
+              "score": 1.2
+            },
+            {
+              "chunk_id": "67faf7cc-61ef-583f-8852-295010b86e53",
+              "reference": "policies/shipping.md — Delivery promises and tracking",
+              "score": 0.5
+            },
+            {
+              "chunk_id": "8295219a-8e69-52bf-9fa0-b606ad4c74ea",
+              "reference": "policies/payments.md — Fictional payment methods",
+              "score": 0.3
+            }
+          ],
+          "retrieval": {}
+        },
+        "hybrid": {
+          "passed": true,
+          "relevant_rank": 1,
+          "duration_ms": 178.59,
+          "matches": [
+            {
+              "chunk_id": "a2f8d555-e987-5119-8df9-a70cba02674e",
+              "reference": "policies/payments.md — Saved checkout details and order history",
+              "score": 2.2566962242126465
+            }
+          ],
+          "retrieval": {
+            "mode": "hybrid",
+            "semantic_backend": "faiss-flat-ip",
+            "eligible": 21,
+            "bm25_candidates": 8,
+            "semantic_candidates": 8,
+            "reranked": 10,
+            "returned": 1,
+            "embedding_model": "sentence-transformers/multi-qa-MiniLM-L6-cos-v1",
+            "embedding_revision": "b207367332321f8e44f96e224ef15bc607f4dbf0",
+            "reranker_model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+            "reranker_revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+            "minimum_reranker_logit": 0.0,
+            "ranked_candidates": [
+              {
+                "chunk_id": "a2f8d555-e987-5119-8df9-a70cba02674e",
+                "score": 2.2566962242126465,
+                "reference": "policies/payments.md"
+              },
+              {
+                "chunk_id": "67faf7cc-61ef-583f-8852-295010b86e53",
+                "score": -7.0131988525390625,
+                "reference": "policies/shipping.md"
+              },
+              {
+                "chunk_id": "8295219a-8e69-52bf-9fa0-b606ad4c74ea",
+                "score": -9.594911575317383,
+                "reference": "policies/payments.md"
+              },
+              {
+                "chunk_id": "5f17a0cd-674b-5d3f-bb9d-122f5df6509e",
+                "score": -9.997915267944336,
+                "reference": "policies/shipping.md"
+              },
+              {
+                "chunk_id": "3ecc2601-2ac3-5ca4-a7b4-6f30c537460a",
+                "score": -10.065754890441895,
+                "reference": "policies/shipping.md"
+              },
+              {
+                "chunk_id": "eff98db5-db8e-5d0b-a134-41e964c57a62",
+                "score": -10.596428871154785,
+                "reference": "policies/payments.md"
+              },
+              {
+                "chunk_id": "38aec1e0-5f4a-5232-90e4-d85b0bc88517",
+                "score": -10.818588256835938,
+                "reference": "policies/shipping.md"
+              },
+              {
+                "chunk_id": "9b4af3bd-8dcc-57e8-a867-b6c7ebd907c5",
+                "score": -10.956432342529297,
+                "reference": "policies/support.md"
+              },
+              {
+                "chunk_id": "b60e9967-a888-5431-b32c-fb1329f7a3aa",
+                "score": -11.253069877624512,
+                "reference": "policies/support.md"
+              },
+              {
+                "chunk_id": "ee5df4ad-90f0-58b7-91be-c6a11ab97527",
+                "score": -11.326578140258789,
+                "reference": "policies/sellers.md"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "offtopic-weather",
+      "query": "What will the weather in Tokyo be tomorrow?",
+      "expected_sections": [],
+      "systems": {
+        "fts": {
+          "passed": true,
+          "relevant_rank": null,
+          "duration_ms": 2.38,
+          "matches": [],
+          "retrieval": {}
+        },
+        "hybrid": {
+          "passed": true,
+          "relevant_rank": null,
+          "duration_ms": 131.39,
+          "matches": [],
+          "retrieval": {
+            "mode": "hybrid",
+            "semantic_backend": "faiss-flat-ip",
+            "eligible": 21,
+            "bm25_candidates": 0,
+            "semantic_candidates": 8,
+            "reranked": 8,
+            "returned": 0,
+            "embedding_model": "sentence-transformers/multi-qa-MiniLM-L6-cos-v1",
+            "embedding_revision": "b207367332321f8e44f96e224ef15bc607f4dbf0",
+            "reranker_model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+            "reranker_revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+            "minimum_reranker_logit": 0.0,
+            "ranked_candidates": [
+              {
+                "chunk_id": "2a129bb7-8e7f-556e-9995-8f976d0c5d5d",
+                "score": -11.221750259399414,
+                "reference": "policies/refunds.md"
+              },
+              {
+                "chunk_id": "9b4af3bd-8dcc-57e8-a867-b6c7ebd907c5",
+                "score": -11.258735656738281,
+                "reference": "policies/support.md"
+              },
+              {
+                "chunk_id": "67faf7cc-61ef-583f-8852-295010b86e53",
+                "score": -11.270541191101074,
+                "reference": "policies/shipping.md"
+              },
+              {
+                "chunk_id": "b60e9967-a888-5431-b32c-fb1329f7a3aa",
+                "score": -11.289911270141602,
+                "reference": "policies/support.md"
+              },
+              {
+                "chunk_id": "cd76a73e-4e1a-5e1b-93a5-16f03ae54787",
+                "score": -11.292137145996094,
+                "reference": "policies/refunds.md"
+              },
+              {
+                "chunk_id": "38aec1e0-5f4a-5232-90e4-d85b0bc88517",
+                "score": -11.297062873840332,
+                "reference": "policies/shipping.md"
+              },
+              {
+                "chunk_id": "21a019bf-15f6-5f95-a704-246012650ee9",
+                "score": -11.306859970092773,
+                "reference": "policies/returns.md"
+              },
+              {
+                "chunk_id": "ee5df4ad-90f0-58b7-91be-c6a11ab97527",
+                "score": -11.330116271972656,
+                "reference": "policies/sellers.md"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "offtopic-recipe",
+      "query": "Give me a recipe for chocolate brownies.",
+      "expected_sections": [],
+      "systems": {
+        "fts": {
+          "passed": true,
+          "relevant_rank": null,
+          "duration_ms": 2.52,
+          "matches": [],
+          "retrieval": {}
+        },
+        "hybrid": {
+          "passed": true,
+          "relevant_rank": null,
+          "duration_ms": 135.02,
+          "matches": [],
+          "retrieval": {
+            "mode": "hybrid",
+            "semantic_backend": "faiss-flat-ip",
+            "eligible": 21,
+            "bm25_candidates": 0,
+            "semantic_candidates": 8,
+            "reranked": 8,
+            "returned": 0,
+            "embedding_model": "sentence-transformers/multi-qa-MiniLM-L6-cos-v1",
+            "embedding_revision": "b207367332321f8e44f96e224ef15bc607f4dbf0",
+            "reranker_model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+            "reranker_revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+            "minimum_reranker_logit": 0.0,
+            "ranked_candidates": [
+              {
+                "chunk_id": "225122de-ff3a-50cb-bc0c-0a1f5f21502c",
+                "score": -11.081178665161133,
+                "reference": "policies/refunds.md"
+              },
+              {
+                "chunk_id": "2a129bb7-8e7f-556e-9995-8f976d0c5d5d",
+                "score": -11.087854385375977,
+                "reference": "policies/refunds.md"
+              },
+              {
+                "chunk_id": "38aec1e0-5f4a-5232-90e4-d85b0bc88517",
+                "score": -11.157217025756836,
+                "reference": "policies/shipping.md"
+              },
+              {
+                "chunk_id": "67faf7cc-61ef-583f-8852-295010b86e53",
+                "score": -11.158790588378906,
+                "reference": "policies/shipping.md"
+              },
+              {
+                "chunk_id": "b60e9967-a888-5431-b32c-fb1329f7a3aa",
+                "score": -11.175942420959473,
+                "reference": "policies/support.md"
+              },
+              {
+                "chunk_id": "5f17a0cd-674b-5d3f-bb9d-122f5df6509e",
+                "score": -11.190196990966797,
+                "reference": "policies/shipping.md"
+              },
+              {
+                "chunk_id": "8295219a-8e69-52bf-9fa0-b606ad4c74ea",
+                "score": -11.301298141479492,
+                "reference": "policies/payments.md"
+              },
+              {
+                "chunk_id": "21a019bf-15f6-5f95-a704-246012650ee9",
+                "score": -11.312238693237305,
+                "reference": "policies/returns.md"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "offtopic-physics",
+      "query": "Explain quantum entanglement in particle physics.",
+      "expected_sections": [],
+      "systems": {
+        "fts": {
+          "passed": true,
+          "relevant_rank": null,
+          "duration_ms": 2.12,
+          "matches": [],
+          "retrieval": {}
+        },
+        "hybrid": {
+          "passed": true,
+          "relevant_rank": null,
+          "duration_ms": 139.63,
+          "matches": [],
+          "retrieval": {
+            "mode": "hybrid",
+            "semantic_backend": "faiss-flat-ip",
+            "eligible": 21,
+            "bm25_candidates": 0,
+            "semantic_candidates": 8,
+            "reranked": 8,
+            "returned": 0,
+            "embedding_model": "sentence-transformers/multi-qa-MiniLM-L6-cos-v1",
+            "embedding_revision": "b207367332321f8e44f96e224ef15bc607f4dbf0",
+            "reranker_model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+            "reranker_revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+            "minimum_reranker_logit": 0.0,
+            "ranked_candidates": [
+              {
+                "chunk_id": "eda5159d-9b5d-58f3-bd2e-56fa5ff9cc9e",
+                "score": -11.113092422485352,
+                "reference": "policies/support.md"
+              },
+              {
+                "chunk_id": "225122de-ff3a-50cb-bc0c-0a1f5f21502c",
+                "score": -11.115049362182617,
+                "reference": "policies/refunds.md"
+              },
+              {
+                "chunk_id": "67faf7cc-61ef-583f-8852-295010b86e53",
+                "score": -11.15507984161377,
+                "reference": "policies/shipping.md"
+              },
+              {
+                "chunk_id": "e1523299-f302-5b5b-be02-c3312587cfde",
+                "score": -11.186627388000488,
+                "reference": "policies/support.md"
+              },
+              {
+                "chunk_id": "eff98db5-db8e-5d0b-a134-41e964c57a62",
+                "score": -11.188641548156738,
+                "reference": "policies/payments.md"
+              },
+              {
+                "chunk_id": "9b4af3bd-8dcc-57e8-a867-b6c7ebd907c5",
+                "score": -11.209609985351562,
+                "reference": "policies/support.md"
+              },
+              {
+                "chunk_id": "a2f8d555-e987-5119-8df9-a70cba02674e",
+                "score": -11.243951797485352,
+                "reference": "policies/payments.md"
+              },
+              {
+                "chunk_id": "8295219a-8e69-52bf-9fa0-b606ad4c74ea",
+                "score": -11.291848182678223,
+                "reference": "policies/payments.md"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "offtopic-sports",
+      "query": "Who won the most recent football world cup?",
+      "expected_sections": [],
+      "systems": {
+        "fts": {
+          "passed": true,
+          "relevant_rank": null,
+          "duration_ms": 2.03,
+          "matches": [],
+          "retrieval": {}
+        },
+        "hybrid": {
+          "passed": true,
+          "relevant_rank": null,
+          "duration_ms": 131.73,
+          "matches": [],
+          "retrieval": {
+            "mode": "hybrid",
+            "semantic_backend": "faiss-flat-ip",
+            "eligible": 21,
+            "bm25_candidates": 0,
+            "semantic_candidates": 8,
+            "reranked": 8,
+            "returned": 0,
+            "embedding_model": "sentence-transformers/multi-qa-MiniLM-L6-cos-v1",
+            "embedding_revision": "b207367332321f8e44f96e224ef15bc607f4dbf0",
+            "reranker_model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+            "reranker_revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+            "minimum_reranker_logit": 0.0,
+            "ranked_candidates": [
+              {
+                "chunk_id": "2a129bb7-8e7f-556e-9995-8f976d0c5d5d",
+                "score": -11.068446159362793,
+                "reference": "policies/refunds.md"
+              },
+              {
+                "chunk_id": "97ba00c3-d6fb-55f1-b9b6-461af5ff6b42",
+                "score": -11.06891918182373,
+                "reference": "policies/refunds.md"
+              },
+              {
+                "chunk_id": "eda5159d-9b5d-58f3-bd2e-56fa5ff9cc9e",
+                "score": -11.076038360595703,
+                "reference": "policies/support.md"
+              },
+              {
+                "chunk_id": "3ecc2601-2ac3-5ca4-a7b4-6f30c537460a",
+                "score": -11.10011100769043,
+                "reference": "policies/shipping.md"
+              },
+              {
+                "chunk_id": "21a019bf-15f6-5f95-a704-246012650ee9",
+                "score": -11.122364044189453,
+                "reference": "policies/returns.md"
+              },
+              {
+                "chunk_id": "b60e9967-a888-5431-b32c-fb1329f7a3aa",
+                "score": -11.13995361328125,
+                "reference": "policies/support.md"
+              },
+              {
+                "chunk_id": "cd76a73e-4e1a-5e1b-93a5-16f03ae54787",
+                "score": -11.147551536560059,
+                "reference": "policies/refunds.md"
+              },
+              {
+                "chunk_id": "21ffdf7c-84f5-53bc-9039-9970c9726cf9",
+                "score": -11.161294937133789,
+                "reference": "policies/returns.md"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,402 @@
+{
+  "question_ids": [
+    "Q0103",
+    "Q0104",
+    "Q0105",
+    "Q0106",
+    "Q0107",
+    "Q0108"
+  ],
+  "annotations": [
+    {
+      "question_id": "Q0103",
+      "correction_calls": 0,
+      "judgments": [
+        {
+          "chunk_id": "fe0c1214-543b-53d4-b54d-e48b580215f6",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not about reporting"
+        },
+        {
+          "chunk_id": "ba16d89a-dd10-5b5c-932e-d0765b616859",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not about reporting"
+        },
+        {
+          "chunk_id": "48fb979c-151c-50f1-8dde-5f616fde14b6",
+          "relevance": 2,
+          "evidence_quote": "Please contact Still customer care as soon as you notice a problem, preferably within seven calendar days of delivery.",
+          "reason": "direct reporting window"
+        },
+        {
+          "chunk_id": "94ceb7b1-a4cd-5fbe-aacb-1db83be73689",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not about reporting"
+        },
+        {
+          "chunk_id": "3945cf77-58e2-5841-9aa5-fc2b177fa676",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "irrelevant"
+        },
+        {
+          "chunk_id": "bc3bbc3d-ffda-5e03-b551-70017311635f",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not about reporting"
+        },
+        {
+          "chunk_id": "2198e7bb-f4af-554e-9e07-ce40c9f46cd0",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not about reporting"
+        },
+        {
+          "chunk_id": "9bea5062-0313-5641-b834-005df7f6646b",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not about reporting"
+        }
+      ]
+    },
+    {
+      "question_id": "Q0104",
+      "correction_calls": 0,
+      "judgments": [
+        {
+          "chunk_id": "ccdc433a-8f51-5d40-ab4a-e85f61df6182",
+          "relevance": 1,
+          "evidence_quote": "Never send a full card number, CVV, ATM PIN, UPI PIN, banking password or OTP in chat, reviews, support tickets or attachments.",
+          "reason": "payment info safety"
+        },
+        {
+          "chunk_id": "8bf096a0-8f84-55ed-a15c-c135376241a1",
+          "relevance": 1,
+          "evidence_quote": "A refund may follow an approved return, a confirmed missing or incorrect item, a delivery investigation or another order adjustment confirmed by Still customer care.",
+          "reason": "refund context"
+        },
+        {
+          "chunk_id": "99babe78-3177-5583-9ab2-b13de1394bcb",
+          "relevance": 1,
+          "evidence_quote": "Still accepts requests to return eligible clothing, footwear, bags and accessories within fourteen calendar days of delivery.",
+          "reason": "return window"
+        },
+        {
+          "chunk_id": "fe0c1214-543b-53d4-b54d-e48b580215f6",
+          "relevance": 1,
+          "evidence_quote": "These conditions apply to change-of-mind returns.",
+          "reason": "return conditions"
+        },
+        {
+          "chunk_id": "ba16d89a-dd10-5b5c-932e-d0765b616859",
+          "relevance": 1,
+          "evidence_quote": "These exclusions do not remove the option to report a product that arrived damaged, faulty, incomplete or different from its description.",
+          "reason": "fault reporting"
+        },
+        {
+          "chunk_id": "48fb979c-151c-50f1-8dde-5f616fde14b6",
+          "relevance": 2,
+          "evidence_quote": "Include the order number, item name, a description of the problem and, where possible, photos of the item, packaging and shipping label.",
+          "reason": "contact details"
+        },
+        {
+          "chunk_id": "94ceb7b1-a4cd-5fbe-aacb-1db83be73689",
+          "relevance": 2,
+          "evidence_quote": "Contact Still customer care with your order number, the item you want to return and the reason.",
+          "reason": "contact details"
+        },
+        {
+          "chunk_id": "9e00236f-9e06-50b7-b17a-0c36580294fd",
+          "relevance": 1,
+          "evidence_quote": "Still's Payments, Shipping and Delivery, Returns and Replacements, and Refunds policies provide the common shopping terms.",
+          "reason": "policy context"
+        },
+        {
+          "chunk_id": "89d54695-a934-5dc0-8b53-07480371e76d",
+          "relevance": 2,
+          "evidence_quote": "For a wrong item, missing contents, damaged delivery or delayed refund, contact Still customer care with the order number, item and seller name if available.",
+          "reason": "contact details"
+        },
+        {
+          "chunk_id": "5ec30f6b-55b9-557f-bb64-f9f5e3b4e01c",
+          "relevance": 1,
+          "evidence_quote": "Review the items, quantities, delivery address and total before placing your order.",
+          "reason": "order review"
+        },
+        {
+          "chunk_id": "68bd4c96-2625-59e7-a52d-b0c8cdccdd8b",
+          "relevance": 1,
+          "evidence_quote": "Open the order details to check shipment status, tracking events and any available delivery messages.",
+          "reason": "tracking context"
+        },
+        {
+          "chunk_id": "bc3bbc3d-ffda-5e03-b551-70017311635f",
+          "relevance": 1,
+          "evidence_quote": "If the promised delivery date has passed and the parcel is still undelivered, contact Still customer care.",
+          "reason": "delivery issue"
+        },
+        {
+          "chunk_id": "2198e7bb-f4af-554e-9e07-ce40c9f46cd0",
+          "relevance": 1,
+          "evidence_quote": "If tracking says delivered but you have not received the parcel, check the delivery message, your building's reception or security desk, and whether a household member accepted it.",
+          "reason": "delivery check"
+        }
+      ]
+    },
+    {
+      "question_id": "Q0105",
+      "correction_calls": 0,
+      "judgments": [
+        {
+          "chunk_id": "fe0c1214-543b-53d4-b54d-e48b580215f6",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not about reporting"
+        },
+        {
+          "chunk_id": "ba16d89a-dd10-5b5c-932e-d0765b616859",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not about reporting"
+        },
+        {
+          "chunk_id": "48fb979c-151c-50f1-8dde-5f616fde14b6",
+          "relevance": 2,
+          "evidence_quote": "Please contact Still customer care as soon as you notice a problem, preferably within seven calendar days of delivery.",
+          "reason": "report window"
+        },
+        {
+          "chunk_id": "94ceb7b1-a4cd-5fbe-aacb-1db83be73689",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not about reporting"
+        },
+        {
+          "chunk_id": "3945cf77-58e2-5841-9aa5-fc2b177fa676",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "irrelevant"
+        },
+        {
+          "chunk_id": "3d76ea2c-da5d-56b3-847a-339fc3406dc3",
+          "relevance": 1,
+          "evidence_quote": "Standard checkout schedules delivery five calendar days after the order is placed.",
+          "reason": "delivery schedule"
+        },
+        {
+          "chunk_id": "68bd4c96-2625-59e7-a52d-b0c8cdccdd8b",
+          "relevance": 1,
+          "evidence_quote": "Open the order details to check shipment status, tracking events and any available delivery messages.",
+          "reason": "tracking context"
+        },
+        {
+          "chunk_id": "bc3bbc3d-ffda-5e03-b551-70017311635f",
+          "relevance": 1,
+          "evidence_quote": "If the promised delivery date has passed and the parcel is still undelivered, contact Still customer care.",
+          "reason": "delivery issue"
+        },
+        {
+          "chunk_id": "2198e7bb-f4af-554e-9e07-ce40c9f46cd0",
+          "relevance": 1,
+          "evidence_quote": "If tracking says delivered but you have not received the parcel, check the delivery message, your building's reception or security desk, and whether a household member accepted it.",
+          "reason": "delivery check"
+        }
+      ]
+    },
+    {
+      "question_id": "Q0106",
+      "correction_calls": 0,
+      "judgments": [
+        {
+          "chunk_id": "ccdc433a-8f51-5d40-ab4a-e85f61df6182",
+          "relevance": 1,
+          "evidence_quote": "Never send a full card number, CVV, ATM PIN, UPI PIN, banking password or OTP in chat, reviews, support tickets or attachments.",
+          "reason": "payment safety"
+        },
+        {
+          "chunk_id": "a9945bba-e35d-5673-a682-7b978fe2aa0f",
+          "relevance": 1,
+          "evidence_quote": "Contact Still customer care if a pending or processing refund has passed its promised completion date.",
+          "reason": "refund delay"
+        },
+        {
+          "chunk_id": "fe0c1214-543b-53d4-b54d-e48b580215f6",
+          "relevance": 1,
+          "evidence_quote": "These conditions apply to change-of-mind returns.",
+          "reason": "return conditions"
+        },
+        {
+          "chunk_id": "ba16d89a-dd10-5b5c-932e-d0765b616859",
+          "relevance": 1,
+          "evidence_quote": "These exclusions do not remove the option to report a product that arrived damaged, faulty, incomplete or different from its description.",
+          "reason": "fault reporting"
+        },
+        {
+          "chunk_id": "48fb979c-151c-50f1-8dde-5f616fde14b6",
+          "relevance": 2,
+          "evidence_quote": "Include the order number, item name, a description of the problem and, where possible, photos of the item, packaging and shipping label.",
+          "reason": "contact details"
+        },
+        {
+          "chunk_id": "94ceb7b1-a4cd-5fbe-aacb-1db83be73689",
+          "relevance": 2,
+          "evidence_quote": "Contact Still customer care with your order number, the item you want to return and the reason.",
+          "reason": "contact details"
+        },
+        {
+          "chunk_id": "3945cf77-58e2-5841-9aa5-fc2b177fa676",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "irrelevant"
+        },
+        {
+          "chunk_id": "89d54695-a934-5dc0-8b53-07480371e76d",
+          "relevance": 2,
+          "evidence_quote": "For a wrong item, missing contents, damaged delivery or delayed refund, contact Still customer care with the order number, item and seller name if available.",
+          "reason": "contact details"
+        },
+        {
+          "chunk_id": "bc3bbc3d-ffda-5e03-b551-70017311635f",
+          "relevance": 1,
+          "evidence_quote": "If the promised delivery date has passed and the parcel is still undelivered, contact Still customer care.",
+          "reason": "delivery issue"
+        },
+        {
+          "chunk_id": "9bea5062-0313-5641-b834-005df7f6646b",
+          "relevance": 1,
+          "evidence_quote": "If a parcel is visibly damaged or appears tampered with, note the issue and take photos where it is safe to do so.",
+          "reason": "damaged parcel"
+        }
+      ]
+    },
+    {
+      "question_id": "Q0107",
+      "correction_calls": 0,
+      "judgments": [
+        {
+          "chunk_id": "fe0c1214-543b-53d4-b54d-e48b580215f6",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not about missing item"
+        },
+        {
+          "chunk_id": "ba16d89a-dd10-5b5c-932e-d0765b616859",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not about missing item"
+        },
+        {
+          "chunk_id": "48fb979c-151c-50f1-8dde-5f616fde14b6",
+          "relevance": 2,
+          "evidence_quote": "For a missing item, first check whether it is listed in a separate shipment.",
+          "reason": "missing item check"
+        },
+        {
+          "chunk_id": "94ceb7b1-a4cd-5fbe-aacb-1db83be73689",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not about missing item"
+        },
+        {
+          "chunk_id": "3945cf77-58e2-5841-9aa5-fc2b177fa676",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "irrelevant"
+        },
+        {
+          "chunk_id": "89d54695-a934-5dc0-8b53-07480371e76d",
+          "relevance": 1,
+          "evidence_quote": "For a wrong item, missing contents, damaged delivery or delayed refund, contact Still customer care with the order number, item and seller name if available.",
+          "reason": "missing item context"
+        },
+        {
+          "chunk_id": "68bd4c96-2625-59e7-a52d-b0c8cdccdd8b",
+          "relevance": 1,
+          "evidence_quote": "Open the order details to check shipment status, tracking events and any available delivery messages.",
+          "reason": "tracking context"
+        },
+        {
+          "chunk_id": "31b7b2e8-ac69-55c6-b3bd-c489d6088361",
+          "relevance": 2,
+          "evidence_quote": "If an item appears missing, compare the contents with the items assigned to that parcel and check whether another shipment is still on its way.",
+          "reason": "missing item check"
+        },
+        {
+          "chunk_id": "bc3bbc3d-ffda-5e03-b551-70017311635f",
+          "relevance": 1,
+          "evidence_quote": "If the promised delivery date has passed and the parcel is still undelivered, contact Still customer care.",
+          "reason": "delivery issue"
+        },
+        {
+          "chunk_id": "2198e7bb-f4af-554e-9e07-ce40c9f46cd0",
+          "relevance": 1,
+          "evidence_quote": "If tracking says delivered but you have not received the parcel, check the delivery message, your building's reception or security desk, and whether a household member accepted it.",
+          "reason": "delivery check"
+        },
+        {
+          "chunk_id": "9bea5062-0313-5641-b834-005df7f6646b",
+          "relevance": 1,
+          "evidence_quote": "If a parcel is visibly damaged or appears tampered with, note the issue and take photos where it is safe to do so.",
+          "reason": "damaged parcel"
+        }
+      ]
+    },
+    {
+      "question_id": "Q0108",
+      "correction_calls": 0,
+      "judgments": [
+        {
+          "chunk_id": "a9945bba-e35d-5673-a682-7b978fe2aa0f",
+          "relevance": 1,
+          "evidence_quote": "Contact Still customer care if a pending or processing refund has passed its promised completion date.",
+          "reason": "refund delay"
+        },
+        {
+          "chunk_id": "fe0c1214-543b-53d4-b54d-e48b580215f6",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not about fault window"
+        },
+        {
+          "chunk_id": "ba16d89a-dd10-5b5c-932e-d0765b616859",
+          "relevance": 1,
+          "evidence_quote": "These exclusions do not remove the option to report a product that arrived damaged, faulty, incomplete or different from its description.",
+          "reason": "fault reporting"
+        },
+        {
+          "chunk_id": "48fb979c-151c-50f1-8dde-5f616fde14b6",
+          "relevance": 2,
+          "evidence_quote": "Please contact Still customer care as soon as you notice a problem, preferably within seven calendar days of delivery.",
+          "reason": "report window"
+        },
+        {
+          "chunk_id": "94ceb7b1-a4cd-5fbe-aacb-1db83be73689",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not about fault window"
+        },
+        {
+          "chunk_id": "3945cf77-58e2-5841-9aa5-fc2b177fa676",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "irrelevant"
+        },
+        {
+          "chunk_id": "6cee05eb-3049-5dd5-8255-eefdf72f8139",
+          "relevance": 1,
+          "evidence_quote": "A product problem can still be reported when no additional warranty information is available.",
+          "reason": "fault reporting"
+        },
+        {
+          "chunk_id": "2198e7bb-f4af-554e-9e07-ce40c9f46cd0",
+          "relevance": 1,
+          "evidence_quote": "If tracking says delivered but you have not received the parcel, check the delivery message, your building's reception or security desk, and whether a household member accepted it.",
+          "reason": "delivery check"
+        }
+      ]
+    }
+  ]
+}

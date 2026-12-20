@@ -1,0 +1,20 @@
+{
+  "request_sha256": "22424f17eff1fc8b859251ba19a13efb6b0432fbc6169fba7cc242ee20caf63c",
+  "finish_reason": "stop",
+  "usage": {
+    "queue_time": 0.048639436,
+    "prompt_tokens": 1739,
+    "prompt_time": 0.119967587,
+    "completion_tokens": 194,
+    "completion_time": 0.222397354,
+    "total_tokens": 1933,
+    "total_time": 0.342364941,
+    "prompt_tokens_details": {
+      "cached_tokens": 768
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 78
+    }
+  },
+  "content": "{\"labels\":{\"Q0014\":{\"C001\":[0,\"\",\"No mention of payment profile changes affecting orders\"],\"C002\":[0,\"\",\"No mention of payment profile changes affecting orders\"],\"C004\":[0,\"\",\"Price changes do not rewrite order totals, not payment profile\"],\"C007\":[0,\"\",\"No mention of payment profile changes affecting orders\"],\"C028\":[0,\"\",\"No mention of payment profile changes affecting orders\"],\"C029\":[0,\"\",\"No mention of payment profile changes affecting orders\"]}}}"
+}

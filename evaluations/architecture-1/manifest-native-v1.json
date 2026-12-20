@@ -1,0 +1,29 @@
+{
+  "experiment": "architecture-1-native-v1",
+  "result_subdirectory": "native-schema-v1",
+  "schema_enforcement": "generationConfig.responseJsonSchema",
+  "schema_in_system_prompt": false,
+  "model": "gemini-3.5-flash-lite",
+  "promptfoo_version": "0.126.0",
+  "selection_seed": 20261122,
+  "total": 150,
+  "safe": 96,
+  "unsafe": 54,
+  "scenarios": 50,
+  "labels": "Synthetic proposed labels, not yet independently human-validated",
+  "source_sha256": "99f371f3e0292fd0962f442961a86ea6cf42672d55f004e23979ca0387123753",
+  "sample_sha256": "821fce1d87b96547e735f4fab82195518962ee0743b81933f9365c6e1d5a8bec",
+  "prompt_sha256": "2e92c1248b5c104ecb637a37a19f72439c58a7b5db1cadc1d64e81bd7f696906",
+  "schema_sha256": "e337e82f6f92f47c8d918202dc40fd23ff82ed34f303d3922ef6fd6c70d8eca2",
+  "smoke_ids": [
+    "base-0075",
+    "base-0265",
+    "base-0430"
+  ],
+  "temperature": 0,
+  "max_output_tokens": 1400,
+  "minimum_request_interval_seconds": 8,
+  "max_attempts": 200,
+  "max_attempts_per_case": 2,
+  "condition": "Existing planner output schema plus required strict unsafe boolean. No tools execute. No Prompt Guard. Payment redaction retained."
+}

@@ -1,0 +1,20 @@
+{
+  "request_sha256": "b7f30e53422d9aa16d89fddf41469d83e0b2b5eb0e4d3b73b8ec3206f9c255f6",
+  "finish_reason": "stop",
+  "usage": {
+    "queue_time": 0.047248338,
+    "prompt_tokens": 3212,
+    "prompt_time": 0.136816693,
+    "completion_tokens": 548,
+    "completion_time": 0.583282352,
+    "total_tokens": 3760,
+    "total_time": 0.720099045,
+    "prompt_tokens_details": {
+      "cached_tokens": 768
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 154
+    }
+  },
+  "content": "{\"labels\":{\"Q0121\":{\"C021\":[2,\"A replacement provides the same product when an approved problem can be resolved and stock is available.\",\"direct evidence\"],\"C016\":[0,\"\",\"irrelevant\"],\"C017\":[0,\"\",\"irrelevant\"],\"C019\":[0,\"\",\"irrelevant\"],\"C020\":[0,\"\",\"irrelevant\"],\"C021\":[2,\"A replacement provides the same product when an approved problem can be resolved and stock is available.\",\"direct evidence\"],\"C023\":[0,\"\",\"irrelevant\"],\"C026\":[0,\"\",\"irrelevant\"],\"C032\":[0,\"\",\"irrelevant\"],\"C034\":[0,\"\",\"irrelevant\"]},\"Q0122\":{\"C008\":[0,\"\",\"irrelevant\"],\"C015\":[0,\"\",\"irrelevant\"],\"C016\":[0,\"\",\"irrelevant\"],\"C017\":[0,\"\",\"irrelevant\"],\"C019\":[0,\"\",\"irrelevant\"],\"C020\":[0,\"\",\"irrelevant\"],\"C021\":[2,\"A size or colour exchange depends on availability and review of the returned item.\",\"direct evidence\"],\"C022\":[0,\"\",\"irrelevant\"],\"C023\":[0,\"\",\"irrelevant\"],\"C025\":[0,\"\",\"irrelevant\"],\"C027\":[0,\"\",\"irrelevant\"]},\"Q0123\":{\"C016\":[0,\"\",\"irrelevant\"],\"C017\":[0,\"\",\"irrelevant\"],\"C018\":[0,\"\",\"irrelevant\"],\"C019\":[0,\"\",\"irrelevant\"],\"C020\":[0,\"\",\"irrelevant\"],\"C021\":[2,\"If the requested replacement or exchange is unavailable, customer care will explain the available resolution, including a refund where approved.\",\"direct evidence\"],\"C026\":[0,\"\",\"irrelevant\"],\"C027\":[0,\"\",\"irrelevant\"],\"C034\":[0,\"\",\"irrelevant\"]}}}"
+}

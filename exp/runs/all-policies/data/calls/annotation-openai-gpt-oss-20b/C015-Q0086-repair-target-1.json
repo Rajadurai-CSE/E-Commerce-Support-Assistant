@@ -1,0 +1,15 @@
+{
+  "request_sha256": "94db11e397614ded2ebdf87b4f94ffe142960176c83afe3452d210fedccfd417",
+  "created_at": "2026-12-17T16:37:37.782746+00:00",
+  "output": {
+    "labels": {
+      "Q0086": {
+        "C016": [
+          2,
+          "Footwear | 14 calendar days from delivery | Tried on indoors only, clean soles, tags and original shoe box",
+          "clean soles and original box"
+        ]
+      }
+    }
+  }
+}

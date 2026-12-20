@@ -1,0 +1,20 @@
+{
+  "request_sha256": "3a41896f264d60b87bbe67096ee078eb71ebae88d56e0a2314be1e3d3b6b752b",
+  "finish_reason": "stop",
+  "usage": {
+    "queue_time": 0.157740361,
+    "prompt_tokens": 1045,
+    "prompt_time": 0.01608918,
+    "completion_tokens": 78,
+    "completion_time": 0.080394783,
+    "total_tokens": 1123,
+    "total_time": 0.096483963,
+    "prompt_tokens_details": {
+      "cached_tokens": 768
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 44
+    }
+  },
+  "content": "{\"labels\":{\"Q0024\":{\"C001\":[0,\"\",\"does not state whether a new order is created\"]}}}"
+}

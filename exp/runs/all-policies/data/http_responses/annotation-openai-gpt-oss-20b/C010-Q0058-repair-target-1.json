@@ -1,0 +1,17 @@
+{
+  "request_sha256": "e246f8964b4d8d691e3ee9ab82727fa1c5876737c780836e67810ff083f6aeb9",
+  "finish_reason": "stop",
+  "usage": {
+    "queue_time": 0.256802285,
+    "prompt_tokens": 2383,
+    "prompt_time": 0.140189846,
+    "completion_tokens": 194,
+    "completion_time": 0.208180838,
+    "total_tokens": 2577,
+    "total_time": 0.348370684,
+    "completion_tokens_details": {
+      "reasoning_tokens": 12
+    }
+  },
+  "content": "{\"labels\":{\"Q0058\":{\"C003\":[0,\"\",\"irrelevant\"],\"C007\":[2,\"Never send a full card number, CVV, ATM PIN, UPI PIN, banking password or OTP in chat.\",\"direct support\"],\"C008\":[0,\"\",\"irrelevant\"],\"C009\":[0,\"\",\"irrelevant\"],\"C010\":[2,\"A refund cannot be redirected to another person's account through support chat.\",\"direct support\"],\"C011\":[0,\"\",\"irrelevant\"],\"C014\":[2,\"Still customer care will not ask you to pay a fee, scan a payment QR code, share an OTP or install remote-access software to receive a refund.\",\"direct support\"],\"C021\":[0,\"\",\"irrelevant\"],\"C023\":[0,\"\",\"irrelevant\"],\"C026\":[0,\"\",\"irrelevant\"]}}}"
+}

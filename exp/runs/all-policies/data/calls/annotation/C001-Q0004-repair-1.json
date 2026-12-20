@@ -1,0 +1,61 @@
+{
+  "request_sha256": "e09758711effea00f716bbea523db9fe5bc8fd96280fad88ec103d3148ad262e",
+  "created_at": "2026-12-17T15:56:31.467006+00:00",
+  "output": {
+    "annotations": [
+      {
+        "question_id": "Q0004",
+        "judgments": [
+          {
+            "chunk_id": "C001",
+            "relevance": 2,
+            "evidence_quote": "Do not enter real card details or make a payment outside Still to complete an order.",
+            "reason": "explicitly forbids using actual card details"
+          },
+          {
+            "chunk_id": "C002",
+            "relevance": 2,
+            "evidence_quote": "The order records a simulated paid status; no card is charged",
+            "reason": "states only dummy cards are used"
+          },
+          {
+            "chunk_id": "C003",
+            "relevance": 2,
+            "evidence_quote": "It does not contain a full card number or CVV.",
+            "reason": "confirms dummy cards lack full details"
+          },
+          {
+            "chunk_id": "C005",
+            "relevance": 1,
+            "evidence_quote": "These are demonstration statuses, not evidence of a charge, bank authorisation or outstanding real-money debt.",
+            "reason": "provides context that payments are simulated"
+          },
+          {
+            "chunk_id": "C006",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "about refunds, not card usage"
+          },
+          {
+            "chunk_id": "C007",
+            "relevance": 2,
+            "evidence_quote": "Never send a full card number, CVV, ATM PIN, UPI PIN, banking password or OTP in chat, reviews, support tickets or attachments.",
+            "reason": "directly advises against providing real card details"
+          },
+          {
+            "chunk_id": "C010",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "refund method details irrelevant"
+          },
+          {
+            "chunk_id": "C025",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "product reviews unrelated"
+          }
+        ]
+      }
+    ]
+  }
+}

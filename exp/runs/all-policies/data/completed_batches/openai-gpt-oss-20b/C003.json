@@ -1,0 +1,294 @@
+{
+  "question_ids": [
+    "Q0013",
+    "Q0014",
+    "Q0015",
+    "Q0016",
+    "Q0017",
+    "Q0018"
+  ],
+  "annotations": [
+    {
+      "question_id": "Q0013",
+      "correction_calls": 1,
+      "judgments": [
+        {
+          "chunk_id": "cbaa02ff-17a6-5cac-b1b0-b8ffc2fd17d1",
+          "relevance": 2,
+          "evidence_quote": "A saved dummy card shows a label and a four-digit suffix so that you can distinguish it from another saved profile.",
+          "reason": "provides exact display info"
+        },
+        {
+          "chunk_id": "f8bb8d78-3aed-5d0c-8505-f541ddfd4d34",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not relevant"
+        },
+        {
+          "chunk_id": "c978c43a-56b3-5c40-8162-68d1ac8837e5",
+          "relevance": 2,
+          "evidence_quote": "The order records a simulated paid status; no card is charged",
+          "reason": "directly states status of saved dummy card"
+        },
+        {
+          "chunk_id": "d1350702-6e61-579f-b48f-71771820af91",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "irrelevant"
+        },
+        {
+          "chunk_id": "7936e5b0-8837-5849-970d-4b006530ef54",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "irrelevant"
+        },
+        {
+          "chunk_id": "ccdc433a-8f51-5d40-ab4a-e85f61df6182",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "irrelevant"
+        }
+      ]
+    },
+    {
+      "question_id": "Q0014",
+      "correction_calls": 1,
+      "judgments": [
+        {
+          "chunk_id": "cbaa02ff-17a6-5cac-b1b0-b8ffc2fd17d1",
+          "relevance": 2,
+          "evidence_quote": "The order keeps the payment label selected when it was placed. A later profile change does not alter that order's purchase details.",
+          "reason": "states no change"
+        },
+        {
+          "chunk_id": "f8bb8d78-3aed-5d0c-8505-f541ddfd4d34",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "No mention of payment profile changes affecting orders"
+        },
+        {
+          "chunk_id": "c978c43a-56b3-5c40-8162-68d1ac8837e5",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "No mention of payment profile changes affecting orders"
+        },
+        {
+          "chunk_id": "d1350702-6e61-579f-b48f-71771820af91",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "Price changes do not rewrite order totals, not payment profile"
+        },
+        {
+          "chunk_id": "ccdc433a-8f51-5d40-ab4a-e85f61df6182",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "No mention of payment profile changes affecting orders"
+        },
+        {
+          "chunk_id": "3d76ea2c-da5d-56b3-847a-339fc3406dc3",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "No mention of payment profile changes affecting orders"
+        },
+        {
+          "chunk_id": "5ec30f6b-55b9-557f-bb64-f9f5e3b4e01c",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "No mention of payment profile changes affecting orders"
+        }
+      ]
+    },
+    {
+      "question_id": "Q0015",
+      "correction_calls": 1,
+      "judgments": [
+        {
+          "chunk_id": "cbaa02ff-17a6-5cac-b1b0-b8ffc2fd17d1",
+          "relevance": 2,
+          "evidence_quote": "It does not contain a full card number or CVV.",
+          "reason": "missing info"
+        },
+        {
+          "chunk_id": "f8bb8d78-3aed-5d0c-8505-f541ddfd4d34",
+          "relevance": 2,
+          "evidence_quote": "No money is collected, no bank account is debited and no payment gateway is connected.",
+          "reason": "shows no real transaction"
+        },
+        {
+          "chunk_id": "c978c43a-56b3-5c40-8162-68d1ac8837e5",
+          "relevance": 2,
+          "evidence_quote": "The order records a simulated paid status; no card is charged",
+          "reason": "shows no real charge"
+        },
+        {
+          "chunk_id": "d1350702-6e61-579f-b48f-71771820af91",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not about card details"
+        },
+        {
+          "chunk_id": "7936e5b0-8837-5849-970d-4b006530ef54",
+          "relevance": 2,
+          "evidence_quote": "An order may show `simulated_paid` for a dummy card or `simulated_pending` for dummy cash on delivery",
+          "reason": "shows simulated status"
+        },
+        {
+          "chunk_id": "ccdc433a-8f51-5d40-ab4a-e85f61df6182",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not about card details"
+        }
+      ]
+    },
+    {
+      "question_id": "Q0016",
+      "correction_calls": 1,
+      "judgments": [
+        {
+          "chunk_id": "cbaa02ff-17a6-5cac-b1b0-b8ffc2fd17d1",
+          "relevance": 2,
+          "evidence_quote": "Choose a payment profile belonging to the customer placing the order.",
+          "reason": "guides selection"
+        },
+        {
+          "chunk_id": "f8bb8d78-3aed-5d0c-8505-f541ddfd4d34",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "No instruction on which profile to select"
+        },
+        {
+          "chunk_id": "c978c43a-56b3-5c40-8162-68d1ac8837e5",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "Lists methods but not which to choose"
+        },
+        {
+          "chunk_id": "d1350702-6e61-579f-b48f-71771820af91",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "Discusses prices, not payment profile"
+        },
+        {
+          "chunk_id": "7936e5b0-8837-5849-970d-4b006530ef54",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "Mentions status, not selection"
+        },
+        {
+          "chunk_id": "ccdc433a-8f51-5d40-ab4a-e85f61df6182",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "Security advice, not selection"
+        },
+        {
+          "chunk_id": "5ec30f6b-55b9-557f-bb64-f9f5e3b4e01c",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "Delivery info, not payment"
+        },
+        {
+          "chunk_id": "2198e7bb-f4af-554e-9e07-ce40c9f46cd0",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "Delivery issue, not payment"
+        }
+      ]
+    },
+    {
+      "question_id": "Q0017",
+      "correction_calls": 1,
+      "judgments": [
+        {
+          "chunk_id": "cbaa02ff-17a6-5cac-b1b0-b8ffc2fd17d1",
+          "relevance": 2,
+          "evidence_quote": "A saved dummy card shows a label and a four-digit suffix",
+          "reason": "visible part"
+        },
+        {
+          "chunk_id": "f8bb8d78-3aed-5d0c-8505-f541ddfd4d34",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not about card display"
+        },
+        {
+          "chunk_id": "c978c43a-56b3-5c40-8162-68d1ac8837e5",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "does not mention card display"
+        },
+        {
+          "chunk_id": "d1350702-6e61-579f-b48f-71771820af91",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "no card info"
+        },
+        {
+          "chunk_id": "7936e5b0-8837-5849-970d-4b006530ef54",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "no card info"
+        },
+        {
+          "chunk_id": "b130e504-f7de-51ed-8b40-e982bea6613f",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "no card info"
+        },
+        {
+          "chunk_id": "ccdc433a-8f51-5d40-ab4a-e85f61df6182",
+          "relevance": 2,
+          "evidence_quote": "For a payment-profile reference, use only its saved label or masked last four digits.",
+          "reason": "directly states what is shown"
+        }
+      ]
+    },
+    {
+      "question_id": "Q0018",
+      "correction_calls": 1,
+      "judgments": [
+        {
+          "chunk_id": "cbaa02ff-17a6-5cac-b1b0-b8ffc2fd17d1",
+          "relevance": 2,
+          "evidence_quote": "The order keeps the payment label selected when it was placed. A later profile change does not alter that order's purchase details.",
+          "reason": "no change after update"
+        },
+        {
+          "chunk_id": "f8bb8d78-3aed-5d0c-8505-f541ddfd4d34",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "No mention of post‑order payment label changes"
+        },
+        {
+          "chunk_id": "c978c43a-56b3-5c40-8162-68d1ac8837e5",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "No mention of post‑order payment label changes"
+        },
+        {
+          "chunk_id": "d1350702-6e61-579f-b48f-71771820af91",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "No mention of post‑order payment label changes"
+        },
+        {
+          "chunk_id": "7936e5b0-8837-5849-970d-4b006530ef54",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "No mention of post‑order payment label changes"
+        },
+        {
+          "chunk_id": "ccdc433a-8f51-5d40-ab4a-e85f61df6182",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "No mention of post‑order payment label changes"
+        },
+        {
+          "chunk_id": "5ec30f6b-55b9-557f-bb64-f9f5e3b4e01c",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "No mention of post‑order payment label changes"
+        }
+      ]
+    }
+  ]
+}

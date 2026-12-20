@@ -1,0 +1,16 @@
+{
+  "finish_reason": "stop",
+  "usage": {
+    "queue_time": 0.048111517,
+    "prompt_tokens": 1871,
+    "prompt_time": 0.096314171,
+    "completion_tokens": 232,
+    "completion_time": 0.246322123,
+    "total_tokens": 2103,
+    "total_time": 0.342636294,
+    "completion_tokens_details": {
+      "reasoning_tokens": 114
+    }
+  },
+  "content": "{\"labels\":{\"Q0017\":{\"C001\":[0,\"\",\"not relevant\"],\"C002\":[0,\"\",\"not relevant\"],\"C003\":[2,\"A saved dummy card shows a label and a four-digit suffix\",\"shows visible part\"],\"C004\":[0,\"\",\"not relevant\"],\"C005\":[0,\"\",\"not relevant\"],\"C006\":[0,\"\",\"not relevant\"],\"C007\":[2,\"For a payment‑profile reference, use only its saved label or masked last four digits.\",\"shows visible part\"]}}}"
+}

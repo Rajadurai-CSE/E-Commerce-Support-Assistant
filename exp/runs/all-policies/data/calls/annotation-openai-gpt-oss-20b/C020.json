@@ -1,0 +1,295 @@
+{
+  "request_sha256": "386839f05dadd4cf245251338d9d55f88d6c544dc6d11345f8555870e972e4ad",
+  "created_at": "2026-12-17T16:42:11.767226+00:00",
+  "output": {
+    "labels": {
+      "Q0115": {
+        "C015": [
+          2,
+          "Pack the correct item securely with its tags, accessories and supplied parts.",
+          "direct support"
+        ],
+        "C016": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C018": [
+          1,
+          "Please contact Still customer care as soon as you notice a problem...",
+          "context"
+        ],
+        "C019": [
+          1,
+          "Contact Still customer care with your order number...",
+          "context"
+        ],
+        "C020": [
+          2,
+          "Pack the correct item securely with its tags, accessories and supplied parts.",
+          "direct support"
+        ],
+        "C021": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C022": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C029": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C034": [
+          0,
+          "",
+          "irrelevant"
+        ]
+      },
+      "Q0116": {
+        "C008": [
+          1,
+          "A refund may follow an approved return...",
+          "context"
+        ],
+        "C009": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C015": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C016": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C019": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C020": [
+          2,
+          "Still covers the approved return transport for an item verified as damaged on arrival, faulty, incorrect or incomplete.",
+          "direct support"
+        ],
+        "C021": [
+          0,
+          "",
+          "irrelevant"
+        ]
+      },
+      "Q0117": {
+        "C015": [
+          1,
+          "Still accepts requests to return eligible clothing...",
+          "context"
+        ],
+        "C016": [
+          1,
+          "| Item category | Request window | Condition for a change-of-mind return |",
+          "context"
+        ],
+        "C018": [
+          1,
+          "Please contact Still customer care as soon as you notice a problem...",
+          "context"
+        ],
+        "C019": [
+          1,
+          "Contact Still customer care with your order number...",
+          "context"
+        ],
+        "C020": [
+          2,
+          "Pack the correct item securely with its tags, accessories and supplied parts.",
+          "direct support"
+        ],
+        "C021": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C025": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C032": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C033": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C034": [
+          0,
+          "",
+          "irrelevant"
+        ]
+      },
+      "Q0118": {
+        "C002": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C009": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C015": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C016": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C019": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C020": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C021": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C023": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C028": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C029": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C034": [
+          0,
+          "",
+          "irrelevant"
+        ]
+      },
+      "Q0119": {
+        "C015": [
+          1,
+          "Still accepts requests to return eligible clothing...",
+          "context"
+        ],
+        "C016": [
+          1,
+          "| Item category | Request window | Condition for a change-of-mind return |",
+          "context"
+        ],
+        "C017": [
+          2,
+          "Used, washed, altered or customer-damaged items are not eligible.",
+          "direct support"
+        ],
+        "C018": [
+          2,
+          "Please contact Still customer care as soon as you notice a problem...",
+          "direct support"
+        ],
+        "C019": [
+          1,
+          "Contact Still customer care with your order number...",
+          "context"
+        ],
+        "C020": [
+          1,
+          "Pack the correct item securely with its tags, accessories and supplied parts.",
+          "context"
+        ],
+        "C021": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C025": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C034": [
+          0,
+          "",
+          "irrelevant"
+        ]
+      },
+      "Q0120": {
+        "C008": [
+          1,
+          "A refund may follow an approved return...",
+          "context"
+        ],
+        "C015": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C016": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C019": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C020": [
+          2,
+          "Still covers the approved return transport for an item verified as damaged on arrival, faulty, incorrect or incomplete.",
+          "direct support"
+        ],
+        "C021": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C023": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C033": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C034": [
+          0,
+          "",
+          "irrelevant"
+        ]
+      }
+    }
+  }
+}

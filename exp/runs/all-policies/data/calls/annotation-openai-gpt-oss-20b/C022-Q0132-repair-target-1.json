@@ -1,0 +1,15 @@
+{
+  "request_sha256": "f8d74a42d6bd01835a31738f09845605e6849739a1d7d51448c600b8d34bdf78",
+  "created_at": "2026-12-17T16:46:43.609439+00:00",
+  "output": {
+    "labels": {
+      "Q0132": {
+        "C022": [
+          2,
+          "The selected product and order details identify what you purchased.",
+          "direct support"
+        ]
+      }
+    }
+  }
+}

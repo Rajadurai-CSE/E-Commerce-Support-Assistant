@@ -1,0 +1,159 @@
+{
+  "request_sha256": "b7f30e53422d9aa16d89fddf41469d83e0b2b5eb0e4d3b73b8ec3206f9c255f6",
+  "created_at": "2026-12-17T16:42:56.129883+00:00",
+  "output": {
+    "labels": {
+      "Q0121": {
+        "C021": [
+          2,
+          "A replacement provides the same product when an approved problem can be resolved and stock is available.",
+          "direct evidence"
+        ],
+        "C016": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C017": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C019": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C020": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C023": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C026": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C032": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C034": [
+          0,
+          "",
+          "irrelevant"
+        ]
+      },
+      "Q0122": {
+        "C008": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C015": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C016": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C017": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C019": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C020": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C021": [
+          2,
+          "A size or colour exchange depends on availability and review of the returned item.",
+          "direct evidence"
+        ],
+        "C022": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C023": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C025": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C027": [
+          0,
+          "",
+          "irrelevant"
+        ]
+      },
+      "Q0123": {
+        "C016": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C017": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C018": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C019": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C020": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C021": [
+          2,
+          "If the requested replacement or exchange is unavailable, customer care will explain the available resolution, including a refund where approved.",
+          "direct evidence"
+        ],
+        "C026": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C027": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C034": [
+          0,
+          "",
+          "irrelevant"
+        ]
+      }
+    }
+  }
+}

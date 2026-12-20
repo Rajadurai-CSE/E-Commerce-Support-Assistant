@@ -1,0 +1,79 @@
+{
+  "request_sha256": "5943c525ff511f0dff31547a14da295638761ba9cc6e5a9b6f70d231b04d4ae8",
+  "created_at": "2026-12-17T16:06:58.642127+00:00",
+  "output": {
+    "annotations": [
+      {
+        "question_id": "Q0036",
+        "judgments": [
+          {
+            "chunk_id": "C001",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "does not address payment request"
+          },
+          {
+            "chunk_id": "C002",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "lists payment methods only"
+          },
+          {
+            "chunk_id": "C003",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "covers overdue refunds, not payment request"
+          },
+          {
+            "chunk_id": "C005",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "describes checkout issues"
+          },
+          {
+            "chunk_id": "C006",
+            "relevance": 2,
+            "evidence_quote": "Never make a second payment to someone claiming they need it to release a Still refund.",
+            "reason": "directly advises against sending another payment"
+          },
+          {
+            "chunk_id": "C007",
+            "relevance": 2,
+            "evidence_quote": "Never send a full card number, CVV, ATM PIN, UPI PIN, banking password or OTP in chat, reviews, support tickets or attachments.",
+            "reason": "warns not to provide payment info to release refund"
+          },
+          {
+            "chunk_id": "C008",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "explains refund conditions only"
+          },
+          {
+            "chunk_id": "C010",
+            "relevance": 2,
+            "evidence_quote": "A refund cannot be redirected to another person's account through support chat.",
+            "reason": "states refund cannot be obtained via new payment"
+          },
+          {
+            "chunk_id": "C013",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "covers overdue refund investigation"
+          },
+          {
+            "chunk_id": "C019",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "about returns, not payment request"
+          },
+          {
+            "chunk_id": "C025",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "irrelevant product review info"
+          }
+        ]
+      }
+    ]
+  }
+}

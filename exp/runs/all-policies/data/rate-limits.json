@@ -1,0 +1,16 @@
+{
+  "model": "openai/gpt-oss-20b",
+  "status_code": 429,
+  "limits": {
+    "x-ratelimit-limit-requests": "100",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-requests": "29",
+    "x-ratelimit-remaining-tokens": "8000",
+    "x-ratelimit-reset-requests": "17h2m24s",
+    "x-ratelimit-reset-tokens": "1ms"
+  },
+  "error": {
+    "code": "rate_limit_exceeded",
+    "message": "Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kvhsmkxvfkpvqpkw0d68xndh` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197037, Requested 4730. Please try again in 12m43.344s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing"
+  }
+}

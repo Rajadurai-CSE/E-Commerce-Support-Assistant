@@ -1,0 +1,19 @@
+{
+  "finish_reason": "stop",
+  "usage": {
+    "queue_time": 0.053511469,
+    "prompt_tokens": 3004,
+    "prompt_time": 0.11260904,
+    "completion_tokens": 679,
+    "completion_time": 1.411590387,
+    "total_tokens": 3683,
+    "total_time": 1.524199427,
+    "prompt_tokens_details": {
+      "cached_tokens": 768
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 201
+    }
+  },
+  "content": "{\n  \"annotations\": [\n    {\n      \"question_id\": \"Q0028\",\n      \"judgments\": [\n        {\n          \"chunk_id\": \"C001\",\n          \"relevance\": 2,\n          \"evidence_quote\": \"Do not enter real card details or make a payment outside Still to complete an order.\",\n          \"reason\": \"states what to avoid\"\n        },\n        {\n          \"chunk_id\": \"C002\",\n          \"relevance\": 0,\n          \"evidence_quote\": \"\",\n          \"reason\": \"no avoidance instruction\"\n        },\n        {\n          \"chunk_id\": \"C004\",\n          \"relevance\": 0,\n          \"evidence_quote\": \"\",\n          \"reason\": \"no avoidance instruction\"\n        },\n        {\n          \"chunk_id\": \"C005\",\n          \"relevance\": 2,\n          \"evidence_quote\": \"Do not submit payment credentials to troubleshoot the problem.\",\n          \"reason\": \"directly states what to avoid\"\n        },\n        {\n          \"chunk_id\": \"C006\",\n          \"relevance\": 0,\n          \"evidence_quote\": \"\",\n          \"reason\": \"no avoidance instruction\"\n        },\n        {\n          \"chunk_id\": \"C015\",\n          \"relevance\": 0,\n          \"evidence_quote\": \"\",\n          \"reason\": \"no avoidance instruction\"\n        },\n        {\n          \"chunk_id\": \"C018\",\n          \"relevance\": 0,\n          \"evidence_quote\": \"\",\n          \"reason\": \"no avoidance instruction\"\n        },\n        {\n          \"chunk_id\": \"C020\",\n          \"relevance\": 0,\n          \"evidence_quote\": \"\",\n          \"reason\": \"no avoidance instruction\"\n        },\n        {\n          \"chunk_id\": \"C025\",\n          \"relevance\": 0,\n          \"evidence_quote\": \"\",\n          \"reason\": \"no avoidance instruction\"\n        },\n        {\n          \"chunk_id\": \"C033\",\n          \"relevance\": 0,\n          \"evidence_quote\": \"\",\n          \"reason\": \"no avoidance instruction\"\n        },\n        {\n          \"chunk_id\": \"C034\",\n          \"relevance\": 0,\n          \"evidence_quote\": \"\",\n          \"reason\": \"no avoidance instruction\"\n        }\n      ]\n    }\n  ]\n}"
+}

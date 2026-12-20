@@ -1,0 +1,16 @@
+{
+  "finish_reason": "stop",
+  "usage": {
+    "queue_time": 0.25292896,
+    "prompt_tokens": 2285,
+    "prompt_time": 0.116661001,
+    "completion_tokens": 580,
+    "completion_time": 1.221270855,
+    "total_tokens": 2865,
+    "total_time": 1.337931856,
+    "completion_tokens_details": {
+      "reasoning_tokens": 223
+    }
+  },
+  "content": "{\n  \"annotations\": [\n    {\n      \"question_id\": \"Q0040\",\n      \"judgments\": [\n        {\n          \"chunk_id\": \"C001\",\n          \"relevance\": 1,\n          \"evidence_quote\": \"\",\n          \"reason\": \"mentions label but not reference guidance\"\n        },\n        {\n          \"chunk_id\": \"C003\",\n          \"relevance\": 2,\n          \"evidence_quote\": \"A saved dummy card shows a label and a four-digit suffix so that you can distinguish it from another saved profile.\",\n          \"reason\": \"directly describes how to refer to profile\"\n        },\n        {\n          \"chunk_id\": \"C005\",\n          \"relevance\": 0,\n          \"evidence_quote\": \"\",\n          \"reason\": \"about checkout problems, not profile reference\"\n        },\n        {\n          \"chunk_id\": \"C006\",\n          \"relevance\": 0,\n          \"evidence_quote\": \"\",\n          \"reason\": \"covers refunds, unrelated\"\n        },\n        {\n          \"chunk_id\": \"C007\",\n          \"relevance\": 2,\n          \"evidence_quote\": \"For a payment-profile reference, use only its saved label or masked last four digits.\",\n          \"reason\": \"explicit instruction on reference format\"\n        },\n        {\n          \"chunk_id\": \"C025\",\n          \"relevance\": 0,\n          \"evidence_quote\": \"\",\n          \"reason\": \"about product reviews, irrelevant\"\n        },\n        {\n          \"chunk_id\": \"C029\",\n          \"relevance\": 0,\n          \"evidence_quote\": \"\",\n          \"reason\": \"covers shipping, irrelevant\"\n        }\n      ]\n    }\n  ]\n}"
+}

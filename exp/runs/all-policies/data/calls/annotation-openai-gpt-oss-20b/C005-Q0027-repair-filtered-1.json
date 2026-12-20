@@ -1,0 +1,55 @@
+{
+  "request_sha256": "0645bb9004797675474c365877a8ad2b4e89dfb7056f358338d8d06478ee0c58",
+  "created_at": "2026-12-17T16:22:39.947749+00:00",
+  "output": {
+    "labels": {
+      "Q0027": {
+        "C001": [
+          0,
+          "",
+          "not relevant"
+        ],
+        "C002": [
+          2,
+          "The order records a simulated payment-pending status; no cash is collected",
+          "direct support"
+        ],
+        "C004": [
+          0,
+          "",
+          "not relevant"
+        ],
+        "C005": [
+          2,
+          "An order may show `simulated_paid` for a dummy card or `simulated_pending` for dummy cash on delivery.",
+          "direct support"
+        ],
+        "C006": [
+          0,
+          "",
+          "not relevant"
+        ],
+        "C012": [
+          0,
+          "",
+          "not relevant"
+        ],
+        "C013": [
+          0,
+          "",
+          "not relevant"
+        ],
+        "C028": [
+          0,
+          "",
+          "not relevant"
+        ],
+        "C032": [
+          0,
+          "",
+          "not relevant"
+        ]
+      }
+    }
+  }
+}

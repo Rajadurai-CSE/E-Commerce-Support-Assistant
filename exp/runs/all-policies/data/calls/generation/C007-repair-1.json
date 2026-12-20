@@ -1,0 +1,50 @@
+{
+  "request_sha256": "cfa40cdec5a1d3162b5f49bd3a4f221d4956042bcbdfce850ec5bc485b16de36",
+  "created_at": "2026-12-17T15:46:24.937642+00:00",
+  "output": {
+    "questions": [
+      {
+        "question": "What payment details are prohibited from being sent in chat, reviews, support tickets, or attachments?",
+        "question_type": "direct",
+        "evidence_quotes": [
+          "Never send a full card number, CVV, ATM PIN, UPI PIN, banking password or OTP in chat, reviews, support tickets or attachments."
+        ]
+      },
+      {
+        "question": "Which types of requests will Still never ask you to perform in order to unlock a refund?",
+        "question_type": "direct",
+        "evidence_quotes": [
+          "Still will not ask you to scan a QR code, approve a collect request, install remote-access software or transfer money to unlock a refund."
+        ]
+      },
+      {
+        "question": "Can I share my complete card number or OTP with Still customer care when they investigate an order?",
+        "question_type": "paraphrase",
+        "evidence_quotes": [
+          "Never send a full card number, CVV, ATM PIN, UPI PIN, banking password or OTP in chat, reviews, support tickets or attachments. Still customer care does not need those details to investigate an order."
+        ]
+      },
+      {
+        "question": "How should I refer to my payment profile if I need to mention it to support?",
+        "question_type": "paraphrase",
+        "evidence_quotes": [
+          "For a payment-profile reference, use only its saved label or masked last four digits."
+        ]
+      },
+      {
+        "question": "If I receive a message asking me to install remote‑access software to get my refund, what should I do?",
+        "question_type": "scenario",
+        "evidence_quotes": [
+          "Still will not ask you to scan a QR code, approve a collect request, install remote-access software or transfer money to unlock a refund."
+        ]
+      },
+      {
+        "question": "I have been sent a QR code that claims scanning it will release my refund. Is this a legitimate Still request?",
+        "question_type": "scenario",
+        "evidence_quotes": [
+          "Still will not ask you to scan a QR code, approve a collect request, install remote-access software or transfer money to unlock a refund."
+        ]
+      }
+    ]
+  }
+}

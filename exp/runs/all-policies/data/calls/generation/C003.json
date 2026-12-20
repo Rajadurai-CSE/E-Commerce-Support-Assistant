@@ -1,0 +1,51 @@
+{
+  "request_sha256": "5066a222aea2d794a9ba9c65bdbde4e17bddae316d92ebd422eb978e1a17cde6",
+  "created_at": "2026-12-17T15:45:19.532470+00:00",
+  "output": {
+    "questions": [
+      {
+        "question": "What does a saved dummy card display to help distinguish it from other saved profiles?",
+        "question_type": "direct",
+        "evidence_quotes": [
+          "A saved dummy card shows a label and a four-digit suffix so that you can distinguish it from another saved profile."
+        ]
+      },
+      {
+        "question": "Does changing a payment profile after an order was placed modify that order's purchase details?",
+        "question_type": "direct",
+        "evidence_quotes": [
+          "A later profile change does not alter that order's purchase details."
+        ]
+      },
+      {
+        "question": "Can you tell me what information is missing from a saved dummy card compared to a real card?",
+        "question_type": "paraphrase",
+        "evidence_quotes": [
+          "It does not contain a full card number or CVV."
+        ]
+      },
+      {
+        "question": "When I place an order, which payment profile should I select?",
+        "question_type": "paraphrase",
+        "evidence_quotes": [
+          "Choose a payment profile belonging to the customer placing the order."
+        ]
+      },
+      {
+        "question": "If a shopper uses a saved payment profile for a new purchase, what part of the card will they see on the screen?",
+        "question_type": "scenario",
+        "evidence_quotes": [
+          "A saved dummy card shows a label and a four-digit suffix so that you can distinguish it from another saved profile."
+        ]
+      },
+      {
+        "question": "Suppose a customer updates their saved payment profile after an order is completed; will the order’s payment label change as a result?",
+        "question_type": "scenario",
+        "evidence_quotes": [
+          "The order keeps the payment label selected when it was placed.",
+          "A later profile change does not alter that order's purchase details."
+        ]
+      }
+    ]
+  }
+}

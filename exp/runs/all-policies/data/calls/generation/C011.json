@@ -1,0 +1,53 @@
+{
+  "request_sha256": "a40ebfb4a0999f49e352a6afa79ecbe845068c09865378c549f8d20470dc4bfb",
+  "created_at": "2026-12-17T15:46:36.270128+00:00",
+  "output": {
+    "questions": [
+      {
+        "question": "What does a \"Pending\" refund status indicate?",
+        "question_type": "direct",
+        "evidence_quotes": [
+          "Pending | A refund record exists, but completion has not been recorded"
+        ]
+      },
+      {
+        "question": "What should a user do if a refund shows \"Failed\"?",
+        "question_type": "direct",
+        "evidence_quotes": [
+          "Failed | The recorded refund attempt was unsuccessful and needs review"
+        ]
+      },
+      {
+        "question": "How can I tell if a refund is still being processed?",
+        "question_type": "paraphrase",
+        "evidence_quotes": [
+          "Processing | The refund is in progress and is not yet recorded as completed"
+        ]
+      },
+      {
+        "question": "Who should I contact if the refund status says completed but I don’t see the money?",
+        "question_type": "paraphrase",
+        "evidence_quotes": [
+          "Completed | Still's order records show the refund as completed",
+          "contact customer care with the order number, refund amount and relevant dates"
+        ]
+      },
+      {
+        "question": "I placed an order and the refund status is Pending; what information do I need before calling support?",
+        "question_type": "scenario",
+        "evidence_quotes": [
+          "Pending | A refund record exists, but completion has not been recorded",
+          "contact customer care with the order number, refund amount and relevant dates"
+        ]
+      },
+      {
+        "question": "My refund attempt failed and I’m worried about sharing my card details; what information is safe to provide when contacting customer care?",
+        "question_type": "scenario",
+        "evidence_quotes": [
+          "Failed | The recorded refund attempt was unsuccessful and needs review",
+          "Do not share a full card number, CVV, PIN, password or one-time password."
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "request_sha256": "71d3146b1433acdff1d8228b58f1a5c2481d62079065e6f7f92004ae45409a5a",
+  "finish_reason": "stop",
+  "usage": {
+    "queue_time": 0.252764114,
+    "prompt_tokens": 1112,
+    "prompt_time": 0.078043708,
+    "completion_tokens": 176,
+    "completion_time": 0.19114446,
+    "total_tokens": 1288,
+    "total_time": 0.269188168,
+    "completion_tokens_details": {
+      "reasoning_tokens": 140
+    }
+  },
+  "content": "{\"labels\":{\"Q0111\":{\"C020\":[0,\"\",\"No information about what to provide to support team is stated\"]}}}"
+}

@@ -1,0 +1,20 @@
+{
+  "request_sha256": "7ec4b260fecc5ace143d744d0f4bc5c2b254fb96d6e7c13ec07f92cd2f636eae",
+  "finish_reason": "stop",
+  "usage": {
+    "queue_time": 0.048391203,
+    "prompt_tokens": 1219,
+    "prompt_time": 0.035363497,
+    "completion_tokens": 143,
+    "completion_time": 0.174388006,
+    "total_tokens": 1362,
+    "total_time": 0.209751503,
+    "prompt_tokens_details": {
+      "cached_tokens": 768
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 103
+    }
+  },
+  "content": "{\"labels\":{\"Q0087\":{\"C016\":[2,\"Unused and unwashed, with tags and any supplied accessories\",\"Condition requires unwashed\"]}}}"
+}

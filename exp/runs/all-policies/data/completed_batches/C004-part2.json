@@ -1,0 +1,243 @@
+{
+  "question_ids": [
+    "Q0022",
+    "Q0023",
+    "Q0024"
+  ],
+  "annotations": [
+    {
+      "question_id": "Q0022",
+      "correction_calls": 0,
+      "judgments": [
+        {
+          "chunk_id": "f8bb8d78-3aed-5d0c-8505-f541ddfd4d34",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "dummy payments unrelated"
+        },
+        {
+          "chunk_id": "cbaa02ff-17a6-5cac-b1b0-b8ffc2fd17d1",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "saved payment profile not about price change"
+        },
+        {
+          "chunk_id": "d1350702-6e61-579f-b48f-71771820af91",
+          "relevance": 2,
+          "evidence_quote": "The saved order total is calculated from the catalog prices when the order is placed; a later price change does not rewrite it.",
+          "reason": "states later price change does not affect total"
+        },
+        {
+          "chunk_id": "7936e5b0-8837-5849-970d-4b006530ef54",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "checkout problems not price related"
+        },
+        {
+          "chunk_id": "b130e504-f7de-51ed-8b40-e982bea6613f",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "refunds unrelated"
+        },
+        {
+          "chunk_id": "8bf096a0-8f84-55ed-a15c-c135376241a1",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "refund policy not relevant"
+        },
+        {
+          "chunk_id": "cf25a5f7-8226-5fae-8943-24c2311fb84c",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "refund amount not relevant"
+        },
+        {
+          "chunk_id": "ba16d89a-dd10-5b5c-932e-d0765b616859",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "return eligibility not relevant"
+        },
+        {
+          "chunk_id": "02ec7b55-f727-51b0-bf3d-ff9263cc5771",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "return transport costs not relevant"
+        },
+        {
+          "chunk_id": "3d76ea2c-da5d-56b3-847a-339fc3406dc3",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "delivery dates not relevant"
+        },
+        {
+          "chunk_id": "5ec30f6b-55b9-557f-bb64-f9f5e3b4e01c",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "delivery charges not relevant"
+        },
+        {
+          "chunk_id": "68bd4c96-2625-59e7-a52d-b0c8cdccdd8b",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "tracking not relevant"
+        }
+      ]
+    },
+    {
+      "question_id": "Q0023",
+      "correction_calls": 0,
+      "judgments": [
+        {
+          "chunk_id": "f8bb8d78-3aed-5d0c-8505-f541ddfd4d34",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "dummy payments unrelated"
+        },
+        {
+          "chunk_id": "cbaa02ff-17a6-5cac-b1b0-b8ffc2fd17d1",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "payment profile not about checkout interruption"
+        },
+        {
+          "chunk_id": "d1350702-6e61-579f-b48f-71771820af91",
+          "relevance": 2,
+          "evidence_quote": "If checkout is interrupted, check your order history before starting a new purchase. Retrying the same checkout submission preserves its original order instead of creating a second one.",
+          "reason": "advises checking order history after interruption"
+        },
+        {
+          "chunk_id": "7936e5b0-8837-5849-970d-4b006530ef54",
+          "relevance": 1,
+          "evidence_quote": "",
+          "reason": "suggests checking address and product availability on checkout failure"
+        },
+        {
+          "chunk_id": "b130e504-f7de-51ed-8b40-e982bea6613f",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "refund info not relevant"
+        },
+        {
+          "chunk_id": "bb88d3e0-3c33-53be-b2e2-29ca977a6719",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "refund deadlines not relevant"
+        },
+        {
+          "chunk_id": "48fb979c-151c-50f1-8dde-5f616fde14b6",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "returns not relevant"
+        },
+        {
+          "chunk_id": "3945cf77-58e2-5841-9aa5-fc2b177fa676",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "product reviews not relevant"
+        },
+        {
+          "chunk_id": "5ec30f6b-55b9-557f-bb64-f9f5e3b4e01c",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "delivery charges not relevant"
+        },
+        {
+          "chunk_id": "68bd4c96-2625-59e7-a52d-b0c8cdccdd8b",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "tracking not relevant"
+        },
+        {
+          "chunk_id": "bc3bbc3d-ffda-5e03-b551-70017311635f",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "delayed delivery not relevant"
+        },
+        {
+          "chunk_id": "2198e7bb-f4af-554e-9e07-ce40c9f46cd0",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "missing parcel not relevant"
+        }
+      ]
+    },
+    {
+      "question_id": "Q0024",
+      "correction_calls": 0,
+      "judgments": [
+        {
+          "chunk_id": "f8bb8d78-3aed-5d0c-8505-f541ddfd4d34",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "dummy payments unrelated"
+        },
+        {
+          "chunk_id": "cbaa02ff-17a6-5cac-b1b0-b8ffc2fd17d1",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "payment profile not about order creation"
+        },
+        {
+          "chunk_id": "d1350702-6e61-579f-b48f-71771820af91",
+          "relevance": 2,
+          "evidence_quote": "Retrying the same checkout submission preserves its original order instead of creating a second one.",
+          "reason": "states original order is kept after failed checkout"
+        },
+        {
+          "chunk_id": "7936e5b0-8837-5849-970d-4b006530ef54",
+          "relevance": 1,
+          "evidence_quote": "",
+          "reason": "offers guidance on checkout failures"
+        },
+        {
+          "chunk_id": "b130e504-f7de-51ed-8b40-e982bea6613f",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "refunds not relevant"
+        },
+        {
+          "chunk_id": "c395f2e4-e2d8-523f-82bc-fe2546896305",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "refund status not relevant"
+        },
+        {
+          "chunk_id": "a9945bba-e35d-5673-a682-7b978fe2aa0f",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "overdue refund not relevant"
+        },
+        {
+          "chunk_id": "ba16d89a-dd10-5b5c-932e-d0765b616859",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "return eligibility not relevant"
+        },
+        {
+          "chunk_id": "48fb979c-151c-50f1-8dde-5f616fde14b6",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "returns not relevant"
+        },
+        {
+          "chunk_id": "94ceb7b1-a4cd-5fbe-aacb-1db83be73689",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "requesting a return not relevant"
+        },
+        {
+          "chunk_id": "3d76ea2c-da5d-56b3-847a-339fc3406dc3",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "delivery dates not relevant"
+        },
+        {
+          "chunk_id": "31b7b2e8-ac69-55c6-b3bd-c489d6088361",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "split shipments not relevant"
+        }
+      ]
+    }
+  ]
+}

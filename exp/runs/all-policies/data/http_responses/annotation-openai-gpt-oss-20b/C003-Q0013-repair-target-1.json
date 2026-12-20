@@ -1,0 +1,17 @@
+{
+  "request_sha256": "d4fa448188aa20d014010c85bde7ededad4a80599acc3e2e7e1c4a2d0a124469",
+  "finish_reason": "stop",
+  "usage": {
+    "queue_time": 0.365483055,
+    "prompt_tokens": 1568,
+    "prompt_time": 0.090967251,
+    "completion_tokens": 200,
+    "completion_time": 0.257006421,
+    "total_tokens": 1768,
+    "total_time": 0.347973672,
+    "completion_tokens_details": {
+      "reasoning_tokens": 115
+    }
+  },
+  "content": "{\"labels\":{\"Q0013\":{\"C001\":[0,\"\",\"not relevant\"],\"C002\":[2,\"The order records a simulated paid status; no card is charged\",\"directly states status of saved dummy card\"],\"C004\":[0,\"\",\"irrelevant\"],\"C005\":[0,\"\",\"irrelevant\"],\"C007\":[0,\"\",\"irrelevant\"]}}}"
+}

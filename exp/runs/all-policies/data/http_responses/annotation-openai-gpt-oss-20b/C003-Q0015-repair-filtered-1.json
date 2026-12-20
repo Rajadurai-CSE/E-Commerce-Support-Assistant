@@ -1,0 +1,16 @@
+{
+  "finish_reason": "stop",
+  "usage": {
+    "queue_time": 0.367611306,
+    "prompt_tokens": 1727,
+    "prompt_time": 0.100388281,
+    "completion_tokens": 118,
+    "completion_time": 0.120730625,
+    "total_tokens": 1845,
+    "total_time": 0.221118906,
+    "completion_tokens_details": {
+      "reasoning_tokens": 16
+    }
+  },
+  "content": "{\"labels\":{\"Q0015\":{\"C001\":[0,\"\",\"no missing info mentioned\"],\"C002\":[0,\"\",\"no missing info mentioned\"],\"C003\":[2,\"It does not contain a full card number or CVV.\",\"missing card number and CVV\"],\"C004\":[0,\"\",\"no missing info mentioned\"],\"C005\":[0,\"\",\"no missing info mentioned\"],\"C007\":[0,\"\",\"no missing info mentioned\"]}}}"
+}

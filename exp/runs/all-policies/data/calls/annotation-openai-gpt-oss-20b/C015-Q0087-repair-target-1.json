@@ -1,0 +1,15 @@
+{
+  "request_sha256": "7ec4b260fecc5ace143d744d0f4bc5c2b254fb96d6e7c13ec07f92cd2f636eae",
+  "created_at": "2026-12-17T16:37:52.503664+00:00",
+  "output": {
+    "labels": {
+      "Q0087": {
+        "C016": [
+          2,
+          "Unused and unwashed, with tags and any supplied accessories",
+          "Condition requires unwashed"
+        ]
+      }
+    }
+  }
+}

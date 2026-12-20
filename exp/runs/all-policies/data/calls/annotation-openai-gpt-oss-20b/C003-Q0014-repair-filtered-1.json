@@ -1,0 +1,45 @@
+{
+  "request_sha256": "af4be3d7ac2fda867f25cc38834d3cf617146928c34404350a2f87055620f34c",
+  "created_at": "2026-12-17T16:18:54.466017+00:00",
+  "output": {
+    "labels": {
+      "Q0014": {
+        "C001": [
+          0,
+          "",
+          "not about payment profile change"
+        ],
+        "C002": [
+          0,
+          "",
+          "no mention of profile change"
+        ],
+        "C003": [
+          2,
+          "The order keeps the payment label selected when it was placed. A later profile change does not alter that order's purchase details.",
+          "states no change"
+        ],
+        "C004": [
+          0,
+          "",
+          "talks about price changes, not profile"
+        ],
+        "C007": [
+          0,
+          "",
+          "payment info safety, not change effect"
+        ],
+        "C028": [
+          0,
+          "",
+          "delivery dates, not payment"
+        ],
+        "C029": [
+          0,
+          "",
+          "delivery charges, not payment"
+        ]
+      }
+    }
+  }
+}

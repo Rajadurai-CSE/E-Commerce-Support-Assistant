@@ -1,0 +1,17 @@
+{
+  "request_sha256": "d6cb884b382fb1adf9754bd67e0dd713520c1ab681412355b9670f59f5e55852",
+  "finish_reason": "stop",
+  "usage": {
+    "queue_time": 0.256975789,
+    "prompt_tokens": 1141,
+    "prompt_time": 0.058538179,
+    "completion_tokens": 131,
+    "completion_time": 0.164730181,
+    "total_tokens": 1272,
+    "total_time": 0.22326836,
+    "completion_tokens_details": {
+      "reasoning_tokens": 74
+    }
+  },
+  "content": "{\"labels\":{\"Q0058\":{\"C007\":[2,\"Never send a full card number, CVV, ATM PIN, UPI PIN, banking password or OTP in chat, reviews, support tickets or attachments.\",\"direct support\"]}}}"
+}

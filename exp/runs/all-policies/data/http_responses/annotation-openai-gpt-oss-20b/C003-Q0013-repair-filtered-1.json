@@ -1,0 +1,16 @@
+{
+  "finish_reason": "stop",
+  "usage": {
+    "queue_time": 0.049023277,
+    "prompt_tokens": 1738,
+    "prompt_time": 0.102085482,
+    "completion_tokens": 119,
+    "completion_time": 0.131586465,
+    "total_tokens": 1857,
+    "total_time": 0.233671947,
+    "completion_tokens_details": {
+      "reasoning_tokens": 19
+    }
+  },
+  "content": "{\"labels\":{\"Q0013\":{\"C001\":[0,\"\",\"not relevant\"],\"C002\":[0,\"\",\"not relevant\"],\"C003\":[2,\"A saved dummy card shows a label and a four-digit suffix so that you can distinguish it from another saved profile.\",\"direct display info\"],\"C004\":[0,\"\",\"not relevant\"],\"C005\":[0,\"\",\"not relevant\"],\"C007\":[0,\"\",\"not relevant\"]}}}"
+}

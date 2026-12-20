@@ -1,0 +1,50 @@
+{
+  "request_sha256": "e09775cdd0fc73c41365ef6d525ff208d3b7850f9d1151e1cd2ba23f4d09de15",
+  "created_at": "2026-12-17T15:46:58.277813+00:00",
+  "output": {
+    "questions": [
+      {
+        "question": "What payment method is used for an approved refund according to the Still policy?",
+        "question_type": "direct",
+        "evidence_quotes": [
+          "An approved refund is associated with the payment method recorded for the order."
+        ]
+      },
+      {
+        "question": "Can a refund be sent to a different person's account via support chat?",
+        "question_type": "direct",
+        "evidence_quotes": [
+          "A refund cannot be redirected to another person's account through support chat."
+        ]
+      },
+      {
+        "question": "If the original payment method can’t be used for a refund, what must customer care do?",
+        "question_type": "paraphrase",
+        "evidence_quotes": [
+          "If the original method cannot be used, customer care must review the available resolution rather than requesting new financial credentials in a message."
+        ]
+      },
+      {
+        "question": "Are customers allowed to provide new bank details in a chat message to receive a refund?",
+        "question_type": "paraphrase",
+        "evidence_quotes": [
+          "rather than requesting new financial credentials in a message."
+        ]
+      },
+      {
+        "question": "A user whose original credit card is expired wants a refund; what does the policy say they should expect from customer care?",
+        "question_type": "scenario",
+        "evidence_quotes": [
+          "If the original method cannot be used, customer care must review the available resolution rather than requesting new financial credentials in a message."
+        ]
+      },
+      {
+        "question": "A shopper asks if a refund automatically creates a bank credit to their account; how does the policy address this?",
+        "question_type": "scenario",
+        "evidence_quotes": [
+          "A refund record does not by itself establish a bank credit or a real-money transfer."
+        ]
+      }
+    ]
+  }
+}

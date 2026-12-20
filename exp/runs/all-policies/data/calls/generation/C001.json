@@ -1,0 +1,50 @@
+{
+  "request_sha256": "70a6cb0752a62ba5aa2aee76e35ccf5c72e7db238cba3de889bb1fdc8cd0ffa5",
+  "created_at": "2026-12-17T15:45:17.573926+00:00",
+  "output": {
+    "questions": [
+      {
+        "question": "Does Still collect real money for payments?",
+        "question_type": "direct",
+        "evidence_quotes": [
+          "Still currently uses dummy payments. No money is collected"
+        ]
+      },
+      {
+        "question": "Is a payment gateway connected in Still?",
+        "question_type": "direct",
+        "evidence_quotes": [
+          "no payment gateway is connected"
+        ]
+      },
+      {
+        "question": "Will my bank account be charged when I place an order in Still?",
+        "question_type": "paraphrase",
+        "evidence_quotes": [
+          "No money is collected, no bank account is debited"
+        ]
+      },
+      {
+        "question": "Can I use my actual credit card details for a purchase in Still?",
+        "question_type": "paraphrase",
+        "evidence_quotes": [
+          "Do not enter real card details"
+        ]
+      },
+      {
+        "question": "I want to test a purchase in Still without using real money; how will the order appear in history?",
+        "question_type": "scenario",
+        "evidence_quotes": [
+          "The order history records a purchase and its selected payment label for demonstration purposes."
+        ]
+      },
+      {
+        "question": "My company needs assurance that no actual funds move during a Still transaction; what does the policy state?",
+        "question_type": "scenario",
+        "evidence_quotes": [
+          "Still currently uses dummy payments. No money is collected, no bank account is debited and no payment gateway is connected."
+        ]
+      }
+    ]
+  }
+}

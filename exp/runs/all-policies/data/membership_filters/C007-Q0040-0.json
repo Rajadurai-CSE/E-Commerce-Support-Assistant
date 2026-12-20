@@ -1,0 +1,17 @@
+{
+  "method": "retain only explicitly requested question-candidate pairs",
+  "excluded_judgments": [
+    {
+      "chunk_id": "C010",
+      "relevance": 0,
+      "evidence_quote": "",
+      "reason": "refund method"
+    },
+    {
+      "chunk_id": "C026",
+      "relevance": 0,
+      "evidence_quote": "",
+      "reason": "seller contact"
+    }
+  ]
+}

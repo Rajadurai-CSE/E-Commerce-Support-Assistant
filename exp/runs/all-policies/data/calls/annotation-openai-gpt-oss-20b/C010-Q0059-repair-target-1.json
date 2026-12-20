@@ -1,0 +1,55 @@
+{
+  "request_sha256": "51f0b1b74d1a91830efc5d575f458b75cf38c1c7fe3e0a5a9e8f6cccde9fcb0e",
+  "created_at": "2026-12-17T16:29:13.528597+00:00",
+  "output": {
+    "labels": {
+      "Q0059": {
+        "C002": [
+          0,
+          "",
+          "No mention of expired card or refund expectations"
+        ],
+        "C006": [
+          0,
+          "",
+          "No mention of expired card or refund expectations"
+        ],
+        "C008": [
+          0,
+          "",
+          "No mention of expired card or refund expectations"
+        ],
+        "C009": [
+          0,
+          "",
+          "No mention of expired card or refund expectations"
+        ],
+        "C011": [
+          0,
+          "",
+          "No mention of expired card or refund expectations"
+        ],
+        "C013": [
+          0,
+          "",
+          "No mention of expired card or refund expectations"
+        ],
+        "C021": [
+          0,
+          "",
+          "No mention of expired card or refund expectations"
+        ],
+        "C025": [
+          0,
+          "",
+          "No mention of expired card or refund expectations"
+        ],
+        "C032": [
+          0,
+          "",
+          "No mention of expired card or refund expectations"
+        ]
+      }
+    }
+  }
+}

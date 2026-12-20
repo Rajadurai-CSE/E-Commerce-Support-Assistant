@@ -1,0 +1,16 @@
+{
+  "finish_reason": "stop",
+  "usage": {
+    "queue_time": 0.736703909,
+    "prompt_tokens": 2764,
+    "prompt_time": 0.149130963,
+    "completion_tokens": 611,
+    "completion_time": 1.27132871,
+    "total_tokens": 3375,
+    "total_time": 1.4204596729999999,
+    "completion_tokens_details": {
+      "reasoning_tokens": 91
+    }
+  },
+  "content": "{\n  \"annotations\": [\n    {\n      \"question_id\": \"Q0041\",\n      \"judgments\": [\n        {\n          \"chunk_id\": \"C001\",\n          \"relevance\": 0,\n          \"evidence_quote\": \"\",\n          \"reason\": \"does not mention remote‑access software\"\n        },\n        {\n          \"chunk_id\": \"C003\",\n          \"relevance\": 0,\n          \"evidence_quote\": \"\",\n          \"reason\": \"irrelevant to refund scam\"\n        },\n        {\n          \"chunk_id\": \"C006\",\n          \"relevance\": 0,\n          \"evidence_quote\": \"\",\n          \"reason\": \"focuses on unexpected charges\"\n        },\n        {\n          \"chunk_id\": \"C007\",\n          \"relevance\": 2,\n          \"evidence_quote\": \"Still will not ask you to scan a QR code, approve a collect request, install remote-access software or transfer money to unlock a refund. Report suspicious payment instructions through your existing Still support conversation.\",\n          \"reason\": \"directly tells not to install remote‑access software\"\n        },\n        {\n          \"chunk_id\": \"C008\",\n          \"relevance\": 0,\n          \"evidence_quote\": \"\",\n          \"reason\": \"covers refund conditions only\"\n        },\n        {\n          \"chunk_id\": \"C010\",\n          \"relevance\": 0,\n          \"evidence_quote\": \"\",\n          \"reason\": \"about refund method, not remote‑access\"\n        },\n        {\n          \"chunk_id\": \"C014\",\n          \"relevance\": 2,\n          \"evidence_quote\": \"Still customer care will not ask you to pay a fee, scan a payment QR code, share an OTP or install remote-access software to receive a refund. Please report suspicious refund requests through your existing Still support conversation.\",\n          \"reason\": \"explicitly warns against installing remote‑access software\"\n        },\n        {\n          \"chunk_id\": \"C019\",\n          \"relevance\": 0,\n          \"evidence_quote\": \"\",\n          \"reason\": \"describes return process\"\n        },\n        {\n          \"chunk_id\": \"C025\",\n          \"relevance\": 0,\n          \"evidence_quote\": \"\",\n          \"reason\": \"about product reviews\"\n        },\n        {\n          \"chunk_id\": \"C026\",\n          \"relevance\": 0,\n          \"evidence_quote\": \"\",\n          \"reason\": \"covers seller communication\"\n        }\n      ]\n    }\n  ]\n}"
+}

@@ -1,0 +1,330 @@
+{
+  "request_sha256": "b6c9a5f21e645a3090c55cda02d809926edc53bba347ed0ee6b961f1b3041dec",
+  "created_at": "2026-12-17T16:23:10.333713+00:00",
+  "output": {
+    "labels": {
+      "Q0031": {
+        "C001": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C002": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C005": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C006": [
+          2,
+          "Refund records at Still are also simulated. Pending, processing, completed and failed statuses describe those records; they do not move money.",
+          "direct support"
+        ],
+        "C007": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C008": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C011": [
+          2,
+          "| Status | What it means |\n| --- | --- |\n| Pending | A refund record exists, but completion has not been recorded |\n| Processing | The refund is in progress and is not yet recorded as completed |\n| Completed | Still's order records show the refund as completed |\n| Failed | The recorded refund attempt was unsuccessful and needs review |",
+          "direct support"
+        ],
+        "C012": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C013": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C014": [
+          0,
+          "",
+          "irrelevant"
+        ]
+      },
+      "Q0032": {
+        "C001": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C002": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C005": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C006": [
+          2,
+          "Because Still does not collect money, an actual bank charge cannot be confirmed as a Still payment from an order record.",
+          "direct support"
+        ],
+        "C007": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C010": [
+          0,
+          "",
+          "irrelevant"
+        ]
+      },
+      "Q0033": {
+        "C001": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C002": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C005": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C006": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C007": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C008": [
+          2,
+          "A refund may follow an approved return, a confirmed missing or incorrect item, a delivery investigation or another order adjustment confirmed by Still customer care.",
+          "direct support"
+        ],
+        "C009": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C010": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C011": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C012": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C014": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C018": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C021": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C023": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C025": [
+          0,
+          "",
+          "irrelevant"
+        ]
+      },
+      "Q0034": {
+        "C001": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C002": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C003": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C005": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C006": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C007": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C018": [
+          2,
+          "Please contact Still customer care as soon as you notice a problem, preferably within seven calendar days of delivery.",
+          "direct support"
+        ],
+        "C023": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C025": [
+          0,
+          "",
+          "irrelevant"
+        ]
+      },
+      "Q0035": {
+        "C001": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C002": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C005": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C006": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C007": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C008": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C010": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C011": [
+          2,
+          "| Failed | The recorded refund attempt was unsuccessful and needs review |",
+          "direct support"
+        ],
+        "C012": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C014": [
+          2,
+          "A failed refund needs review and is not a successful refund.",
+          "direct support"
+        ],
+        "C018": [
+          0,
+          "",
+          "irrelevant"
+        ]
+      },
+      "Q0036": {
+        "C001": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C002": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C003": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C005": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C006": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C007": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C008": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C010": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C013": [
+          2,
+          "Contact Still customer care if a pending or processing refund has passed its promised completion date.",
+          "direct support"
+        ],
+        "C019": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C025": [
+          0,
+          "",
+          "irrelevant"
+        ]
+      }
+    }
+  }
+}

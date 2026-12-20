@@ -1,0 +1,284 @@
+{
+  "request_sha256": "329af31cb13d4bd0e7024d4191b1b5bc045f4e78509ec2eb4bba7c2b0e8c4de5",
+  "created_at": "2026-12-17T15:57:11.758821+00:00",
+  "output": {
+    "annotations": [
+      {
+        "question_id": "Q0013",
+        "judgments": [
+          {
+            "chunk_id": "C001",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "does not mention display"
+          },
+          {
+            "chunk_id": "C002",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "no display info"
+          },
+          {
+            "chunk_id": "C003",
+            "relevance": 2,
+            "evidence_quote": "A saved dummy card shows a label and a four-digit suffix so that you can distinguish it from another saved profile.",
+            "reason": "directly states display"
+          },
+          {
+            "chunk_id": "C004",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "irrelevant"
+          },
+          {
+            "chunk_id": "C005",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "irrelevant"
+          },
+          {
+            "chunk_id": "C007",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "irrelevant"
+          }
+        ]
+      },
+      {
+        "question_id": "Q0014",
+        "judgments": [
+          {
+            "chunk_id": "C001",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "no mention of profile change"
+          },
+          {
+            "chunk_id": "C002",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "no mention"
+          },
+          {
+            "chunk_id": "C003",
+            "relevance": 2,
+            "evidence_quote": "The order keeps the payment label selected when it was placed. A later profile change does not alter that order's purchase details.",
+            "reason": "directly answers"
+          },
+          {
+            "chunk_id": "C004",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "irrelevant"
+          },
+          {
+            "chunk_id": "C007",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "irrelevant"
+          },
+          {
+            "chunk_id": "C028",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "shipping info"
+          },
+          {
+            "chunk_id": "C029",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "shipping info"
+          }
+        ]
+      },
+      {
+        "question_id": "Q0015",
+        "judgments": [
+          {
+            "chunk_id": "C001",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "no missing info"
+          },
+          {
+            "chunk_id": "C002",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "no missing info"
+          },
+          {
+            "chunk_id": "C003",
+            "relevance": 2,
+            "evidence_quote": "It does not contain a full card number or CVV.",
+            "reason": "states missing info"
+          },
+          {
+            "chunk_id": "C004",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "irrelevant"
+          },
+          {
+            "chunk_id": "C005",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "irrelevant"
+          },
+          {
+            "chunk_id": "C007",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "irrelevant"
+          }
+        ]
+      },
+      {
+        "question_id": "Q0016",
+        "judgments": [
+          {
+            "chunk_id": "C001",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "no guidance"
+          },
+          {
+            "chunk_id": "C002",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "no guidance"
+          },
+          {
+            "chunk_id": "C003",
+            "relevance": 2,
+            "evidence_quote": "Choose a payment profile belonging to the customer placing the order.",
+            "reason": "direct instruction"
+          },
+          {
+            "chunk_id": "C004",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "irrelevant"
+          },
+          {
+            "chunk_id": "C005",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "irrelevant"
+          },
+          {
+            "chunk_id": "C007",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "irrelevant"
+          },
+          {
+            "chunk_id": "C029",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "shipping info"
+          },
+          {
+            "chunk_id": "C033",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "shipping info"
+          }
+        ]
+      },
+      {
+        "question_id": "Q0017",
+        "judgments": [
+          {
+            "chunk_id": "C001",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "no display detail"
+          },
+          {
+            "chunk_id": "C002",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "no display detail"
+          },
+          {
+            "chunk_id": "C003",
+            "relevance": 2,
+            "evidence_quote": "A saved dummy card shows a label and a four-digit suffix so that you can distinguish it from another saved profile.",
+            "reason": "states visible part"
+          },
+          {
+            "chunk_id": "C004",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "irrelevant"
+          },
+          {
+            "chunk_id": "C005",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "irrelevant"
+          },
+          {
+            "chunk_id": "C006",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "irrelevant"
+          },
+          {
+            "chunk_id": "C007",
+            "relevance": 1,
+            "evidence_quote": "",
+            "reason": "mentions masked last four digits as reference"
+          }
+        ]
+      },
+      {
+        "question_id": "Q0018",
+        "judgments": [
+          {
+            "chunk_id": "C001",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "no mention"
+          },
+          {
+            "chunk_id": "C002",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "no mention"
+          },
+          {
+            "chunk_id": "C003",
+            "relevance": 2,
+            "evidence_quote": "The order keeps the payment label selected when it was placed. A later profile change does not alter that order's purchase details.",
+            "reason": "directly answers"
+          },
+          {
+            "chunk_id": "C004",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "irrelevant"
+          },
+          {
+            "chunk_id": "C005",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "irrelevant"
+          },
+          {
+            "chunk_id": "C007",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "irrelevant"
+          },
+          {
+            "chunk_id": "C029",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "shipping info"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "request_sha256": "52fc7b5b4ef8d848fe76d695053f8ace1230cf814fa4192c8b28ae68482a5476",
+  "created_at": "2026-12-17T15:48:55.623060+00:00",
+  "output": {
+    "questions": [
+      {
+        "question": "What must be included when packing the item for return?",
+        "question_type": "direct",
+        "evidence_quotes": [
+          "Pack the correct item securely with its tags, accessories and supplied parts."
+        ]
+      },
+      {
+        "question": "Under what conditions does Still cover the approved return transport?",
+        "question_type": "direct",
+        "evidence_quotes": [
+          "Still covers the approved return transport for an item verified as damaged on arrival, faulty, incorrect or incomplete."
+        ]
+      },
+      {
+        "question": "How should I prepare the box before sending it back?",
+        "question_type": "paraphrase",
+        "evidence_quotes": [
+          "Pack the correct item securely with its tags, accessories and supplied parts."
+        ]
+      },
+      {
+        "question": "When can I be charged for return shipping?",
+        "question_type": "paraphrase",
+        "evidence_quotes": [
+          "For change-of-mind returns, any return transport charge must be disclosed before you agree to the arrangement. There is no fixed charge published in this policy."
+        ]
+      },
+      {
+        "question": "I received a shoe that arrived damaged. What steps should I follow to return it according to the policy?",
+        "question_type": "scenario",
+        "evidence_quotes": [
+          "Still covers the approved return transport for an item verified as damaged on arrival, faulty, incorrect or incomplete."
+        ]
+      },
+      {
+        "question": "I want to return an item because I changed my mind. What do I need to know about any possible shipping fees?",
+        "question_type": "scenario",
+        "evidence_quotes": [
+          "For change-of-mind returns, any return transport charge must be disclosed before you agree to the arrangement. There is no fixed charge published in this policy."
+        ]
+      }
+    ]
+  }
+}

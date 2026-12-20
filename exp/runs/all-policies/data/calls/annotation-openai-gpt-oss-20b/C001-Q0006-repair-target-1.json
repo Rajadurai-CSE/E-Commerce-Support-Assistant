@@ -1,0 +1,15 @@
+{
+  "request_sha256": "73ef0bc23c8c2dd189def41a76233119f143418ea5e4934f237c7ee34464c569",
+  "created_at": "2026-12-17T16:23:23.376019+00:00",
+  "output": {
+    "labels": {
+      "Q0006": {
+        "C002": [
+          2,
+          "no card is charged",
+          "policy states no funds move"
+        ]
+      }
+    }
+  }
+}

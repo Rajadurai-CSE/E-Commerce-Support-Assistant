@@ -1,0 +1,231 @@
+{
+  "question_ids": [
+    "Q0019",
+    "Q0020",
+    "Q0021"
+  ],
+  "annotations": [
+    {
+      "question_id": "Q0019",
+      "correction_calls": 0,
+      "judgments": [
+        {
+          "chunk_id": "d1350702-6e61-579f-b48f-71771820af91",
+          "relevance": 2,
+          "evidence_quote": "Still displays prices and order amounts in Indian rupees.",
+          "reason": "currency shown"
+        },
+        {
+          "chunk_id": "f8bb8d78-3aed-5d0c-8505-f541ddfd4d34",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not about currency"
+        },
+        {
+          "chunk_id": "cbaa02ff-17a6-5cac-b1b0-b8ffc2fd17d1",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not about currency"
+        },
+        {
+          "chunk_id": "7936e5b0-8837-5849-970d-4b006530ef54",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not about currency"
+        },
+        {
+          "chunk_id": "b130e504-f7de-51ed-8b40-e982bea6613f",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not about currency"
+        },
+        {
+          "chunk_id": "ccdc433a-8f51-5d40-ab4a-e85f61df6182",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not about currency"
+        },
+        {
+          "chunk_id": "cf25a5f7-8226-5fae-8943-24c2311fb84c",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not about currency"
+        },
+        {
+          "chunk_id": "94bba8a6-02e5-55f0-973e-7ddc83571090",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not about currency"
+        },
+        {
+          "chunk_id": "18463018-aaae-550b-8d04-42b5ce9bcd25",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not about currency"
+        },
+        {
+          "chunk_id": "c9e135f8-c3f8-5758-894b-cc981a78bdc0",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not about currency"
+        },
+        {
+          "chunk_id": "3945cf77-58e2-5841-9aa5-fc2b177fa676",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not about currency"
+        }
+      ]
+    },
+    {
+      "question_id": "Q0020",
+      "correction_calls": 0,
+      "judgments": [
+        {
+          "chunk_id": "f8bb8d78-3aed-5d0c-8505-f541ddfd4d34",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not about order placement"
+        },
+        {
+          "chunk_id": "cbaa02ff-17a6-5cac-b1b0-b8ffc2fd17d1",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not about order placement"
+        },
+        {
+          "chunk_id": "d1350702-6e61-579f-b48f-71771820af91",
+          "relevance": 2,
+          "evidence_quote": "An order is placed when an order confirmation and order number are available.",
+          "reason": "order placed"
+        },
+        {
+          "chunk_id": "7936e5b0-8837-5849-970d-4b006530ef54",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not about order placement"
+        },
+        {
+          "chunk_id": "b130e504-f7de-51ed-8b40-e982bea6613f",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not about order placement"
+        },
+        {
+          "chunk_id": "8bf096a0-8f84-55ed-a15c-c135376241a1",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not about order placement"
+        },
+        {
+          "chunk_id": "cf25a5f7-8226-5fae-8943-24c2311fb84c",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not about order placement"
+        },
+        {
+          "chunk_id": "99babe78-3177-5583-9ab2-b13de1394bcb",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not about order placement"
+        },
+        {
+          "chunk_id": "3d76ea2c-da5d-56b3-847a-339fc3406dc3",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not about order placement"
+        },
+        {
+          "chunk_id": "5ec30f6b-55b9-557f-bb64-f9f5e3b4e01c",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not about order placement"
+        },
+        {
+          "chunk_id": "68bd4c96-2625-59e7-a52d-b0c8cdccdd8b",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not about order placement"
+        }
+      ]
+    },
+    {
+      "question_id": "Q0021",
+      "correction_calls": 0,
+      "judgments": [
+        {
+          "chunk_id": "f8bb8d78-3aed-5d0c-8505-f541ddfd4d34",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not about checkout success"
+        },
+        {
+          "chunk_id": "cbaa02ff-17a6-5cac-b1b0-b8ffc2fd17d1",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not about checkout success"
+        },
+        {
+          "chunk_id": "d1350702-6e61-579f-b48f-71771820af91",
+          "relevance": 2,
+          "evidence_quote": "An order is placed when an order confirmation and order number are available.",
+          "reason": "checkout success"
+        },
+        {
+          "chunk_id": "7936e5b0-8837-5849-970d-4b006530ef54",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not about checkout success"
+        },
+        {
+          "chunk_id": "b130e504-f7de-51ed-8b40-e982bea6613f",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not about checkout success"
+        },
+        {
+          "chunk_id": "cf25a5f7-8226-5fae-8943-24c2311fb84c",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not about checkout success"
+        },
+        {
+          "chunk_id": "3baee577-1796-5259-a3e6-6001f2b621e5",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not about checkout success"
+        },
+        {
+          "chunk_id": "8e14f59a-a651-55f9-bf4a-e9bbb4306631",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not about checkout success"
+        },
+        {
+          "chunk_id": "48fb979c-151c-50f1-8dde-5f616fde14b6",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not about checkout success"
+        },
+        {
+          "chunk_id": "02ec7b55-f727-51b0-bf3d-ff9263cc5771",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not about checkout success"
+        },
+        {
+          "chunk_id": "68bd4c96-2625-59e7-a52d-b0c8cdccdd8b",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not about checkout success"
+        },
+        {
+          "chunk_id": "2198e7bb-f4af-554e-9e07-ce40c9f46cd0",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not about checkout success"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "request_sha256": "9e230d1bf5519827b3fe9bb71d50d41c5bcfec516649dc1828d8e94cd4e4b2f9",
+  "created_at": "2026-12-17T15:48:42.506114+00:00",
+  "output": {
+    "questions": [
+      {
+        "question": "What details are required when contacting Still customer care to request a return?",
+        "question_type": "direct",
+        "evidence_quotes": [
+          "Contact Still customer care with your order number, the item you want to return and the reason."
+        ]
+      },
+      {
+        "question": "What should you do before you ship any product back to Still?",
+        "question_type": "direct",
+        "evidence_quotes": [
+          "Wait for return instructions before sending anything."
+        ]
+      },
+      {
+        "question": "Which pieces of information do you need to give Still’s support team to start a return?",
+        "question_type": "paraphrase",
+        "evidence_quotes": [
+          "Contact Still customer care with your order number, the item you want to return and the reason."
+        ]
+      },
+      {
+        "question": "When can you actually send the item back after you’ve asked for a return?",
+        "question_type": "paraphrase",
+        "evidence_quotes": [
+          "Wait for return instructions before sending anything."
+        ]
+      },
+      {
+        "question": "If I received a product that arrived damaged and I want to return it, what steps does Still require before I can ship it back?",
+        "question_type": "scenario",
+        "evidence_quotes": [
+          "Contact Still customer care with your order number, the item you want to return and the reason.",
+          "Wait for return instructions before sending anything."
+        ]
+      },
+      {
+        "question": "Suppose I have the correct order number but the item is no longer in its original condition; how does Still evaluate my return request?",
+        "question_type": "scenario",
+        "evidence_quotes": [
+          "A request is reviewed against the delivery date, category and item condition."
+        ]
+      }
+    ]
+  }
+}

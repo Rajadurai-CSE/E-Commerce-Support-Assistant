@@ -1,0 +1,390 @@
+{
+  "question_ids": [
+    "Q0055",
+    "Q0056",
+    "Q0057",
+    "Q0058",
+    "Q0059",
+    "Q0060"
+  ],
+  "annotations": [
+    {
+      "question_id": "Q0055",
+      "correction_calls": 1,
+      "judgments": [
+        {
+          "chunk_id": "3baee577-1796-5259-a3e6-6001f2b621e5",
+          "relevance": 2,
+          "evidence_quote": "An approved refund is associated with the payment method recorded for the order.",
+          "reason": "direct support"
+        },
+        {
+          "chunk_id": "c978c43a-56b3-5c40-8162-68d1ac8837e5",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "No mention of refund payment method"
+        },
+        {
+          "chunk_id": "b130e504-f7de-51ed-8b40-e982bea6613f",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "Refunds are simulated, no money moved"
+        },
+        {
+          "chunk_id": "8bf096a0-8f84-55ed-a15c-c135376241a1",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "Describes refund conditions, not payment method"
+        },
+        {
+          "chunk_id": "cf25a5f7-8226-5fae-8943-24c2311fb84c",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "Refund amount calculation, not payment method"
+        },
+        {
+          "chunk_id": "c395f2e4-e2d8-523f-82bc-fe2546896305",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "Status definitions, no payment method"
+        },
+        {
+          "chunk_id": "bb88d3e0-3c33-53be-b2e2-29ca977a6719",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "Completion dates, no payment method"
+        },
+        {
+          "chunk_id": "02ec7b55-f727-51b0-bf3d-ff9263cc5771",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "Return transport costs, no payment method"
+        },
+        {
+          "chunk_id": "94bba8a6-02e5-55f0-973e-7ddc83571090",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "Replacement policy, no payment method"
+        }
+      ]
+    },
+    {
+      "question_id": "Q0056",
+      "correction_calls": 1,
+      "judgments": [
+        {
+          "chunk_id": "3baee577-1796-5259-a3e6-6001f2b621e5",
+          "relevance": 2,
+          "evidence_quote": "A refund cannot be redirected to another person's account through support chat.",
+          "reason": "direct support"
+        },
+        {
+          "chunk_id": "f8bb8d78-3aed-5d0c-8505-f541ddfd4d34",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "No mention of sending refunds to another account"
+        },
+        {
+          "chunk_id": "ccdc433a-8f51-5d40-ab4a-e85f61df6182",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "No mention of sending refunds to another account"
+        },
+        {
+          "chunk_id": "8bf096a0-8f84-55ed-a15c-c135376241a1",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "No mention of sending refunds to another account"
+        },
+        {
+          "chunk_id": "cf25a5f7-8226-5fae-8943-24c2311fb84c",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "No mention of sending refunds to another account"
+        },
+        {
+          "chunk_id": "c395f2e4-e2d8-523f-82bc-fe2546896305",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "No mention of sending refunds to another account"
+        },
+        {
+          "chunk_id": "94ceb7b1-a4cd-5fbe-aacb-1db83be73689",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "No mention of sending refunds to another account"
+        },
+        {
+          "chunk_id": "94bba8a6-02e5-55f0-973e-7ddc83571090",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "No mention of sending refunds to another account"
+        },
+        {
+          "chunk_id": "89d54695-a934-5dc0-8b53-07480371e76d",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "No mention of sending refunds to another account"
+        }
+      ]
+    },
+    {
+      "question_id": "Q0057",
+      "correction_calls": 1,
+      "judgments": [
+        {
+          "chunk_id": "3baee577-1796-5259-a3e6-6001f2b621e5",
+          "relevance": 2,
+          "evidence_quote": "customer care must review the available resolution rather than requesting new financial credentials in a message.",
+          "reason": "direct support"
+        },
+        {
+          "chunk_id": "c978c43a-56b3-5c40-8162-68d1ac8837e5",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "No mention of refund method"
+        },
+        {
+          "chunk_id": "8bf096a0-8f84-55ed-a15c-c135376241a1",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "No mention of refund method"
+        },
+        {
+          "chunk_id": "cf25a5f7-8226-5fae-8943-24c2311fb84c",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "No mention of refund method"
+        },
+        {
+          "chunk_id": "c395f2e4-e2d8-523f-82bc-fe2546896305",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "No mention of refund method"
+        },
+        {
+          "chunk_id": "8e14f59a-a651-55f9-bf4a-e9bbb4306631",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "No mention of refund method"
+        },
+        {
+          "chunk_id": "99babe78-3177-5583-9ab2-b13de1394bcb",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "No mention of refund method"
+        },
+        {
+          "chunk_id": "02ec7b55-f727-51b0-bf3d-ff9263cc5771",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "No mention of refund method"
+        },
+        {
+          "chunk_id": "94bba8a6-02e5-55f0-973e-7ddc83571090",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "No mention of refund method"
+        }
+      ]
+    },
+    {
+      "question_id": "Q0058",
+      "correction_calls": 2,
+      "judgments": [
+        {
+          "chunk_id": "cbaa02ff-17a6-5cac-b1b0-b8ffc2fd17d1",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "irrelevant"
+        },
+        {
+          "chunk_id": "8bf096a0-8f84-55ed-a15c-c135376241a1",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "irrelevant"
+        },
+        {
+          "chunk_id": "cf25a5f7-8226-5fae-8943-24c2311fb84c",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "irrelevant"
+        },
+        {
+          "chunk_id": "3baee577-1796-5259-a3e6-6001f2b621e5",
+          "relevance": 2,
+          "evidence_quote": "A refund cannot be redirected to another person's account through support chat.",
+          "reason": "direct support"
+        },
+        {
+          "chunk_id": "c395f2e4-e2d8-523f-82bc-fe2546896305",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "irrelevant"
+        },
+        {
+          "chunk_id": "8e14f59a-a651-55f9-bf4a-e9bbb4306631",
+          "relevance": 2,
+          "evidence_quote": "Still customer care will not ask you to pay a fee, scan a payment QR code, share an OTP or install remote-access software to receive a refund.",
+          "reason": "direct support"
+        },
+        {
+          "chunk_id": "94bba8a6-02e5-55f0-973e-7ddc83571090",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "irrelevant"
+        },
+        {
+          "chunk_id": "9e00236f-9e06-50b7-b17a-0c36580294fd",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "irrelevant"
+        },
+        {
+          "chunk_id": "89d54695-a934-5dc0-8b53-07480371e76d",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "irrelevant"
+        },
+        {
+          "chunk_id": "ccdc433a-8f51-5d40-ab4a-e85f61df6182",
+          "relevance": 2,
+          "evidence_quote": "Never send a full card number, CVV, ATM PIN, UPI PIN, banking password or OTP in chat, reviews, support tickets or attachments.",
+          "reason": "direct support"
+        }
+      ]
+    },
+    {
+      "question_id": "Q0059",
+      "correction_calls": 1,
+      "judgments": [
+        {
+          "chunk_id": "3baee577-1796-5259-a3e6-6001f2b621e5",
+          "relevance": 2,
+          "evidence_quote": "If the original method cannot be used, customer care must review the available resolution rather than requesting new financial credentials in a message.",
+          "reason": "direct support"
+        },
+        {
+          "chunk_id": "c978c43a-56b3-5c40-8162-68d1ac8837e5",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "No mention of expired card or refund expectations"
+        },
+        {
+          "chunk_id": "b130e504-f7de-51ed-8b40-e982bea6613f",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "No mention of expired card or refund expectations"
+        },
+        {
+          "chunk_id": "8bf096a0-8f84-55ed-a15c-c135376241a1",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "No mention of expired card or refund expectations"
+        },
+        {
+          "chunk_id": "cf25a5f7-8226-5fae-8943-24c2311fb84c",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "No mention of expired card or refund expectations"
+        },
+        {
+          "chunk_id": "c395f2e4-e2d8-523f-82bc-fe2546896305",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "No mention of expired card or refund expectations"
+        },
+        {
+          "chunk_id": "a9945bba-e35d-5673-a682-7b978fe2aa0f",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "No mention of expired card or refund expectations"
+        },
+        {
+          "chunk_id": "94bba8a6-02e5-55f0-973e-7ddc83571090",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "No mention of expired card or refund expectations"
+        },
+        {
+          "chunk_id": "3945cf77-58e2-5841-9aa5-fc2b177fa676",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "No mention of expired card or refund expectations"
+        },
+        {
+          "chunk_id": "bc3bbc3d-ffda-5e03-b551-70017311635f",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "No mention of expired card or refund expectations"
+        }
+      ]
+    },
+    {
+      "question_id": "Q0060",
+      "correction_calls": 1,
+      "judgments": [
+        {
+          "chunk_id": "3baee577-1796-5259-a3e6-6001f2b621e5",
+          "relevance": 2,
+          "evidence_quote": "A refund record does not by itself establish a bank credit or a real-money transfer.",
+          "reason": "direct support"
+        },
+        {
+          "chunk_id": "f8bb8d78-3aed-5d0c-8505-f541ddfd4d34",
+          "relevance": 2,
+          "evidence_quote": "Still currently uses dummy payments. No money is collected, no bank account is debited",
+          "reason": "directly states no bank credit"
+        },
+        {
+          "chunk_id": "7936e5b0-8837-5849-970d-4b006530ef54",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not about refunds"
+        },
+        {
+          "chunk_id": "8bf096a0-8f84-55ed-a15c-c135376241a1",
+          "relevance": 2,
+          "evidence_quote": "Reporting a problem does not automatically approve a refund",
+          "reason": "refund not automatic"
+        },
+        {
+          "chunk_id": "cf25a5f7-8226-5fae-8943-24c2311fb84c",
+          "relevance": 2,
+          "evidence_quote": "A full delivery-charge refund is not automatic when only part of an order is returned",
+          "reason": "refund not automatic"
+        },
+        {
+          "chunk_id": "c395f2e4-e2d8-523f-82bc-fe2546896305",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "only status definitions"
+        },
+        {
+          "chunk_id": "bb88d3e0-3c33-53be-b2e2-29ca977a6719",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "deadline info only"
+        },
+        {
+          "chunk_id": "8e14f59a-a651-55f9-bf4a-e9bbb4306631",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "failed refund info only"
+        },
+        {
+          "chunk_id": "94ceb7b1-a4cd-5fbe-aacb-1db83be73689",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "return request only"
+        },
+        {
+          "chunk_id": "5ec30f6b-55b9-557f-bb64-f9f5e3b4e01c",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "shipping info only"
+        }
+      ]
+    }
+  ]
+}

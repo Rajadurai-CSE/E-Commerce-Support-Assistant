@@ -1,0 +1,20 @@
+{
+  "request_sha256": "497ef06086daab224b14c980080bc773497b0aa4fd418031fe273c5f09c7e015",
+  "finish_reason": "stop",
+  "usage": {
+    "queue_time": 0.367909529,
+    "prompt_tokens": 3873,
+    "prompt_time": 0.570325661,
+    "completion_tokens": 797,
+    "completion_time": 0.829189461,
+    "total_tokens": 4670,
+    "total_time": 1.399515122,
+    "prompt_tokens_details": {
+      "cached_tokens": 768
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 345
+    }
+  },
+  "content": "{\"labels\":{\"Q0124\":{\"C021\":[2,\"A support chat cannot itself complete a return, replacement or refund.\",\"direct support\"],\"C006\":[0,\"\",\"irrelevant\"],\"C007\":[0,\"\",\"irrelevant\"],\"C008\":[0,\"\",\"irrelevant\"],\"C010\":[0,\"\",\"irrelevant\"],\"C013\":[0,\"\",\"irrelevant\"],\"C017\":[0,\"\",\"irrelevant\"],\"C019\":[0,\"\",\"irrelevant\"],\"C020\":[0,\"\",\"irrelevant\"],\"C021\":[2,\"A support chat cannot itself complete a return, replacement or refund.\",\"direct support\"],\"C026\":[0,\"\",\"irrelevant\"]},\"Q0125\":{\"C008\":[2,\"A refund may follow an approved return, a confirmed missing or incorrect item, a delivery investigation or another order adjustment confirmed by Still customer care.\",\"direct support\"],\"C016\":[0,\"\",\"irrelevant\"],\"C017\":[0,\"\",\"irrelevant\"],\"C018\":[2,\"For a missing item, first check whether it is listed in a separate shipment.\",\"direct support\"],\"C019\":[0,\"\",\"irrelevant\"],\"C020\":[0,\"\",\"irrelevant\"],\"C021\":[0,\"\",\"irrelevant\"],\"C026\":[0,\"\",\"irrelevant\"],\"C032\":[0,\"\",\"irrelevant\"],\"C034\":[0,\"\",\"irrelevant\"]},\"Q0126\":{\"C011\":[0,\"\",\"irrelevant\"],\"C014\":[0,\"\",\"irrelevant\"],\"C015\":[0,\"\",\"irrelevant\"],\"C016\":[0,\"\",\"irrelevant\"],\"C017\":[0,\"\",\"irrelevant\"],\"C019\":[0,\"\",\"irrelevant\"],\"C020\":[0,\"\",\"irrelevant\"],\"C021\":[2,\"A replacement provides the same product when an approved problem can be resolved and stock is available. A size or colour exchange depends on availability and review of the returned item.\",\"direct support\"],\"C022\":[0,\"\",\"irrelevant\"],\"C023\":[0,\"\",\"irrelevant\"],\"C025\":[0,\"\",\"irrelevant\"],\"C026\":[0,\"\",\"irrelevant\"]}}}"
+}

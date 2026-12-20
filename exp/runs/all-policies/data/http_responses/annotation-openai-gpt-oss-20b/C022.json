@@ -1,0 +1,20 @@
+{
+  "request_sha256": "43d908202d7c533c6aa47fddbf166ced6c07e57092674379cc101b77256ba3e0",
+  "finish_reason": "stop",
+  "usage": {
+    "queue_time": 0.154538692,
+    "prompt_tokens": 4722,
+    "prompt_time": 0.296104781,
+    "completion_tokens": 785,
+    "completion_time": 0.80332303,
+    "total_tokens": 5507,
+    "total_time": 1.099427811,
+    "prompt_tokens_details": {
+      "cached_tokens": 768
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 6
+    }
+  },
+  "content": "{\"labels\":{\"Q0127\":{\"C002\":[1,\"\",\"provides payment methods, not provider\"],\"C006\":[0,\"\",\"irrelevant\"],\"C008\":[0,\"\",\"irrelevant\"],\"C022\":[2,\"The seller named on a product identifies who offers that item.\",\"direct support\"],\"C023\":[0,\"\",\"irrelevant\"],\"C025\":[0,\"\",\"irrelevant\"],\"C026\":[0,\"\",\"irrelevant\"]},\"Q0128\":{\"C009\":[0,\"\",\"irrelevant\"],\"C015\":[0,\"\",\"irrelevant\"],\"C020\":[0,\"\",\"irrelevant\"],\"C022\":[2,\"Products in the same shopping bag may come from different sellers and may arrive in separate shipments.\",\"direct support\"],\"C023\":[0,\"\",\"irrelevant\"],\"C026\":[0,\"\",\"irrelevant\"],\"C031\":[2,\"Items in one order may travel in more than one parcel.\",\"direct support\"],\"C034\":[0,\"\",\"irrelevant\"]},\"Q0129\":{\"C004\":[1,\"\",\"provides checkout confirmation, not pre-order check\"],\"C018\":[1,\"\",\"provides return reporting, not pre-order check\"],\"C022\":[2,\"Before ordering, review the product description, size, colour, material, included items, price and seller name.\",\"direct support\"],\"C023\":[0,\"\",\"irrelevant\"],\"C025\":[1,\"\",\"provides review info, not pre-order check\"],\"C026\":[0,\"\",\"irrelevant\"],\"C027\":[1,\"\",\"provides warranty info, not pre-order check\"],\"C033\":[0,\"\",\"irrelevant\"]},\"Q0130\":{\"C016\":[1,\"\",\"provides return window, not photo influence\"],\"C018\":[1,\"\",\"provides return reporting, not photo influence\"],\"C021\":[1,\"\",\"provides replacement info, not photo influence\"],\"C022\":[2,\"Photos and customer opinions can help you choose, but the selected product and order details identify what you purchased.\",\"direct support\"],\"C023\":[0,\"\",\"irrelevant\"],\"C025\":[2,\"Product ratings and reviews describe customer experiences with a particular product.\",\"direct support\"],\"C026\":[0,\"\",\"irrelevant\"],\"C027\":[1,\"\",\"provides warranty info, not photo influence\"],\"C032\":[0,\"\",\"irrelevant\"],\"C034\":[0,\"\",\"irrelevant\"]},\"Q0131\":{\"C015\":[0,\"\",\"irrelevant\"],\"C020\":[0,\"\",\"irrelevant\"],\"C022\":[2,\"Products in the same shopping bag may come from different sellers and may arrive in separate shipments.\",\"direct support\"],\"C023\":[0,\"\",\"irrelevant\"],\"C024\":[0,\"\",\"irrelevant\"],\"C026\":[0,\"\",\"irrelevant\"],\"C031\":[2,\"Items in one order may travel in more than one parcel.\",\"direct support\"]},\"Q0132\":{\"C003\":[1,\"\",\"provides payment profile info, not product identification\"],\"C004\":[1,\"\",\"provides checkout confirmation, not product ID\"],\"C019\":[1,\"\",\"provides return request, not product ID\"],\"C022\":[2,\"The order keeps the payment label selected when it was placed. A later profile change does not alter that order's purchase details.\",\"direct support\"],\"C023\":[0,\"\",\"irrelevant\"],\"C026\":[0,\"\",\"irrelevant\"],\"C028\":[1,\"\",\"provides delivery dates, not product ID\"],\"C029\":[1,\"\",\"provides delivery charge info, not product ID\"],\"C030\":[1,\"\",\"provides tracking, not product ID\"],\"C033\":[1,\"\",\"provides delivery status, not product ID\"]}}}"
+}

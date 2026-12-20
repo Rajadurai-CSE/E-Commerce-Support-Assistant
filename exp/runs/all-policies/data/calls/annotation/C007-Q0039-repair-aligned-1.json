@@ -1,0 +1,67 @@
+{
+  "request_sha256": "385e0db16ecef3dc7e8a216a0700c44fd794814c0e8abd9660278ea9b8af9d8f",
+  "created_at": "2026-12-17T16:10:22.594423+00:00",
+  "output": {
+    "annotations": [
+      {
+        "question_id": "Q0039",
+        "judgments": [
+          {
+            "chunk_id": "C001",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "does not mention sharing card number or OTP"
+          },
+          {
+            "chunk_id": "C003",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "only describes saved payment profiles"
+          },
+          {
+            "chunk_id": "C005",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "covers checkout problems, no sharing guidance"
+          },
+          {
+            "chunk_id": "C006",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "discusses refunds and charges, not sharing details"
+          },
+          {
+            "chunk_id": "C007",
+            "relevance": 2,
+            "evidence_quote": "Never send a full card number, CVV, ATM PIN, UPI PIN, banking password or OTP in chat, reviews, support tickets or attachments.",
+            "reason": "explicitly forbids sharing full card number or OTP"
+          },
+          {
+            "chunk_id": "C011",
+            "relevance": 2,
+            "evidence_quote": "Do not share a full card number, CVV, PIN, password or one-time password.",
+            "reason": "direct prohibition of sharing card number or OTP"
+          },
+          {
+            "chunk_id": "C014",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "focuses on failed refunds, no sharing instruction"
+          },
+          {
+            "chunk_id": "C025",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "about product reviews, unrelated to sharing details"
+          },
+          {
+            "chunk_id": "C026",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "covers order problems and seller contact, not sharing info"
+          }
+        ]
+      }
+    ]
+  }
+}

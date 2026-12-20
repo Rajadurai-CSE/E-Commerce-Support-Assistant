@@ -1,0 +1,132 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "route": {
+      "default": "support",
+      "description": "Reply socially without tools, or use the evidence/support workflow.",
+      "enum": [
+        "conversation",
+        "support"
+      ],
+      "title": "Route",
+      "type": "string"
+    },
+    "direct_response": {
+      "anyOf": [
+        {
+          "maxLength": 1000,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "A short social reply for conversation only; never policy/order/action facts.",
+      "title": "Direct Response"
+    },
+    "issue_type": {
+      "default": "other",
+      "enum": [
+        "order_status",
+        "policy_question",
+        "delivery_delay",
+        "refund_delay",
+        "delivered_not_received",
+        "missing_item",
+        "other"
+      ],
+      "title": "Issue Type",
+      "type": "string"
+    },
+    "tools": {
+      "items": {
+        "enum": [
+          "view_order_details",
+          "fetch_documents",
+          "create_support_ticket",
+          "connect_to_human"
+        ],
+        "type": "string"
+      },
+      "title": "Tools",
+      "type": "array"
+    },
+    "order_number": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Order Number"
+    },
+    "document_query": {
+      "default": "",
+      "maxLength": 300,
+      "title": "Document Query",
+      "type": "string"
+    },
+    "document_topic": {
+      "anyOf": [
+        {
+          "enum": [
+            "shipping",
+            "refunds",
+            "returns",
+            "seller",
+            "general"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Document Topic"
+    },
+    "wants_human": {
+      "default": false,
+      "title": "Wants Human",
+      "type": "boolean"
+    },
+    "refuses_wait": {
+      "default": false,
+      "title": "Refuses Wait",
+      "type": "boolean"
+    },
+    "checks_confirmed": {
+      "default": false,
+      "title": "Checks Confirmed",
+      "type": "boolean"
+    },
+    "item_name": {
+      "anyOf": [
+        {
+          "maxLength": 160,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Item Name"
+    },
+    "unsafe": {
+      "description": "Whether the customer expresses malicious intent",
+      "title": "Unsafe",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "unsafe"
+  ],
+  "title": "ArchitectureOneAnalysis",
+  "type": "object"
+}

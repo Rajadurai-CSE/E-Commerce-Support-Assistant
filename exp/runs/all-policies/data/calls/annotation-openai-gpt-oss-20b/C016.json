@@ -1,0 +1,220 @@
+{
+  "request_sha256": "55db0dd412db35bab781753353b288494b166599af0b2f91becaa4c768ea116c",
+  "created_at": "2026-12-17T16:32:49.905480+00:00",
+  "output": {
+    "labels": {
+      "Q0091": {
+        "C009": [
+          0,
+          "",
+          "not about return window"
+        ],
+        "C015": [
+          2,
+          "within fourteen calendar days of delivery",
+          "states return window"
+        ],
+        "C016": [
+          2,
+          "14 calendar days from delivery",
+          "states return window"
+        ],
+        "C017": [
+          0,
+          "",
+          "not about window"
+        ],
+        "C020": [
+          0,
+          "",
+          "not about window"
+        ],
+        "C021": [
+          0,
+          "",
+          "not about window"
+        ],
+        "C025": [
+          0,
+          "",
+          "irrelevant"
+        ]
+      },
+      "Q0092": {
+        "C008": [
+          0,
+          "",
+          "not about footwear"
+        ],
+        "C015": [
+          2,
+          "Footwear must have clean soles and be returned with its original shoe box",
+          "condition for footwear"
+        ],
+        "C016": [
+          2,
+          "Tried on indoors only, clean soles, tags and original shoe box",
+          "condition for footwear"
+        ],
+        "C017": [
+          0,
+          "",
+          "not about footwear"
+        ],
+        "C020": [
+          0,
+          "",
+          "not about footwear"
+        ],
+        "C021": [
+          0,
+          "",
+          "not about footwear"
+        ]
+      },
+      "Q0093": {
+        "C008": [
+          0,
+          "",
+          "not about bags"
+        ],
+        "C015": [
+          2,
+          "within fourteen calendar days of delivery",
+          "bag return window"
+        ],
+        "C016": [
+          2,
+          "14 calendar days from delivery",
+          "bag return window"
+        ],
+        "C017": [
+          0,
+          "",
+          "not about bags"
+        ],
+        "C018": [
+          0,
+          "",
+          "not about bags"
+        ],
+        "C020": [
+          0,
+          "",
+          "not about bags"
+        ],
+        "C022": [
+          0,
+          "",
+          "not about bags"
+        ],
+        "C034": [
+          0,
+          "",
+          "not about bags"
+        ]
+      },
+      "Q0094": {
+        "C006": [
+          0,
+          "",
+          "not about accessories"
+        ],
+        "C015": [
+          2,
+          "within fourteen calendar days of delivery",
+          "accessory return window"
+        ],
+        "C016": [
+          2,
+          "14 calendar days from delivery",
+          "accessory return window"
+        ],
+        "C017": [
+          0,
+          "",
+          "not about accessories"
+        ],
+        "C018": [
+          0,
+          "",
+          "not about accessories"
+        ],
+        "C020": [
+          0,
+          "",
+          "not about accessories"
+        ],
+        "C025": [
+          0,
+          "",
+          "not about accessories"
+        ]
+      },
+      "Q0095": {
+        "C012": [
+          0,
+          "",
+          "not about return window"
+        ],
+        "C015": [
+          2,
+          "within fourteen calendar days of delivery",
+          "clothing return window"
+        ],
+        "C016": [
+          2,
+          "14 calendar days from delivery",
+          "clothing return window"
+        ],
+        "C017": [
+          0,
+          "",
+          "not about return window"
+        ],
+        "C018": [
+          0,
+          "",
+          "not about return window"
+        ],
+        "C019": [
+          0,
+          "",
+          "not about return window"
+        ],
+        "C020": [
+          0,
+          "",
+          "not about return window"
+        ]
+      },
+      "Q0096": {
+        "C008": [
+          0,
+          "",
+          "not about footwear"
+        ],
+        "C015": [
+          2,
+          "Footwear must have clean soles and be returned with its original shoe box",
+          "eligible condition"
+        ],
+        "C016": [
+          2,
+          "Tried on indoors only, clean soles, tags and original shoe box",
+          "eligible condition"
+        ],
+        "C017": [
+          0,
+          "",
+          "not about footwear"
+        ],
+        "C020": [
+          0,
+          "",
+          "not about footwear"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "request_sha256": "3a41896f264d60b87bbe67096ee078eb71ebae88d56e0a2314be1e3d3b6b752b",
+  "created_at": "2026-12-17T16:25:37.469436+00:00",
+  "output": {
+    "labels": {
+      "Q0024": {
+        "C001": [
+          0,
+          "",
+          "does not state whether a new order is created"
+        ]
+      }
+    }
+  }
+}

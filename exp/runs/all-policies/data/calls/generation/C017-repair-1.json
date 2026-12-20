@@ -1,0 +1,51 @@
+{
+  "request_sha256": "a2975a220a7b66522a398e5f738ec4fc182862fd0012baaacec05caf6b1d35c3",
+  "created_at": "2026-12-17T15:48:04.758498+00:00",
+  "output": {
+    "questions": [
+      {
+        "question": "Are used items eligible for a change‑of‑mind return?",
+        "question_type": "direct",
+        "evidence_quotes": [
+          "Used, washed, altered or customer-damaged items are not eligible."
+        ]
+      },
+      {
+        "question": "Can a product with a broken hygiene seal be returned for change of mind?",
+        "question_type": "direct",
+        "evidence_quotes": [
+          "Personalised products and items supplied with a hygiene seal that has been broken are also excluded from change-of-mind returns."
+        ]
+      },
+      {
+        "question": "Is a washed garment allowed to be returned just because I changed my mind?",
+        "question_type": "paraphrase",
+        "evidence_quotes": [
+          "Used, washed, altered or customer-damaged items are not eligible."
+        ]
+      },
+      {
+        "question": "If I discover a fault after the 14‑day period, can I still report it?",
+        "question_type": "paraphrase",
+        "evidence_quotes": [
+          "After the fourteen-day window, an ordinary change-of-mind return is no longer available.",
+          "A later fault can still be reported for review; this does not automatically extend the return window or create a warranty that was not supplied with the product."
+        ]
+      },
+      {
+        "question": "I bought a personalized mug but now I don’t like the design. Can I return it under the change‑of‑mind policy?",
+        "question_type": "scenario",
+        "evidence_quotes": [
+          "Personalised products and items supplied with a hygiene seal that has been broken are also excluded from change-of-mind returns."
+        ]
+      },
+      {
+        "question": "My baby’s bottle had a hygiene seal that I accidentally broke; can I still change my mind and return it?",
+        "question_type": "scenario",
+        "evidence_quotes": [
+          "Personalised products and items supplied with a hygiene seal that has been broken are also excluded from change-of-mind returns."
+        ]
+      }
+    ]
+  }
+}

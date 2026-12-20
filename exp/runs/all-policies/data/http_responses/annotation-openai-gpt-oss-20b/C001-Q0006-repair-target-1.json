@@ -1,0 +1,17 @@
+{
+  "request_sha256": "73ef0bc23c8c2dd189def41a76233119f143418ea5e4934f237c7ee34464c569",
+  "finish_reason": "stop",
+  "usage": {
+    "queue_time": 0.282647547,
+    "prompt_tokens": 1135,
+    "prompt_time": 0.066474658,
+    "completion_tokens": 106,
+    "completion_time": 0.114941569,
+    "total_tokens": 1241,
+    "total_time": 0.181416227,
+    "completion_tokens_details": {
+      "reasoning_tokens": 72
+    }
+  },
+  "content": "{\"labels\":{\"Q0006\":{\"C002\":[2,\"no card is charged\",\"policy states no funds move\"]}}}"
+}

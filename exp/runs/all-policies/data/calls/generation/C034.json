@@ -1,0 +1,51 @@
+{
+  "request_sha256": "798f8d0af243d72af205135bfc0c45e76c8c8251815248b7be25d6149e3c1a31",
+  "created_at": "2026-12-17T15:50:51.930527+00:00",
+  "output": {
+    "questions": [
+      {
+        "question": "What steps should be taken when a parcel is visibly damaged or appears tampered with?",
+        "question_type": "direct",
+        "evidence_quotes": [
+          "If a parcel is visibly damaged or appears tampered with, note the issue and take photos where it is safe to do so. Keep the outer packaging, shipping label and contents until customer care has explained the next steps."
+        ]
+      },
+      {
+        "question": "Does a delivery problem automatically authorize a replacement or refund according to the policy?",
+        "question_type": "direct",
+        "evidence_quotes": [
+          "These reports are reviewed individually; a delivery problem does not automatically authorise a replacement or refund."
+        ]
+      },
+      {
+        "question": "How should I handle a parcel that looks damaged before sending it back?",
+        "question_type": "paraphrase",
+        "evidence_quotes": [
+          "Do not send a damaged item back without return instructions."
+        ]
+      },
+      {
+        "question": "Is it required to keep the original packaging and label when reporting a problem with a delivery?",
+        "question_type": "paraphrase",
+        "evidence_quotes": [
+          "Keep the outer packaging, shipping label and contents until customer care has explained the next steps."
+        ]
+      },
+      {
+        "question": "I received a box that is torn and missing some items inside; what should I do next?",
+        "question_type": "scenario",
+        "evidence_quotes": [
+          "If a parcel is visibly damaged or appears tampered with, note the issue and take photos where it is safe to do so.",
+          "For a wrong product, a damaged product or missing contents inside a delivered parcel, see Still's Returns and Replacements policy."
+        ]
+      },
+      {
+        "question": "My order arrived with the wrong product and the packaging is damaged—can I expect an immediate replacement?",
+        "question_type": "scenario",
+        "evidence_quotes": [
+          "These reports are reviewed individually; a delivery problem does not automatically authorise a replacement or refund."
+        ]
+      }
+    ]
+  }
+}

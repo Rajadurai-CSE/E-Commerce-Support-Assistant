@@ -1,0 +1,50 @@
+{
+  "request_sha256": "4ac008859e4b8c3b9eeccb34e9c4bd182dfc3fcfbb2a10052ec8ca140a0cad61",
+  "created_at": "2026-12-17T15:49:30.321844+00:00",
+  "output": {
+    "questions": [
+      {
+        "question": "Who is identified as the provider of an item when buying on Still?",
+        "question_type": "direct",
+        "evidence_quotes": [
+          "The seller named on a product identifies who offers that item."
+        ]
+      },
+      {
+        "question": "Can items in the same shopping bag be shipped separately?",
+        "question_type": "direct",
+        "evidence_quotes": [
+          "Products in the same shopping bag may come from different sellers and may arrive in separate shipments."
+        ]
+      },
+      {
+        "question": "What should I check before ordering a product on Still?",
+        "question_type": "paraphrase",
+        "evidence_quotes": [
+          "Before ordering, review the product description, size, colour, material, included items, price and seller name."
+        ]
+      },
+      {
+        "question": "Do photos and customer opinions influence the choice of a product on Still?",
+        "question_type": "paraphrase",
+        "evidence_quotes": [
+          "Photos and customer opinions can help you choose"
+        ]
+      },
+      {
+        "question": "If I add a shirt from Seller A and shoes from Seller B to the same cart, will I receive one combined shipment or separate ones?",
+        "question_type": "scenario",
+        "evidence_quotes": [
+          "Products in the same shopping bag may come from different sellers and may arrive in separate shipments."
+        ]
+      },
+      {
+        "question": "When I place an order, how does Still know which exact product I purchased?",
+        "question_type": "scenario",
+        "evidence_quotes": [
+          "the selected product and order details identify what you purchased."
+        ]
+      }
+    ]
+  }
+}

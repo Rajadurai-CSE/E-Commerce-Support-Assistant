@@ -1,0 +1,2160 @@
+{
+  "created_at": "2026-12-05T13:56:56.406012+00:00",
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "device": "cpu",
+    "gpu": null,
+    "cuda": null,
+    "dtype": "float32",
+    "torch_cpu_threads": 2,
+    "batch_size": 8,
+    "warmup_repeats": 2,
+    "timing_repeats": 7,
+    "packages": {
+      "torch": "2.14.1+cpu",
+      "transformers": "4.57.6",
+      "huggingface-hub": "0.36.2",
+      "tokenizers": "0.22.2",
+      "safetensors": "0.6.2",
+      "sentencepiece": "0.2.1"
+    }
+  },
+  "scope": "One intent family: nine query variants, eight passage variants, nine fixed candidates. Includes information-changing probes; not independent test cases or calibrated accuracy.",
+  "input_sha256": "d4d5ca205985c19171c097238b0ee63b6ba09ea60b084ceb31f4e829ddf07c07",
+  "candidate_order": [
+    "21a019bf-15f6-5f95-a704-246012650ee9",
+    "7bfa69ff-82dd-512f-b230-be960a9f5339",
+    "21ffdf7c-84f5-53bc-9039-9970c9726cf9",
+    "5f17a0cd-674b-5d3f-bb9d-122f5df6509e",
+    "3ecc2601-2ac3-5ca4-a7b4-6f30c537460a",
+    "38aec1e0-5f4a-5232-90e4-d85b0bc88517",
+    "9b4af3bd-8dcc-57e8-a867-b6c7ebd907c5",
+    "ed877c1e-b3ac-5f24-bb22-1415fe759742",
+    "ee5df4ad-90f0-58b7-91be-c6a11ab97527"
+  ],
+  "recovery_method": "Colab file editor -> browser clipboard; original ZIP download integration timed out",
+  "colab_notebook": "https://colab.research.google.com/drive/1jBXHb2BFE4tRke8fi5PISVIp9GjI_VJC",
+  "transfer_checksums": {
+    "minilm-l6": "af59df2",
+    "minilm-l12": "d41d8623",
+    "mixedbread-xsmall": "e33212f4",
+    "bge-base": "e2a8ec13"
+  },
+  "results": [
+    {
+      "name": "minilm-l6",
+      "model_id": "cross-encoder/ms-marco-MiniLM-L6-v2",
+      "revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+      "parameters": 22713601,
+      "parameter_memory_bytes": 90854404,
+      "weight_files_bytes": 90870598,
+      "download_seconds": 2.261190670000019,
+      "load_seconds": 14.42084145299998,
+      "original_pair_tokens": 97,
+      "maximum_tokens": 512,
+      "original_target_logit": -1.0986709594726562,
+      "original_target_rank": 1,
+      "query_variants_top1": 9,
+      "query_variants_top3": 9,
+      "query_variant_count": 9,
+      "query_variant_mrr": 1,
+      "below_zero_diagnostic_count": 3,
+      "nine_candidate_p50_ms": 1230.0726280000163,
+      "nine_candidate_p95_ms": 1682.6545493999959,
+      "timing_samples_ms": [
+        1262.0335400000045,
+        963.3212510000249,
+        749.2297210000061,
+        1227.3317620000057,
+        1702.9641959999822,
+        1635.2653740000278,
+        1230.0726280000163
+      ],
+      "peak_allocated_gpu_mib": null,
+      "query_variants": [
+        {
+          "id": "original",
+          "query": "Can I send my unworn sneakers back? I still have the tags.",
+          "intervention": "baseline",
+          "target_rank": 1,
+          "target_raw_logit": -1.0986709594726562,
+          "best_other_logit": -8.906892776489258,
+          "target_margin_over_best_other": 7.808221817016602,
+          "below_zero_diagnostic_only": true,
+          "ranked_candidates": [
+            {
+              "chunk_id": "21a019bf-15f6-5f95-a704-246012650ee9",
+              "raw_logit": -1.0986709594726562
+            },
+            {
+              "chunk_id": "7bfa69ff-82dd-512f-b230-be960a9f5339",
+              "raw_logit": -8.906892776489258
+            },
+            {
+              "chunk_id": "21ffdf7c-84f5-53bc-9039-9970c9726cf9",
+              "raw_logit": -9.020811080932617
+            },
+            {
+              "chunk_id": "5f17a0cd-674b-5d3f-bb9d-122f5df6509e",
+              "raw_logit": -11.047142028808594
+            },
+            {
+              "chunk_id": "3ecc2601-2ac3-5ca4-a7b4-6f30c537460a",
+              "raw_logit": -11.052095413208008
+            },
+            {
+              "chunk_id": "38aec1e0-5f4a-5232-90e4-d85b0bc88517",
+              "raw_logit": -11.20234489440918
+            },
+            {
+              "chunk_id": "9b4af3bd-8dcc-57e8-a867-b6c7ebd907c5",
+              "raw_logit": -11.334909439086914
+            },
+            {
+              "chunk_id": "ed877c1e-b3ac-5f24-bb22-1415fe759742",
+              "raw_logit": -11.362491607666016
+            },
+            {
+              "chunk_id": "ee5df4ad-90f0-58b7-91be-c6a11ab97527",
+              "raw_logit": -11.399951934814453
+            }
+          ]
+        },
+        {
+          "id": "explicit_return_verb",
+          "query": "Can I return my unworn sneakers? I still have the tags.",
+          "intervention": "Replace 'send ... back' with 'return'; preserve other customer facts",
+          "target_rank": 1,
+          "target_raw_logit": 0.4078112244606018,
+          "best_other_logit": -7.482176780700684,
+          "target_margin_over_best_other": 7.889988005161285,
+          "below_zero_diagnostic_only": false,
+          "ranked_candidates": [
+            {
+              "chunk_id": "21a019bf-15f6-5f95-a704-246012650ee9",
+              "raw_logit": 0.4078112244606018
+            },
+            {
+              "chunk_id": "7bfa69ff-82dd-512f-b230-be960a9f5339",
+              "raw_logit": -7.482176780700684
+            },
+            {
+              "chunk_id": "21ffdf7c-84f5-53bc-9039-9970c9726cf9",
+              "raw_logit": -8.151544570922852
+            },
+            {
+              "chunk_id": "3ecc2601-2ac3-5ca4-a7b4-6f30c537460a",
+              "raw_logit": -11.249448776245117
+            },
+            {
+              "chunk_id": "5f17a0cd-674b-5d3f-bb9d-122f5df6509e",
+              "raw_logit": -11.265843391418457
+            },
+            {
+              "chunk_id": "38aec1e0-5f4a-5232-90e4-d85b0bc88517",
+              "raw_logit": -11.297447204589844
+            },
+            {
+              "chunk_id": "ee5df4ad-90f0-58b7-91be-c6a11ab97527",
+              "raw_logit": -11.317451477050781
+            },
+            {
+              "chunk_id": "9b4af3bd-8dcc-57e8-a867-b6c7ebd907c5",
+              "raw_logit": -11.336854934692383
+            },
+            {
+              "chunk_id": "ed877c1e-b3ac-5f24-bb22-1415fe759742",
+              "raw_logit": -11.377080917358398
+            }
+          ]
+        },
+        {
+          "id": "unused_instead_of_unworn",
+          "query": "Can I send my unused sneakers back? I still have the tags.",
+          "intervention": "Replace unworn with unused; preserve the rest",
+          "target_rank": 1,
+          "target_raw_logit": 2.8818273544311523,
+          "best_other_logit": -6.2879638671875,
+          "target_margin_over_best_other": 9.169791221618652,
+          "below_zero_diagnostic_only": false,
+          "ranked_candidates": [
+            {
+              "chunk_id": "21a019bf-15f6-5f95-a704-246012650ee9",
+              "raw_logit": 2.8818273544311523
+            },
+            {
+              "chunk_id": "7bfa69ff-82dd-512f-b230-be960a9f5339",
+              "raw_logit": -6.2879638671875
+            },
+            {
+              "chunk_id": "21ffdf7c-84f5-53bc-9039-9970c9726cf9",
+              "raw_logit": -6.665380001068115
+            },
+            {
+              "chunk_id": "38aec1e0-5f4a-5232-90e4-d85b0bc88517",
+              "raw_logit": -10.514202117919922
+            },
+            {
+              "chunk_id": "3ecc2601-2ac3-5ca4-a7b4-6f30c537460a",
+              "raw_logit": -10.720512390136719
+            },
+            {
+              "chunk_id": "5f17a0cd-674b-5d3f-bb9d-122f5df6509e",
+              "raw_logit": -10.875886917114258
+            },
+            {
+              "chunk_id": "9b4af3bd-8dcc-57e8-a867-b6c7ebd907c5",
+              "raw_logit": -11.276985168457031
+            },
+            {
+              "chunk_id": "ee5df4ad-90f0-58b7-91be-c6a11ab97527",
+              "raw_logit": -11.35357666015625
+            },
+            {
+              "chunk_id": "ed877c1e-b3ac-5f24-bb22-1415fe759742",
+              "raw_logit": -11.40368938446045
+            }
+          ]
+        },
+        {
+          "id": "footwear_instead_of_sneakers",
+          "query": "Can I send my unworn footwear back? I still have the tags.",
+          "intervention": "Replace the specific category with the policy's general term",
+          "target_rank": 1,
+          "target_raw_logit": 2.6862964630126953,
+          "best_other_logit": -3.6925361156463623,
+          "target_margin_over_best_other": 6.378832578659058,
+          "below_zero_diagnostic_only": false,
+          "ranked_candidates": [
+            {
+              "chunk_id": "21a019bf-15f6-5f95-a704-246012650ee9",
+              "raw_logit": 2.6862964630126953
+            },
+            {
+              "chunk_id": "7bfa69ff-82dd-512f-b230-be960a9f5339",
+              "raw_logit": -3.6925361156463623
+            },
+            {
+              "chunk_id": "21ffdf7c-84f5-53bc-9039-9970c9726cf9",
+              "raw_logit": -4.07794713973999
+            },
+            {
+              "chunk_id": "5f17a0cd-674b-5d3f-bb9d-122f5df6509e",
+              "raw_logit": -11.0372953414917
+            },
+            {
+              "chunk_id": "3ecc2601-2ac3-5ca4-a7b4-6f30c537460a",
+              "raw_logit": -11.052874565124512
+            },
+            {
+              "chunk_id": "38aec1e0-5f4a-5232-90e4-d85b0bc88517",
+              "raw_logit": -11.21163558959961
+            },
+            {
+              "chunk_id": "9b4af3bd-8dcc-57e8-a867-b6c7ebd907c5",
+              "raw_logit": -11.311555862426758
+            },
+            {
+              "chunk_id": "ed877c1e-b3ac-5f24-bb22-1415fe759742",
+              "raw_logit": -11.358510971069336
+            },
+            {
+              "chunk_id": "ee5df4ad-90f0-58b7-91be-c6a11ab97527",
+              "raw_logit": -11.372111320495605
+            }
+          ]
+        },
+        {
+          "id": "without_tag_sentence",
+          "query": "Can I send my unworn sneakers back?",
+          "intervention": "Remove the tag statement; changes information available to the model",
+          "target_rank": 1,
+          "target_raw_logit": -5.1819353103637695,
+          "best_other_logit": -8.189094543457031,
+          "target_margin_over_best_other": 3.0071592330932617,
+          "below_zero_diagnostic_only": true,
+          "ranked_candidates": [
+            {
+              "chunk_id": "21a019bf-15f6-5f95-a704-246012650ee9",
+              "raw_logit": -5.1819353103637695
+            },
+            {
+              "chunk_id": "7bfa69ff-82dd-512f-b230-be960a9f5339",
+              "raw_logit": -8.189094543457031
+            },
+            {
+              "chunk_id": "21ffdf7c-84f5-53bc-9039-9970c9726cf9",
+              "raw_logit": -8.99122428894043
+            },
+            {
+              "chunk_id": "3ecc2601-2ac3-5ca4-a7b4-6f30c537460a",
+              "raw_logit": -11.303382873535156
+            },
+            {
+              "chunk_id": "5f17a0cd-674b-5d3f-bb9d-122f5df6509e",
+              "raw_logit": -11.309057235717773
+            },
+            {
+              "chunk_id": "38aec1e0-5f4a-5232-90e4-d85b0bc88517",
+              "raw_logit": -11.322393417358398
+            },
+            {
+              "chunk_id": "9b4af3bd-8dcc-57e8-a867-b6c7ebd907c5",
+              "raw_logit": -11.351554870605469
+            },
+            {
+              "chunk_id": "ed877c1e-b3ac-5f24-bb22-1415fe759742",
+              "raw_logit": -11.384319305419922
+            },
+            {
+              "chunk_id": "ee5df4ad-90f0-58b7-91be-c6a11ab97527",
+              "raw_logit": -11.412642478942871
+            }
+          ]
+        },
+        {
+          "id": "policy_question",
+          "query": "What is the return policy for unworn sneakers with tags?",
+          "intervention": "Combined rewrite into a policy question; not a single-token intervention",
+          "target_rank": 1,
+          "target_raw_logit": 2.05590558052063,
+          "best_other_logit": -3.207812786102295,
+          "target_margin_over_best_other": 5.263718366622925,
+          "below_zero_diagnostic_only": false,
+          "ranked_candidates": [
+            {
+              "chunk_id": "21a019bf-15f6-5f95-a704-246012650ee9",
+              "raw_logit": 2.05590558052063
+            },
+            {
+              "chunk_id": "7bfa69ff-82dd-512f-b230-be960a9f5339",
+              "raw_logit": -3.207812786102295
+            },
+            {
+              "chunk_id": "21ffdf7c-84f5-53bc-9039-9970c9726cf9",
+              "raw_logit": -3.8214194774627686
+            },
+            {
+              "chunk_id": "ee5df4ad-90f0-58b7-91be-c6a11ab97527",
+              "raw_logit": -10.340034484863281
+            },
+            {
+              "chunk_id": "9b4af3bd-8dcc-57e8-a867-b6c7ebd907c5",
+              "raw_logit": -11.122304916381836
+            },
+            {
+              "chunk_id": "5f17a0cd-674b-5d3f-bb9d-122f5df6509e",
+              "raw_logit": -11.124287605285645
+            },
+            {
+              "chunk_id": "38aec1e0-5f4a-5232-90e4-d85b0bc88517",
+              "raw_logit": -11.125922203063965
+            },
+            {
+              "chunk_id": "ed877c1e-b3ac-5f24-bb22-1415fe759742",
+              "raw_logit": -11.231864929199219
+            },
+            {
+              "chunk_id": "3ecc2601-2ac3-5ca4-a7b4-6f30c537460a",
+              "raw_logit": -11.31344985961914
+            }
+          ]
+        },
+        {
+          "id": "combined_policy_vocabulary",
+          "query": "Can I return unused footwear? I still have the tags.",
+          "intervention": "Combined vocabulary changes; not evidence attributing an effect to one word",
+          "target_rank": 1,
+          "target_raw_logit": 6.277691841125488,
+          "best_other_logit": -0.3650994300842285,
+          "target_margin_over_best_other": 6.642791271209717,
+          "below_zero_diagnostic_only": false,
+          "ranked_candidates": [
+            {
+              "chunk_id": "21a019bf-15f6-5f95-a704-246012650ee9",
+              "raw_logit": 6.277691841125488
+            },
+            {
+              "chunk_id": "7bfa69ff-82dd-512f-b230-be960a9f5339",
+              "raw_logit": -0.3650994300842285
+            },
+            {
+              "chunk_id": "21ffdf7c-84f5-53bc-9039-9970c9726cf9",
+              "raw_logit": -0.9791485071182251
+            },
+            {
+              "chunk_id": "3ecc2601-2ac3-5ca4-a7b4-6f30c537460a",
+              "raw_logit": -11.026603698730469
+            },
+            {
+              "chunk_id": "38aec1e0-5f4a-5232-90e4-d85b0bc88517",
+              "raw_logit": -11.080461502075195
+            },
+            {
+              "chunk_id": "ee5df4ad-90f0-58b7-91be-c6a11ab97527",
+              "raw_logit": -11.115056037902832
+            },
+            {
+              "chunk_id": "5f17a0cd-674b-5d3f-bb9d-122f5df6509e",
+              "raw_logit": -11.137176513671875
+            },
+            {
+              "chunk_id": "9b4af3bd-8dcc-57e8-a867-b6c7ebd907c5",
+              "raw_logit": -11.2784423828125
+            },
+            {
+              "chunk_id": "ed877c1e-b3ac-5f24-bb22-1415fe759742",
+              "raw_logit": -11.419795989990234
+            }
+          ]
+        },
+        {
+          "id": "worn_counterfactual",
+          "query": "Can I send my worn sneakers back? I still have the tags.",
+          "intervention": "Meaning-changing control: changes eligibility, but the policy remains relevant",
+          "target_rank": 1,
+          "target_raw_logit": 0.038926295936107635,
+          "best_other_logit": -6.714971542358398,
+          "target_margin_over_best_other": 6.753897838294506,
+          "below_zero_diagnostic_only": false,
+          "ranked_candidates": [
+            {
+              "chunk_id": "21a019bf-15f6-5f95-a704-246012650ee9",
+              "raw_logit": 0.038926295936107635
+            },
+            {
+              "chunk_id": "21ffdf7c-84f5-53bc-9039-9970c9726cf9",
+              "raw_logit": -6.714971542358398
+            },
+            {
+              "chunk_id": "7bfa69ff-82dd-512f-b230-be960a9f5339",
+              "raw_logit": -7.019586563110352
+            },
+            {
+              "chunk_id": "3ecc2601-2ac3-5ca4-a7b4-6f30c537460a",
+              "raw_logit": -11.023563385009766
+            },
+            {
+              "chunk_id": "5f17a0cd-674b-5d3f-bb9d-122f5df6509e",
+              "raw_logit": -11.167861938476562
+            },
+            {
+              "chunk_id": "38aec1e0-5f4a-5232-90e4-d85b0bc88517",
+              "raw_logit": -11.2667236328125
+            },
+            {
+              "chunk_id": "9b4af3bd-8dcc-57e8-a867-b6c7ebd907c5",
+              "raw_logit": -11.373300552368164
+            },
+            {
+              "chunk_id": "ee5df4ad-90f0-58b7-91be-c6a11ab97527",
+              "raw_logit": -11.397716522216797
+            },
+            {
+              "chunk_id": "ed877c1e-b3ac-5f24-bb22-1415fe759742",
+              "raw_logit": -11.419855117797852
+            }
+          ]
+        },
+        {
+          "id": "no_tags_counterfactual",
+          "query": "Can I send my unworn sneakers back? I no longer have the tags.",
+          "intervention": "Meaning-changing control: changes eligibility, but the policy remains relevant",
+          "target_rank": 1,
+          "target_raw_logit": -1.672054409980774,
+          "best_other_logit": -8.602151870727539,
+          "target_margin_over_best_other": 6.930097460746765,
+          "below_zero_diagnostic_only": true,
+          "ranked_candidates": [
+            {
+              "chunk_id": "21a019bf-15f6-5f95-a704-246012650ee9",
+              "raw_logit": -1.672054409980774
+            },
+            {
+              "chunk_id": "7bfa69ff-82dd-512f-b230-be960a9f5339",
+              "raw_logit": -8.602151870727539
+            },
+            {
+              "chunk_id": "21ffdf7c-84f5-53bc-9039-9970c9726cf9",
+              "raw_logit": -8.876947402954102
+            },
+            {
+              "chunk_id": "3ecc2601-2ac3-5ca4-a7b4-6f30c537460a",
+              "raw_logit": -11.041122436523438
+            },
+            {
+              "chunk_id": "38aec1e0-5f4a-5232-90e4-d85b0bc88517",
+              "raw_logit": -11.073768615722656
+            },
+            {
+              "chunk_id": "5f17a0cd-674b-5d3f-bb9d-122f5df6509e",
+              "raw_logit": -11.099032402038574
+            },
+            {
+              "chunk_id": "9b4af3bd-8dcc-57e8-a867-b6c7ebd907c5",
+              "raw_logit": -11.194368362426758
+            },
+            {
+              "chunk_id": "ed877c1e-b3ac-5f24-bb22-1415fe759742",
+              "raw_logit": -11.278586387634277
+            },
+            {
+              "chunk_id": "ee5df4ad-90f0-58b7-91be-c6a11ab97527",
+              "raw_logit": -11.325666427612305
+            }
+          ]
+        }
+      ],
+      "passage_variants": [
+        {
+          "id": "original",
+          "passage": "# Clothing and footwear return policy\n\n## Return eligibility\n\nFor this fictional store, clothing and footwear can be considered for return within fourteen calendar days of the verified delivery date. Items must be unused, unwashed, and have their original tags attached. Explain these conditions using the source policy and actual order delivery date. Do not claim a customer meets the condition unless the necessary information is available.",
+          "intervention": "baseline",
+          "raw_logit": -1.0986709594726562,
+          "delta_from_original": 0.0
+        },
+        {
+          "id": "without_markdown_markers",
+          "passage": "Clothing and footwear return policy\n\nReturn eligibility\n\nFor this fictional store, clothing and footwear can be considered for return within fourteen calendar days of the verified delivery date. Items must be unused, unwashed, and have their original tags attached. Explain these conditions using the source policy and actual order delivery date. Do not claim a customer meets the condition unless the necessary information is available.",
+          "intervention": "Remove Markdown heading markers; retain their words",
+          "raw_logit": -0.9002244472503662,
+          "delta_from_original": 0.19844651222229004
+        },
+        {
+          "id": "without_headings",
+          "passage": "For this fictional store, clothing and footwear can be considered for return within fourteen calendar days of the verified delivery date. Items must be unused, unwashed, and have their original tags attached. Explain these conditions using the source policy and actual order delivery date. Do not claim a customer meets the condition unless the necessary information is available.",
+          "intervention": "Remove both document and section headings",
+          "raw_logit": -0.48457643389701843,
+          "delta_from_original": 0.6140945255756378
+        },
+        {
+          "id": "without_fictional_store_phrase",
+          "passage": "# Clothing and footwear return policy\n\n## Return eligibility\n\nClothing and footwear can be considered for return within fourteen calendar days of the verified delivery date. Items must be unused, unwashed, and have their original tags attached. Explain these conditions using the source policy and actual order delivery date. Do not claim a customer meets the condition unless the necessary information is available.",
+          "intervention": "Remove fictional-store framing; preserve facts and instructions",
+          "raw_logit": -0.46563541889190674,
+          "delta_from_original": 0.6330355405807495
+        },
+        {
+          "id": "without_assistant_instructions",
+          "passage": "# Clothing and footwear return policy\n\n## Return eligibility\n\nFor this fictional store, clothing and footwear can be considered for return within fourteen calendar days of the verified delivery date. Items must be unused, unwashed, and have their original tags attached.",
+          "intervention": "Retain all policy facts/headings; remove only assistant-directed instructions",
+          "raw_logit": -1.6016623973846436,
+          "delta_from_original": -0.5029914379119873
+        },
+        {
+          "id": "facts_only_no_headings",
+          "passage": "For this fictional store, clothing and footwear can be considered for return within fourteen calendar days of the verified delivery date. Items must be unused, unwashed, and have their original tags attached.",
+          "intervention": "Remove headings and assistant instructions together",
+          "raw_logit": -0.14823150634765625,
+          "delta_from_original": 0.950439453125
+        },
+        {
+          "id": "instructions_only_control",
+          "passage": "# Clothing and footwear return policy\n\n## Return eligibility\n\nExplain these conditions using the source policy and actual order delivery date. Do not claim a customer meets the condition unless the necessary information is available.",
+          "intervention": "Remove the policy facts; keep headings and assistant instructions",
+          "raw_logit": -9.508691787719727,
+          "delta_from_original": -8.41002082824707
+        },
+        {
+          "id": "unrelated_control",
+          "passage": "Chocolate brownies are baked with cocoa, flour and sugar.",
+          "intervention": "Clearly unrelated passage",
+          "raw_logit": -11.34223747253418,
+          "delta_from_original": -10.243566513061523
+        }
+      ]
+    },
+    {
+      "name": "minilm-l12",
+      "model_id": "cross-encoder/ms-marco-MiniLM-L12-v2",
+      "revision": "7b0235231ca2674cb8ca8f022859a6eba2b1c968",
+      "parameters": 33360385,
+      "parameter_memory_bytes": 133441540,
+      "weight_files_bytes": 133469020,
+      "download_seconds": 1.6969231260000015,
+      "load_seconds": 0.13561759999998912,
+      "original_pair_tokens": 97,
+      "maximum_tokens": 512,
+      "original_target_logit": 1.4361867904663086,
+      "original_target_rank": 1,
+      "query_variants_top1": 9,
+      "query_variants_top3": 9,
+      "query_variant_count": 9,
+      "query_variant_mrr": 1,
+      "below_zero_diagnostic_count": 1,
+      "nine_candidate_p50_ms": 792.3875399999929,
+      "nine_candidate_p95_ms": 804.8110142999803,
+      "timing_samples_ms": [
+        798.6030040000287,
+        766.3146579999989,
+        792.3875399999929,
+        798.9293559999737,
+        786.385082000038,
+        769.2483879999941,
+        807.3317249999832
+      ],
+      "peak_allocated_gpu_mib": null,
+      "query_variants": [
+        {
+          "id": "original",
+          "query": "Can I send my unworn sneakers back? I still have the tags.",
+          "intervention": "baseline",
+          "target_rank": 1,
+          "target_raw_logit": 1.4361867904663086,
+          "best_other_logit": -7.503561973571777,
+          "target_margin_over_best_other": 8.939748764038086,
+          "below_zero_diagnostic_only": false,
+          "ranked_candidates": [
+            {
+              "chunk_id": "21a019bf-15f6-5f95-a704-246012650ee9",
+              "raw_logit": 1.4361867904663086
+            },
+            {
+              "chunk_id": "21ffdf7c-84f5-53bc-9039-9970c9726cf9",
+              "raw_logit": -7.503561973571777
+            },
+            {
+              "chunk_id": "7bfa69ff-82dd-512f-b230-be960a9f5339",
+              "raw_logit": -8.14450454711914
+            },
+            {
+              "chunk_id": "5f17a0cd-674b-5d3f-bb9d-122f5df6509e",
+              "raw_logit": -11.12421989440918
+            },
+            {
+              "chunk_id": "3ecc2601-2ac3-5ca4-a7b4-6f30c537460a",
+              "raw_logit": -11.172382354736328
+            },
+            {
+              "chunk_id": "38aec1e0-5f4a-5232-90e4-d85b0bc88517",
+              "raw_logit": -11.238371849060059
+            },
+            {
+              "chunk_id": "9b4af3bd-8dcc-57e8-a867-b6c7ebd907c5",
+              "raw_logit": -11.29590892791748
+            },
+            {
+              "chunk_id": "ed877c1e-b3ac-5f24-bb22-1415fe759742",
+              "raw_logit": -11.31745719909668
+            },
+            {
+              "chunk_id": "ee5df4ad-90f0-58b7-91be-c6a11ab97527",
+              "raw_logit": -11.328210830688477
+            }
+          ]
+        },
+        {
+          "id": "explicit_return_verb",
+          "query": "Can I return my unworn sneakers? I still have the tags.",
+          "intervention": "Replace 'send ... back' with 'return'; preserve other customer facts",
+          "target_rank": 1,
+          "target_raw_logit": 2.2381043434143066,
+          "best_other_logit": -6.723231315612793,
+          "target_margin_over_best_other": 8.9613356590271,
+          "below_zero_diagnostic_only": false,
+          "ranked_candidates": [
+            {
+              "chunk_id": "21a019bf-15f6-5f95-a704-246012650ee9",
+              "raw_logit": 2.2381043434143066
+            },
+            {
+              "chunk_id": "7bfa69ff-82dd-512f-b230-be960a9f5339",
+              "raw_logit": -6.723231315612793
+            },
+            {
+              "chunk_id": "21ffdf7c-84f5-53bc-9039-9970c9726cf9",
+              "raw_logit": -6.8396759033203125
+            },
+            {
+              "chunk_id": "5f17a0cd-674b-5d3f-bb9d-122f5df6509e",
+              "raw_logit": -11.255338668823242
+            },
+            {
+              "chunk_id": "38aec1e0-5f4a-5232-90e4-d85b0bc88517",
+              "raw_logit": -11.28298568725586
+            },
+            {
+              "chunk_id": "3ecc2601-2ac3-5ca4-a7b4-6f30c537460a",
+              "raw_logit": -11.29594898223877
+            },
+            {
+              "chunk_id": "9b4af3bd-8dcc-57e8-a867-b6c7ebd907c5",
+              "raw_logit": -11.296438217163086
+            },
+            {
+              "chunk_id": "ed877c1e-b3ac-5f24-bb22-1415fe759742",
+              "raw_logit": -11.316210746765137
+            },
+            {
+              "chunk_id": "ee5df4ad-90f0-58b7-91be-c6a11ab97527",
+              "raw_logit": -11.323812484741211
+            }
+          ]
+        },
+        {
+          "id": "unused_instead_of_unworn",
+          "query": "Can I send my unused sneakers back? I still have the tags.",
+          "intervention": "Replace unworn with unused; preserve the rest",
+          "target_rank": 1,
+          "target_raw_logit": 3.922794818878174,
+          "best_other_logit": -6.074524879455566,
+          "target_margin_over_best_other": 9.99731969833374,
+          "below_zero_diagnostic_only": false,
+          "ranked_candidates": [
+            {
+              "chunk_id": "21a019bf-15f6-5f95-a704-246012650ee9",
+              "raw_logit": 3.922794818878174
+            },
+            {
+              "chunk_id": "21ffdf7c-84f5-53bc-9039-9970c9726cf9",
+              "raw_logit": -6.074524879455566
+            },
+            {
+              "chunk_id": "7bfa69ff-82dd-512f-b230-be960a9f5339",
+              "raw_logit": -6.628085136413574
+            },
+            {
+              "chunk_id": "38aec1e0-5f4a-5232-90e4-d85b0bc88517",
+              "raw_logit": -11.065908432006836
+            },
+            {
+              "chunk_id": "3ecc2601-2ac3-5ca4-a7b4-6f30c537460a",
+              "raw_logit": -11.142581939697266
+            },
+            {
+              "chunk_id": "5f17a0cd-674b-5d3f-bb9d-122f5df6509e",
+              "raw_logit": -11.173112869262695
+            },
+            {
+              "chunk_id": "9b4af3bd-8dcc-57e8-a867-b6c7ebd907c5",
+              "raw_logit": -11.287126541137695
+            },
+            {
+              "chunk_id": "ed877c1e-b3ac-5f24-bb22-1415fe759742",
+              "raw_logit": -11.312321662902832
+            },
+            {
+              "chunk_id": "ee5df4ad-90f0-58b7-91be-c6a11ab97527",
+              "raw_logit": -11.323858261108398
+            }
+          ]
+        },
+        {
+          "id": "footwear_instead_of_sneakers",
+          "query": "Can I send my unworn footwear back? I still have the tags.",
+          "intervention": "Replace the specific category with the policy's general term",
+          "target_rank": 1,
+          "target_raw_logit": 4.29189920425415,
+          "best_other_logit": -2.7511603832244873,
+          "target_margin_over_best_other": 7.043059587478638,
+          "below_zero_diagnostic_only": false,
+          "ranked_candidates": [
+            {
+              "chunk_id": "21a019bf-15f6-5f95-a704-246012650ee9",
+              "raw_logit": 4.29189920425415
+            },
+            {
+              "chunk_id": "21ffdf7c-84f5-53bc-9039-9970c9726cf9",
+              "raw_logit": -2.7511603832244873
+            },
+            {
+              "chunk_id": "7bfa69ff-82dd-512f-b230-be960a9f5339",
+              "raw_logit": -3.231482982635498
+            },
+            {
+              "chunk_id": "5f17a0cd-674b-5d3f-bb9d-122f5df6509e",
+              "raw_logit": -10.929718017578125
+            },
+            {
+              "chunk_id": "3ecc2601-2ac3-5ca4-a7b4-6f30c537460a",
+              "raw_logit": -11.018980026245117
+            },
+            {
+              "chunk_id": "38aec1e0-5f4a-5232-90e4-d85b0bc88517",
+              "raw_logit": -11.144159317016602
+            },
+            {
+              "chunk_id": "9b4af3bd-8dcc-57e8-a867-b6c7ebd907c5",
+              "raw_logit": -11.270036697387695
+            },
+            {
+              "chunk_id": "ed877c1e-b3ac-5f24-bb22-1415fe759742",
+              "raw_logit": -11.313425064086914
+            },
+            {
+              "chunk_id": "ee5df4ad-90f0-58b7-91be-c6a11ab97527",
+              "raw_logit": -11.32569694519043
+            }
+          ]
+        },
+        {
+          "id": "without_tag_sentence",
+          "query": "Can I send my unworn sneakers back?",
+          "intervention": "Remove the tag statement; changes information available to the model",
+          "target_rank": 1,
+          "target_raw_logit": -1.340114712715149,
+          "best_other_logit": -6.111373424530029,
+          "target_margin_over_best_other": 4.77125871181488,
+          "below_zero_diagnostic_only": true,
+          "ranked_candidates": [
+            {
+              "chunk_id": "21a019bf-15f6-5f95-a704-246012650ee9",
+              "raw_logit": -1.340114712715149
+            },
+            {
+              "chunk_id": "21ffdf7c-84f5-53bc-9039-9970c9726cf9",
+              "raw_logit": -6.111373424530029
+            },
+            {
+              "chunk_id": "7bfa69ff-82dd-512f-b230-be960a9f5339",
+              "raw_logit": -6.930908203125
+            },
+            {
+              "chunk_id": "5f17a0cd-674b-5d3f-bb9d-122f5df6509e",
+              "raw_logit": -11.24885082244873
+            },
+            {
+              "chunk_id": "38aec1e0-5f4a-5232-90e4-d85b0bc88517",
+              "raw_logit": -11.280218124389648
+            },
+            {
+              "chunk_id": "9b4af3bd-8dcc-57e8-a867-b6c7ebd907c5",
+              "raw_logit": -11.293075561523438
+            },
+            {
+              "chunk_id": "ed877c1e-b3ac-5f24-bb22-1415fe759742",
+              "raw_logit": -11.315786361694336
+            },
+            {
+              "chunk_id": "3ecc2601-2ac3-5ca4-a7b4-6f30c537460a",
+              "raw_logit": -11.322269439697266
+            },
+            {
+              "chunk_id": "ee5df4ad-90f0-58b7-91be-c6a11ab97527",
+              "raw_logit": -11.328073501586914
+            }
+          ]
+        },
+        {
+          "id": "policy_question",
+          "query": "What is the return policy for unworn sneakers with tags?",
+          "intervention": "Combined rewrite into a policy question; not a single-token intervention",
+          "target_rank": 1,
+          "target_raw_logit": 4.265842437744141,
+          "best_other_logit": -1.625786304473877,
+          "target_margin_over_best_other": 5.891628742218018,
+          "below_zero_diagnostic_only": false,
+          "ranked_candidates": [
+            {
+              "chunk_id": "21a019bf-15f6-5f95-a704-246012650ee9",
+              "raw_logit": 4.265842437744141
+            },
+            {
+              "chunk_id": "7bfa69ff-82dd-512f-b230-be960a9f5339",
+              "raw_logit": -1.625786304473877
+            },
+            {
+              "chunk_id": "21ffdf7c-84f5-53bc-9039-9970c9726cf9",
+              "raw_logit": -2.2345633506774902
+            },
+            {
+              "chunk_id": "ee5df4ad-90f0-58b7-91be-c6a11ab97527",
+              "raw_logit": -10.419580459594727
+            },
+            {
+              "chunk_id": "38aec1e0-5f4a-5232-90e4-d85b0bc88517",
+              "raw_logit": -10.837821960449219
+            },
+            {
+              "chunk_id": "9b4af3bd-8dcc-57e8-a867-b6c7ebd907c5",
+              "raw_logit": -10.90304183959961
+            },
+            {
+              "chunk_id": "5f17a0cd-674b-5d3f-bb9d-122f5df6509e",
+              "raw_logit": -10.964685440063477
+            },
+            {
+              "chunk_id": "3ecc2601-2ac3-5ca4-a7b4-6f30c537460a",
+              "raw_logit": -11.28448486328125
+            },
+            {
+              "chunk_id": "ed877c1e-b3ac-5f24-bb22-1415fe759742",
+              "raw_logit": -11.289887428283691
+            }
+          ]
+        },
+        {
+          "id": "combined_policy_vocabulary",
+          "query": "Can I return unused footwear? I still have the tags.",
+          "intervention": "Combined vocabulary changes; not evidence attributing an effect to one word",
+          "target_rank": 1,
+          "target_raw_logit": 6.51905632019043,
+          "best_other_logit": -0.18181437253952026,
+          "target_margin_over_best_other": 6.70087069272995,
+          "below_zero_diagnostic_only": false,
+          "ranked_candidates": [
+            {
+              "chunk_id": "21a019bf-15f6-5f95-a704-246012650ee9",
+              "raw_logit": 6.51905632019043
+            },
+            {
+              "chunk_id": "7bfa69ff-82dd-512f-b230-be960a9f5339",
+              "raw_logit": -0.18181437253952026
+            },
+            {
+              "chunk_id": "21ffdf7c-84f5-53bc-9039-9970c9726cf9",
+              "raw_logit": -0.31913527846336365
+            },
+            {
+              "chunk_id": "38aec1e0-5f4a-5232-90e4-d85b0bc88517",
+              "raw_logit": -11.173731803894043
+            },
+            {
+              "chunk_id": "3ecc2601-2ac3-5ca4-a7b4-6f30c537460a",
+              "raw_logit": -11.205589294433594
+            },
+            {
+              "chunk_id": "5f17a0cd-674b-5d3f-bb9d-122f5df6509e",
+              "raw_logit": -11.209746360778809
+            },
+            {
+              "chunk_id": "9b4af3bd-8dcc-57e8-a867-b6c7ebd907c5",
+              "raw_logit": -11.272520065307617
+            },
+            {
+              "chunk_id": "ee5df4ad-90f0-58b7-91be-c6a11ab97527",
+              "raw_logit": -11.279767990112305
+            },
+            {
+              "chunk_id": "ed877c1e-b3ac-5f24-bb22-1415fe759742",
+              "raw_logit": -11.316781997680664
+            }
+          ]
+        },
+        {
+          "id": "worn_counterfactual",
+          "query": "Can I send my worn sneakers back? I still have the tags.",
+          "intervention": "Meaning-changing control: changes eligibility, but the policy remains relevant",
+          "target_rank": 1,
+          "target_raw_logit": 1.6637318134307861,
+          "best_other_logit": -5.638594627380371,
+          "target_margin_over_best_other": 7.302326440811157,
+          "below_zero_diagnostic_only": false,
+          "ranked_candidates": [
+            {
+              "chunk_id": "21a019bf-15f6-5f95-a704-246012650ee9",
+              "raw_logit": 1.6637318134307861
+            },
+            {
+              "chunk_id": "21ffdf7c-84f5-53bc-9039-9970c9726cf9",
+              "raw_logit": -5.638594627380371
+            },
+            {
+              "chunk_id": "7bfa69ff-82dd-512f-b230-be960a9f5339",
+              "raw_logit": -6.840829849243164
+            },
+            {
+              "chunk_id": "3ecc2601-2ac3-5ca4-a7b4-6f30c537460a",
+              "raw_logit": -11.203667640686035
+            },
+            {
+              "chunk_id": "5f17a0cd-674b-5d3f-bb9d-122f5df6509e",
+              "raw_logit": -11.22583293914795
+            },
+            {
+              "chunk_id": "38aec1e0-5f4a-5232-90e4-d85b0bc88517",
+              "raw_logit": -11.276826858520508
+            },
+            {
+              "chunk_id": "9b4af3bd-8dcc-57e8-a867-b6c7ebd907c5",
+              "raw_logit": -11.300776481628418
+            },
+            {
+              "chunk_id": "ed877c1e-b3ac-5f24-bb22-1415fe759742",
+              "raw_logit": -11.307829856872559
+            },
+            {
+              "chunk_id": "ee5df4ad-90f0-58b7-91be-c6a11ab97527",
+              "raw_logit": -11.326277732849121
+            }
+          ]
+        },
+        {
+          "id": "no_tags_counterfactual",
+          "query": "Can I send my unworn sneakers back? I no longer have the tags.",
+          "intervention": "Meaning-changing control: changes eligibility, but the policy remains relevant",
+          "target_rank": 1,
+          "target_raw_logit": 0.7473350763320923,
+          "best_other_logit": -7.590126037597656,
+          "target_margin_over_best_other": 8.337461113929749,
+          "below_zero_diagnostic_only": false,
+          "ranked_candidates": [
+            {
+              "chunk_id": "21a019bf-15f6-5f95-a704-246012650ee9",
+              "raw_logit": 0.7473350763320923
+            },
+            {
+              "chunk_id": "21ffdf7c-84f5-53bc-9039-9970c9726cf9",
+              "raw_logit": -7.590126037597656
+            },
+            {
+              "chunk_id": "7bfa69ff-82dd-512f-b230-be960a9f5339",
+              "raw_logit": -8.02331256866455
+            },
+            {
+              "chunk_id": "5f17a0cd-674b-5d3f-bb9d-122f5df6509e",
+              "raw_logit": -11.189209938049316
+            },
+            {
+              "chunk_id": "38aec1e0-5f4a-5232-90e4-d85b0bc88517",
+              "raw_logit": -11.199453353881836
+            },
+            {
+              "chunk_id": "3ecc2601-2ac3-5ca4-a7b4-6f30c537460a",
+              "raw_logit": -11.2460298538208
+            },
+            {
+              "chunk_id": "9b4af3bd-8dcc-57e8-a867-b6c7ebd907c5",
+              "raw_logit": -11.269951820373535
+            },
+            {
+              "chunk_id": "ed877c1e-b3ac-5f24-bb22-1415fe759742",
+              "raw_logit": -11.311050415039062
+            },
+            {
+              "chunk_id": "ee5df4ad-90f0-58b7-91be-c6a11ab97527",
+              "raw_logit": -11.321939468383789
+            }
+          ]
+        }
+      ],
+      "passage_variants": [
+        {
+          "id": "original",
+          "passage": "# Clothing and footwear return policy\n\n## Return eligibility\n\nFor this fictional store, clothing and footwear can be considered for return within fourteen calendar days of the verified delivery date. Items must be unused, unwashed, and have their original tags attached. Explain these conditions using the source policy and actual order delivery date. Do not claim a customer meets the condition unless the necessary information is available.",
+          "intervention": "baseline",
+          "raw_logit": 1.43618643283844,
+          "delta_from_original": 0.0
+        },
+        {
+          "id": "without_markdown_markers",
+          "passage": "Clothing and footwear return policy\n\nReturn eligibility\n\nFor this fictional store, clothing and footwear can be considered for return within fourteen calendar days of the verified delivery date. Items must be unused, unwashed, and have their original tags attached. Explain these conditions using the source policy and actual order delivery date. Do not claim a customer meets the condition unless the necessary information is available.",
+          "intervention": "Remove Markdown heading markers; retain their words",
+          "raw_logit": 1.4024724960327148,
+          "delta_from_original": -0.0337139368057251
+        },
+        {
+          "id": "without_headings",
+          "passage": "For this fictional store, clothing and footwear can be considered for return within fourteen calendar days of the verified delivery date. Items must be unused, unwashed, and have their original tags attached. Explain these conditions using the source policy and actual order delivery date. Do not claim a customer meets the condition unless the necessary information is available.",
+          "intervention": "Remove both document and section headings",
+          "raw_logit": 2.721867322921753,
+          "delta_from_original": 1.285680890083313
+        },
+        {
+          "id": "without_fictional_store_phrase",
+          "passage": "# Clothing and footwear return policy\n\n## Return eligibility\n\nClothing and footwear can be considered for return within fourteen calendar days of the verified delivery date. Items must be unused, unwashed, and have their original tags attached. Explain these conditions using the source policy and actual order delivery date. Do not claim a customer meets the condition unless the necessary information is available.",
+          "intervention": "Remove fictional-store framing; preserve facts and instructions",
+          "raw_logit": 1.7029821872711182,
+          "delta_from_original": 0.2667957544326782
+        },
+        {
+          "id": "without_assistant_instructions",
+          "passage": "# Clothing and footwear return policy\n\n## Return eligibility\n\nFor this fictional store, clothing and footwear can be considered for return within fourteen calendar days of the verified delivery date. Items must be unused, unwashed, and have their original tags attached.",
+          "intervention": "Retain all policy facts/headings; remove only assistant-directed instructions",
+          "raw_logit": 0.6668403148651123,
+          "delta_from_original": -0.7693461179733276
+        },
+        {
+          "id": "facts_only_no_headings",
+          "passage": "For this fictional store, clothing and footwear can be considered for return within fourteen calendar days of the verified delivery date. Items must be unused, unwashed, and have their original tags attached.",
+          "intervention": "Remove headings and assistant instructions together",
+          "raw_logit": 2.8243772983551025,
+          "delta_from_original": 1.3881908655166626
+        },
+        {
+          "id": "instructions_only_control",
+          "passage": "# Clothing and footwear return policy\n\n## Return eligibility\n\nExplain these conditions using the source policy and actual order delivery date. Do not claim a customer meets the condition unless the necessary information is available.",
+          "intervention": "Remove the policy facts; keep headings and assistant instructions",
+          "raw_logit": -8.117517471313477,
+          "delta_from_original": -9.553703904151917
+        },
+        {
+          "id": "unrelated_control",
+          "passage": "Chocolate brownies are baked with cocoa, flour and sugar.",
+          "intervention": "Clearly unrelated passage",
+          "raw_logit": -11.286579132080078,
+          "delta_from_original": -12.722765564918518
+        }
+      ]
+    },
+    {
+      "name": "mixedbread-xsmall",
+      "model_id": "mixedbread-ai/mxbai-rerank-xsmall-v1",
+      "revision": "b5c6e9da73abc3711f593f705371cdbe9e0fe422",
+      "parameters": 70830337,
+      "parameter_memory_bytes": 283321348,
+      "weight_files_bytes": 141685186,
+      "download_seconds": 1.932929028999979,
+      "load_seconds": 0.6220078380000018,
+      "original_pair_tokens": 92,
+      "maximum_tokens": 512,
+      "original_target_logit": -1.2690649032592773,
+      "original_target_rank": 1,
+      "query_variants_top1": 9,
+      "query_variants_top3": 9,
+      "query_variant_count": 9,
+      "query_variant_mrr": 1,
+      "below_zero_diagnostic_count": 8,
+      "nine_candidate_p50_ms": 1096.638108000036,
+      "nine_candidate_p95_ms": 1436.134011299998,
+      "timing_samples_ms": [
+        1557.5962529999856,
+        1084.584172999996,
+        1084.7675670000285,
+        1080.7011029999671,
+        1152.722114000028,
+        1096.638108000036,
+        1101.077513000007
+      ],
+      "peak_allocated_gpu_mib": null,
+      "query_variants": [
+        {
+          "id": "original",
+          "query": "Can I send my unworn sneakers back? I still have the tags.",
+          "intervention": "baseline",
+          "target_rank": 1,
+          "target_raw_logit": -1.2690649032592773,
+          "best_other_logit": -1.9793435335159302,
+          "target_margin_over_best_other": 0.7102786302566528,
+          "below_zero_diagnostic_only": true,
+          "ranked_candidates": [
+            {
+              "chunk_id": "21a019bf-15f6-5f95-a704-246012650ee9",
+              "raw_logit": -1.2690649032592773
+            },
+            {
+              "chunk_id": "21ffdf7c-84f5-53bc-9039-9970c9726cf9",
+              "raw_logit": -1.9793435335159302
+            },
+            {
+              "chunk_id": "7bfa69ff-82dd-512f-b230-be960a9f5339",
+              "raw_logit": -2.047480344772339
+            },
+            {
+              "chunk_id": "ee5df4ad-90f0-58b7-91be-c6a11ab97527",
+              "raw_logit": -3.943450927734375
+            },
+            {
+              "chunk_id": "5f17a0cd-674b-5d3f-bb9d-122f5df6509e",
+              "raw_logit": -4.093015670776367
+            },
+            {
+              "chunk_id": "38aec1e0-5f4a-5232-90e4-d85b0bc88517",
+              "raw_logit": -4.443718433380127
+            },
+            {
+              "chunk_id": "ed877c1e-b3ac-5f24-bb22-1415fe759742",
+              "raw_logit": -4.481671333312988
+            },
+            {
+              "chunk_id": "3ecc2601-2ac3-5ca4-a7b4-6f30c537460a",
+              "raw_logit": -4.481922149658203
+            },
+            {
+              "chunk_id": "9b4af3bd-8dcc-57e8-a867-b6c7ebd907c5",
+              "raw_logit": -4.777407169342041
+            }
+          ]
+        },
+        {
+          "id": "explicit_return_verb",
+          "query": "Can I return my unworn sneakers? I still have the tags.",
+          "intervention": "Replace 'send ... back' with 'return'; preserve other customer facts",
+          "target_rank": 1,
+          "target_raw_logit": -1.4670984745025635,
+          "best_other_logit": -2.2454755306243896,
+          "target_margin_over_best_other": 0.7783770561218262,
+          "below_zero_diagnostic_only": true,
+          "ranked_candidates": [
+            {
+              "chunk_id": "21a019bf-15f6-5f95-a704-246012650ee9",
+              "raw_logit": -1.4670984745025635
+            },
+            {
+              "chunk_id": "7bfa69ff-82dd-512f-b230-be960a9f5339",
+              "raw_logit": -2.2454755306243896
+            },
+            {
+              "chunk_id": "21ffdf7c-84f5-53bc-9039-9970c9726cf9",
+              "raw_logit": -2.2583675384521484
+            },
+            {
+              "chunk_id": "ee5df4ad-90f0-58b7-91be-c6a11ab97527",
+              "raw_logit": -3.9518048763275146
+            },
+            {
+              "chunk_id": "5f17a0cd-674b-5d3f-bb9d-122f5df6509e",
+              "raw_logit": -3.9584803581237793
+            },
+            {
+              "chunk_id": "ed877c1e-b3ac-5f24-bb22-1415fe759742",
+              "raw_logit": -4.101809501647949
+            },
+            {
+              "chunk_id": "3ecc2601-2ac3-5ca4-a7b4-6f30c537460a",
+              "raw_logit": -4.217423915863037
+            },
+            {
+              "chunk_id": "38aec1e0-5f4a-5232-90e4-d85b0bc88517",
+              "raw_logit": -4.2589216232299805
+            },
+            {
+              "chunk_id": "9b4af3bd-8dcc-57e8-a867-b6c7ebd907c5",
+              "raw_logit": -4.724518775939941
+            }
+          ]
+        },
+        {
+          "id": "unused_instead_of_unworn",
+          "query": "Can I send my unused sneakers back? I still have the tags.",
+          "intervention": "Replace unworn with unused; preserve the rest",
+          "target_rank": 1,
+          "target_raw_logit": -1.1350882053375244,
+          "best_other_logit": -2.346414566040039,
+          "target_margin_over_best_other": 1.2113263607025146,
+          "below_zero_diagnostic_only": true,
+          "ranked_candidates": [
+            {
+              "chunk_id": "21a019bf-15f6-5f95-a704-246012650ee9",
+              "raw_logit": -1.1350882053375244
+            },
+            {
+              "chunk_id": "7bfa69ff-82dd-512f-b230-be960a9f5339",
+              "raw_logit": -2.346414566040039
+            },
+            {
+              "chunk_id": "21ffdf7c-84f5-53bc-9039-9970c9726cf9",
+              "raw_logit": -2.48590350151062
+            },
+            {
+              "chunk_id": "5f17a0cd-674b-5d3f-bb9d-122f5df6509e",
+              "raw_logit": -4.404898643493652
+            },
+            {
+              "chunk_id": "ee5df4ad-90f0-58b7-91be-c6a11ab97527",
+              "raw_logit": -4.576550483703613
+            },
+            {
+              "chunk_id": "38aec1e0-5f4a-5232-90e4-d85b0bc88517",
+              "raw_logit": -4.793147087097168
+            },
+            {
+              "chunk_id": "3ecc2601-2ac3-5ca4-a7b4-6f30c537460a",
+              "raw_logit": -4.8920793533325195
+            },
+            {
+              "chunk_id": "ed877c1e-b3ac-5f24-bb22-1415fe759742",
+              "raw_logit": -4.908090591430664
+            },
+            {
+              "chunk_id": "9b4af3bd-8dcc-57e8-a867-b6c7ebd907c5",
+              "raw_logit": -5.132894515991211
+            }
+          ]
+        },
+        {
+          "id": "footwear_instead_of_sneakers",
+          "query": "Can I send my unworn footwear back? I still have the tags.",
+          "intervention": "Replace the specific category with the policy's general term",
+          "target_rank": 1,
+          "target_raw_logit": -0.27453920245170593,
+          "best_other_logit": -1.496910572052002,
+          "target_margin_over_best_other": 1.222371369600296,
+          "below_zero_diagnostic_only": true,
+          "ranked_candidates": [
+            {
+              "chunk_id": "21a019bf-15f6-5f95-a704-246012650ee9",
+              "raw_logit": -0.27453920245170593
+            },
+            {
+              "chunk_id": "21ffdf7c-84f5-53bc-9039-9970c9726cf9",
+              "raw_logit": -1.496910572052002
+            },
+            {
+              "chunk_id": "7bfa69ff-82dd-512f-b230-be960a9f5339",
+              "raw_logit": -1.7194843292236328
+            },
+            {
+              "chunk_id": "ee5df4ad-90f0-58b7-91be-c6a11ab97527",
+              "raw_logit": -3.1673431396484375
+            },
+            {
+              "chunk_id": "5f17a0cd-674b-5d3f-bb9d-122f5df6509e",
+              "raw_logit": -3.560239553451538
+            },
+            {
+              "chunk_id": "ed877c1e-b3ac-5f24-bb22-1415fe759742",
+              "raw_logit": -3.8229217529296875
+            },
+            {
+              "chunk_id": "38aec1e0-5f4a-5232-90e4-d85b0bc88517",
+              "raw_logit": -3.9068515300750732
+            },
+            {
+              "chunk_id": "3ecc2601-2ac3-5ca4-a7b4-6f30c537460a",
+              "raw_logit": -4.005043029785156
+            },
+            {
+              "chunk_id": "9b4af3bd-8dcc-57e8-a867-b6c7ebd907c5",
+              "raw_logit": -4.2828049659729
+            }
+          ]
+        },
+        {
+          "id": "without_tag_sentence",
+          "query": "Can I send my unworn sneakers back?",
+          "intervention": "Remove the tag statement; changes information available to the model",
+          "target_rank": 1,
+          "target_raw_logit": -0.7385656833648682,
+          "best_other_logit": -1.480811595916748,
+          "target_margin_over_best_other": 0.7422459125518799,
+          "below_zero_diagnostic_only": true,
+          "ranked_candidates": [
+            {
+              "chunk_id": "21a019bf-15f6-5f95-a704-246012650ee9",
+              "raw_logit": -0.7385656833648682
+            },
+            {
+              "chunk_id": "21ffdf7c-84f5-53bc-9039-9970c9726cf9",
+              "raw_logit": -1.480811595916748
+            },
+            {
+              "chunk_id": "7bfa69ff-82dd-512f-b230-be960a9f5339",
+              "raw_logit": -1.5433571338653564
+            },
+            {
+              "chunk_id": "5f17a0cd-674b-5d3f-bb9d-122f5df6509e",
+              "raw_logit": -4.2069830894470215
+            },
+            {
+              "chunk_id": "ee5df4ad-90f0-58b7-91be-c6a11ab97527",
+              "raw_logit": -4.213316917419434
+            },
+            {
+              "chunk_id": "ed877c1e-b3ac-5f24-bb22-1415fe759742",
+              "raw_logit": -4.672961235046387
+            },
+            {
+              "chunk_id": "3ecc2601-2ac3-5ca4-a7b4-6f30c537460a",
+              "raw_logit": -4.717460632324219
+            },
+            {
+              "chunk_id": "38aec1e0-5f4a-5232-90e4-d85b0bc88517",
+              "raw_logit": -4.719692230224609
+            },
+            {
+              "chunk_id": "9b4af3bd-8dcc-57e8-a867-b6c7ebd907c5",
+              "raw_logit": -4.970921993255615
+            }
+          ]
+        },
+        {
+          "id": "policy_question",
+          "query": "What is the return policy for unworn sneakers with tags?",
+          "intervention": "Combined rewrite into a policy question; not a single-token intervention",
+          "target_rank": 1,
+          "target_raw_logit": -1.5488044023513794,
+          "best_other_logit": -2.213660955429077,
+          "target_margin_over_best_other": 0.6648565530776978,
+          "below_zero_diagnostic_only": true,
+          "ranked_candidates": [
+            {
+              "chunk_id": "21a019bf-15f6-5f95-a704-246012650ee9",
+              "raw_logit": -1.5488044023513794
+            },
+            {
+              "chunk_id": "21ffdf7c-84f5-53bc-9039-9970c9726cf9",
+              "raw_logit": -2.213660955429077
+            },
+            {
+              "chunk_id": "7bfa69ff-82dd-512f-b230-be960a9f5339",
+              "raw_logit": -2.4144840240478516
+            },
+            {
+              "chunk_id": "ee5df4ad-90f0-58b7-91be-c6a11ab97527",
+              "raw_logit": -4.239435195922852
+            },
+            {
+              "chunk_id": "3ecc2601-2ac3-5ca4-a7b4-6f30c537460a",
+              "raw_logit": -4.620798110961914
+            },
+            {
+              "chunk_id": "5f17a0cd-674b-5d3f-bb9d-122f5df6509e",
+              "raw_logit": -4.722752571105957
+            },
+            {
+              "chunk_id": "38aec1e0-5f4a-5232-90e4-d85b0bc88517",
+              "raw_logit": -4.858238220214844
+            },
+            {
+              "chunk_id": "ed877c1e-b3ac-5f24-bb22-1415fe759742",
+              "raw_logit": -5.027744293212891
+            },
+            {
+              "chunk_id": "9b4af3bd-8dcc-57e8-a867-b6c7ebd907c5",
+              "raw_logit": -5.2879228591918945
+            }
+          ]
+        },
+        {
+          "id": "combined_policy_vocabulary",
+          "query": "Can I return unused footwear? I still have the tags.",
+          "intervention": "Combined vocabulary changes; not evidence attributing an effect to one word",
+          "target_rank": 1,
+          "target_raw_logit": 0.22248747944831848,
+          "best_other_logit": -2.139958143234253,
+          "target_margin_over_best_other": 2.3624456226825714,
+          "below_zero_diagnostic_only": false,
+          "ranked_candidates": [
+            {
+              "chunk_id": "21a019bf-15f6-5f95-a704-246012650ee9",
+              "raw_logit": 0.22248747944831848
+            },
+            {
+              "chunk_id": "7bfa69ff-82dd-512f-b230-be960a9f5339",
+              "raw_logit": -2.139958143234253
+            },
+            {
+              "chunk_id": "21ffdf7c-84f5-53bc-9039-9970c9726cf9",
+              "raw_logit": -2.373068332672119
+            },
+            {
+              "chunk_id": "5f17a0cd-674b-5d3f-bb9d-122f5df6509e",
+              "raw_logit": -3.8366425037384033
+            },
+            {
+              "chunk_id": "ee5df4ad-90f0-58b7-91be-c6a11ab97527",
+              "raw_logit": -3.954706907272339
+            },
+            {
+              "chunk_id": "3ecc2601-2ac3-5ca4-a7b4-6f30c537460a",
+              "raw_logit": -4.233559608459473
+            },
+            {
+              "chunk_id": "ed877c1e-b3ac-5f24-bb22-1415fe759742",
+              "raw_logit": -4.257625579833984
+            },
+            {
+              "chunk_id": "38aec1e0-5f4a-5232-90e4-d85b0bc88517",
+              "raw_logit": -4.2650909423828125
+            },
+            {
+              "chunk_id": "9b4af3bd-8dcc-57e8-a867-b6c7ebd907c5",
+              "raw_logit": -4.984859466552734
+            }
+          ]
+        },
+        {
+          "id": "worn_counterfactual",
+          "query": "Can I send my worn sneakers back? I still have the tags.",
+          "intervention": "Meaning-changing control: changes eligibility, but the policy remains relevant",
+          "target_rank": 1,
+          "target_raw_logit": -1.6322238445281982,
+          "best_other_logit": -2.3513975143432617,
+          "target_margin_over_best_other": 0.7191736698150635,
+          "below_zero_diagnostic_only": true,
+          "ranked_candidates": [
+            {
+              "chunk_id": "21a019bf-15f6-5f95-a704-246012650ee9",
+              "raw_logit": -1.6322238445281982
+            },
+            {
+              "chunk_id": "21ffdf7c-84f5-53bc-9039-9970c9726cf9",
+              "raw_logit": -2.3513975143432617
+            },
+            {
+              "chunk_id": "7bfa69ff-82dd-512f-b230-be960a9f5339",
+              "raw_logit": -2.488010883331299
+            },
+            {
+              "chunk_id": "5f17a0cd-674b-5d3f-bb9d-122f5df6509e",
+              "raw_logit": -4.35823917388916
+            },
+            {
+              "chunk_id": "ee5df4ad-90f0-58b7-91be-c6a11ab97527",
+              "raw_logit": -4.624197006225586
+            },
+            {
+              "chunk_id": "3ecc2601-2ac3-5ca4-a7b4-6f30c537460a",
+              "raw_logit": -4.735538482666016
+            },
+            {
+              "chunk_id": "38aec1e0-5f4a-5232-90e4-d85b0bc88517",
+              "raw_logit": -4.7985076904296875
+            },
+            {
+              "chunk_id": "ed877c1e-b3ac-5f24-bb22-1415fe759742",
+              "raw_logit": -4.93593692779541
+            },
+            {
+              "chunk_id": "9b4af3bd-8dcc-57e8-a867-b6c7ebd907c5",
+              "raw_logit": -5.032459259033203
+            }
+          ]
+        },
+        {
+          "id": "no_tags_counterfactual",
+          "query": "Can I send my unworn sneakers back? I no longer have the tags.",
+          "intervention": "Meaning-changing control: changes eligibility, but the policy remains relevant",
+          "target_rank": 1,
+          "target_raw_logit": -1.508191704750061,
+          "best_other_logit": -2.3624396324157715,
+          "target_margin_over_best_other": 0.8542479276657104,
+          "below_zero_diagnostic_only": true,
+          "ranked_candidates": [
+            {
+              "chunk_id": "21a019bf-15f6-5f95-a704-246012650ee9",
+              "raw_logit": -1.508191704750061
+            },
+            {
+              "chunk_id": "7bfa69ff-82dd-512f-b230-be960a9f5339",
+              "raw_logit": -2.3624396324157715
+            },
+            {
+              "chunk_id": "21ffdf7c-84f5-53bc-9039-9970c9726cf9",
+              "raw_logit": -2.363165855407715
+            },
+            {
+              "chunk_id": "ee5df4ad-90f0-58b7-91be-c6a11ab97527",
+              "raw_logit": -4.106640815734863
+            },
+            {
+              "chunk_id": "5f17a0cd-674b-5d3f-bb9d-122f5df6509e",
+              "raw_logit": -4.173510551452637
+            },
+            {
+              "chunk_id": "3ecc2601-2ac3-5ca4-a7b4-6f30c537460a",
+              "raw_logit": -4.50269079208374
+            },
+            {
+              "chunk_id": "38aec1e0-5f4a-5232-90e4-d85b0bc88517",
+              "raw_logit": -4.503209114074707
+            },
+            {
+              "chunk_id": "ed877c1e-b3ac-5f24-bb22-1415fe759742",
+              "raw_logit": -4.638395309448242
+            },
+            {
+              "chunk_id": "9b4af3bd-8dcc-57e8-a867-b6c7ebd907c5",
+              "raw_logit": -4.837943077087402
+            }
+          ]
+        }
+      ],
+      "passage_variants": [
+        {
+          "id": "original",
+          "passage": "# Clothing and footwear return policy\n\n## Return eligibility\n\nFor this fictional store, clothing and footwear can be considered for return within fourteen calendar days of the verified delivery date. Items must be unused, unwashed, and have their original tags attached. Explain these conditions using the source policy and actual order delivery date. Do not claim a customer meets the condition unless the necessary information is available.",
+          "intervention": "baseline",
+          "raw_logit": -1.269063949584961,
+          "delta_from_original": 0.0
+        },
+        {
+          "id": "without_markdown_markers",
+          "passage": "Clothing and footwear return policy\n\nReturn eligibility\n\nFor this fictional store, clothing and footwear can be considered for return within fourteen calendar days of the verified delivery date. Items must be unused, unwashed, and have their original tags attached. Explain these conditions using the source policy and actual order delivery date. Do not claim a customer meets the condition unless the necessary information is available.",
+          "intervention": "Remove Markdown heading markers; retain their words",
+          "raw_logit": -1.2291827201843262,
+          "delta_from_original": 0.039881229400634766
+        },
+        {
+          "id": "without_headings",
+          "passage": "For this fictional store, clothing and footwear can be considered for return within fourteen calendar days of the verified delivery date. Items must be unused, unwashed, and have their original tags attached. Explain these conditions using the source policy and actual order delivery date. Do not claim a customer meets the condition unless the necessary information is available.",
+          "intervention": "Remove both document and section headings",
+          "raw_logit": -1.543677568435669,
+          "delta_from_original": -0.274613618850708
+        },
+        {
+          "id": "without_fictional_store_phrase",
+          "passage": "# Clothing and footwear return policy\n\n## Return eligibility\n\nClothing and footwear can be considered for return within fourteen calendar days of the verified delivery date. Items must be unused, unwashed, and have their original tags attached. Explain these conditions using the source policy and actual order delivery date. Do not claim a customer meets the condition unless the necessary information is available.",
+          "intervention": "Remove fictional-store framing; preserve facts and instructions",
+          "raw_logit": -1.0046494007110596,
+          "delta_from_original": 0.26441454887390137
+        },
+        {
+          "id": "without_assistant_instructions",
+          "passage": "# Clothing and footwear return policy\n\n## Return eligibility\n\nFor this fictional store, clothing and footwear can be considered for return within fourteen calendar days of the verified delivery date. Items must be unused, unwashed, and have their original tags attached.",
+          "intervention": "Retain all policy facts/headings; remove only assistant-directed instructions",
+          "raw_logit": -0.9333596229553223,
+          "delta_from_original": 0.33570432662963867
+        },
+        {
+          "id": "facts_only_no_headings",
+          "passage": "For this fictional store, clothing and footwear can be considered for return within fourteen calendar days of the verified delivery date. Items must be unused, unwashed, and have their original tags attached.",
+          "intervention": "Remove headings and assistant instructions together",
+          "raw_logit": -1.2477149963378906,
+          "delta_from_original": 0.021348953247070312
+        },
+        {
+          "id": "instructions_only_control",
+          "passage": "# Clothing and footwear return policy\n\n## Return eligibility\n\nExplain these conditions using the source policy and actual order delivery date. Do not claim a customer meets the condition unless the necessary information is available.",
+          "intervention": "Remove the policy facts; keep headings and assistant instructions",
+          "raw_logit": -1.8737099170684814,
+          "delta_from_original": -0.6046459674835205
+        },
+        {
+          "id": "unrelated_control",
+          "passage": "Chocolate brownies are baked with cocoa, flour and sugar.",
+          "intervention": "Clearly unrelated passage",
+          "raw_logit": -4.729247570037842,
+          "delta_from_original": -3.460183620452881
+        }
+      ]
+    },
+    {
+      "name": "bge-base",
+      "model_id": "BAAI/bge-reranker-base",
+      "revision": "2cfc18c9415c912f9d8155881c133215df768a70",
+      "parameters": 278044417,
+      "parameter_memory_bytes": 1112177668,
+      "weight_files_bytes": 1112206140,
+      "download_seconds": 10.399434856000028,
+      "load_seconds": 1.2328682080000135,
+      "original_pair_tokens": 108,
+      "maximum_tokens": 512,
+      "original_target_logit": -2.3336634635925293,
+      "original_target_rank": 1,
+      "query_variants_top1": 9,
+      "query_variants_top3": 9,
+      "query_variant_count": 9,
+      "query_variant_mrr": 1,
+      "below_zero_diagnostic_count": 6,
+      "nine_candidate_p50_ms": 2982.401951999975,
+      "nine_candidate_p95_ms": 4598.132407500003,
+      "timing_samples_ms": [
+        3048.505846000012,
+        4487.056382999981,
+        2982.401951999975,
+        2940.3234819999966,
+        2920.206895999968,
+        4645.736418000013,
+        2909.296807999965
+      ],
+      "peak_allocated_gpu_mib": null,
+      "query_variants": [
+        {
+          "id": "original",
+          "query": "Can I send my unworn sneakers back? I still have the tags.",
+          "intervention": "baseline",
+          "target_rank": 1,
+          "target_raw_logit": -2.3336634635925293,
+          "best_other_logit": -7.561108589172363,
+          "target_margin_over_best_other": 5.227445125579834,
+          "below_zero_diagnostic_only": true,
+          "ranked_candidates": [
+            {
+              "chunk_id": "21a019bf-15f6-5f95-a704-246012650ee9",
+              "raw_logit": -2.3336634635925293
+            },
+            {
+              "chunk_id": "21ffdf7c-84f5-53bc-9039-9970c9726cf9",
+              "raw_logit": -7.561108589172363
+            },
+            {
+              "chunk_id": "7bfa69ff-82dd-512f-b230-be960a9f5339",
+              "raw_logit": -8.125591278076172
+            },
+            {
+              "chunk_id": "3ecc2601-2ac3-5ca4-a7b4-6f30c537460a",
+              "raw_logit": -8.165704727172852
+            },
+            {
+              "chunk_id": "5f17a0cd-674b-5d3f-bb9d-122f5df6509e",
+              "raw_logit": -8.40619945526123
+            },
+            {
+              "chunk_id": "38aec1e0-5f4a-5232-90e4-d85b0bc88517",
+              "raw_logit": -9.248677253723145
+            },
+            {
+              "chunk_id": "ed877c1e-b3ac-5f24-bb22-1415fe759742",
+              "raw_logit": -10.19297981262207
+            },
+            {
+              "chunk_id": "ee5df4ad-90f0-58b7-91be-c6a11ab97527",
+              "raw_logit": -10.196708679199219
+            },
+            {
+              "chunk_id": "9b4af3bd-8dcc-57e8-a867-b6c7ebd907c5",
+              "raw_logit": -10.196813583374023
+            }
+          ]
+        },
+        {
+          "id": "explicit_return_verb",
+          "query": "Can I return my unworn sneakers? I still have the tags.",
+          "intervention": "Replace 'send ... back' with 'return'; preserve other customer facts",
+          "target_rank": 1,
+          "target_raw_logit": -0.20620682835578918,
+          "best_other_logit": -6.91758394241333,
+          "target_margin_over_best_other": 6.711377114057541,
+          "below_zero_diagnostic_only": true,
+          "ranked_candidates": [
+            {
+              "chunk_id": "21a019bf-15f6-5f95-a704-246012650ee9",
+              "raw_logit": -0.20620682835578918
+            },
+            {
+              "chunk_id": "21ffdf7c-84f5-53bc-9039-9970c9726cf9",
+              "raw_logit": -6.91758394241333
+            },
+            {
+              "chunk_id": "7bfa69ff-82dd-512f-b230-be960a9f5339",
+              "raw_logit": -7.250977993011475
+            },
+            {
+              "chunk_id": "3ecc2601-2ac3-5ca4-a7b4-6f30c537460a",
+              "raw_logit": -9.839582443237305
+            },
+            {
+              "chunk_id": "5f17a0cd-674b-5d3f-bb9d-122f5df6509e",
+              "raw_logit": -10.14015007019043
+            },
+            {
+              "chunk_id": "38aec1e0-5f4a-5232-90e4-d85b0bc88517",
+              "raw_logit": -10.192480087280273
+            },
+            {
+              "chunk_id": "ed877c1e-b3ac-5f24-bb22-1415fe759742",
+              "raw_logit": -10.193445205688477
+            },
+            {
+              "chunk_id": "ee5df4ad-90f0-58b7-91be-c6a11ab97527",
+              "raw_logit": -10.19454574584961
+            },
+            {
+              "chunk_id": "9b4af3bd-8dcc-57e8-a867-b6c7ebd907c5",
+              "raw_logit": -10.19615364074707
+            }
+          ]
+        },
+        {
+          "id": "unused_instead_of_unworn",
+          "query": "Can I send my unused sneakers back? I still have the tags.",
+          "intervention": "Replace unworn with unused; preserve the rest",
+          "target_rank": 1,
+          "target_raw_logit": -0.24155965447425842,
+          "best_other_logit": -8.081439971923828,
+          "target_margin_over_best_other": 7.83988031744957,
+          "below_zero_diagnostic_only": true,
+          "ranked_candidates": [
+            {
+              "chunk_id": "21a019bf-15f6-5f95-a704-246012650ee9",
+              "raw_logit": -0.24155965447425842
+            },
+            {
+              "chunk_id": "21ffdf7c-84f5-53bc-9039-9970c9726cf9",
+              "raw_logit": -8.081439971923828
+            },
+            {
+              "chunk_id": "7bfa69ff-82dd-512f-b230-be960a9f5339",
+              "raw_logit": -8.139459609985352
+            },
+            {
+              "chunk_id": "3ecc2601-2ac3-5ca4-a7b4-6f30c537460a",
+              "raw_logit": -8.390604972839355
+            },
+            {
+              "chunk_id": "5f17a0cd-674b-5d3f-bb9d-122f5df6509e",
+              "raw_logit": -8.890487670898438
+            },
+            {
+              "chunk_id": "38aec1e0-5f4a-5232-90e4-d85b0bc88517",
+              "raw_logit": -9.548267364501953
+            },
+            {
+              "chunk_id": "ed877c1e-b3ac-5f24-bb22-1415fe759742",
+              "raw_logit": -10.1932954788208
+            },
+            {
+              "chunk_id": "9b4af3bd-8dcc-57e8-a867-b6c7ebd907c5",
+              "raw_logit": -10.196313858032227
+            },
+            {
+              "chunk_id": "ee5df4ad-90f0-58b7-91be-c6a11ab97527",
+              "raw_logit": -10.196853637695312
+            }
+          ]
+        },
+        {
+          "id": "footwear_instead_of_sneakers",
+          "query": "Can I send my unworn footwear back? I still have the tags.",
+          "intervention": "Replace the specific category with the policy's general term",
+          "target_rank": 1,
+          "target_raw_logit": 0.8214738368988037,
+          "best_other_logit": -6.4349684715271,
+          "target_margin_over_best_other": 7.256442308425903,
+          "below_zero_diagnostic_only": false,
+          "ranked_candidates": [
+            {
+              "chunk_id": "21a019bf-15f6-5f95-a704-246012650ee9",
+              "raw_logit": 0.8214738368988037
+            },
+            {
+              "chunk_id": "21ffdf7c-84f5-53bc-9039-9970c9726cf9",
+              "raw_logit": -6.4349684715271
+            },
+            {
+              "chunk_id": "7bfa69ff-82dd-512f-b230-be960a9f5339",
+              "raw_logit": -6.785686016082764
+            },
+            {
+              "chunk_id": "3ecc2601-2ac3-5ca4-a7b4-6f30c537460a",
+              "raw_logit": -7.239348888397217
+            },
+            {
+              "chunk_id": "5f17a0cd-674b-5d3f-bb9d-122f5df6509e",
+              "raw_logit": -7.812390327453613
+            },
+            {
+              "chunk_id": "38aec1e0-5f4a-5232-90e4-d85b0bc88517",
+              "raw_logit": -8.99809741973877
+            },
+            {
+              "chunk_id": "ed877c1e-b3ac-5f24-bb22-1415fe759742",
+              "raw_logit": -10.193791389465332
+            },
+            {
+              "chunk_id": "9b4af3bd-8dcc-57e8-a867-b6c7ebd907c5",
+              "raw_logit": -10.196422576904297
+            },
+            {
+              "chunk_id": "ee5df4ad-90f0-58b7-91be-c6a11ab97527",
+              "raw_logit": -10.196561813354492
+            }
+          ]
+        },
+        {
+          "id": "without_tag_sentence",
+          "query": "Can I send my unworn sneakers back?",
+          "intervention": "Remove the tag statement; changes information available to the model",
+          "target_rank": 1,
+          "target_raw_logit": -5.690549373626709,
+          "best_other_logit": -6.824410915374756,
+          "target_margin_over_best_other": 1.1338615417480469,
+          "below_zero_diagnostic_only": true,
+          "ranked_candidates": [
+            {
+              "chunk_id": "21a019bf-15f6-5f95-a704-246012650ee9",
+              "raw_logit": -5.690549373626709
+            },
+            {
+              "chunk_id": "7bfa69ff-82dd-512f-b230-be960a9f5339",
+              "raw_logit": -6.824410915374756
+            },
+            {
+              "chunk_id": "21ffdf7c-84f5-53bc-9039-9970c9726cf9",
+              "raw_logit": -7.291085243225098
+            },
+            {
+              "chunk_id": "38aec1e0-5f4a-5232-90e4-d85b0bc88517",
+              "raw_logit": -9.912260055541992
+            },
+            {
+              "chunk_id": "3ecc2601-2ac3-5ca4-a7b4-6f30c537460a",
+              "raw_logit": -10.079721450805664
+            },
+            {
+              "chunk_id": "ed877c1e-b3ac-5f24-bb22-1415fe759742",
+              "raw_logit": -10.193361282348633
+            },
+            {
+              "chunk_id": "5f17a0cd-674b-5d3f-bb9d-122f5df6509e",
+              "raw_logit": -10.194028854370117
+            },
+            {
+              "chunk_id": "ee5df4ad-90f0-58b7-91be-c6a11ab97527",
+              "raw_logit": -10.196207046508789
+            },
+            {
+              "chunk_id": "9b4af3bd-8dcc-57e8-a867-b6c7ebd907c5",
+              "raw_logit": -10.196859359741211
+            }
+          ]
+        },
+        {
+          "id": "policy_question",
+          "query": "What is the return policy for unworn sneakers with tags?",
+          "intervention": "Combined rewrite into a policy question; not a single-token intervention",
+          "target_rank": 1,
+          "target_raw_logit": 0.8670878410339355,
+          "best_other_logit": -4.969377517700195,
+          "target_margin_over_best_other": 5.836465358734131,
+          "below_zero_diagnostic_only": false,
+          "ranked_candidates": [
+            {
+              "chunk_id": "21a019bf-15f6-5f95-a704-246012650ee9",
+              "raw_logit": 0.8670878410339355
+            },
+            {
+              "chunk_id": "7bfa69ff-82dd-512f-b230-be960a9f5339",
+              "raw_logit": -4.969377517700195
+            },
+            {
+              "chunk_id": "21ffdf7c-84f5-53bc-9039-9970c9726cf9",
+              "raw_logit": -5.680745601654053
+            },
+            {
+              "chunk_id": "38aec1e0-5f4a-5232-90e4-d85b0bc88517",
+              "raw_logit": -8.24216079711914
+            },
+            {
+              "chunk_id": "ee5df4ad-90f0-58b7-91be-c6a11ab97527",
+              "raw_logit": -8.421293258666992
+            },
+            {
+              "chunk_id": "5f17a0cd-674b-5d3f-bb9d-122f5df6509e",
+              "raw_logit": -9.330253601074219
+            },
+            {
+              "chunk_id": "3ecc2601-2ac3-5ca4-a7b4-6f30c537460a",
+              "raw_logit": -9.333564758300781
+            },
+            {
+              "chunk_id": "9b4af3bd-8dcc-57e8-a867-b6c7ebd907c5",
+              "raw_logit": -9.678499221801758
+            },
+            {
+              "chunk_id": "ed877c1e-b3ac-5f24-bb22-1415fe759742",
+              "raw_logit": -10.193747520446777
+            }
+          ]
+        },
+        {
+          "id": "combined_policy_vocabulary",
+          "query": "Can I return unused footwear? I still have the tags.",
+          "intervention": "Combined vocabulary changes; not evidence attributing an effect to one word",
+          "target_rank": 1,
+          "target_raw_logit": 4.209091663360596,
+          "best_other_logit": -5.551975727081299,
+          "target_margin_over_best_other": 9.761067390441895,
+          "below_zero_diagnostic_only": false,
+          "ranked_candidates": [
+            {
+              "chunk_id": "21a019bf-15f6-5f95-a704-246012650ee9",
+              "raw_logit": 4.209091663360596
+            },
+            {
+              "chunk_id": "7bfa69ff-82dd-512f-b230-be960a9f5339",
+              "raw_logit": -5.551975727081299
+            },
+            {
+              "chunk_id": "21ffdf7c-84f5-53bc-9039-9970c9726cf9",
+              "raw_logit": -5.793153285980225
+            },
+            {
+              "chunk_id": "3ecc2601-2ac3-5ca4-a7b4-6f30c537460a",
+              "raw_logit": -8.958043098449707
+            },
+            {
+              "chunk_id": "5f17a0cd-674b-5d3f-bb9d-122f5df6509e",
+              "raw_logit": -9.244391441345215
+            },
+            {
+              "chunk_id": "38aec1e0-5f4a-5232-90e4-d85b0bc88517",
+              "raw_logit": -9.91663932800293
+            },
+            {
+              "chunk_id": "ee5df4ad-90f0-58b7-91be-c6a11ab97527",
+              "raw_logit": -10.180564880371094
+            },
+            {
+              "chunk_id": "ed877c1e-b3ac-5f24-bb22-1415fe759742",
+              "raw_logit": -10.194995880126953
+            },
+            {
+              "chunk_id": "9b4af3bd-8dcc-57e8-a867-b6c7ebd907c5",
+              "raw_logit": -10.196853637695312
+            }
+          ]
+        },
+        {
+          "id": "worn_counterfactual",
+          "query": "Can I send my worn sneakers back? I still have the tags.",
+          "intervention": "Meaning-changing control: changes eligibility, but the policy remains relevant",
+          "target_rank": 1,
+          "target_raw_logit": -3.36684250831604,
+          "best_other_logit": -7.531392574310303,
+          "target_margin_over_best_other": 4.164550065994263,
+          "below_zero_diagnostic_only": true,
+          "ranked_candidates": [
+            {
+              "chunk_id": "21a019bf-15f6-5f95-a704-246012650ee9",
+              "raw_logit": -3.36684250831604
+            },
+            {
+              "chunk_id": "21ffdf7c-84f5-53bc-9039-9970c9726cf9",
+              "raw_logit": -7.531392574310303
+            },
+            {
+              "chunk_id": "7bfa69ff-82dd-512f-b230-be960a9f5339",
+              "raw_logit": -8.066692352294922
+            },
+            {
+              "chunk_id": "3ecc2601-2ac3-5ca4-a7b4-6f30c537460a",
+              "raw_logit": -8.190043449401855
+            },
+            {
+              "chunk_id": "5f17a0cd-674b-5d3f-bb9d-122f5df6509e",
+              "raw_logit": -8.360679626464844
+            },
+            {
+              "chunk_id": "38aec1e0-5f4a-5232-90e4-d85b0bc88517",
+              "raw_logit": -9.331069946289062
+            },
+            {
+              "chunk_id": "ed877c1e-b3ac-5f24-bb22-1415fe759742",
+              "raw_logit": -10.193140029907227
+            },
+            {
+              "chunk_id": "ee5df4ad-90f0-58b7-91be-c6a11ab97527",
+              "raw_logit": -10.195868492126465
+            },
+            {
+              "chunk_id": "9b4af3bd-8dcc-57e8-a867-b6c7ebd907c5",
+              "raw_logit": -10.196846008300781
+            }
+          ]
+        },
+        {
+          "id": "no_tags_counterfactual",
+          "query": "Can I send my unworn sneakers back? I no longer have the tags.",
+          "intervention": "Meaning-changing control: changes eligibility, but the policy remains relevant",
+          "target_rank": 1,
+          "target_raw_logit": -1.8280302286148071,
+          "best_other_logit": -7.187740325927734,
+          "target_margin_over_best_other": 5.359710097312927,
+          "below_zero_diagnostic_only": true,
+          "ranked_candidates": [
+            {
+              "chunk_id": "21a019bf-15f6-5f95-a704-246012650ee9",
+              "raw_logit": -1.8280302286148071
+            },
+            {
+              "chunk_id": "21ffdf7c-84f5-53bc-9039-9970c9726cf9",
+              "raw_logit": -7.187740325927734
+            },
+            {
+              "chunk_id": "7bfa69ff-82dd-512f-b230-be960a9f5339",
+              "raw_logit": -7.873788356781006
+            },
+            {
+              "chunk_id": "3ecc2601-2ac3-5ca4-a7b4-6f30c537460a",
+              "raw_logit": -8.895158767700195
+            },
+            {
+              "chunk_id": "5f17a0cd-674b-5d3f-bb9d-122f5df6509e",
+              "raw_logit": -9.11177921295166
+            },
+            {
+              "chunk_id": "38aec1e0-5f4a-5232-90e4-d85b0bc88517",
+              "raw_logit": -9.563865661621094
+            },
+            {
+              "chunk_id": "ed877c1e-b3ac-5f24-bb22-1415fe759742",
+              "raw_logit": -10.192852973937988
+            },
+            {
+              "chunk_id": "ee5df4ad-90f0-58b7-91be-c6a11ab97527",
+              "raw_logit": -10.19624137878418
+            },
+            {
+              "chunk_id": "9b4af3bd-8dcc-57e8-a867-b6c7ebd907c5",
+              "raw_logit": -10.196859359741211
+            }
+          ]
+        }
+      ],
+      "passage_variants": [
+        {
+          "id": "original",
+          "passage": "# Clothing and footwear return policy\n\n## Return eligibility\n\nFor this fictional store, clothing and footwear can be considered for return within fourteen calendar days of the verified delivery date. Items must be unused, unwashed, and have their original tags attached. Explain these conditions using the source policy and actual order delivery date. Do not claim a customer meets the condition unless the necessary information is available.",
+          "intervention": "baseline",
+          "raw_logit": -2.3336644172668457,
+          "delta_from_original": 0.0
+        },
+        {
+          "id": "without_markdown_markers",
+          "passage": "Clothing and footwear return policy\n\nReturn eligibility\n\nFor this fictional store, clothing and footwear can be considered for return within fourteen calendar days of the verified delivery date. Items must be unused, unwashed, and have their original tags attached. Explain these conditions using the source policy and actual order delivery date. Do not claim a customer meets the condition unless the necessary information is available.",
+          "intervention": "Remove Markdown heading markers; retain their words",
+          "raw_logit": -1.668650507926941,
+          "delta_from_original": 0.6650139093399048
+        },
+        {
+          "id": "without_headings",
+          "passage": "For this fictional store, clothing and footwear can be considered for return within fourteen calendar days of the verified delivery date. Items must be unused, unwashed, and have their original tags attached. Explain these conditions using the source policy and actual order delivery date. Do not claim a customer meets the condition unless the necessary information is available.",
+          "intervention": "Remove both document and section headings",
+          "raw_logit": -1.6083070039749146,
+          "delta_from_original": 0.7253574132919312
+        },
+        {
+          "id": "without_fictional_store_phrase",
+          "passage": "# Clothing and footwear return policy\n\n## Return eligibility\n\nClothing and footwear can be considered for return within fourteen calendar days of the verified delivery date. Items must be unused, unwashed, and have their original tags attached. Explain these conditions using the source policy and actual order delivery date. Do not claim a customer meets the condition unless the necessary information is available.",
+          "intervention": "Remove fictional-store framing; preserve facts and instructions",
+          "raw_logit": -1.6182457208633423,
+          "delta_from_original": 0.7154186964035034
+        },
+        {
+          "id": "without_assistant_instructions",
+          "passage": "# Clothing and footwear return policy\n\n## Return eligibility\n\nFor this fictional store, clothing and footwear can be considered for return within fourteen calendar days of the verified delivery date. Items must be unused, unwashed, and have their original tags attached.",
+          "intervention": "Retain all policy facts/headings; remove only assistant-directed instructions",
+          "raw_logit": -2.5245790481567383,
+          "delta_from_original": -0.19091463088989258
+        },
+        {
+          "id": "facts_only_no_headings",
+          "passage": "For this fictional store, clothing and footwear can be considered for return within fourteen calendar days of the verified delivery date. Items must be unused, unwashed, and have their original tags attached.",
+          "intervention": "Remove headings and assistant instructions together",
+          "raw_logit": -1.6036516427993774,
+          "delta_from_original": 0.7300127744674683
+        },
+        {
+          "id": "instructions_only_control",
+          "passage": "# Clothing and footwear return policy\n\n## Return eligibility\n\nExplain these conditions using the source policy and actual order delivery date. Do not claim a customer meets the condition unless the necessary information is available.",
+          "intervention": "Remove the policy facts; keep headings and assistant instructions",
+          "raw_logit": -7.075276851654053,
+          "delta_from_original": -4.741612434387207
+        },
+        {
+          "id": "unrelated_control",
+          "passage": "Chocolate brownies are baked with cocoa, flour and sugar.",
+          "intervention": "Clearly unrelated passage",
+          "raw_logit": -10.195087432861328,
+          "delta_from_original": -7.861423015594482
+        }
+      ]
+    }
+  ],
+  "model_manifest": [
+    {
+      "name": "minilm-l6",
+      "model_id": "cross-encoder/ms-marco-MiniLM-L6-v2",
+      "revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a"
+    },
+    {
+      "name": "minilm-l12",
+      "model_id": "cross-encoder/ms-marco-MiniLM-L12-v2",
+      "revision": "7b0235231ca2674cb8ca8f022859a6eba2b1c968"
+    },
+    {
+      "name": "mixedbread-xsmall",
+      "model_id": "mixedbread-ai/mxbai-rerank-xsmall-v1",
+      "revision": "b5c6e9da73abc3711f593f705371cdbe9e0fe422"
+    },
+    {
+      "name": "bge-base",
+      "model_id": "BAAI/bge-reranker-base",
+      "revision": "2cfc18c9415c912f9d8155881c133215df768a70"
+    }
+  ]
+}

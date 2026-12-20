@@ -1,0 +1,16 @@
+{
+  "finish_reason": "stop",
+  "usage": {
+    "queue_time": 0.262155206,
+    "prompt_tokens": 2596,
+    "prompt_time": 0.155278582,
+    "completion_tokens": 510,
+    "completion_time": 1.0690967200000001,
+    "total_tokens": 3106,
+    "total_time": 1.2243753019999999,
+    "completion_tokens_details": {
+      "reasoning_tokens": 60
+    }
+  },
+  "content": "{\n  \"annotations\": [\n    {\n      \"question_id\": \"Q0042\",\n      \"judgments\": [\n        {\n          \"chunk_id\": \"C001\",\n          \"relevance\": 0,\n          \"evidence_quote\": \"\",\n          \"reason\": \"does not mention QR code\"\n        },\n        {\n          \"chunk_id\": \"C003\",\n          \"relevance\": 0,\n          \"evidence_quote\": \"\",\n          \"reason\": \"irrelevant to QR code claim\"\n        },\n        {\n          \"chunk_id\": \"C006\",\n          \"relevance\": 0,\n          \"evidence_quote\": \"\",\n          \"reason\": \"no QR code reference\"\n        },\n        {\n          \"chunk_id\": \"C007\",\n          \"relevance\": 2,\n          \"evidence_quote\": \"Still will not ask you to scan a QR code, approve a collect request, install remote-access software or transfer money to unlock a refund.\",\n          \"reason\": \"explicitly denies QR code request\"\n        },\n        {\n          \"chunk_id\": \"C008\",\n          \"relevance\": 0,\n          \"evidence_quote\": \"\",\n          \"reason\": \"no QR code mention\"\n        },\n        {\n          \"chunk_id\": \"C010\",\n          \"relevance\": 0,\n          \"evidence_quote\": \"\",\n          \"reason\": \"does not address QR code\"\n        },\n        {\n          \"chunk_id\": \"C013\",\n          \"relevance\": 0,\n          \"evidence_quote\": \"\",\n          \"reason\": \"irrelevant to QR code\"\n        },\n        {\n          \"chunk_id\": \"C014\",\n          \"relevance\": 2,\n          \"evidence_quote\": \"Still customer care will not ask you to pay a fee, scan a payment QR code, share an OTP or install remote-access software to receive a refund.\",\n          \"reason\": \"states QR code request is fake\"\n        },\n        {\n          \"chunk_id\": \"C019\",\n          \"relevance\": 0,\n          \"evidence_quote\": \"\",\n          \"reason\": \"no QR code relevance\"\n        }\n      ]\n    }\n  ]\n}"
+}

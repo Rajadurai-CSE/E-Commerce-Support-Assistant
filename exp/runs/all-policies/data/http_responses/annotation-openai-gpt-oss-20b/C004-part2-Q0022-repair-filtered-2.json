@@ -1,0 +1,19 @@
+{
+  "finish_reason": "stop",
+  "usage": {
+    "queue_time": 0.153539903,
+    "prompt_tokens": 2932,
+    "prompt_time": 0.177807792,
+    "completion_tokens": 187,
+    "completion_time": 0.191841662,
+    "total_tokens": 3119,
+    "total_time": 0.369649454,
+    "prompt_tokens_details": {
+      "cached_tokens": 768
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 25
+    }
+  },
+  "content": "{\"labels\":{\"Q0022\":{\"C004\":[2,\"The saved order total is calculated from the catalog prices when the order is placed; a later price change does not rewrite it.\",\"price change after cart\"],\"C003\":[0,\"\",\"not about price\"],\"C005\":[0,\"\",\"not about price\"],\"C006\":[0,\"\",\"not about price\"],\"C008\":[0,\"\",\"not about price\"],\"C009\":[0,\"\",\"not about price\"],\"C017\":[0,\"\",\"not about price\"],\"C020\":[0,\"\",\"not about price\"],\"C028\":[0,\"\",\"not about price\"],\"C029\":[0,\"\",\"not about price\"],\"C030\":[0,\"\",\"not about price\"]}}}"
+}

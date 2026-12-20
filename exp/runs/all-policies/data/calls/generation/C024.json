@@ -1,0 +1,50 @@
+{
+  "request_sha256": "43d73fa4b65371e7b1c2bbd7f493ff00d100540f38e43da65b07646003ff58ff",
+  "created_at": "2026-12-17T15:49:41.082825+00:00",
+  "output": {
+    "questions": [
+      {
+        "question": "What does a seller service rating summarise?",
+        "question_type": "direct",
+        "evidence_quotes": [
+          "A seller service rating summarises customer feedback about the seller's service."
+        ]
+      },
+      {
+        "question": "What is indicated when a seller has no ratings displayed?",
+        "question_type": "direct",
+        "evidence_quotes": [
+          "A seller with no ratings has no average score; this does not mean the seller has received a zero-star rating."
+        ]
+      },
+      {
+        "question": "How does the system show a seller’s average score and rating count?",
+        "question_type": "paraphrase",
+        "evidence_quotes": [
+          "Where available, Still displays an average score and the number of ratings behind it."
+        ]
+      },
+      {
+        "question": "Does the displayed summary guarantee future service quality?",
+        "question_type": "paraphrase",
+        "evidence_quotes": [
+          "The displayed summary is not an individual review history, a guarantee of future service or a certification of every item a seller offers."
+        ]
+      },
+      {
+        "question": "If I see a seller with an average score based on a small number of ratings, what does that tell me about the feedback amount?",
+        "question_type": "scenario",
+        "evidence_quotes": [
+          "Averages based on different numbers of ratings may represent different amounts of feedback."
+        ]
+      },
+      {
+        "question": "I’m looking at a seller that shows no average score; does that mean they have a zero-star rating?",
+        "question_type": "scenario",
+        "evidence_quotes": [
+          "A seller with no ratings has no average score; this does not mean the seller has received a zero-star rating."
+        ]
+      }
+    ]
+  }
+}

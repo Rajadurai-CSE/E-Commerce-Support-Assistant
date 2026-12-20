@@ -1,0 +1,50 @@
+{
+  "request_sha256": "d999d5305c1b7495d4dbd65f10228c71efab0e0480ef63ae611ec43c6314e65d",
+  "created_at": "2026-12-17T15:49:10.017020+00:00",
+  "output": {
+    "questions": [
+      {
+        "question": "What does a replacement provide according to Still Returns and Replacements?",
+        "question_type": "direct",
+        "evidence_quotes": [
+          "A replacement provides the same product when an approved problem can be resolved and stock is available."
+        ]
+      },
+      {
+        "question": "Under what conditions can a size or colour exchange be offered?",
+        "question_type": "direct",
+        "evidence_quotes": [
+          "A size or colour exchange depends on availability and review of the returned item."
+        ]
+      },
+      {
+        "question": "How does Still handle a replacement request if the item isn’t in stock?",
+        "question_type": "paraphrase",
+        "evidence_quotes": [
+          "If the requested replacement or exchange is unavailable, customer care will explain the available resolution, including a refund where approved."
+        ]
+      },
+      {
+        "question": "What role does a support chat play in processing returns, replacements, or refunds?",
+        "question_type": "paraphrase",
+        "evidence_quotes": [
+          "A support chat cannot itself complete a return, replacement or refund."
+        ]
+      },
+      {
+        "question": "If a customer returns a product that is missing parts, what will Still’s customer care do?",
+        "question_type": "scenario",
+        "evidence_quotes": [
+          "Returns may be inspected for identity, completeness and condition. If a return cannot be accepted, customer care will explain the reason and available next steps."
+        ]
+      },
+      {
+        "question": "A buyer wants to exchange a shirt for a different colour but the item is out of stock; what outcome does Still’s policy suggest?",
+        "question_type": "scenario",
+        "evidence_quotes": [
+          "If the requested replacement or exchange is unavailable, customer care will explain the available resolution, including a refund where approved."
+        ]
+      }
+    ]
+  }
+}

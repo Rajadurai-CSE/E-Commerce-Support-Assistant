@@ -1,0 +1,50 @@
+{
+  "request_sha256": "3d4541b89fb80764ee24820f2edb3d2364232ce3d977dd687f02ffd325d3d857",
+  "created_at": "2026-12-17T16:28:28.610527+00:00",
+  "output": {
+    "labels": {
+      "Q0057": {
+        "C002": [
+          0,
+          "",
+          "No mention of refund method"
+        ],
+        "C008": [
+          0,
+          "",
+          "No mention of refund method"
+        ],
+        "C009": [
+          0,
+          "",
+          "No mention of refund method"
+        ],
+        "C011": [
+          0,
+          "",
+          "No mention of refund method"
+        ],
+        "C014": [
+          0,
+          "",
+          "No mention of refund method"
+        ],
+        "C015": [
+          0,
+          "",
+          "No mention of refund method"
+        ],
+        "C020": [
+          0,
+          "",
+          "No mention of refund method"
+        ],
+        "C021": [
+          0,
+          "",
+          "No mention of refund method"
+        ]
+      }
+    }
+  }
+}

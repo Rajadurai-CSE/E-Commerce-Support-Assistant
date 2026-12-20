@@ -1,0 +1,35 @@
+{
+  "request_sha256": "d4fa448188aa20d014010c85bde7ededad4a80599acc3e2e7e1c4a2d0a124469",
+  "created_at": "2026-12-17T16:23:37.940587+00:00",
+  "output": {
+    "labels": {
+      "Q0013": {
+        "C001": [
+          0,
+          "",
+          "not relevant"
+        ],
+        "C002": [
+          2,
+          "The order records a simulated paid status; no card is charged",
+          "directly states status of saved dummy card"
+        ],
+        "C004": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C005": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C007": [
+          0,
+          "",
+          "irrelevant"
+        ]
+      }
+    }
+  }
+}

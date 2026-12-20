@@ -1,0 +1,11 @@
+{
+  "method": "retain only explicitly requested question-candidate pairs",
+  "excluded_judgments": [
+    {
+      "chunk_id": "C026",
+      "relevance": 2,
+      "evidence_quote": "For a wrong item, missing contents, damaged delivery or delayed refund, contact Still customer care with the order number, item and seller name if available.",
+      "reason": "information needed"
+    }
+  ]
+}

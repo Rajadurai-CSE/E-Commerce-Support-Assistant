@@ -1,0 +1,50 @@
+{
+  "request_sha256": "62a10267c416021615b42e5c5f984529c88366249951eb17bb9d52543b6ec7c4",
+  "created_at": "2026-12-17T15:49:58.540690+00:00",
+  "output": {
+    "questions": [
+      {
+        "question": "How many calendar days after placing an order does Still's standard checkout schedule delivery?",
+        "question_type": "direct",
+        "evidence_quotes": [
+          "Standard checkout schedules delivery five calendar days after the order is placed."
+        ]
+      },
+      {
+        "question": "What should a customer do if they are unsure whether their location is covered by Still's delivery service?",
+        "question_type": "direct",
+        "evidence_quotes": [
+          "Please contact customer care if delivery coverage for your location is unclear."
+        ]
+      },
+      {
+        "question": "Can I rely on the general delivery schedule shown in the order details to confirm that my order has arrived?",
+        "question_type": "paraphrase",
+        "evidence_quotes": [
+          "A general delivery schedule is not confirmation that a particular order has arrived"
+        ]
+      },
+      {
+        "question": "Is there an option to upgrade to express delivery or ship internationally with Still?",
+        "question_type": "paraphrase",
+        "evidence_quotes": [
+          "Still does not currently publish an international shipping service or an express-delivery upgrade."
+        ]
+      },
+      {
+        "question": "If I have an existing order that shows a different delivery promise than the standard five‑day schedule, which date should I consider the true expected delivery?",
+        "question_type": "scenario",
+        "evidence_quotes": [
+          "An existing order or an individual parcel may have a different recorded delivery promise; the date shown for that parcel takes priority over the general order date."
+        ]
+      },
+      {
+        "question": "My address is in a remote area and I'm not sure if Still can deliver there; what information does the policy provide about delivery availability?",
+        "question_type": "scenario",
+        "evidence_quotes": [
+          "Delivery availability depends on the address and fulfilment arrangements for the order."
+        ]
+      }
+    ]
+  }
+}

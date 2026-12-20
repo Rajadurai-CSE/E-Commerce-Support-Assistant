@@ -1,0 +1,50 @@
+{
+  "request_sha256": "7eb56de274a7737f70c20545cc3c5cbc7a0d7a92ee6ea5266c91e495240c6a63",
+  "created_at": "2026-12-17T15:47:30.789329+00:00",
+  "output": {
+    "questions": [
+      {
+        "question": "How many calendar days after delivery does Still allow a return?",
+        "question_type": "direct",
+        "evidence_quotes": [
+          "within fourteen calendar days of delivery"
+        ]
+      },
+      {
+        "question": "What condition must footwear meet to be eligible for a return?",
+        "question_type": "direct",
+        "evidence_quotes": [
+          "Footwear must have clean soles and be returned with its original shoe box"
+        ]
+      },
+      {
+        "question": "Can I return a piece of clothing if I tried it on at home but didn’t wash it?",
+        "question_type": "paraphrase",
+        "evidence_quotes": [
+          "Trying on clothing for fit is acceptable; wearing it outside, washing it or altering it is not"
+        ]
+      },
+      {
+        "question": "Do accessories need to be packaged separately when I send them back?",
+        "question_type": "paraphrase",
+        "evidence_quotes": [
+          "Please keep accessories and any included parts together"
+        ]
+      },
+      {
+        "question": "I received my shoes in a separate box a few days after the rest of my order; when does the return window for the shoes start?",
+        "question_type": "scenario",
+        "evidence_quotes": [
+          "For items delivered separately, each item's window starts when its own parcel is delivered"
+        ]
+      },
+      {
+        "question": "I accidentally washed a jacket that I want to return because it doesn’t fit; can I still send it back?",
+        "question_type": "scenario",
+        "evidence_quotes": [
+          "Items returned because of fit, colour or a change of mind must be unused, unwashed and undamaged"
+        ]
+      }
+    ]
+  }
+}

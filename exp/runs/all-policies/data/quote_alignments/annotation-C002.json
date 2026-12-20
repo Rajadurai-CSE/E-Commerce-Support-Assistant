@@ -1,0 +1,12 @@
+[
+  {
+    "model_quote": "An order may show `simulated_pending` for dummy cash on delivery",
+    "exact_source_quote": "An order may show `simulated_paid` for a dummy card or `simulated_pending` for dummy cash on delivery.",
+    "method": "unique literal-code anchor to complete source sentence"
+  },
+  {
+    "model_quote": "An order may show `simulated_pending` for dummy cash on delivery",
+    "exact_source_quote": "An order may show `simulated_paid` for a dummy card or `simulated_pending` for dummy cash on delivery.",
+    "method": "unique literal-code anchor to complete source sentence"
+  }
+]

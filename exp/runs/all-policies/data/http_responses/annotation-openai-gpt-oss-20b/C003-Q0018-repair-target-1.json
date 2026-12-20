@@ -1,0 +1,20 @@
+{
+  "request_sha256": "52acfa83ea81440f10e5af5f3be2d6b49d6645b40ec75d83f7629eb4a3c3aec7",
+  "finish_reason": "stop",
+  "usage": {
+    "queue_time": 0.048283713,
+    "prompt_tokens": 1723,
+    "prompt_time": 0.101624576,
+    "completion_tokens": 158,
+    "completion_time": 0.185113662,
+    "total_tokens": 1881,
+    "total_time": 0.286738238,
+    "prompt_tokens_details": {
+      "cached_tokens": 768
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 39
+    }
+  },
+  "content": "{\"labels\":{\"Q0018\":{\"C001\":[0,\"\",\"No mention of post‑order payment label changes\"],\"C002\":[0,\"\",\"No mention of post‑order payment label changes\"],\"C004\":[0,\"\",\"No mention of post‑order payment label changes\"],\"C005\":[0,\"\",\"No mention of post‑order payment label changes\"],\"C007\":[0,\"\",\"No mention of post‑order payment label changes\"],\"C029\":[0,\"\",\"No mention of post‑order payment label changes\"]}}}"
+}

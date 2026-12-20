@@ -1,0 +1,102 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "E-commerce API: AI flow",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "uvicorn",
+      "python": "${workspaceFolder}/.venv/bin/python",
+      "windows": {
+        "python": "${workspaceFolder}/.venv/Scripts/python.exe"
+      },
+      "args": [
+        "ecommerce_api.main:app",
+        "--host", "127.0.0.1",
+        "--port", "8000",
+        "--no-access-log",
+        "--log-level", "debug"
+      ],
+      "cwd": "${workspaceFolder}",
+      "envFile": "${workspaceFolder}/ecommerce/backend/.env",
+      "env": {
+        "PYTHONUNBUFFERED": "1",
+        "ECOMMERCE_ENVIRONMENT": "development",
+        "ECOMMERCE_LOG_LEVEL": "DEBUG",
+        "ECOMMERCE_LLM_LOG_RESPONSES": "true",
+        "ECOMMERCE_SUPPORT_API_URL": "http://127.0.0.1:8001",
+        "ECOMMERCE_SUPPORT_TIMEOUT_SECONDS": "60"
+      },
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "subProcess": false
+    },
+    {
+      "name": "Support API: AI actions",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "uvicorn",
+      "python": "${workspaceFolder}/.venv/bin/python",
+      "windows": {
+        "python": "${workspaceFolder}/.venv/Scripts/python.exe"
+      },
+      "args": [
+        "support_api.main:app",
+        "--host", "127.0.0.1",
+        "--port", "8001",
+        "--no-access-log",
+        "--log-level", "debug"
+      ],
+      "cwd": "${workspaceFolder}",
+      "envFile": "${workspaceFolder}/support/backend/.env",
+      "env": {
+        "PYTHONUNBUFFERED": "1",
+        "SUPPORT_ENVIRONMENT": "development",
+        "SUPPORT_LOG_LEVEL": "DEBUG",
+        "SUPPORT_COMMERCE_API_URL": "http://127.0.0.1:8000"
+      },
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "subProcess": false
+    },
+    {
+      "name": "AI workflow tests: no model or database",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pytest",
+      "python": "${workspaceFolder}/.venv/bin/python",
+      "windows": {
+        "python": "${workspaceFolder}/.venv/Scripts/python.exe"
+      },
+      "args": [
+        "ecommerce/backend/tests/test_ai_workflow.py",
+        "-vv", "-s", "-W", "error"
+      ],
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "ECOMMERCE_ENVIRONMENT": "test",
+        "SUPPORT_ENVIRONMENT": "test"
+      },
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "subProcess": false
+    },
+    {
+      "name": "Storefront: browser JavaScript (APIs already running)",
+      "type": "pwa-chrome",
+      "request": "launch",
+      "url": "http://127.0.0.1:8000/",
+      "webRoot": "${workspaceFolder}/ecommerce/frontend"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Full app: AI flow (both APIs)",
+      "configurations": [
+        "E-commerce API: AI flow",
+        "Support API: AI actions"
+      ],
+      "stopAll": true
+    }
+  ]
+}

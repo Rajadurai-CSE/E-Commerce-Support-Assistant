@@ -1,0 +1,20 @@
+{
+  "python": "3.13.18",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "device": "cpu",
+  "gpu": null,
+  "cuda": null,
+  "dtype": "float32",
+  "torch_cpu_threads": 2,
+  "batch_size": 8,
+  "warmup_repeats": 2,
+  "timing_repeats": 7,
+  "packages": {
+    "torch": "2.14.1+cpu",
+    "transformers": "4.57.6",
+    "huggingface-hub": "0.36.2",
+    "tokenizers": "0.22.2",
+    "safetensors": "0.6.2",
+    "sentencepiece": "0.2.1"
+  }
+}

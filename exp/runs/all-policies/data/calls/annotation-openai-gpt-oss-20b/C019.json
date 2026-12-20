@@ -1,0 +1,290 @@
+{
+  "request_sha256": "7e052f89c6a4b01ce5e3a50675a58e5f2504a88cb0d670edc0f359987fc3b3f1",
+  "created_at": "2026-12-17T16:40:57.268782+00:00",
+  "output": {
+    "labels": {
+      "Q0109": {
+        "C019": [
+          2,
+          "Contact Still customer care with your order number, the item you want to return and the reason.",
+          "provides required details"
+        ],
+        "C018": [
+          2,
+          "Include the order number, item name, a description of the problem and, where possible, photos of the item, packaging and shipping label.",
+          "provides required details"
+        ],
+        "C026": [
+          2,
+          "For a wrong item, missing contents, damaged delivery or delayed refund, contact Still customer care with the order number, item and seller name if available.",
+          "provides required details"
+        ],
+        "C007": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C008": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C020": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C021": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C030": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C032": [
+          0,
+          "",
+          "irrelevant"
+        ]
+      },
+      "Q0110": {
+        "C019": [
+          2,
+          "Wait for return instructions before sending anything.",
+          "required step"
+        ],
+        "C020": [
+          2,
+          "Pack the correct item securely with its tags, accessories and supplied parts.",
+          "required step"
+        ],
+        "C009": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C015": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C018": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C025": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C026": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C029": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C034": [
+          0,
+          "",
+          "irrelevant"
+        ]
+      },
+      "Q0111": {
+        "C019": [
+          2,
+          "Contact Still customer care with your order number, the item you want to return and the reason.",
+          "information needed"
+        ],
+        "C018": [
+          2,
+          "Include the order number, item name, a description of the problem and, where possible, photos of the item, packaging and shipping label.",
+          "information needed"
+        ],
+        "C026": [
+          2,
+          "For a wrong item, missing contents, damaged delivery or delayed refund, contact Still customer care with the order number, item and seller name if available.",
+          "information needed"
+        ],
+        "C007": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C008": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C012": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C013": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C021": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C023": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C032": [
+          0,
+          "",
+          "irrelevant"
+        ]
+      },
+      "Q0112": {
+        "C019": [
+          2,
+          "Wait for return instructions before sending anything.",
+          "when to ship back"
+        ],
+        "C018": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C012": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C015": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C016": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C017": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C020": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C021": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C028": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C034": [
+          0,
+          "",
+          "irrelevant"
+        ]
+      },
+      "Q0113": {
+        "C018": [
+          2,
+          "Include the order number, item name, a description of the problem and, where possible, photos of the item, packaging and shipping label.",
+          "steps before shipping back"
+        ],
+        "C034": [
+          2,
+          "If a parcel is visibly damaged or appears tampered with, note the issue and take photos where it is safe to do so.",
+          "steps before shipping back"
+        ],
+        "C016": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C017": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C019": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C020": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C021": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C033": [
+          0,
+          "",
+          "irrelevant"
+        ]
+      },
+      "Q0114": {
+        "C017": [
+          2,
+          "Used, washed, altered or customer-damaged items are not eligible.",
+          "evaluation of return"
+        ],
+        "C016": [
+          2,
+          "Unwashed, unused, with tags and any supplied accessories for clothing; clean soles, tags and original shoe box for footwear.",
+          "evaluation of return"
+        ],
+        "C018": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C019": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C020": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C021": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C008": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C015": [
+          0,
+          "",
+          "irrelevant"
+        ]
+      }
+    }
+  }
+}

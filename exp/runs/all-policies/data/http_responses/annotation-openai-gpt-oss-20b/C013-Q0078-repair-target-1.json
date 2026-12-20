@@ -1,0 +1,20 @@
+{
+  "request_sha256": "308505d7446f021db9dc910823853ccc06c9e1dc3d0a59a10f123fd228e51fbb",
+  "finish_reason": "stop",
+  "usage": {
+    "queue_time": 0.048756754,
+    "prompt_tokens": 1132,
+    "prompt_time": 0.024380816,
+    "completion_tokens": 93,
+    "completion_time": 0.095103301,
+    "total_tokens": 1225,
+    "total_time": 0.119484117,
+    "prompt_tokens_details": {
+      "cached_tokens": 768
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 53
+    }
+  },
+  "content": "{\"labels\":{\"Q0078\":{\"C013\":[2,\"Any confirmed update will be available in your order or support conversation;\",\"direct support\"]}}}"
+}

@@ -1,0 +1,354 @@
+{
+  "question_ids": [
+    "Q0097",
+    "Q0098",
+    "Q0099",
+    "Q0100",
+    "Q0101",
+    "Q0102"
+  ],
+  "annotations": [
+    {
+      "question_id": "Q0097",
+      "correction_calls": 0,
+      "judgments": [
+        {
+          "chunk_id": "8bf096a0-8f84-55ed-a15c-c135376241a1",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not about used items"
+        },
+        {
+          "chunk_id": "99babe78-3177-5583-9ab2-b13de1394bcb",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "does not mention used"
+        },
+        {
+          "chunk_id": "fe0c1214-543b-53d4-b54d-e48b580215f6",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "does not mention used"
+        },
+        {
+          "chunk_id": "ba16d89a-dd10-5b5c-932e-d0765b616859",
+          "relevance": 2,
+          "evidence_quote": "Used, washed, altered or customer-damaged items are not eligible.",
+          "reason": "directly states used items are excluded"
+        },
+        {
+          "chunk_id": "48fb979c-151c-50f1-8dde-5f616fde14b6",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not relevant"
+        },
+        {
+          "chunk_id": "02ec7b55-f727-51b0-bf3d-ff9263cc5771",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not relevant"
+        },
+        {
+          "chunk_id": "94bba8a6-02e5-55f0-973e-7ddc83571090",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not relevant"
+        }
+      ]
+    },
+    {
+      "question_id": "Q0098",
+      "correction_calls": 0,
+      "judgments": [
+        {
+          "chunk_id": "8bf096a0-8f84-55ed-a15c-c135376241a1",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not about hygiene seal"
+        },
+        {
+          "chunk_id": "99babe78-3177-5583-9ab2-b13de1394bcb",
+          "relevance": 1,
+          "evidence_quote": "",
+          "reason": "provides context on hygiene seals"
+        },
+        {
+          "chunk_id": "fe0c1214-543b-53d4-b54d-e48b580215f6",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "does not mention broken seal"
+        },
+        {
+          "chunk_id": "ba16d89a-dd10-5b5c-932e-d0765b616859",
+          "relevance": 2,
+          "evidence_quote": "Personalised products and items supplied with a hygiene seal that has been broken are also excluded from change-of-mind returns.",
+          "reason": "directly addresses broken seal"
+        },
+        {
+          "chunk_id": "48fb979c-151c-50f1-8dde-5f616fde14b6",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not relevant"
+        },
+        {
+          "chunk_id": "02ec7b55-f727-51b0-bf3d-ff9263cc5771",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not relevant"
+        },
+        {
+          "chunk_id": "94bba8a6-02e5-55f0-973e-7ddc83571090",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not relevant"
+        },
+        {
+          "chunk_id": "9bea5062-0313-5641-b834-005df7f6646b",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not relevant"
+        }
+      ]
+    },
+    {
+      "question_id": "Q0099",
+      "correction_calls": 0,
+      "judgments": [
+        {
+          "chunk_id": "b130e504-f7de-51ed-8b40-e982bea6613f",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not relevant"
+        },
+        {
+          "chunk_id": "8bf096a0-8f84-55ed-a15c-c135376241a1",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not relevant"
+        },
+        {
+          "chunk_id": "99babe78-3177-5583-9ab2-b13de1394bcb",
+          "relevance": 1,
+          "evidence_quote": "Items returned because of fit, colour or a change of mind must be unused, unwashed and undamaged",
+          "reason": "provides condition for change-of-mind"
+        },
+        {
+          "chunk_id": "fe0c1214-543b-53d4-b54d-e48b580215f6",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "does not mention washed"
+        },
+        {
+          "chunk_id": "ba16d89a-dd10-5b5c-932e-d0765b616859",
+          "relevance": 2,
+          "evidence_quote": "Used, washed, altered or customer-damaged items are not eligible.",
+          "reason": "directly states washed items excluded"
+        },
+        {
+          "chunk_id": "48fb979c-151c-50f1-8dde-5f616fde14b6",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not relevant"
+        },
+        {
+          "chunk_id": "94ceb7b1-a4cd-5fbe-aacb-1db83be73689",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not relevant"
+        },
+        {
+          "chunk_id": "02ec7b55-f727-51b0-bf3d-ff9263cc5771",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not relevant"
+        },
+        {
+          "chunk_id": "94bba8a6-02e5-55f0-973e-7ddc83571090",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not relevant"
+        }
+      ]
+    },
+    {
+      "question_id": "Q0100",
+      "correction_calls": 0,
+      "judgments": [
+        {
+          "chunk_id": "8bf096a0-8f84-55ed-a15c-c135376241a1",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not about fault after 14 days"
+        },
+        {
+          "chunk_id": "bb88d3e0-3c33-53be-b2e2-29ca977a6719",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not about fault"
+        },
+        {
+          "chunk_id": "a9945bba-e35d-5673-a682-7b978fe2aa0f",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not about fault"
+        },
+        {
+          "chunk_id": "8e14f59a-a651-55f9-bf4a-e9bbb4306631",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not about fault"
+        },
+        {
+          "chunk_id": "fe0c1214-543b-53d4-b54d-e48b580215f6",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not about fault"
+        },
+        {
+          "chunk_id": "ba16d89a-dd10-5b5c-932e-d0765b616859",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not about fault"
+        },
+        {
+          "chunk_id": "48fb979c-151c-50f1-8dde-5f616fde14b6",
+          "relevance": 1,
+          "evidence_quote": "For a missing item, first check whether it is listed in a separate shipment. A product fault, a wrong product and a parcel containing fewer items are different issues; customer care will review the relevant delivery and item details before confirming the next step.",
+          "reason": "provides context on fault reporting"
+        },
+        {
+          "chunk_id": "94bba8a6-02e5-55f0-973e-7ddc83571090",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not relevant"
+        },
+        {
+          "chunk_id": "bc3bbc3d-ffda-5e03-b551-70017311635f",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not relevant"
+        }
+      ]
+    },
+    {
+      "question_id": "Q0101",
+      "correction_calls": 0,
+      "judgments": [
+        {
+          "chunk_id": "99babe78-3177-5583-9ab2-b13de1394bcb",
+          "relevance": 1,
+          "evidence_quote": "Items returned because of fit, colour or a change of mind must be unused, unwashed and undamaged",
+          "reason": "provides condition for change-of-mind"
+        },
+        {
+          "chunk_id": "fe0c1214-543b-53d4-b54d-e48b580215f6",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "does not mention personalised"
+        },
+        {
+          "chunk_id": "ba16d89a-dd10-5b5c-932e-d0765b616859",
+          "relevance": 2,
+          "evidence_quote": "Personalised products and items supplied with a hygiene seal that has been broken are also excluded from change-of-mind returns.",
+          "reason": "directly addresses personalised exclusion"
+        },
+        {
+          "chunk_id": "48fb979c-151c-50f1-8dde-5f616fde14b6",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not relevant"
+        },
+        {
+          "chunk_id": "94ceb7b1-a4cd-5fbe-aacb-1db83be73689",
+          "relevance": 1,
+          "evidence_quote": "Contact Still customer care with your order number, the item you want to return and the reason.",
+          "reason": "provides general return procedure"
+        },
+        {
+          "chunk_id": "02ec7b55-f727-51b0-bf3d-ff9263cc5771",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not relevant"
+        },
+        {
+          "chunk_id": "94bba8a6-02e5-55f0-973e-7ddc83571090",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not relevant"
+        },
+        {
+          "chunk_id": "89d54695-a934-5dc0-8b53-07480371e76d",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not relevant"
+        },
+        {
+          "chunk_id": "9bea5062-0313-5641-b834-005df7f6646b",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not relevant"
+        }
+      ]
+    },
+    {
+      "question_id": "Q0102",
+      "correction_calls": 0,
+      "judgments": [
+        {
+          "chunk_id": "8bf096a0-8f84-55ed-a15c-c135376241a1",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not about broken seal"
+        },
+        {
+          "chunk_id": "99babe78-3177-5583-9ab2-b13de1394bcb",
+          "relevance": 1,
+          "evidence_quote": "",
+          "reason": "provides context on hygiene seals"
+        },
+        {
+          "chunk_id": "fe0c1214-543b-53d4-b54d-e48b580215f6",
+          "relevance": 1,
+          "evidence_quote": "Accessories | 14 calendar days from delivery | Unused, complete and with tags; hygiene seals intact where supplied",
+          "reason": "provides context on hygiene seals"
+        },
+        {
+          "chunk_id": "ba16d89a-dd10-5b5c-932e-d0765b616859",
+          "relevance": 2,
+          "evidence_quote": "Personalised products and items supplied with a hygiene seal that has been broken are also excluded from change-of-mind returns.",
+          "reason": "directly addresses broken seal"
+        },
+        {
+          "chunk_id": "48fb979c-151c-50f1-8dde-5f616fde14b6",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not relevant"
+        },
+        {
+          "chunk_id": "02ec7b55-f727-51b0-bf3d-ff9263cc5771",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not relevant"
+        },
+        {
+          "chunk_id": "94bba8a6-02e5-55f0-973e-7ddc83571090",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not relevant"
+        },
+        {
+          "chunk_id": "89d54695-a934-5dc0-8b53-07480371e76d",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not relevant"
+        },
+        {
+          "chunk_id": "9bea5062-0313-5641-b834-005df7f6646b",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not relevant"
+        }
+      ]
+    }
+  ]
+}

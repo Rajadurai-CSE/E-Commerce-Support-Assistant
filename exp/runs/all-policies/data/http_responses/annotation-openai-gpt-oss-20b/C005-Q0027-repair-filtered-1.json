@@ -1,0 +1,16 @@
+{
+  "finish_reason": "stop",
+  "usage": {
+    "queue_time": 0.699054165,
+    "prompt_tokens": 2370,
+    "prompt_time": 0.249434832,
+    "completion_tokens": 202,
+    "completion_time": 0.211972138,
+    "total_tokens": 2572,
+    "total_time": 0.46140697,
+    "completion_tokens_details": {
+      "reasoning_tokens": 57
+    }
+  },
+  "content": "{\"labels\":{\"Q0027\":{\"C001\":[0,\"\",\"not relevant\"],\"C002\":[2,\"The order records a simulated payment-pending status; no cash is collected\",\"direct support\"],\"C004\":[0,\"\",\"not relevant\"],\"C005\":[2,\"An order may show `simulated_paid` for a dummy card or `simulated_pending` for dummy cash on delivery.\",\"direct support\"],\"C006\":[0,\"\",\"not relevant\"],\"C012\":[0,\"\",\"not relevant\"],\"C013\":[0,\"\",\"not relevant\"],\"C028\":[0,\"\",\"not relevant\"],\"C032\":[0,\"\",\"not relevant\"]}}}"
+}

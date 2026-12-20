@@ -1,0 +1,50 @@
+{
+  "request_sha256": "8fc9bcb77ada50cee023fe67f49130e90f9684534dd95ce2e86f3686a54d9275",
+  "created_at": "2026-12-17T16:27:58.289225+00:00",
+  "output": {
+    "labels": {
+      "Q0055": {
+        "C002": [
+          0,
+          "",
+          "No mention of refund payment method"
+        ],
+        "C006": [
+          0,
+          "",
+          "Refunds are simulated, no money moved"
+        ],
+        "C008": [
+          0,
+          "",
+          "Describes refund conditions, not payment method"
+        ],
+        "C009": [
+          0,
+          "",
+          "Refund amount calculation, not payment method"
+        ],
+        "C011": [
+          0,
+          "",
+          "Status definitions, no payment method"
+        ],
+        "C012": [
+          0,
+          "",
+          "Completion dates, no payment method"
+        ],
+        "C020": [
+          0,
+          "",
+          "Return transport costs, no payment method"
+        ],
+        "C021": [
+          0,
+          "",
+          "Replacement policy, no payment method"
+        ]
+      }
+    }
+  }
+}

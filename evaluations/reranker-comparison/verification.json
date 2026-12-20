@@ -1,0 +1,31 @@
+{
+  "input_hash_verified": true,
+  "models": [
+    {
+      "model": "minilm-l6",
+      "checked_numbers": 96,
+      "fnv1a_float64_le": "af59df2",
+      "model_pin_verified": true
+    },
+    {
+      "model": "minilm-l12",
+      "checked_numbers": 96,
+      "fnv1a_float64_le": "d41d8623",
+      "model_pin_verified": true
+    },
+    {
+      "model": "mixedbread-xsmall",
+      "checked_numbers": 96,
+      "fnv1a_float64_le": "e33212f4",
+      "model_pin_verified": true
+    },
+    {
+      "model": "bge-base",
+      "checked_numbers": 96,
+      "fnv1a_float64_le": "e2a8ec13",
+      "model_pin_verified": true
+    }
+  ],
+  "rank_and_timing_summaries_recomputed": true,
+  "recovery_method": "Colab file editor -> browser clipboard; original ZIP download integration timed out"
+}

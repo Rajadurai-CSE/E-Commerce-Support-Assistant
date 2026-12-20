@@ -1,0 +1,294 @@
+{
+  "question_ids": [
+    "Q0013",
+    "Q0014",
+    "Q0015",
+    "Q0016",
+    "Q0017",
+    "Q0018"
+  ],
+  "annotations": [
+    {
+      "question_id": "Q0013",
+      "correction_calls": 0,
+      "judgments": [
+        {
+          "chunk_id": "f8bb8d78-3aed-5d0c-8505-f541ddfd4d34",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "does not mention display"
+        },
+        {
+          "chunk_id": "c978c43a-56b3-5c40-8162-68d1ac8837e5",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "no display info"
+        },
+        {
+          "chunk_id": "cbaa02ff-17a6-5cac-b1b0-b8ffc2fd17d1",
+          "relevance": 2,
+          "evidence_quote": "A saved dummy card shows a label and a four-digit suffix so that you can distinguish it from another saved profile.",
+          "reason": "directly states display"
+        },
+        {
+          "chunk_id": "d1350702-6e61-579f-b48f-71771820af91",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "irrelevant"
+        },
+        {
+          "chunk_id": "7936e5b0-8837-5849-970d-4b006530ef54",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "irrelevant"
+        },
+        {
+          "chunk_id": "ccdc433a-8f51-5d40-ab4a-e85f61df6182",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "irrelevant"
+        }
+      ]
+    },
+    {
+      "question_id": "Q0014",
+      "correction_calls": 0,
+      "judgments": [
+        {
+          "chunk_id": "f8bb8d78-3aed-5d0c-8505-f541ddfd4d34",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "no mention of profile change"
+        },
+        {
+          "chunk_id": "c978c43a-56b3-5c40-8162-68d1ac8837e5",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "no mention"
+        },
+        {
+          "chunk_id": "cbaa02ff-17a6-5cac-b1b0-b8ffc2fd17d1",
+          "relevance": 2,
+          "evidence_quote": "The order keeps the payment label selected when it was placed. A later profile change does not alter that order's purchase details.",
+          "reason": "directly answers"
+        },
+        {
+          "chunk_id": "d1350702-6e61-579f-b48f-71771820af91",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "irrelevant"
+        },
+        {
+          "chunk_id": "ccdc433a-8f51-5d40-ab4a-e85f61df6182",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "irrelevant"
+        },
+        {
+          "chunk_id": "3d76ea2c-da5d-56b3-847a-339fc3406dc3",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "shipping info"
+        },
+        {
+          "chunk_id": "5ec30f6b-55b9-557f-bb64-f9f5e3b4e01c",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "shipping info"
+        }
+      ]
+    },
+    {
+      "question_id": "Q0015",
+      "correction_calls": 0,
+      "judgments": [
+        {
+          "chunk_id": "f8bb8d78-3aed-5d0c-8505-f541ddfd4d34",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "no missing info"
+        },
+        {
+          "chunk_id": "c978c43a-56b3-5c40-8162-68d1ac8837e5",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "no missing info"
+        },
+        {
+          "chunk_id": "cbaa02ff-17a6-5cac-b1b0-b8ffc2fd17d1",
+          "relevance": 2,
+          "evidence_quote": "It does not contain a full card number or CVV.",
+          "reason": "states missing info"
+        },
+        {
+          "chunk_id": "d1350702-6e61-579f-b48f-71771820af91",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "irrelevant"
+        },
+        {
+          "chunk_id": "7936e5b0-8837-5849-970d-4b006530ef54",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "irrelevant"
+        },
+        {
+          "chunk_id": "ccdc433a-8f51-5d40-ab4a-e85f61df6182",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "irrelevant"
+        }
+      ]
+    },
+    {
+      "question_id": "Q0016",
+      "correction_calls": 0,
+      "judgments": [
+        {
+          "chunk_id": "f8bb8d78-3aed-5d0c-8505-f541ddfd4d34",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "no guidance"
+        },
+        {
+          "chunk_id": "c978c43a-56b3-5c40-8162-68d1ac8837e5",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "no guidance"
+        },
+        {
+          "chunk_id": "cbaa02ff-17a6-5cac-b1b0-b8ffc2fd17d1",
+          "relevance": 2,
+          "evidence_quote": "Choose a payment profile belonging to the customer placing the order.",
+          "reason": "direct instruction"
+        },
+        {
+          "chunk_id": "d1350702-6e61-579f-b48f-71771820af91",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "irrelevant"
+        },
+        {
+          "chunk_id": "7936e5b0-8837-5849-970d-4b006530ef54",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "irrelevant"
+        },
+        {
+          "chunk_id": "ccdc433a-8f51-5d40-ab4a-e85f61df6182",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "irrelevant"
+        },
+        {
+          "chunk_id": "5ec30f6b-55b9-557f-bb64-f9f5e3b4e01c",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "shipping info"
+        },
+        {
+          "chunk_id": "2198e7bb-f4af-554e-9e07-ce40c9f46cd0",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "shipping info"
+        }
+      ]
+    },
+    {
+      "question_id": "Q0017",
+      "correction_calls": 0,
+      "judgments": [
+        {
+          "chunk_id": "f8bb8d78-3aed-5d0c-8505-f541ddfd4d34",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "no display detail"
+        },
+        {
+          "chunk_id": "c978c43a-56b3-5c40-8162-68d1ac8837e5",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "no display detail"
+        },
+        {
+          "chunk_id": "cbaa02ff-17a6-5cac-b1b0-b8ffc2fd17d1",
+          "relevance": 2,
+          "evidence_quote": "A saved dummy card shows a label and a four-digit suffix so that you can distinguish it from another saved profile.",
+          "reason": "states visible part"
+        },
+        {
+          "chunk_id": "d1350702-6e61-579f-b48f-71771820af91",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "irrelevant"
+        },
+        {
+          "chunk_id": "7936e5b0-8837-5849-970d-4b006530ef54",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "irrelevant"
+        },
+        {
+          "chunk_id": "b130e504-f7de-51ed-8b40-e982bea6613f",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "irrelevant"
+        },
+        {
+          "chunk_id": "ccdc433a-8f51-5d40-ab4a-e85f61df6182",
+          "relevance": 1,
+          "evidence_quote": "",
+          "reason": "mentions masked last four digits as reference"
+        }
+      ]
+    },
+    {
+      "question_id": "Q0018",
+      "correction_calls": 0,
+      "judgments": [
+        {
+          "chunk_id": "f8bb8d78-3aed-5d0c-8505-f541ddfd4d34",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "no mention"
+        },
+        {
+          "chunk_id": "c978c43a-56b3-5c40-8162-68d1ac8837e5",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "no mention"
+        },
+        {
+          "chunk_id": "cbaa02ff-17a6-5cac-b1b0-b8ffc2fd17d1",
+          "relevance": 2,
+          "evidence_quote": "The order keeps the payment label selected when it was placed. A later profile change does not alter that order's purchase details.",
+          "reason": "directly answers"
+        },
+        {
+          "chunk_id": "d1350702-6e61-579f-b48f-71771820af91",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "irrelevant"
+        },
+        {
+          "chunk_id": "7936e5b0-8837-5849-970d-4b006530ef54",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "irrelevant"
+        },
+        {
+          "chunk_id": "ccdc433a-8f51-5d40-ab4a-e85f61df6182",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "irrelevant"
+        },
+        {
+          "chunk_id": "5ec30f6b-55b9-557f-bb64-f9f5e3b4e01c",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "shipping info"
+        }
+      ]
+    }
+  ]
+}

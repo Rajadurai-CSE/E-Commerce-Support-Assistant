@@ -1,0 +1,20 @@
+{
+  "request_sha256": "ac29db2d203cd61f7184a962bde8ba28f626b8e347bac7ffdafeb816d997f0cf",
+  "finish_reason": "stop",
+  "usage": {
+    "queue_time": 0.313294939,
+    "prompt_tokens": 1225,
+    "prompt_time": 0.044429092,
+    "completion_tokens": 76,
+    "completion_time": 0.078254217,
+    "total_tokens": 1301,
+    "total_time": 0.122683309,
+    "prompt_tokens_details": {
+      "cached_tokens": 768
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 34
+    }
+  },
+  "content": "{\"labels\":{\"Q0114\":{\"C016\":[2,\"Unused and unwashed, with tags and any supplied accessories\",\"directly states condition for return\"]}}}"
+}

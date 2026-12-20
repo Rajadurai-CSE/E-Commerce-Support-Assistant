@@ -1,0 +1,50 @@
+{
+  "request_sha256": "dd5509b49978c09d54a70a8d0ac17ac86055dafe2d5ad0c26711a055be671ef1",
+  "created_at": "2026-12-17T15:51:01.486806+00:00",
+  "output": {
+    "questions": [
+      {
+        "question": "What steps should you take if tracking shows a parcel as delivered but you have not received it?",
+        "question_type": "direct",
+        "evidence_quotes": [
+          "If tracking says delivered but you have not received the parcel, check the delivery message, your building's reception or security desk, and whether a household member accepted it."
+        ]
+      },
+      {
+        "question": "When must you report a missing parcel that was marked delivered to Still customer care?",
+        "question_type": "direct",
+        "evidence_quotes": [
+          "report it to Still customer care as soon as possible, preferably within seven calendar days of the delivery notification"
+        ]
+      },
+      {
+        "question": "How can I find out where a delivered package might be if I didn’t get it?",
+        "question_type": "paraphrase",
+        "evidence_quotes": [
+          "check the delivery message, your building's reception or security desk, and whether a household member accepted it. Check any safe place mentioned in the delivery instructions."
+        ]
+      },
+      {
+        "question": "What information do I need to include when I report a parcel that was marked delivered but is missing?",
+        "question_type": "paraphrase",
+        "evidence_quotes": [
+          "Include the order number and the checks already made."
+        ]
+      },
+      {
+        "question": "I live in a condo where packages are left at the front desk. The tracking says my order was delivered, but I can’t locate it. What should I do next?",
+        "question_type": "scenario",
+        "evidence_quotes": [
+          "If tracking says delivered but you have not received the parcel, check the delivery message, your building's reception or security desk, and whether a household member accepted it."
+        ]
+      },
+      {
+        "question": "My roommate says they didn’t see the package, and the delivery notice mentions a safe place. The parcel is marked delivered but is nowhere to be found. How do I proceed with Still?",
+        "question_type": "scenario",
+        "evidence_quotes": [
+          "report it to Still customer care as soon as possible, preferably within seven calendar days of the delivery notification. Include the order number and the checks already made."
+        ]
+      }
+    ]
+  }
+}

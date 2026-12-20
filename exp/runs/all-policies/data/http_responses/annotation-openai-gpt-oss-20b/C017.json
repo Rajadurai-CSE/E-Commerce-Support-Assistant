@@ -1,0 +1,20 @@
+{
+  "request_sha256": "02963ca96f166b9f20e7ccdc2960184113d69cf39f8d5e903a00fe3b8ee87f7e",
+  "finish_reason": "stop",
+  "usage": {
+    "queue_time": 0.368953074,
+    "prompt_tokens": 3433,
+    "prompt_time": 0.181015123,
+    "completion_tokens": 1465,
+    "completion_time": 1.512056292,
+    "total_tokens": 4898,
+    "total_time": 1.693071415,
+    "prompt_tokens_details": {
+      "cached_tokens": 768
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 603
+    }
+  },
+  "content": "{\"labels\":{\"Q0097\":{\"C008\":[0,\"\",\"not about used items\"],\"C015\":[0,\"\",\"does not mention used\"],\"C016\":[0,\"\",\"does not mention used\"],\"C017\":[2,\"Used, washed, altered or customer-damaged items are not eligible.\",\"directly states used items are excluded\"],\"C018\":[0,\"\",\"not relevant\"],\"C020\":[0,\"\",\"not relevant\"],\"C021\":[0,\"\",\"not relevant\"]},\"Q0098\":{\"C008\":[0,\"\",\"not about hygiene seal\"],\"C015\":[1,\"hygiene seals intact where supplied\",\"provides context on hygiene seals\"],\"C016\":[0,\"\",\"does not mention broken seal\"],\"C017\":[2,\"Personalised products and items supplied with a hygiene seal that has been broken are also excluded from change-of-mind returns.\",\"directly addresses broken seal\"],\"C018\":[0,\"\",\"not relevant\"],\"C020\":[0,\"\",\"not relevant\"],\"C021\":[0,\"\",\"not relevant\"],\"C034\":[0,\"\",\"not relevant\"]},\"Q0099\":{\"C006\":[0,\"\",\"not relevant\"],\"C008\":[0,\"\",\"not relevant\"],\"C015\":[1,\"Items returned because of fit, colour or a change of mind must be unused, unwashed and undamaged\",\"provides condition for change-of-mind\"],\"C016\":[0,\"\",\"does not mention washed\"],\"C017\":[2,\"Used, washed, altered or customer-damaged items are not eligible.\",\"directly states washed items excluded\"],\"C018\":[0,\"\",\"not relevant\"],\"C019\":[0,\"\",\"not relevant\"],\"C020\":[0,\"\",\"not relevant\"],\"C021\":[0,\"\",\"not relevant\"]},\"Q0100\":{\"C008\":[0,\"\",\"not about fault after 14 days\"],\"C012\":[0,\"\",\"not about fault\"],\"C013\":[0,\"\",\"not about fault\"],\"C014\":[0,\"\",\"not about fault\"],\"C016\":[0,\"\",\"not about fault\"],\"C017\":[0,\"\",\"not about fault\"],\"C018\":[1,\"For a missing item, first check whether it is listed in a separate shipment. A product fault, a wrong product and a parcel containing fewer items are different issues; customer care will review the relevant delivery and item details before confirming the next step.\",\"provides context on fault reporting\"],\"C021\":[0,\"\",\"not relevant\"],\"C032\":[0,\"\",\"not relevant\"]},\"Q0101\":{\"C015\":[1,\"Items returned because of fit, colour or a change of mind must be unused, unwashed and undamaged\",\"provides condition for change-of-mind\"],\"C016\":[0,\"\",\"does not mention personalised\"],\"C017\":[2,\"Personalised products and items supplied with a hygiene seal that has been broken are also excluded from change-of-mind returns.\",\"directly addresses personalised exclusion\"],\"C018\":[0,\"\",\"not relevant\"],\"C019\":[1,\"Contact Still customer care with your order number, the item you want to return and the reason.\",\"provides general return procedure\"],\"C020\":[0,\"\",\"not relevant\"],\"C021\":[0,\"\",\"not relevant\"],\"C026\":[0,\"\",\"not relevant\"],\"C034\":[0,\"\",\"not relevant\"]},\"Q0102\":{\"C008\":[0,\"\",\"not about broken seal\"],\"C015\":[1,\"hygiene seals intact where supplied\",\"provides context on hygiene seals\"],\"C016\":[1,\"Accessories | 14 calendar days from delivery | Unused, complete and with tags; hygiene seals intact where supplied\",\"provides context on hygiene seals\"],\"C017\":[2,\"Personalised products and items supplied with a hygiene seal that has been broken are also excluded from change-of-mind returns.\",\"directly addresses broken seal\"],\"C018\":[0,\"\",\"not relevant\"],\"C020\":[0,\"\",\"not relevant\"],\"C021\":[0,\"\",\"not relevant\"],\"C026\":[0,\"\",\"not relevant\"],\"C034\":[0,\"\",\"not relevant\"]}}}"
+}

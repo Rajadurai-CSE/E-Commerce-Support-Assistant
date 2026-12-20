@@ -1,0 +1,61 @@
+{
+  "request_sha256": "65d9ea3a4f752df364d91d15d365a03385d83be4de33817cd024d7d44073ef5e",
+  "created_at": "2026-12-17T16:12:51.542050+00:00",
+  "output": {
+    "annotations": [
+      {
+        "question_id": "Q0004",
+        "judgments": [
+          {
+            "chunk_id": "C001",
+            "relevance": 2,
+            "evidence_quote": "Do not enter real card details",
+            "reason": "explicitly forbids using real card details"
+          },
+          {
+            "chunk_id": "C002",
+            "relevance": 2,
+            "evidence_quote": "The order records a simulated paid status; no card is charged",
+            "reason": "states only dummy cards are used"
+          },
+          {
+            "chunk_id": "C003",
+            "relevance": 2,
+            "evidence_quote": "It does not contain a full card number or CVV",
+            "reason": "confirms dummy cards lack full details"
+          },
+          {
+            "chunk_id": "C005",
+            "relevance": 1,
+            "evidence_quote": "",
+            "reason": "advises not to submit payment credentials"
+          },
+          {
+            "chunk_id": "C006",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "covers refunds, not card usage"
+          },
+          {
+            "chunk_id": "C007",
+            "relevance": 1,
+            "evidence_quote": "",
+            "reason": "warns against sending full card details"
+          },
+          {
+            "chunk_id": "C010",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "refund method information only"
+          },
+          {
+            "chunk_id": "C025",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "product reviews unrelated"
+          }
+        ]
+      }
+    ]
+  }
+}

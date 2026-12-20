@@ -1,0 +1,45 @@
+{
+  "request_sha256": "7c51bd2e314d454fde1effa9a75bf299891af11e2286aafd14d4f091298e6167",
+  "created_at": "2026-12-17T16:24:22.872309+00:00",
+  "output": {
+    "labels": {
+      "Q0016": {
+        "C001": [
+          0,
+          "",
+          "No instruction on which profile to select"
+        ],
+        "C002": [
+          0,
+          "",
+          "Lists methods but not which to choose"
+        ],
+        "C004": [
+          0,
+          "",
+          "Discusses prices, not payment profile"
+        ],
+        "C005": [
+          0,
+          "",
+          "Mentions status, not selection"
+        ],
+        "C007": [
+          0,
+          "",
+          "Security advice, not selection"
+        ],
+        "C029": [
+          0,
+          "",
+          "Delivery info, not payment"
+        ],
+        "C033": [
+          0,
+          "",
+          "Delivery issue, not payment"
+        ]
+      }
+    }
+  }
+}

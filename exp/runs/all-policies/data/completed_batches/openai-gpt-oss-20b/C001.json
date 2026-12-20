@@ -1,0 +1,312 @@
+{
+  "question_ids": [
+    "Q0001",
+    "Q0002",
+    "Q0003",
+    "Q0004",
+    "Q0005",
+    "Q0006"
+  ],
+  "annotations": [
+    {
+      "question_id": "Q0001",
+      "correction_calls": 0,
+      "judgments": [
+        {
+          "chunk_id": "f8bb8d78-3aed-5d0c-8505-f541ddfd4d34",
+          "relevance": 2,
+          "evidence_quote": "Still currently uses dummy payments. No money is collected, no bank account is debited",
+          "reason": "directly states no money collected"
+        },
+        {
+          "chunk_id": "c978c43a-56b3-5c40-8162-68d1ac8837e5",
+          "relevance": 2,
+          "evidence_quote": "Saved dummy card | The order records a simulated paid status; no card is charged",
+          "reason": "shows no real charge"
+        },
+        {
+          "chunk_id": "7936e5b0-8837-5849-970d-4b006530ef54",
+          "relevance": 2,
+          "evidence_quote": "An order may show `simulated_paid` for a dummy card or `simulated_pending` for dummy cash on delivery. These are demonstration statuses, not evidence of a charge",
+          "reason": "demonstrates no real charge"
+        },
+        {
+          "chunk_id": "b130e504-f7de-51ed-8b40-e982bea6613f",
+          "relevance": 2,
+          "evidence_quote": "Because Still does not collect money, an actual bank charge cannot be confirmed as a Still payment from an order record",
+          "reason": "states no money collected"
+        },
+        {
+          "chunk_id": "ccdc433a-8f51-5d40-ab4a-e85f61df6182",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not about money collection"
+        },
+        {
+          "chunk_id": "3baee577-1796-5259-a3e6-6001f2b621e5",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not about money collection"
+        }
+      ]
+    },
+    {
+      "question_id": "Q0002",
+      "correction_calls": 0,
+      "judgments": [
+        {
+          "chunk_id": "f8bb8d78-3aed-5d0c-8505-f541ddfd4d34",
+          "relevance": 2,
+          "evidence_quote": "No money is collected, no bank account is debited and no payment gateway is connected",
+          "reason": "states no gateway"
+        },
+        {
+          "chunk_id": "c978c43a-56b3-5c40-8162-68d1ac8837e5",
+          "relevance": 2,
+          "evidence_quote": "Still does not currently offer live UPI, net banking, wallets, EMI, gift-card redemption or bank offers",
+          "reason": "no gateway"
+        },
+        {
+          "chunk_id": "7936e5b0-8837-5849-970d-4b006530ef54",
+          "relevance": 2,
+          "evidence_quote": "These are demonstration statuses, not evidence of a charge",
+          "reason": "no gateway"
+        },
+        {
+          "chunk_id": "b130e504-f7de-51ed-8b40-e982bea6613f",
+          "relevance": 2,
+          "evidence_quote": "Because Still does not collect money",
+          "reason": "no gateway"
+        },
+        {
+          "chunk_id": "ccdc433a-8f51-5d40-ab4a-e85f61df6182",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not about gateway"
+        },
+        {
+          "chunk_id": "3baee577-1796-5259-a3e6-6001f2b621e5",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not about gateway"
+        }
+      ]
+    },
+    {
+      "question_id": "Q0003",
+      "correction_calls": 0,
+      "judgments": [
+        {
+          "chunk_id": "f8bb8d78-3aed-5d0c-8505-f541ddfd4d34",
+          "relevance": 2,
+          "evidence_quote": "No money is collected, no bank account is debited",
+          "reason": "no bank charge"
+        },
+        {
+          "chunk_id": "c978c43a-56b3-5c40-8162-68d1ac8837e5",
+          "relevance": 2,
+          "evidence_quote": "Saved dummy card | The order records a simulated paid status; no card is charged",
+          "reason": "no charge"
+        },
+        {
+          "chunk_id": "cbaa02ff-17a6-5cac-b1b0-b8ffc2fd17d1",
+          "relevance": 2,
+          "evidence_quote": "A saved dummy card shows a label and a four-digit suffix so that you can distinguish it from another saved profile. It does not contain a full card number or CVV",
+          "reason": "no real card"
+        },
+        {
+          "chunk_id": "7936e5b0-8837-5849-970d-4b006530ef54",
+          "relevance": 2,
+          "evidence_quote": "These are demonstration statuses, not evidence of a charge",
+          "reason": "no charge"
+        },
+        {
+          "chunk_id": "b130e504-f7de-51ed-8b40-e982bea6613f",
+          "relevance": 2,
+          "evidence_quote": "Because Still does not collect money, an actual bank charge cannot be confirmed as a Still payment from an order record",
+          "reason": "no charge"
+        },
+        {
+          "chunk_id": "ccdc433a-8f51-5d40-ab4a-e85f61df6182",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not about bank charge"
+        },
+        {
+          "chunk_id": "3baee577-1796-5259-a3e6-6001f2b621e5",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not about bank charge"
+        },
+        {
+          "chunk_id": "5ec30f6b-55b9-557f-bb64-f9f5e3b4e01c",
+          "relevance": 2,
+          "evidence_quote": "No separate delivery payment is due outside Still, and there is no published free-shipping threshold",
+          "reason": "no separate charge"
+        },
+        {
+          "chunk_id": "2198e7bb-f4af-554e-9e07-ce40c9f46cd0",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not about payment"
+        }
+      ]
+    },
+    {
+      "question_id": "Q0004",
+      "correction_calls": 0,
+      "judgments": [
+        {
+          "chunk_id": "f8bb8d78-3aed-5d0c-8505-f541ddfd4d34",
+          "relevance": 2,
+          "evidence_quote": "Do not enter real card details or make a payment outside Still to complete an order",
+          "reason": "no real card use"
+        },
+        {
+          "chunk_id": "c978c43a-56b3-5c40-8162-68d1ac8837e5",
+          "relevance": 2,
+          "evidence_quote": "Saved dummy card | The order records a simulated paid status; no card is charged",
+          "reason": "no real card"
+        },
+        {
+          "chunk_id": "cbaa02ff-17a6-5cac-b1b0-b8ffc2fd17d1",
+          "relevance": 2,
+          "evidence_quote": "A saved dummy card shows a label and a four-digit suffix so that you can distinguish it from another saved profile. It does not contain a full card number or CVV",
+          "reason": "no real card"
+        },
+        {
+          "chunk_id": "7936e5b0-8837-5849-970d-4b006530ef54",
+          "relevance": 2,
+          "evidence_quote": "These are demonstration statuses, not evidence of a charge",
+          "reason": "no real card"
+        },
+        {
+          "chunk_id": "b130e504-f7de-51ed-8b40-e982bea6613f",
+          "relevance": 2,
+          "evidence_quote": "Because Still does not collect money",
+          "reason": "no real card"
+        },
+        {
+          "chunk_id": "ccdc433a-8f51-5d40-ab4a-e85f61df6182",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not about card use"
+        },
+        {
+          "chunk_id": "3baee577-1796-5259-a3e6-6001f2b621e5",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not about card use"
+        },
+        {
+          "chunk_id": "3945cf77-58e2-5841-9aa5-fc2b177fa676",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not about card use"
+        }
+      ]
+    },
+    {
+      "question_id": "Q0005",
+      "correction_calls": 0,
+      "judgments": [
+        {
+          "chunk_id": "f8bb8d78-3aed-5d0c-8505-f541ddfd4d34",
+          "relevance": 2,
+          "evidence_quote": "The order history records a purchase and its selected payment label for demonstration purposes",
+          "reason": "order appears in history"
+        },
+        {
+          "chunk_id": "c978c43a-56b3-5c40-8162-68d1ac8837e5",
+          "relevance": 2,
+          "evidence_quote": "Saved dummy card | The order records a simulated paid status; no card is charged",
+          "reason": "simulated order"
+        },
+        {
+          "chunk_id": "d1350702-6e61-579f-b48f-71771820af91",
+          "relevance": 2,
+          "evidence_quote": "An order is placed when an order confirmation and order number are available",
+          "reason": "order appears"
+        },
+        {
+          "chunk_id": "7936e5b0-8837-5849-970d-4b006530ef54",
+          "relevance": 2,
+          "evidence_quote": "These are demonstration statuses, not evidence of a charge",
+          "reason": "simulated order"
+        },
+        {
+          "chunk_id": "b130e504-f7de-51ed-8b40-e982bea6613f",
+          "relevance": 2,
+          "evidence_quote": "Because Still does not collect money, an actual bank charge cannot be confirmed as a Still payment from an order record",
+          "reason": "simulated order"
+        },
+        {
+          "chunk_id": "3baee577-1796-5259-a3e6-6001f2b621e5",
+          "relevance": 2,
+          "evidence_quote": "A refund record does not by itself establish a bank credit or a real-money transfer",
+          "reason": "simulated refund"
+        }
+      ]
+    },
+    {
+      "question_id": "Q0006",
+      "correction_calls": 1,
+      "judgments": [
+        {
+          "chunk_id": "f8bb8d78-3aed-5d0c-8505-f541ddfd4d34",
+          "relevance": 2,
+          "evidence_quote": "No money is collected, no bank account is debited and no payment gateway is connected",
+          "reason": "policy states no funds move"
+        },
+        {
+          "chunk_id": "7936e5b0-8837-5849-970d-4b006530ef54",
+          "relevance": 2,
+          "evidence_quote": "These are demonstration statuses, not evidence of a charge",
+          "reason": "policy states no funds move"
+        },
+        {
+          "chunk_id": "b130e504-f7de-51ed-8b40-e982bea6613f",
+          "relevance": 2,
+          "evidence_quote": "Because Still does not collect money, an actual bank charge cannot be confirmed as a Still payment from an order record",
+          "reason": "policy states no funds move"
+        },
+        {
+          "chunk_id": "c395f2e4-e2d8-523f-82bc-fe2546896305",
+          "relevance": 2,
+          "evidence_quote": "A completed status describes the order record. If you cannot reconcile it with the outcome you expected, contact customer care",
+          "reason": "refunds are simulated, no real money"
+        },
+        {
+          "chunk_id": "8e14f59a-a651-55f9-bf4a-e9bbb4306631",
+          "relevance": 2,
+          "evidence_quote": "Still customer care will not ask you to pay a fee, scan a payment QR code, share an OTP or install remote-access software to receive a refund",
+          "reason": "no real money"
+        },
+        {
+          "chunk_id": "9e00236f-9e06-50b7-b17a-0c36580294fd",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not about funds"
+        },
+        {
+          "chunk_id": "89d54695-a934-5dc0-8b53-07480371e76d",
+          "relevance": 2,
+          "evidence_quote": "Still does not provide seller phone numbers, email addresses, private business records or a direct seller messaging service through support chat",
+          "reason": "no funds"
+        },
+        {
+          "chunk_id": "bc3bbc3d-ffda-5e03-b551-70017311635f",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not about funds"
+        },
+        {
+          "chunk_id": "c978c43a-56b3-5c40-8162-68d1ac8837e5",
+          "relevance": 2,
+          "evidence_quote": "no card is charged",
+          "reason": "policy states no funds move"
+        }
+      ]
+    }
+  ]
+}

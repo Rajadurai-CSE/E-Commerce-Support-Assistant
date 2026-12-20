@@ -1,0 +1,16 @@
+{
+  "finish_reason": "stop",
+  "usage": {
+    "queue_time": 0.052332814,
+    "prompt_tokens": 2353,
+    "prompt_time": 0.191985636,
+    "completion_tokens": 621,
+    "completion_time": 1.298102398,
+    "total_tokens": 2974,
+    "total_time": 1.490088034,
+    "completion_tokens_details": {
+      "reasoning_tokens": 228
+    }
+  },
+  "content": "{\n  \"annotations\": [\n    {\n      \"question_id\": \"Q0004\",\n      \"judgments\": [\n        {\n          \"chunk_id\": \"C001\",\n          \"relevance\": 2,\n          \"evidence_quote\": \"Do not enter real card details\",\n          \"reason\": \"explicitly forbids using real card details\"\n        },\n        {\n          \"chunk_id\": \"C002\",\n          \"relevance\": 2,\n          \"evidence_quote\": \"The order records a simulated paid status; no card is charged\",\n          \"reason\": \"states only dummy cards are used\"\n        },\n        {\n          \"chunk_id\": \"C003\",\n          \"relevance\": 2,\n          \"evidence_quote\": \"It does not contain a full card number or CVV\",\n          \"reason\": \"confirms dummy cards lack full details\"\n        },\n        {\n          \"chunk_id\": \"C005\",\n          \"relevance\": 1,\n          \"evidence_quote\": \"\",\n          \"reason\": \"advises not to submit payment credentials\"\n        },\n        {\n          \"chunk_id\": \"C006\",\n          \"relevance\": 0,\n          \"evidence_quote\": \"\",\n          \"reason\": \"covers refunds, not card usage\"\n        },\n        {\n          \"chunk_id\": \"C007\",\n          \"relevance\": 1,\n          \"evidence_quote\": \"\",\n          \"reason\": \"warns against sending full card details\"\n        },\n        {\n          \"chunk_id\": \"C010\",\n          \"relevance\": 0,\n          \"evidence_quote\": \"\",\n          \"reason\": \"refund method information only\"\n        },\n        {\n          \"chunk_id\": \"C025\",\n          \"relevance\": 0,\n          \"evidence_quote\": \"\",\n          \"reason\": \"product reviews unrelated\"\n        }\n      ]\n    }\n  ]\n}"
+}

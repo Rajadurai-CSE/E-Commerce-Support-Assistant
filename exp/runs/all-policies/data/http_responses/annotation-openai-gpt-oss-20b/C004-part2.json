@@ -1,0 +1,16 @@
+{
+  "finish_reason": "stop",
+  "usage": {
+    "queue_time": 0.283355557,
+    "prompt_tokens": 3940,
+    "prompt_time": 0.201854329,
+    "completion_tokens": 555,
+    "completion_time": 0.591660138,
+    "total_tokens": 4495,
+    "total_time": 0.793514467,
+    "completion_tokens_details": {
+      "reasoning_tokens": 95
+    }
+  },
+  "content": "{\"labels\":{\"Q0022\":{\"C004\":[2,\"The saved order total is calculated from the catalog prices when the order is placed; a later price change does not rewrite it.\",\"price change after cart\"],\"C003\":[0,\"\",\"not about price\"],\"C005\":[0,\"\",\"not about price\"],\"C006\":[0,\"\",\"not about price\"],\"C008\":[0,\"\",\"not about price\"],\"C009\":[0,\"\",\"not about price\"],\"C017\":[0,\"\",\"not about price\"],\"C020\":[0,\"\",\"not about price\"],\"C028\":[0,\"\",\"not about price\"],\"C029\":[0,\"\",\"not about price\"],\"C030\":[0,\"\",\"not about price\"]},\"Q0023\":{\"C004\":[2,\"If checkout is interrupted, check your order history before starting a new purchase.\",\"checkout interrupted\"],\"C003\":[0,\"\",\"not about checkout interruption\"],\"C005\":[0,\"\",\"not about checkout interruption\"],\"C006\":[0,\"\",\"not about checkout interruption\"],\"C012\":[0,\"\",\"not about checkout interruption\"],\"C018\":[0,\"\",\"not about checkout interruption\"],\"C025\":[0,\"\",\"not about checkout interruption\"],\"C029\":[0,\"\",\"not about checkout interruption\"],\"C030\":[0,\"\",\"not about checkout interruption\"],\"C032\":[0,\"\",\"not about checkout interruption\"],\"C033\":[0,\"\",\"not about checkout interruption\"]},\"Q0024\":{\"C004\":[2,\"Retrying the same checkout submission preserves its original order instead of creating a second one.\",\"failed checkout\"],\"C003\":[0,\"\",\"not about failed checkout\"],\"C005\":[0,\"\",\"not about failed checkout\"],\"C006\":[0,\"\",\"not about failed checkout\"],\"C011\":[0,\"\",\"not about failed checkout\"],\"C013\":[0,\"\",\"not about failed checkout\"],\"C017\":[0,\"\",\"not about failed checkout\"],\"C018\":[0,\"\",\"not about failed checkout\"],\"C019\":[0,\"\",\"not about failed checkout\"],\"C028\":[0,\"\",\"not about failed checkout\"],\"C031\":[0,\"\",\"not about failed checkout\"]}}}"
+}

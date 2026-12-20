@@ -1,0 +1,2878 @@
+{
+  "snapshot_id": "policy-36d6c7668779",
+  "question_set_sha256": "45c64b02c01d3dd3f8af39b86f9fc1df50d34683d8e049ca5f1e0289cf8009d6",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "questions": [
+    {
+      "question_id": "Q0001",
+      "question": "Does Still collect real money for payments?",
+      "question_type": "direct",
+      "evidence_quotes": [
+        "Still currently uses dummy payments. No money is collected"
+      ],
+      "source_chunk_id": "f8bb8d78-3aed-5d0c-8505-f541ddfd4d34",
+      "source_heading": "Still Payments / Dummy payments only",
+      "source_path": "policies/payments.md",
+      "source_alias": "C001",
+      "intent_family": "f8bb8d78-3aed-5d0c-8505-f541ddfd4d34",
+      "duplicate_group": "3b019d453a8b"
+    },
+    {
+      "question_id": "Q0002",
+      "question": "Is a payment gateway connected in Still?",
+      "question_type": "direct",
+      "evidence_quotes": [
+        "no payment gateway is connected"
+      ],
+      "source_chunk_id": "f8bb8d78-3aed-5d0c-8505-f541ddfd4d34",
+      "source_heading": "Still Payments / Dummy payments only",
+      "source_path": "policies/payments.md",
+      "source_alias": "C001",
+      "intent_family": "f8bb8d78-3aed-5d0c-8505-f541ddfd4d34",
+      "duplicate_group": "e845a36ac220"
+    },
+    {
+      "question_id": "Q0003",
+      "question": "Will my bank account be charged when I place an order in Still?",
+      "question_type": "paraphrase",
+      "evidence_quotes": [
+        "No money is collected, no bank account is debited"
+      ],
+      "source_chunk_id": "f8bb8d78-3aed-5d0c-8505-f541ddfd4d34",
+      "source_heading": "Still Payments / Dummy payments only",
+      "source_path": "policies/payments.md",
+      "source_alias": "C001",
+      "intent_family": "f8bb8d78-3aed-5d0c-8505-f541ddfd4d34",
+      "duplicate_group": "9cbf6f4918d8"
+    },
+    {
+      "question_id": "Q0004",
+      "question": "Can I use my actual credit card details for a purchase in Still?",
+      "question_type": "paraphrase",
+      "evidence_quotes": [
+        "Do not enter real card details"
+      ],
+      "source_chunk_id": "f8bb8d78-3aed-5d0c-8505-f541ddfd4d34",
+      "source_heading": "Still Payments / Dummy payments only",
+      "source_path": "policies/payments.md",
+      "source_alias": "C001",
+      "intent_family": "f8bb8d78-3aed-5d0c-8505-f541ddfd4d34",
+      "duplicate_group": "162d51b40c8e"
+    },
+    {
+      "question_id": "Q0005",
+      "question": "I want to test a purchase in Still without using real money; how will the order appear in history?",
+      "question_type": "scenario",
+      "evidence_quotes": [
+        "The order history records a purchase and its selected payment label for demonstration purposes."
+      ],
+      "source_chunk_id": "f8bb8d78-3aed-5d0c-8505-f541ddfd4d34",
+      "source_heading": "Still Payments / Dummy payments only",
+      "source_path": "policies/payments.md",
+      "source_alias": "C001",
+      "intent_family": "f8bb8d78-3aed-5d0c-8505-f541ddfd4d34",
+      "duplicate_group": "16002ede2043"
+    },
+    {
+      "question_id": "Q0006",
+      "question": "My company needs assurance that no actual funds move during a Still transaction; what does the policy state?",
+      "question_type": "scenario",
+      "evidence_quotes": [
+        "Still currently uses dummy payments. No money is collected, no bank account is debited and no payment gateway is connected."
+      ],
+      "source_chunk_id": "f8bb8d78-3aed-5d0c-8505-f541ddfd4d34",
+      "source_heading": "Still Payments / Dummy payments only",
+      "source_path": "policies/payments.md",
+      "source_alias": "C001",
+      "intent_family": "f8bb8d78-3aed-5d0c-8505-f541ddfd4d34",
+      "duplicate_group": "2a4a78e89860"
+    },
+    {
+      "question_id": "Q0007",
+      "question": "What payment status is recorded when a customer uses the saved dummy card at checkout?",
+      "question_type": "direct",
+      "evidence_quotes": [
+        "Saved dummy card | The order records a simulated paid status; no card is charged"
+      ],
+      "source_chunk_id": "c978c43a-56b3-5c40-8162-68d1ac8837e5",
+      "source_heading": "Still Payments / Available payment methods",
+      "source_path": "policies/payments.md",
+      "source_alias": "C002",
+      "intent_family": "c978c43a-56b3-5c40-8162-68d1ac8837e5",
+      "duplicate_group": "84708b2d9092"
+    },
+    {
+      "question_id": "Q0008",
+      "question": "What happens to the order status when the dummy cash on delivery method is selected?",
+      "question_type": "direct",
+      "evidence_quotes": [
+        "Dummy cash on delivery | The order records a simulated payment-pending status; no cash is collected"
+      ],
+      "source_chunk_id": "c978c43a-56b3-5c40-8162-68d1ac8837e5",
+      "source_heading": "Still Payments / Available payment methods",
+      "source_path": "policies/payments.md",
+      "source_alias": "C002",
+      "intent_family": "c978c43a-56b3-5c40-8162-68d1ac8837e5",
+      "duplicate_group": "f1e93a73692c"
+    },
+    {
+      "question_id": "Q0009",
+      "question": "If I pick the saved dummy card, does the system actually charge my real card?",
+      "question_type": "paraphrase",
+      "evidence_quotes": [
+        "Saved dummy card | The order records a simulated paid status; no card is charged"
+      ],
+      "source_chunk_id": "c978c43a-56b3-5c40-8162-68d1ac8837e5",
+      "source_heading": "Still Payments / Available payment methods",
+      "source_path": "policies/payments.md",
+      "source_alias": "C002",
+      "intent_family": "c978c43a-56b3-5c40-8162-68d1ac8837e5",
+      "duplicate_group": "44d64c4221be"
+    },
+    {
+      "question_id": "Q0010",
+      "question": "When I choose dummy cash on delivery, will any cash be taken from me at delivery?",
+      "question_type": "paraphrase",
+      "evidence_quotes": [
+        "Dummy cash on delivery | The order records a simulated payment-pending status; no cash is collected"
+      ],
+      "source_chunk_id": "c978c43a-56b3-5c40-8162-68d1ac8837e5",
+      "source_heading": "Still Payments / Available payment methods",
+      "source_path": "policies/payments.md",
+      "source_alias": "C002",
+      "intent_family": "c978c43a-56b3-5c40-8162-68d1ac8837e5",
+      "duplicate_group": "ac31d5c68522"
+    },
+    {
+      "question_id": "Q0011",
+      "question": "I have a real Visa card that shows its brand label during checkout; will Still validate this card before completing the order?",
+      "question_type": "scenario",
+      "evidence_quotes": [
+        "A familiar card-brand label does not indicate that a real card has been validated."
+      ],
+      "source_chunk_id": "c978c43a-56b3-5c40-8162-68d1ac8837e5",
+      "source_heading": "Still Payments / Available payment methods",
+      "source_path": "policies/payments.md",
+      "source_alias": "C002",
+      "intent_family": "c978c43a-56b3-5c40-8162-68d1ac8837e5",
+      "duplicate_group": "bb9795eaca37"
+    },
+    {
+      "question_id": "Q0012",
+      "question": "My store wants to offer UPI payments, but I see that Still doesn’t list it; can I still use UPI for checkout?",
+      "question_type": "scenario",
+      "evidence_quotes": [
+        "Still does not currently offer live UPI, net banking, wallets, EMI, gift-card redemption or bank offers."
+      ],
+      "source_chunk_id": "c978c43a-56b3-5c40-8162-68d1ac8837e5",
+      "source_heading": "Still Payments / Available payment methods",
+      "source_path": "policies/payments.md",
+      "source_alias": "C002",
+      "intent_family": "c978c43a-56b3-5c40-8162-68d1ac8837e5",
+      "duplicate_group": "f4f42e1ed439"
+    },
+    {
+      "question_id": "Q0013",
+      "question": "What does a saved dummy card display to help distinguish it from other saved profiles?",
+      "question_type": "direct",
+      "evidence_quotes": [
+        "A saved dummy card shows a label and a four-digit suffix so that you can distinguish it from another saved profile."
+      ],
+      "source_chunk_id": "cbaa02ff-17a6-5cac-b1b0-b8ffc2fd17d1",
+      "source_heading": "Still Payments / Saved payment profiles",
+      "source_path": "policies/payments.md",
+      "source_alias": "C003",
+      "intent_family": "cbaa02ff-17a6-5cac-b1b0-b8ffc2fd17d1",
+      "duplicate_group": "2c3606d80f9d"
+    },
+    {
+      "question_id": "Q0014",
+      "question": "Does changing a payment profile after an order was placed modify that order's purchase details?",
+      "question_type": "direct",
+      "evidence_quotes": [
+        "A later profile change does not alter that order's purchase details."
+      ],
+      "source_chunk_id": "cbaa02ff-17a6-5cac-b1b0-b8ffc2fd17d1",
+      "source_heading": "Still Payments / Saved payment profiles",
+      "source_path": "policies/payments.md",
+      "source_alias": "C003",
+      "intent_family": "cbaa02ff-17a6-5cac-b1b0-b8ffc2fd17d1",
+      "duplicate_group": "02fedf131a91"
+    },
+    {
+      "question_id": "Q0015",
+      "question": "Can you tell me what information is missing from a saved dummy card compared to a real card?",
+      "question_type": "paraphrase",
+      "evidence_quotes": [
+        "It does not contain a full card number or CVV."
+      ],
+      "source_chunk_id": "cbaa02ff-17a6-5cac-b1b0-b8ffc2fd17d1",
+      "source_heading": "Still Payments / Saved payment profiles",
+      "source_path": "policies/payments.md",
+      "source_alias": "C003",
+      "intent_family": "cbaa02ff-17a6-5cac-b1b0-b8ffc2fd17d1",
+      "duplicate_group": "601aae443fdf"
+    },
+    {
+      "question_id": "Q0016",
+      "question": "When I place an order, which payment profile should I select?",
+      "question_type": "paraphrase",
+      "evidence_quotes": [
+        "Choose a payment profile belonging to the customer placing the order."
+      ],
+      "source_chunk_id": "cbaa02ff-17a6-5cac-b1b0-b8ffc2fd17d1",
+      "source_heading": "Still Payments / Saved payment profiles",
+      "source_path": "policies/payments.md",
+      "source_alias": "C003",
+      "intent_family": "cbaa02ff-17a6-5cac-b1b0-b8ffc2fd17d1",
+      "duplicate_group": "afcfc5a972af"
+    },
+    {
+      "question_id": "Q0017",
+      "question": "If a shopper uses a saved payment profile for a new purchase, what part of the card will they see on the screen?",
+      "question_type": "scenario",
+      "evidence_quotes": [
+        "A saved dummy card shows a label and a four-digit suffix so that you can distinguish it from another saved profile."
+      ],
+      "source_chunk_id": "cbaa02ff-17a6-5cac-b1b0-b8ffc2fd17d1",
+      "source_heading": "Still Payments / Saved payment profiles",
+      "source_path": "policies/payments.md",
+      "source_alias": "C003",
+      "intent_family": "cbaa02ff-17a6-5cac-b1b0-b8ffc2fd17d1",
+      "duplicate_group": "b748c6a9ed7b"
+    },
+    {
+      "question_id": "Q0018",
+      "question": "Suppose a customer updates their saved payment profile after an order is completed; will the order’s payment label change as a result?",
+      "question_type": "scenario",
+      "evidence_quotes": [
+        "The order keeps the payment label selected when it was placed.",
+        "A later profile change does not alter that order's purchase details."
+      ],
+      "source_chunk_id": "cbaa02ff-17a6-5cac-b1b0-b8ffc2fd17d1",
+      "source_heading": "Still Payments / Saved payment profiles",
+      "source_path": "policies/payments.md",
+      "source_alias": "C003",
+      "intent_family": "cbaa02ff-17a6-5cac-b1b0-b8ffc2fd17d1",
+      "duplicate_group": "5359f2aed8f0"
+    },
+    {
+      "question_id": "Q0019",
+      "question": "What currency does Still use to display prices and order amounts?",
+      "question_type": "direct",
+      "evidence_quotes": [
+        "Still displays prices and order amounts in Indian rupees."
+      ],
+      "source_chunk_id": "d1350702-6e61-579f-b48f-71771820af91",
+      "source_heading": "Still Payments / Prices and checkout confirmation",
+      "source_path": "policies/payments.md",
+      "source_alias": "C004",
+      "intent_family": "d1350702-6e61-579f-b48f-71771820af91",
+      "duplicate_group": "78e903bc80e2"
+    },
+    {
+      "question_id": "Q0020",
+      "question": "When is an order officially considered placed according to Still’s policy?",
+      "question_type": "direct",
+      "evidence_quotes": [
+        "An order is placed when an order confirmation and order number are available."
+      ],
+      "source_chunk_id": "d1350702-6e61-579f-b48f-71771820af91",
+      "source_heading": "Still Payments / Prices and checkout confirmation",
+      "source_path": "policies/payments.md",
+      "source_alias": "C004",
+      "intent_family": "d1350702-6e61-579f-b48f-71771820af91",
+      "duplicate_group": "bb9c5a41b489"
+    },
+    {
+      "question_id": "Q0021",
+      "question": "How can I tell if my checkout was successful, rather than just seeing a loading screen?",
+      "question_type": "paraphrase",
+      "evidence_quotes": [
+        "A loading screen or a failed request is not a confirmation."
+      ],
+      "source_chunk_id": "d1350702-6e61-579f-b48f-71771820af91",
+      "source_heading": "Still Payments / Prices and checkout confirmation",
+      "source_path": "policies/payments.md",
+      "source_alias": "C004",
+      "intent_family": "d1350702-6e61-579f-b48f-71771820af91",
+      "duplicate_group": "9b96a4ea715f"
+    },
+    {
+      "question_id": "Q0022",
+      "question": "If I change the price of an item after I’ve added it to my cart, will the total I see at checkout change?",
+      "question_type": "paraphrase",
+      "evidence_quotes": [
+        "The saved order total is calculated from the catalog prices when the order is placed; a later price change does not rewrite it."
+      ],
+      "source_chunk_id": "d1350702-6e61-579f-b48f-71771820af91",
+      "source_heading": "Still Payments / Prices and checkout confirmation",
+      "source_path": "policies/payments.md",
+      "source_alias": "C004",
+      "intent_family": "d1350702-6e61-579f-b48f-71771820af91",
+      "duplicate_group": "4eab2b9d2c5c"
+    },
+    {
+      "question_id": "Q0023",
+      "question": "I was in the middle of checking out when my internet dropped. Should I start a new purchase or check something first?",
+      "question_type": "scenario",
+      "evidence_quotes": [
+        "If checkout is interrupted, check your order history before starting a new purchase."
+      ],
+      "source_chunk_id": "d1350702-6e61-579f-b48f-71771820af91",
+      "source_heading": "Still Payments / Prices and checkout confirmation",
+      "source_path": "policies/payments.md",
+      "source_alias": "C004",
+      "intent_family": "d1350702-6e61-579f-b48f-71771820af91",
+      "duplicate_group": "b558df684d94"
+    },
+    {
+      "question_id": "Q0024",
+      "question": "After a failed checkout attempt, I want to try again. Will the system create a new order or keep the original one?",
+      "question_type": "scenario",
+      "evidence_quotes": [
+        "Retrying the same checkout submission preserves its original order instead of creating a second one."
+      ],
+      "source_chunk_id": "d1350702-6e61-579f-b48f-71771820af91",
+      "source_heading": "Still Payments / Prices and checkout confirmation",
+      "source_path": "policies/payments.md",
+      "source_alias": "C004",
+      "intent_family": "d1350702-6e61-579f-b48f-71771820af91",
+      "duplicate_group": "61010ceb8644"
+    },
+    {
+      "question_id": "Q0025",
+      "question": "What does the status `simulated_paid` represent in Still Payments?",
+      "question_type": "direct",
+      "evidence_quotes": [
+        "An order may show `simulated_paid` for a dummy card or `simulated_pending` for dummy cash on delivery. These are demonstration statuses, not evidence of a charge, bank authorisation or outstanding real-money debt."
+      ],
+      "source_chunk_id": "7936e5b0-8837-5849-970d-4b006530ef54",
+      "source_heading": "Still Payments / Payment status and checkout problems",
+      "source_path": "policies/payments.md",
+      "source_alias": "C005",
+      "intent_family": "7936e5b0-8837-5849-970d-4b006530ef54",
+      "duplicate_group": "256a4366e7f5"
+    },
+    {
+      "question_id": "Q0026",
+      "question": "According to the policy, what steps should be taken when a checkout attempt fails?",
+      "question_type": "direct",
+      "evidence_quotes": [
+        "If checkout fails, check that the selected address and payment profile belong to the customer and that the products remain available. If the issue continues, contact Still customer care with the error and any order number already created."
+      ],
+      "source_chunk_id": "7936e5b0-8837-5849-970d-4b006530ef54",
+      "source_heading": "Still Payments / Payment status and checkout problems",
+      "source_path": "policies/payments.md",
+      "source_alias": "C005",
+      "intent_family": "7936e5b0-8837-5849-970d-4b006530ef54",
+      "duplicate_group": "67d0eb64d714"
+    },
+    {
+      "question_id": "Q0027",
+      "question": "Can you explain the meaning of `simulated_pending` in plain language?",
+      "question_type": "paraphrase",
+      "evidence_quotes": [
+        "An order may show `simulated_paid` for a dummy card or `simulated_pending` for dummy cash on delivery. These are demonstration statuses, not evidence of a charge, bank authorisation or outstanding real-money debt."
+      ],
+      "source_chunk_id": "7936e5b0-8837-5849-970d-4b006530ef54",
+      "source_heading": "Still Payments / Payment status and checkout problems",
+      "source_path": "policies/payments.md",
+      "source_alias": "C005",
+      "intent_family": "7936e5b0-8837-5849-970d-4b006530ef54",
+      "duplicate_group": "83211b79447b"
+    },
+    {
+      "question_id": "Q0028",
+      "question": "What should a customer avoid doing when trying to fix a checkout problem?",
+      "question_type": "paraphrase",
+      "evidence_quotes": [
+        "Do not submit payment credentials to troubleshoot the problem."
+      ],
+      "source_chunk_id": "7936e5b0-8837-5849-970d-4b006530ef54",
+      "source_heading": "Still Payments / Payment status and checkout problems",
+      "source_path": "policies/payments.md",
+      "source_alias": "C005",
+      "intent_family": "7936e5b0-8837-5849-970d-4b006530ef54",
+      "duplicate_group": "9b3b3a242b03"
+    },
+    {
+      "question_id": "Q0029",
+      "question": "If I see a `simulated_pending` status on my order while testing a dummy cash‑on‑delivery flow, who should I contact for help?",
+      "question_type": "scenario",
+      "evidence_quotes": [
+        "If the issue continues, contact Still customer care with the error and any order number already created."
+      ],
+      "source_chunk_id": "7936e5b0-8837-5849-970d-4b006530ef54",
+      "source_heading": "Still Payments / Payment status and checkout problems",
+      "source_path": "policies/payments.md",
+      "source_alias": "C005",
+      "intent_family": "7936e5b0-8837-5849-970d-4b006530ef54",
+      "duplicate_group": "ea9c11b685e6"
+    },
+    {
+      "question_id": "Q0030",
+      "question": "Suppose my checkout keeps failing even though the address and payment profile are correct; what is the recommended next action?",
+      "question_type": "scenario",
+      "evidence_quotes": [
+        "If the issue continues, contact Still customer care with the error and any order number already created."
+      ],
+      "source_chunk_id": "7936e5b0-8837-5849-970d-4b006530ef54",
+      "source_heading": "Still Payments / Payment status and checkout problems",
+      "source_path": "policies/payments.md",
+      "source_alias": "C005",
+      "intent_family": "7936e5b0-8837-5849-970d-4b006530ef54",
+      "duplicate_group": "40006edae560"
+    },
+    {
+      "question_id": "Q0031",
+      "question": "What do the statuses pending, processing, completed, and failed describe for refund records?",
+      "question_type": "direct",
+      "evidence_quotes": [
+        "Pending, processing, completed and failed statuses describe those records; they do not move money."
+      ],
+      "source_chunk_id": "b130e504-f7de-51ed-8b40-e982bea6613f",
+      "source_heading": "Still Payments / Refunds and unexpected charges",
+      "source_path": "policies/payments.md",
+      "source_alias": "C006",
+      "intent_family": "b130e504-f7de-51ed-8b40-e982bea6613f",
+      "duplicate_group": "06593024f24d"
+    },
+    {
+      "question_id": "Q0032",
+      "question": "Why can a real‑world bank charge not be confirmed as a Still payment?",
+      "question_type": "direct",
+      "evidence_quotes": [
+        "Because Still does not collect money, an actual bank charge cannot be confirmed as a Still payment from an order record."
+      ],
+      "source_chunk_id": "b130e504-f7de-51ed-8b40-e982bea6613f",
+      "source_heading": "Still Payments / Refunds and unexpected charges",
+      "source_path": "policies/payments.md",
+      "source_alias": "C006",
+      "intent_family": "b130e504-f7de-51ed-8b40-e982bea6613f",
+      "duplicate_group": "dc0d64da0984"
+    },
+    {
+      "question_id": "Q0033",
+      "question": "How are refunds handled in Still’s system?",
+      "question_type": "paraphrase",
+      "evidence_quotes": [
+        "Refund records at Still are also simulated."
+      ],
+      "source_chunk_id": "b130e504-f7de-51ed-8b40-e982bea6613f",
+      "source_heading": "Still Payments / Refunds and unexpected charges",
+      "source_path": "policies/payments.md",
+      "source_alias": "C006",
+      "intent_family": "b130e504-f7de-51ed-8b40-e982bea6613f",
+      "duplicate_group": "ef430fe790ab"
+    },
+    {
+      "question_id": "Q0034",
+      "question": "If I notice an unexpected charge on my bank statement, what should I do?",
+      "question_type": "paraphrase",
+      "evidence_quotes": [
+        "If you see an unexpected real-world charge, contact your payment provider through its official channel."
+      ],
+      "source_chunk_id": "b130e504-f7de-51ed-8b40-e982bea6613f",
+      "source_heading": "Still Payments / Refunds and unexpected charges",
+      "source_path": "policies/payments.md",
+      "source_alias": "C006",
+      "intent_family": "b130e504-f7de-51ed-8b40-e982bea6613f",
+      "duplicate_group": "4cf4d6632d88"
+    },
+    {
+      "question_id": "Q0035",
+      "question": "A user receives a notice that their refund is marked as \"failed\"—what does that mean for the money?",
+      "question_type": "scenario",
+      "evidence_quotes": [
+        "Pending, processing, completed and failed statuses describe those records; they do not move money."
+      ],
+      "source_chunk_id": "b130e504-f7de-51ed-8b40-e982bea6613f",
+      "source_heading": "Still Payments / Refunds and unexpected charges",
+      "source_path": "policies/payments.md",
+      "source_alias": "C006",
+      "intent_family": "b130e504-f7de-51ed-8b40-e982bea6613f",
+      "duplicate_group": "40632ba4c469"
+    },
+    {
+      "question_id": "Q0036",
+      "question": "Someone asks me to send another payment to release a Still refund; how should I respond?",
+      "question_type": "scenario",
+      "evidence_quotes": [
+        "Never make a second payment to someone claiming they need it to release a Still refund."
+      ],
+      "source_chunk_id": "b130e504-f7de-51ed-8b40-e982bea6613f",
+      "source_heading": "Still Payments / Refunds and unexpected charges",
+      "source_path": "policies/payments.md",
+      "source_alias": "C006",
+      "intent_family": "b130e504-f7de-51ed-8b40-e982bea6613f",
+      "duplicate_group": "ac9abe0dc423"
+    },
+    {
+      "question_id": "Q0037",
+      "question": "What payment details are prohibited from being sent in chat, reviews, support tickets, or attachments?",
+      "question_type": "direct",
+      "evidence_quotes": [
+        "Never send a full card number, CVV, ATM PIN, UPI PIN, banking password or OTP in chat, reviews, support tickets or attachments."
+      ],
+      "source_chunk_id": "ccdc433a-8f51-5d40-ab4a-e85f61df6182",
+      "source_heading": "Still Payments / Protecting your payment information",
+      "source_path": "policies/payments.md",
+      "source_alias": "C007",
+      "intent_family": "ccdc433a-8f51-5d40-ab4a-e85f61df6182",
+      "duplicate_group": "26258885e6a4"
+    },
+    {
+      "question_id": "Q0038",
+      "question": "Which types of requests will Still never ask you to perform in order to unlock a refund?",
+      "question_type": "direct",
+      "evidence_quotes": [
+        "Still will not ask you to scan a QR code, approve a collect request, install remote-access software or transfer money to unlock a refund."
+      ],
+      "source_chunk_id": "ccdc433a-8f51-5d40-ab4a-e85f61df6182",
+      "source_heading": "Still Payments / Protecting your payment information",
+      "source_path": "policies/payments.md",
+      "source_alias": "C007",
+      "intent_family": "ccdc433a-8f51-5d40-ab4a-e85f61df6182",
+      "duplicate_group": "778d43fe6905"
+    },
+    {
+      "question_id": "Q0039",
+      "question": "Can I share my complete card number or OTP with Still customer care when they investigate an order?",
+      "question_type": "paraphrase",
+      "evidence_quotes": [
+        "Never send a full card number, CVV, ATM PIN, UPI PIN, banking password or OTP in chat, reviews, support tickets or attachments. Still customer care does not need those details to investigate an order."
+      ],
+      "source_chunk_id": "ccdc433a-8f51-5d40-ab4a-e85f61df6182",
+      "source_heading": "Still Payments / Protecting your payment information",
+      "source_path": "policies/payments.md",
+      "source_alias": "C007",
+      "intent_family": "ccdc433a-8f51-5d40-ab4a-e85f61df6182",
+      "duplicate_group": "1af182701821"
+    },
+    {
+      "question_id": "Q0040",
+      "question": "How should I refer to my payment profile if I need to mention it to support?",
+      "question_type": "paraphrase",
+      "evidence_quotes": [
+        "For a payment-profile reference, use only its saved label or masked last four digits."
+      ],
+      "source_chunk_id": "ccdc433a-8f51-5d40-ab4a-e85f61df6182",
+      "source_heading": "Still Payments / Protecting your payment information",
+      "source_path": "policies/payments.md",
+      "source_alias": "C007",
+      "intent_family": "ccdc433a-8f51-5d40-ab4a-e85f61df6182",
+      "duplicate_group": "d814948c921d"
+    },
+    {
+      "question_id": "Q0041",
+      "question": "If I receive a message asking me to install remote‑access software to get my refund, what should I do?",
+      "question_type": "scenario",
+      "evidence_quotes": [
+        "Still will not ask you to scan a QR code, approve a collect request, install remote-access software or transfer money to unlock a refund."
+      ],
+      "source_chunk_id": "ccdc433a-8f51-5d40-ab4a-e85f61df6182",
+      "source_heading": "Still Payments / Protecting your payment information",
+      "source_path": "policies/payments.md",
+      "source_alias": "C007",
+      "intent_family": "ccdc433a-8f51-5d40-ab4a-e85f61df6182",
+      "duplicate_group": "69412b9b13b0"
+    },
+    {
+      "question_id": "Q0042",
+      "question": "I have been sent a QR code that claims scanning it will release my refund. Is this a legitimate Still request?",
+      "question_type": "scenario",
+      "evidence_quotes": [
+        "Still will not ask you to scan a QR code, approve a collect request, install remote-access software or transfer money to unlock a refund."
+      ],
+      "source_chunk_id": "ccdc433a-8f51-5d40-ab4a-e85f61df6182",
+      "source_heading": "Still Payments / Protecting your payment information",
+      "source_path": "policies/payments.md",
+      "source_alias": "C007",
+      "intent_family": "ccdc433a-8f51-5d40-ab4a-e85f61df6182",
+      "duplicate_group": "d3cb9cc4537f"
+    },
+    {
+      "question_id": "Q0043",
+      "question": "What situations can lead to a refund according to Still's policy?",
+      "question_type": "direct",
+      "evidence_quotes": [
+        "A refund may follow an approved return, a confirmed missing or incorrect item, a delivery investigation or another order adjustment confirmed by Still customer care."
+      ],
+      "source_chunk_id": "8bf096a0-8f84-55ed-a15c-c135376241a1",
+      "source_heading": "Still Refunds / When a refund is considered",
+      "source_path": "policies/refunds.md",
+      "source_alias": "C008",
+      "intent_family": "8bf096a0-8f84-55ed-a15c-c135376241a1",
+      "duplicate_group": "4cd45978450c"
+    },
+    {
+      "question_id": "Q0044",
+      "question": "Does reporting a problem guarantee that a refund will be approved?",
+      "question_type": "direct",
+      "evidence_quotes": [
+        "Reporting a problem does not automatically approve a refund."
+      ],
+      "source_chunk_id": "8bf096a0-8f84-55ed-a15c-c135376241a1",
+      "source_heading": "Still Refunds / When a refund is considered",
+      "source_path": "policies/refunds.md",
+      "source_alias": "C008",
+      "intent_family": "8bf096a0-8f84-55ed-a15c-c135376241a1",
+      "duplicate_group": "7d05d2a513e5"
+    },
+    {
+      "question_id": "Q0045",
+      "question": "If I contact Still about an issue, will that automatically get me a refund?",
+      "question_type": "paraphrase",
+      "evidence_quotes": [
+        "Reporting a problem does not automatically approve a refund."
+      ],
+      "source_chunk_id": "8bf096a0-8f84-55ed-a15c-c135376241a1",
+      "source_heading": "Still Refunds / When a refund is considered",
+      "source_path": "policies/refunds.md",
+      "source_alias": "C008",
+      "intent_family": "8bf096a0-8f84-55ed-a15c-c135376241a1",
+      "duplicate_group": "3e318e563934"
+    },
+    {
+      "question_id": "Q0046",
+      "question": "Where can I see the amount, status, and expected completion date of a refund that has already been arranged?",
+      "question_type": "paraphrase",
+      "evidence_quotes": [
+        "If a refund has already been arranged, its amount, status and promised completion date appear in the order's refund details."
+      ],
+      "source_chunk_id": "8bf096a0-8f84-55ed-a15c-c135376241a1",
+      "source_heading": "Still Refunds / When a refund is considered",
+      "source_path": "policies/refunds.md",
+      "source_alias": "C008",
+      "intent_family": "8bf096a0-8f84-55ed-a15c-c135376241a1",
+      "duplicate_group": "4ffbfef76d3a"
+    },
+    {
+      "question_id": "Q0047",
+      "question": "I received the wrong item and want a refund. What steps does Still require before the refund is confirmed?",
+      "question_type": "scenario",
+      "evidence_quotes": [
+        "A refund may follow an approved return, a confirmed missing or incorrect item, a delivery investigation or another order adjustment confirmed by Still customer care."
+      ],
+      "source_chunk_id": "8bf096a0-8f84-55ed-a15c-c135376241a1",
+      "source_heading": "Still Refunds / When a refund is considered",
+      "source_path": "policies/refunds.md",
+      "source_alias": "C008",
+      "intent_family": "8bf096a0-8f84-55ed-a15c-c135376241a1",
+      "duplicate_group": "ed7cc3eb35bd"
+    },
+    {
+      "question_id": "Q0048",
+      "question": "I changed my mind about a purchase and returned it. Will Still check the item's condition before finalizing my refund?",
+      "question_type": "scenario",
+      "evidence_quotes": [
+        "An item returned for a change of mind is reviewed for identity, completeness and condition before its resolution is confirmed."
+      ],
+      "source_chunk_id": "8bf096a0-8f84-55ed-a15c-c135376241a1",
+      "source_heading": "Still Refunds / When a refund is considered",
+      "source_path": "policies/refunds.md",
+      "source_alias": "C008",
+      "intent_family": "8bf096a0-8f84-55ed-a15c-c135376241a1",
+      "duplicate_group": "8f88887cd18e"
+    },
+    {
+      "question_id": "Q0049",
+      "question": "What determines the refund amount for a returned item?",
+      "question_type": "direct",
+      "evidence_quotes": [
+        "The refund is based on the amount paid for the approved item or adjustment, rather than its current selling price."
+      ],
+      "source_chunk_id": "cf25a5f7-8226-5fae-8943-24c2311fb84c",
+      "source_heading": "Still Refunds / Refund amount",
+      "source_path": "policies/refunds.md",
+      "source_alias": "C009",
+      "intent_family": "cf25a5f7-8226-5fae-8943-24c2311fb84c",
+      "duplicate_group": "ac929fdbef6b"
+    },
+    {
+      "question_id": "Q0050",
+      "question": "Does a partial order refund include the original delivery charges?",
+      "question_type": "direct",
+      "evidence_quotes": [
+        "Original delivery charges and any agreed return transport charges are considered separately.",
+        "A full delivery-charge refund is not automatic when only part of an order is returned."
+      ],
+      "source_chunk_id": "cf25a5f7-8226-5fae-8943-24c2311fb84c",
+      "source_heading": "Still Refunds / Refund amount",
+      "source_path": "policies/refunds.md",
+      "source_alias": "C009",
+      "intent_family": "cf25a5f7-8226-5fae-8943-24c2311fb84c",
+      "duplicate_group": "36598cbc2443"
+    },
+    {
+      "question_id": "Q0051",
+      "question": "If I return only part of my order, will I automatically get my delivery fee back?",
+      "question_type": "paraphrase",
+      "evidence_quotes": [
+        "A full delivery-charge refund is not automatic when only part of an order is returned."
+      ],
+      "source_chunk_id": "cf25a5f7-8226-5fae-8943-24c2311fb84c",
+      "source_heading": "Still Refunds / Refund amount",
+      "source_path": "policies/refunds.md",
+      "source_alias": "C009",
+      "intent_family": "cf25a5f7-8226-5fae-8943-24c2311fb84c",
+      "duplicate_group": "6b5e11363550"
+    },
+    {
+      "question_id": "Q0052",
+      "question": "Can the discount I received on my purchase be turned into extra cash when I request a refund?",
+      "question_type": "paraphrase",
+      "evidence_quotes": [
+        "An order discount is allocated to the affected items; it does not turn into a cash payment above the amount originally paid."
+      ],
+      "source_chunk_id": "cf25a5f7-8226-5fae-8943-24c2311fb84c",
+      "source_heading": "Still Refunds / Refund amount",
+      "source_path": "policies/refunds.md",
+      "source_alias": "C009",
+      "intent_family": "cf25a5f7-8226-5fae-8943-24c2311fb84c",
+      "duplicate_group": "08124fddc1b0"
+    },
+    {
+      "question_id": "Q0053",
+      "question": "I have a partially approved item that I need to return; what refund will I receive for that specific item?",
+      "question_type": "scenario",
+      "evidence_quotes": [
+        "A partial order refund covers only the approved items and quantities."
+      ],
+      "source_chunk_id": "cf25a5f7-8226-5fae-8943-24c2311fb84c",
+      "source_heading": "Still Refunds / Refund amount",
+      "source_path": "policies/refunds.md",
+      "source_alias": "C009",
+      "intent_family": "cf25a5f7-8226-5fae-8943-24c2311fb84c",
+      "duplicate_group": "3abd996ea098"
+    },
+    {
+      "question_id": "Q0054",
+      "question": "My return includes a deduction for a service fee; what must Still do before I accept the resolution?",
+      "question_type": "scenario",
+      "evidence_quotes": [
+        "Any deduction or charge must be explained before the resolution is accepted."
+      ],
+      "source_chunk_id": "cf25a5f7-8226-5fae-8943-24c2311fb84c",
+      "source_heading": "Still Refunds / Refund amount",
+      "source_path": "policies/refunds.md",
+      "source_alias": "C009",
+      "intent_family": "cf25a5f7-8226-5fae-8943-24c2311fb84c",
+      "duplicate_group": "05b55d158147"
+    },
+    {
+      "question_id": "Q0055",
+      "question": "What payment method is used for an approved refund according to the Still policy?",
+      "question_type": "direct",
+      "evidence_quotes": [
+        "An approved refund is associated with the payment method recorded for the order."
+      ],
+      "source_chunk_id": "3baee577-1796-5259-a3e6-6001f2b621e5",
+      "source_heading": "Still Refunds / Refund method",
+      "source_path": "policies/refunds.md",
+      "source_alias": "C010",
+      "intent_family": "3baee577-1796-5259-a3e6-6001f2b621e5",
+      "duplicate_group": "75ae9cfd793c"
+    },
+    {
+      "question_id": "Q0056",
+      "question": "Can a refund be sent to a different person's account via support chat?",
+      "question_type": "direct",
+      "evidence_quotes": [
+        "A refund cannot be redirected to another person's account through support chat."
+      ],
+      "source_chunk_id": "3baee577-1796-5259-a3e6-6001f2b621e5",
+      "source_heading": "Still Refunds / Refund method",
+      "source_path": "policies/refunds.md",
+      "source_alias": "C010",
+      "intent_family": "3baee577-1796-5259-a3e6-6001f2b621e5",
+      "duplicate_group": "6999264faf3a"
+    },
+    {
+      "question_id": "Q0057",
+      "question": "If the original payment method can’t be used for a refund, what must customer care do?",
+      "question_type": "paraphrase",
+      "evidence_quotes": [
+        "If the original method cannot be used, customer care must review the available resolution rather than requesting new financial credentials in a message."
+      ],
+      "source_chunk_id": "3baee577-1796-5259-a3e6-6001f2b621e5",
+      "source_heading": "Still Refunds / Refund method",
+      "source_path": "policies/refunds.md",
+      "source_alias": "C010",
+      "intent_family": "3baee577-1796-5259-a3e6-6001f2b621e5",
+      "duplicate_group": "9f2be2c6e7d7"
+    },
+    {
+      "question_id": "Q0058",
+      "question": "Are customers allowed to provide new bank details in a chat message to receive a refund?",
+      "question_type": "paraphrase",
+      "evidence_quotes": [
+        "rather than requesting new financial credentials in a message."
+      ],
+      "source_chunk_id": "3baee577-1796-5259-a3e6-6001f2b621e5",
+      "source_heading": "Still Refunds / Refund method",
+      "source_path": "policies/refunds.md",
+      "source_alias": "C010",
+      "intent_family": "3baee577-1796-5259-a3e6-6001f2b621e5",
+      "duplicate_group": "ac78749bc9ee"
+    },
+    {
+      "question_id": "Q0059",
+      "question": "A user whose original credit card is expired wants a refund; what does the policy say they should expect from customer care?",
+      "question_type": "scenario",
+      "evidence_quotes": [
+        "If the original method cannot be used, customer care must review the available resolution rather than requesting new financial credentials in a message."
+      ],
+      "source_chunk_id": "3baee577-1796-5259-a3e6-6001f2b621e5",
+      "source_heading": "Still Refunds / Refund method",
+      "source_path": "policies/refunds.md",
+      "source_alias": "C010",
+      "intent_family": "3baee577-1796-5259-a3e6-6001f2b621e5",
+      "duplicate_group": "0f8cec273824"
+    },
+    {
+      "question_id": "Q0060",
+      "question": "A shopper asks if a refund automatically creates a bank credit to their account; how does the policy address this?",
+      "question_type": "scenario",
+      "evidence_quotes": [
+        "A refund record does not by itself establish a bank credit or a real-money transfer."
+      ],
+      "source_chunk_id": "3baee577-1796-5259-a3e6-6001f2b621e5",
+      "source_heading": "Still Refunds / Refund method",
+      "source_path": "policies/refunds.md",
+      "source_alias": "C010",
+      "intent_family": "3baee577-1796-5259-a3e6-6001f2b621e5",
+      "duplicate_group": "afe2b5c10b0f"
+    },
+    {
+      "question_id": "Q0061",
+      "question": "What does a \"Pending\" refund status indicate?",
+      "question_type": "direct",
+      "evidence_quotes": [
+        "Pending | A refund record exists, but completion has not been recorded"
+      ],
+      "source_chunk_id": "c395f2e4-e2d8-523f-82bc-fe2546896305",
+      "source_heading": "Still Refunds / Refund status",
+      "source_path": "policies/refunds.md",
+      "source_alias": "C011",
+      "intent_family": "c395f2e4-e2d8-523f-82bc-fe2546896305",
+      "duplicate_group": "4a1184ffc44c"
+    },
+    {
+      "question_id": "Q0062",
+      "question": "What should a user do if a refund shows \"Failed\"?",
+      "question_type": "direct",
+      "evidence_quotes": [
+        "Failed | The recorded refund attempt was unsuccessful and needs review"
+      ],
+      "source_chunk_id": "c395f2e4-e2d8-523f-82bc-fe2546896305",
+      "source_heading": "Still Refunds / Refund status",
+      "source_path": "policies/refunds.md",
+      "source_alias": "C011",
+      "intent_family": "c395f2e4-e2d8-523f-82bc-fe2546896305",
+      "duplicate_group": "d214b4e87ec0"
+    },
+    {
+      "question_id": "Q0063",
+      "question": "How can I tell if a refund is still being processed?",
+      "question_type": "paraphrase",
+      "evidence_quotes": [
+        "Processing | The refund is in progress and is not yet recorded as completed"
+      ],
+      "source_chunk_id": "c395f2e4-e2d8-523f-82bc-fe2546896305",
+      "source_heading": "Still Refunds / Refund status",
+      "source_path": "policies/refunds.md",
+      "source_alias": "C011",
+      "intent_family": "c395f2e4-e2d8-523f-82bc-fe2546896305",
+      "duplicate_group": "943bca475930"
+    },
+    {
+      "question_id": "Q0064",
+      "question": "Who should I contact if the refund status says completed but I don’t see the money?",
+      "question_type": "paraphrase",
+      "evidence_quotes": [
+        "Completed | Still's order records show the refund as completed",
+        "contact customer care with the order number, refund amount and relevant dates"
+      ],
+      "source_chunk_id": "c395f2e4-e2d8-523f-82bc-fe2546896305",
+      "source_heading": "Still Refunds / Refund status",
+      "source_path": "policies/refunds.md",
+      "source_alias": "C011",
+      "intent_family": "c395f2e4-e2d8-523f-82bc-fe2546896305",
+      "duplicate_group": "c9bed8a88ac3"
+    },
+    {
+      "question_id": "Q0065",
+      "question": "I placed an order and the refund status is Pending; what information do I need before calling support?",
+      "question_type": "scenario",
+      "evidence_quotes": [
+        "Pending | A refund record exists, but completion has not been recorded",
+        "contact customer care with the order number, refund amount and relevant dates"
+      ],
+      "source_chunk_id": "c395f2e4-e2d8-523f-82bc-fe2546896305",
+      "source_heading": "Still Refunds / Refund status",
+      "source_path": "policies/refunds.md",
+      "source_alias": "C011",
+      "intent_family": "c395f2e4-e2d8-523f-82bc-fe2546896305",
+      "duplicate_group": "6115a970210b"
+    },
+    {
+      "question_id": "Q0066",
+      "question": "My refund attempt failed and I’m worried about sharing my card details; what information is safe to provide when contacting customer care?",
+      "question_type": "scenario",
+      "evidence_quotes": [
+        "Failed | The recorded refund attempt was unsuccessful and needs review",
+        "Do not share a full card number, CVV, PIN, password or one-time password."
+      ],
+      "source_chunk_id": "c395f2e4-e2d8-523f-82bc-fe2546896305",
+      "source_heading": "Still Refunds / Refund status",
+      "source_path": "policies/refunds.md",
+      "source_alias": "C011",
+      "intent_family": "c395f2e4-e2d8-523f-82bc-fe2546896305",
+      "duplicate_group": "fe5236c20418"
+    },
+    {
+      "question_id": "Q0067",
+      "question": "Where is the promised completion date for a refund displayed?",
+      "question_type": "direct",
+      "evidence_quotes": [
+        "Your refund's promised completion date, when available, is shown in the refund details."
+      ],
+      "source_chunk_id": "bb88d3e0-3c33-53be-b2e2-29ca977a6719",
+      "source_heading": "Still Refunds / Pending refunds and deadlines",
+      "source_path": "policies/refunds.md",
+      "source_alias": "C012",
+      "intent_family": "bb88d3e0-3c33-53be-b2e2-29ca977a6719",
+      "duplicate_group": "47187378b140"
+    },
+    {
+      "question_id": "Q0068",
+      "question": "Does the policy establish a single waiting period that applies to every refund?",
+      "question_type": "direct",
+      "evidence_quotes": [
+        "This policy does not add a universal number of days to every refund"
+      ],
+      "source_chunk_id": "bb88d3e0-3c33-53be-b2e2-29ca977a6719",
+      "source_heading": "Still Refunds / Pending refunds and deadlines",
+      "source_path": "policies/refunds.md",
+      "source_alias": "C012",
+      "intent_family": "bb88d3e0-3c33-53be-b2e2-29ca977a6719",
+      "duplicate_group": "7b8acde5e012"
+    },
+    {
+      "question_id": "Q0069",
+      "question": "How can I find out the expected finish date for my refund if it isn’t listed?",
+      "question_type": "paraphrase",
+      "evidence_quotes": [
+        "If no promised date is available, customer care can help clarify the case"
+      ],
+      "source_chunk_id": "bb88d3e0-3c33-53be-b2e2-29ca977a6719",
+      "source_heading": "Still Refunds / Pending refunds and deadlines",
+      "source_path": "policies/refunds.md",
+      "source_alias": "C012",
+      "intent_family": "bb88d3e0-3c33-53be-b2e2-29ca977a6719",
+      "duplicate_group": "3e8ce0a74252"
+    },
+    {
+      "question_id": "Q0070",
+      "question": "Are the dates for delivery, return collection, and refund completion all the same?",
+      "question_type": "paraphrase",
+      "evidence_quotes": [
+        "A delivery date, return collection date and refund completion date describe different events."
+      ],
+      "source_chunk_id": "bb88d3e0-3c33-53be-b2e2-29ca977a6719",
+      "source_heading": "Still Refunds / Pending refunds and deadlines",
+      "source_path": "policies/refunds.md",
+      "source_alias": "C012",
+      "intent_family": "bb88d3e0-3c33-53be-b2e2-29ca977a6719",
+      "duplicate_group": "5f04e5162911"
+    },
+    {
+      "question_id": "Q0071",
+      "question": "I checked my refund details and there’s no promised completion date; what should I do next?",
+      "question_type": "scenario",
+      "evidence_quotes": [
+        "If no promised date is available, customer care can help clarify the case"
+      ],
+      "source_chunk_id": "bb88d3e0-3c33-53be-b2e2-29ca977a6719",
+      "source_heading": "Still Refunds / Pending refunds and deadlines",
+      "source_path": "policies/refunds.md",
+      "source_alias": "C012",
+      "intent_family": "bb88d3e0-3c33-53be-b2e2-29ca977a6719",
+      "duplicate_group": "1641684e3a78"
+    },
+    {
+      "question_id": "Q0072",
+      "question": "My order’s delivery and return collection dates are known, but I’m unsure about the refund timeline—does the policy say these dates are linked?",
+      "question_type": "scenario",
+      "evidence_quotes": [
+        "A delivery date, return collection date and refund completion date describe different events."
+      ],
+      "source_chunk_id": "bb88d3e0-3c33-53be-b2e2-29ca977a6719",
+      "source_heading": "Still Refunds / Pending refunds and deadlines",
+      "source_path": "policies/refunds.md",
+      "source_alias": "C012",
+      "intent_family": "bb88d3e0-3c33-53be-b2e2-29ca977a6719",
+      "duplicate_group": "1870be4b2372"
+    },
+    {
+      "question_id": "Q0073",
+      "question": "What should you do if a pending or processing refund has passed its promised completion date?",
+      "question_type": "direct",
+      "evidence_quotes": [
+        "Contact Still customer care if a pending or processing refund has passed its promised completion date."
+      ],
+      "source_chunk_id": "a9945bba-e35d-5673-a682-7b978fe2aa0f",
+      "source_heading": "Still Refunds / An overdue refund",
+      "source_path": "policies/refunds.md",
+      "source_alias": "C013",
+      "intent_family": "a9945bba-e35d-5673-a682-7b978fe2aa0f",
+      "duplicate_group": "cf2154e626f2"
+    },
+    {
+      "question_id": "Q0074",
+      "question": "Will opening an investigation create a new refund completion date?",
+      "question_type": "direct",
+      "evidence_quotes": [
+        "Opening an investigation does not complete the refund or replace the original promised date.",
+        "investigation does not guarantee a new completion date."
+      ],
+      "source_chunk_id": "a9945bba-e35d-5673-a682-7b978fe2aa0f",
+      "source_heading": "Still Refunds / An overdue refund",
+      "source_path": "policies/refunds.md",
+      "source_alias": "C013",
+      "intent_family": "a9945bba-e35d-5673-a682-7b978fe2aa0f",
+      "duplicate_group": "58fbf4a59676"
+    },
+    {
+      "question_id": "Q0075",
+      "question": "How can I get help when my refund is overdue?",
+      "question_type": "paraphrase",
+      "evidence_quotes": [
+        "Contact Still customer care if a pending or processing refund has passed its promised completion date."
+      ],
+      "source_chunk_id": "a9945bba-e35d-5673-a682-7b978fe2aa0f",
+      "source_heading": "Still Refunds / An overdue refund",
+      "source_path": "policies/refunds.md",
+      "source_alias": "C013",
+      "intent_family": "a9945bba-e35d-5673-a682-7b978fe2aa0f",
+      "duplicate_group": "04af039ceea1"
+    },
+    {
+      "question_id": "Q0076",
+      "question": "Does asking for a human assistant change the refund timeline?",
+      "question_type": "paraphrase",
+      "evidence_quotes": [
+        "You can ask for human assistance if you need further help.",
+        "investigation does not guarantee a new completion date."
+      ],
+      "source_chunk_id": "a9945bba-e35d-5673-a682-7b978fe2aa0f",
+      "source_heading": "Still Refunds / An overdue refund",
+      "source_path": "policies/refunds.md",
+      "source_alias": "C013",
+      "intent_family": "a9945bba-e35d-5673-a682-7b978fe2aa0f",
+      "duplicate_group": "61b104564453"
+    },
+    {
+      "question_id": "Q0077",
+      "question": "I have an order number and a support reference for a refund that’s still pending; can I open an investigation without starting a new case?",
+      "question_type": "scenario",
+      "evidence_quotes": [
+        "Keep your order number and any existing support reference handy.",
+        "The issue can be investigated under the existing case so that its history is retained."
+      ],
+      "source_chunk_id": "a9945bba-e35d-5673-a682-7b978fe2aa0f",
+      "source_heading": "Still Refunds / An overdue refund",
+      "source_path": "policies/refunds.md",
+      "source_alias": "C013",
+      "intent_family": "a9945bba-e35d-5673-a682-7b978fe2aa0f",
+      "duplicate_group": "7fe3aa37cc53"
+    },
+    {
+      "question_id": "Q0078",
+      "question": "My refund is still processing past the promised date, and I want to know where to find updates; where will confirmed updates appear?",
+      "question_type": "scenario",
+      "evidence_quotes": [
+        "Any confirmed update will be available in your order or support conversation;"
+      ],
+      "source_chunk_id": "a9945bba-e35d-5673-a682-7b978fe2aa0f",
+      "source_heading": "Still Refunds / An overdue refund",
+      "source_path": "policies/refunds.md",
+      "source_alias": "C013",
+      "intent_family": "a9945bba-e35d-5673-a682-7b978fe2aa0f",
+      "duplicate_group": "086fc10a873c"
+    },
+    {
+      "question_id": "Q0079",
+      "question": "What does the policy say about a failed refund?",
+      "question_type": "direct",
+      "evidence_quotes": [
+        "A failed refund needs review and is not a successful refund."
+      ],
+      "source_chunk_id": "8e14f59a-a651-55f9-bf4a-e9bbb4306631",
+      "source_heading": "Still Refunds / Failed refunds and disputed completion",
+      "source_path": "policies/refunds.md",
+      "source_alias": "C014",
+      "intent_family": "8e14f59a-a651-55f9-bf4a-e9bbb4306631",
+      "duplicate_group": "49b26e47719c"
+    },
+    {
+      "question_id": "Q0080",
+      "question": "If a refund is marked completed but you believe the outcome is incorrect, what action should you take?",
+      "question_type": "direct",
+      "evidence_quotes": [
+        "If a refund is marked completed but you believe the outcome is incorrect, explain the discrepancy to customer care."
+      ],
+      "source_chunk_id": "8e14f59a-a651-55f9-bf4a-e9bbb4306631",
+      "source_heading": "Still Refunds / Failed refunds and disputed completion",
+      "source_path": "policies/refunds.md",
+      "source_alias": "C014",
+      "intent_family": "8e14f59a-a651-55f9-bf4a-e9bbb4306631",
+      "duplicate_group": "e01e9cc041a3"
+    },
+    {
+      "question_id": "Q0081",
+      "question": "How is a failed refund described in the guidelines?",
+      "question_type": "paraphrase",
+      "evidence_quotes": [
+        "A failed refund needs review and is not a successful refund."
+      ],
+      "source_chunk_id": "8e14f59a-a651-55f9-bf4a-e9bbb4306631",
+      "source_heading": "Still Refunds / Failed refunds and disputed completion",
+      "source_path": "policies/refunds.md",
+      "source_alias": "C014",
+      "intent_family": "8e14f59a-a651-55f9-bf4a-e9bbb4306631",
+      "duplicate_group": "524502563ecf"
+    },
+    {
+      "question_id": "Q0082",
+      "question": "What should you do when you think a completed refund record is wrong?",
+      "question_type": "paraphrase",
+      "evidence_quotes": [
+        "If a refund is marked completed but you believe the outcome is incorrect, explain the discrepancy to customer care."
+      ],
+      "source_chunk_id": "8e14f59a-a651-55f9-bf4a-e9bbb4306631",
+      "source_heading": "Still Refunds / Failed refunds and disputed completion",
+      "source_path": "policies/refunds.md",
+      "source_alias": "C014",
+      "intent_family": "8e14f59a-a651-55f9-bf4a-e9bbb4306631",
+      "duplicate_group": "6c4b4876fc23"
+    },
+    {
+      "question_id": "Q0083",
+      "question": "I received a message asking me to scan a QR code to get my refund. According to the policy, how should I respond?",
+      "question_type": "scenario",
+      "evidence_quotes": [
+        "Still customer care will not ask you to pay a fee, scan a payment QR code, share an OTP or install remote-access software to receive a refund."
+      ],
+      "source_chunk_id": "8e14f59a-a651-55f9-bf4a-e9bbb4306631",
+      "source_heading": "Still Refunds / Failed refunds and disputed completion",
+      "source_path": "policies/refunds.md",
+      "source_alias": "C014",
+      "intent_family": "8e14f59a-a651-55f9-bf4a-e9bbb4306631",
+      "duplicate_group": "33f227463af4"
+    },
+    {
+      "question_id": "Q0084",
+      "question": "A support agent is requesting that I install remote‑access software before they process my refund. What does the policy advise in this situation?",
+      "question_type": "scenario",
+      "evidence_quotes": [
+        "Still customer care will not ask you to pay a fee, scan a payment QR code, share an OTP or install remote-access software to receive a refund."
+      ],
+      "source_chunk_id": "8e14f59a-a651-55f9-bf4a-e9bbb4306631",
+      "source_heading": "Still Refunds / Failed refunds and disputed completion",
+      "source_path": "policies/refunds.md",
+      "source_alias": "C014",
+      "intent_family": "8e14f59a-a651-55f9-bf4a-e9bbb4306631",
+      "duplicate_group": "da6a0ad89d39"
+    },
+    {
+      "question_id": "Q0085",
+      "question": "How many calendar days after delivery does Still allow a return?",
+      "question_type": "direct",
+      "evidence_quotes": [
+        "within fourteen calendar days of delivery"
+      ],
+      "source_chunk_id": "99babe78-3177-5583-9ab2-b13de1394bcb",
+      "source_heading": "Still Returns and Replacements / Return eligibility",
+      "source_path": "policies/returns.md",
+      "source_alias": "C015",
+      "intent_family": "99babe78-3177-5583-9ab2-b13de1394bcb",
+      "duplicate_group": "78b380e53b77"
+    },
+    {
+      "question_id": "Q0086",
+      "question": "What condition must footwear meet to be eligible for a return?",
+      "question_type": "direct",
+      "evidence_quotes": [
+        "Footwear must have clean soles and be returned with its original shoe box"
+      ],
+      "source_chunk_id": "99babe78-3177-5583-9ab2-b13de1394bcb",
+      "source_heading": "Still Returns and Replacements / Return eligibility",
+      "source_path": "policies/returns.md",
+      "source_alias": "C015",
+      "intent_family": "99babe78-3177-5583-9ab2-b13de1394bcb",
+      "duplicate_group": "e6192bfad216"
+    },
+    {
+      "question_id": "Q0087",
+      "question": "Can I return a piece of clothing if I tried it on at home but didn’t wash it?",
+      "question_type": "paraphrase",
+      "evidence_quotes": [
+        "Trying on clothing for fit is acceptable; wearing it outside, washing it or altering it is not"
+      ],
+      "source_chunk_id": "99babe78-3177-5583-9ab2-b13de1394bcb",
+      "source_heading": "Still Returns and Replacements / Return eligibility",
+      "source_path": "policies/returns.md",
+      "source_alias": "C015",
+      "intent_family": "99babe78-3177-5583-9ab2-b13de1394bcb",
+      "duplicate_group": "8fa5405ab633"
+    },
+    {
+      "question_id": "Q0088",
+      "question": "Do accessories need to be packaged separately when I send them back?",
+      "question_type": "paraphrase",
+      "evidence_quotes": [
+        "Please keep accessories and any included parts together"
+      ],
+      "source_chunk_id": "99babe78-3177-5583-9ab2-b13de1394bcb",
+      "source_heading": "Still Returns and Replacements / Return eligibility",
+      "source_path": "policies/returns.md",
+      "source_alias": "C015",
+      "intent_family": "99babe78-3177-5583-9ab2-b13de1394bcb",
+      "duplicate_group": "c72792e95421"
+    },
+    {
+      "question_id": "Q0089",
+      "question": "I received my shoes in a separate box a few days after the rest of my order; when does the return window for the shoes start?",
+      "question_type": "scenario",
+      "evidence_quotes": [
+        "For items delivered separately, each item's window starts when its own parcel is delivered"
+      ],
+      "source_chunk_id": "99babe78-3177-5583-9ab2-b13de1394bcb",
+      "source_heading": "Still Returns and Replacements / Return eligibility",
+      "source_path": "policies/returns.md",
+      "source_alias": "C015",
+      "intent_family": "99babe78-3177-5583-9ab2-b13de1394bcb",
+      "duplicate_group": "bf1ee70f79c9"
+    },
+    {
+      "question_id": "Q0090",
+      "question": "I accidentally washed a jacket that I want to return because it doesn’t fit; can I still send it back?",
+      "question_type": "scenario",
+      "evidence_quotes": [
+        "Items returned because of fit, colour or a change of mind must be unused, unwashed and undamaged"
+      ],
+      "source_chunk_id": "99babe78-3177-5583-9ab2-b13de1394bcb",
+      "source_heading": "Still Returns and Replacements / Return eligibility",
+      "source_path": "policies/returns.md",
+      "source_alias": "C015",
+      "intent_family": "99babe78-3177-5583-9ab2-b13de1394bcb",
+      "duplicate_group": "d955da8b4c1e"
+    },
+    {
+      "question_id": "Q0091",
+      "question": "What is the return window for clothing items?",
+      "question_type": "direct",
+      "evidence_quotes": [
+        "Clothing, including jeans, T-shirts, jackets and layers | 14 calendar days from delivery | Unused and unwashed, with tags and any supplied accessories"
+      ],
+      "source_chunk_id": "fe0c1214-543b-53d4-b54d-e48b580215f6",
+      "source_heading": "Still Returns and Replacements / Category conditions",
+      "source_path": "policies/returns.md",
+      "source_alias": "C016",
+      "intent_family": "fe0c1214-543b-53d4-b54d-e48b580215f6",
+      "duplicate_group": "bb0d4b89df3a"
+    },
+    {
+      "question_id": "Q0092",
+      "question": "What condition must footwear meet for a change‑of‑mind return?",
+      "question_type": "direct",
+      "evidence_quotes": [
+        "Footwear | 14 calendar days from delivery | Tried on indoors only, clean soles, tags and original shoe box"
+      ],
+      "source_chunk_id": "fe0c1214-543b-53d4-b54d-e48b580215f6",
+      "source_heading": "Still Returns and Replacements / Category conditions",
+      "source_path": "policies/returns.md",
+      "source_alias": "C016",
+      "intent_family": "fe0c1214-543b-53d4-b54d-e48b580215f6",
+      "duplicate_group": "784fb3cae32d"
+    },
+    {
+      "question_id": "Q0093",
+      "question": "How long do I have to send back a bag if I change my mind?",
+      "question_type": "paraphrase",
+      "evidence_quotes": [
+        "Bags | 14 calendar days from delivery | Unused, with tags, straps and any included accessories"
+      ],
+      "source_chunk_id": "fe0c1214-543b-53d4-b54d-e48b580215f6",
+      "source_heading": "Still Returns and Replacements / Category conditions",
+      "source_path": "policies/returns.md",
+      "source_alias": "C016",
+      "intent_family": "fe0c1214-543b-53d4-b54d-e48b580215f6",
+      "duplicate_group": "8c40781eab50"
+    },
+    {
+      "question_id": "Q0094",
+      "question": "When can I return accessories, and what state should they be in?",
+      "question_type": "paraphrase",
+      "evidence_quotes": [
+        "Accessories | 14 calendar days from delivery | Unused, complete and with tags; hygiene seals intact where supplied"
+      ],
+      "source_chunk_id": "fe0c1214-543b-53d4-b54d-e48b580215f6",
+      "source_heading": "Still Returns and Replacements / Category conditions",
+      "source_path": "policies/returns.md",
+      "source_alias": "C016",
+      "intent_family": "fe0c1214-543b-53d4-b54d-e48b580215f6",
+      "duplicate_group": "cbe7384f71e4"
+    },
+    {
+      "question_id": "Q0095",
+      "question": "I bought a jacket but realized I don’t want it; it’s still unworn with tags. Within what time can I request a return?",
+      "question_type": "scenario",
+      "evidence_quotes": [
+        "Clothing, including jeans, T-shirts, jackets and layers | 14 calendar days from delivery | Unused and unwashed, with tags and any supplied accessories"
+      ],
+      "source_chunk_id": "fe0c1214-543b-53d4-b54d-e48b580215f6",
+      "source_heading": "Still Returns and Replacements / Category conditions",
+      "source_path": "policies/returns.md",
+      "source_alias": "C016",
+      "intent_family": "fe0c1214-543b-53d4-b54d-e48b580215f6",
+      "duplicate_group": "afa05a962c1b"
+    },
+    {
+      "question_id": "Q0096",
+      "question": "My shoes arrived but I only tried them on inside and kept the box; they’re clean. According to policy, am I eligible for a change‑of‑mind return?",
+      "question_type": "scenario",
+      "evidence_quotes": [
+        "Footwear | 14 calendar days from delivery | Tried on indoors only, clean soles, tags and original shoe box"
+      ],
+      "source_chunk_id": "fe0c1214-543b-53d4-b54d-e48b580215f6",
+      "source_heading": "Still Returns and Replacements / Category conditions",
+      "source_path": "policies/returns.md",
+      "source_alias": "C016",
+      "intent_family": "fe0c1214-543b-53d4-b54d-e48b580215f6",
+      "duplicate_group": "376790bef567"
+    },
+    {
+      "question_id": "Q0097",
+      "question": "Are used items eligible for a change‑of‑mind return?",
+      "question_type": "direct",
+      "evidence_quotes": [
+        "Used, washed, altered or customer-damaged items are not eligible."
+      ],
+      "source_chunk_id": "ba16d89a-dd10-5b5c-932e-d0765b616859",
+      "source_heading": "Still Returns and Replacements / Items that are not eligible for a change-of-mind return",
+      "source_path": "policies/returns.md",
+      "source_alias": "C017",
+      "intent_family": "ba16d89a-dd10-5b5c-932e-d0765b616859",
+      "duplicate_group": "d46a281f5c76"
+    },
+    {
+      "question_id": "Q0098",
+      "question": "Can a product with a broken hygiene seal be returned for change of mind?",
+      "question_type": "direct",
+      "evidence_quotes": [
+        "Personalised products and items supplied with a hygiene seal that has been broken are also excluded from change-of-mind returns."
+      ],
+      "source_chunk_id": "ba16d89a-dd10-5b5c-932e-d0765b616859",
+      "source_heading": "Still Returns and Replacements / Items that are not eligible for a change-of-mind return",
+      "source_path": "policies/returns.md",
+      "source_alias": "C017",
+      "intent_family": "ba16d89a-dd10-5b5c-932e-d0765b616859",
+      "duplicate_group": "e87f04eecf5c"
+    },
+    {
+      "question_id": "Q0099",
+      "question": "Is it possible to return a washed shirt just because I changed my mind?",
+      "question_type": "paraphrase",
+      "evidence_quotes": [
+        "Used, washed, altered or customer-damaged items are not eligible."
+      ],
+      "source_chunk_id": "ba16d89a-dd10-5b5c-932e-d0765b616859",
+      "source_heading": "Still Returns and Replacements / Items that are not eligible for a change-of-mind return",
+      "source_path": "policies/returns.md",
+      "source_alias": "C017",
+      "intent_family": "ba16d89a-dd10-5b5c-932e-d0765b616859",
+      "duplicate_group": "5fda1564dc52"
+    },
+    {
+      "question_id": "Q0100",
+      "question": "Do I still have a chance to get a refund after the 14‑day period if I discovered a fault later?",
+      "question_type": "paraphrase",
+      "evidence_quotes": [
+        "After the fourteen-day window, an ordinary change-of-mind return is no longer available.",
+        "A later fault can still be reported for review; this does not automatically extend the return window or create a warranty that was not supplied with the product."
+      ],
+      "source_chunk_id": "ba16d89a-dd10-5b5c-932e-d0765b616859",
+      "source_heading": "Still Returns and Replacements / Items that are not eligible for a change-of-mind return",
+      "source_path": "policies/returns.md",
+      "source_alias": "C017",
+      "intent_family": "ba16d89a-dd10-5b5c-932e-d0765b616859",
+      "duplicate_group": "71f41277aba9"
+    },
+    {
+      "question_id": "Q0101",
+      "question": "I ordered a personalized necklace that arrived with the engraving I wanted, but I now want to send it back because I don’t like the style. Can I return it?",
+      "question_type": "scenario",
+      "evidence_quotes": [
+        "Personalised products and items supplied with a hygiene seal that has been broken are also excluded from change-of-mind returns."
+      ],
+      "source_chunk_id": "ba16d89a-dd10-5b5c-932e-d0765b616859",
+      "source_heading": "Still Returns and Replacements / Items that are not eligible for a change-of-mind return",
+      "source_path": "policies/returns.md",
+      "source_alias": "C017",
+      "intent_family": "ba16d89a-dd10-5b5c-932e-d0765b616859",
+      "duplicate_group": "8d4a099190dd"
+    },
+    {
+      "question_id": "Q0102",
+      "question": "My child accidentally broke the seal on a hygiene‑sealed baby bottle I bought, and I’d like to change my mind about keeping it. Is a return possible?",
+      "question_type": "scenario",
+      "evidence_quotes": [
+        "Personalised products and items supplied with a hygiene seal that has been broken are also excluded from change-of-mind returns."
+      ],
+      "source_chunk_id": "ba16d89a-dd10-5b5c-932e-d0765b616859",
+      "source_heading": "Still Returns and Replacements / Items that are not eligible for a change-of-mind return",
+      "source_path": "policies/returns.md",
+      "source_alias": "C017",
+      "intent_family": "ba16d89a-dd10-5b5c-932e-d0765b616859",
+      "duplicate_group": "82819ad597f0"
+    },
+    {
+      "question_id": "Q0103",
+      "question": "Within how many days should a customer report a damaged or faulty item after delivery?",
+      "question_type": "direct",
+      "evidence_quotes": [
+        "preferably within seven calendar days of delivery."
+      ],
+      "source_chunk_id": "48fb979c-151c-50f1-8dde-5f616fde14b6",
+      "source_heading": "Still Returns and Replacements / Damaged, faulty, wrong or incomplete items",
+      "source_path": "policies/returns.md",
+      "source_alias": "C018",
+      "intent_family": "48fb979c-151c-50f1-8dde-5f616fde14b6",
+      "duplicate_group": "0ac8867da4a2"
+    },
+    {
+      "question_id": "Q0104",
+      "question": "What information must be included when contacting Still customer care about a problem?",
+      "question_type": "direct",
+      "evidence_quotes": [
+        "Include the order number, item name, a description of the problem and, where possible, photos of the item, packaging and shipping label."
+      ],
+      "source_chunk_id": "48fb979c-151c-50f1-8dde-5f616fde14b6",
+      "source_heading": "Still Returns and Replacements / Damaged, faulty, wrong or incomplete items",
+      "source_path": "policies/returns.md",
+      "source_alias": "C018",
+      "intent_family": "48fb979c-151c-50f1-8dde-5f616fde14b6",
+      "duplicate_group": "8bfc93a97062"
+    },
+    {
+      "question_id": "Q0105",
+      "question": "How soon after receiving an order should I let Still know if something's wrong?",
+      "question_type": "paraphrase",
+      "evidence_quotes": [
+        "preferably within seven calendar days of delivery."
+      ],
+      "source_chunk_id": "48fb979c-151c-50f1-8dde-5f616fde14b6",
+      "source_heading": "Still Returns and Replacements / Damaged, faulty, wrong or incomplete items",
+      "source_path": "policies/returns.md",
+      "source_alias": "C018",
+      "intent_family": "48fb979c-151c-50f1-8dde-5f616fde14b6",
+      "duplicate_group": "a5c7de0ff99f"
+    },
+    {
+      "question_id": "Q0106",
+      "question": "What details should I send to Still’s support when I have an issue with my purchase?",
+      "question_type": "paraphrase",
+      "evidence_quotes": [
+        "Include the order number, item name, a description of the problem and, where possible, photos of the item, packaging and shipping label."
+      ],
+      "source_chunk_id": "48fb979c-151c-50f1-8dde-5f616fde14b6",
+      "source_heading": "Still Returns and Replacements / Damaged, faulty, wrong or incomplete items",
+      "source_path": "policies/returns.md",
+      "source_alias": "C018",
+      "intent_family": "48fb979c-151c-50f1-8dde-5f616fde14b6",
+      "duplicate_group": "e5eb000be4eb"
+    },
+    {
+      "question_id": "Q0107",
+      "question": "If I receive a package that’s missing an item, what should I check before contacting customer care?",
+      "question_type": "scenario",
+      "evidence_quotes": [
+        "For a missing item, first check whether it is listed in a separate shipment."
+      ],
+      "source_chunk_id": "48fb979c-151c-50f1-8dde-5f616fde14b6",
+      "source_heading": "Still Returns and Replacements / Damaged, faulty, wrong or incomplete items",
+      "source_path": "policies/returns.md",
+      "source_alias": "C018",
+      "intent_family": "48fb979c-151c-50f1-8dde-5f616fde14b6",
+      "duplicate_group": "45e5a9e0b73c"
+    },
+    {
+      "question_id": "Q0108",
+      "question": "I found a product that’s faulty but noticed it after the seven‑day window; does the policy still allow me to report it?",
+      "question_type": "scenario",
+      "evidence_quotes": [
+        "The seven-day reporting recommendation is not a separate automatic rejection deadline for faults discovered later."
+      ],
+      "source_chunk_id": "48fb979c-151c-50f1-8dde-5f616fde14b6",
+      "source_heading": "Still Returns and Replacements / Damaged, faulty, wrong or incomplete items",
+      "source_path": "policies/returns.md",
+      "source_alias": "C018",
+      "intent_family": "48fb979c-151c-50f1-8dde-5f616fde14b6",
+      "duplicate_group": "a05980315d8c"
+    },
+    {
+      "question_id": "Q0109",
+      "question": "What details are required when contacting Still customer care to request a return?",
+      "question_type": "direct",
+      "evidence_quotes": [
+        "Contact Still customer care with your order number, the item you want to return and the reason."
+      ],
+      "source_chunk_id": "94ceb7b1-a4cd-5fbe-aacb-1db83be73689",
+      "source_heading": "Still Returns and Replacements / Requesting a return",
+      "source_path": "policies/returns.md",
+      "source_alias": "C019",
+      "intent_family": "94ceb7b1-a4cd-5fbe-aacb-1db83be73689",
+      "duplicate_group": "5c79d614d60c"
+    },
+    {
+      "question_id": "Q0110",
+      "question": "What should you do before you ship any product back to Still?",
+      "question_type": "direct",
+      "evidence_quotes": [
+        "Wait for return instructions before sending anything."
+      ],
+      "source_chunk_id": "94ceb7b1-a4cd-5fbe-aacb-1db83be73689",
+      "source_heading": "Still Returns and Replacements / Requesting a return",
+      "source_path": "policies/returns.md",
+      "source_alias": "C019",
+      "intent_family": "94ceb7b1-a4cd-5fbe-aacb-1db83be73689",
+      "duplicate_group": "e7a09dff0894"
+    },
+    {
+      "question_id": "Q0111",
+      "question": "Which pieces of information do you need to give Still’s support team to start a return?",
+      "question_type": "paraphrase",
+      "evidence_quotes": [
+        "Contact Still customer care with your order number, the item you want to return and the reason."
+      ],
+      "source_chunk_id": "94ceb7b1-a4cd-5fbe-aacb-1db83be73689",
+      "source_heading": "Still Returns and Replacements / Requesting a return",
+      "source_path": "policies/returns.md",
+      "source_alias": "C019",
+      "intent_family": "94ceb7b1-a4cd-5fbe-aacb-1db83be73689",
+      "duplicate_group": "31f57c6b58d9"
+    },
+    {
+      "question_id": "Q0112",
+      "question": "When can you actually send the item back after you’ve asked for a return?",
+      "question_type": "paraphrase",
+      "evidence_quotes": [
+        "Wait for return instructions before sending anything."
+      ],
+      "source_chunk_id": "94ceb7b1-a4cd-5fbe-aacb-1db83be73689",
+      "source_heading": "Still Returns and Replacements / Requesting a return",
+      "source_path": "policies/returns.md",
+      "source_alias": "C019",
+      "intent_family": "94ceb7b1-a4cd-5fbe-aacb-1db83be73689",
+      "duplicate_group": "0cdf2164390f"
+    },
+    {
+      "question_id": "Q0113",
+      "question": "If I received a product that arrived damaged and I want to return it, what steps does Still require before I can ship it back?",
+      "question_type": "scenario",
+      "evidence_quotes": [
+        "Contact Still customer care with your order number, the item you want to return and the reason.",
+        "Wait for return instructions before sending anything."
+      ],
+      "source_chunk_id": "94ceb7b1-a4cd-5fbe-aacb-1db83be73689",
+      "source_heading": "Still Returns and Replacements / Requesting a return",
+      "source_path": "policies/returns.md",
+      "source_alias": "C019",
+      "intent_family": "94ceb7b1-a4cd-5fbe-aacb-1db83be73689",
+      "duplicate_group": "ca9204a82f4f"
+    },
+    {
+      "question_id": "Q0114",
+      "question": "Suppose I have the correct order number but the item is no longer in its original condition; how does Still evaluate my return request?",
+      "question_type": "scenario",
+      "evidence_quotes": [
+        "A request is reviewed against the delivery date, category and item condition."
+      ],
+      "source_chunk_id": "94ceb7b1-a4cd-5fbe-aacb-1db83be73689",
+      "source_heading": "Still Returns and Replacements / Requesting a return",
+      "source_path": "policies/returns.md",
+      "source_alias": "C019",
+      "intent_family": "94ceb7b1-a4cd-5fbe-aacb-1db83be73689",
+      "duplicate_group": "2e58860c1060"
+    },
+    {
+      "question_id": "Q0115",
+      "question": "What must be included when packing the item for return?",
+      "question_type": "direct",
+      "evidence_quotes": [
+        "Pack the correct item securely with its tags, accessories and supplied parts."
+      ],
+      "source_chunk_id": "02ec7b55-f727-51b0-bf3d-ff9263cc5771",
+      "source_heading": "Still Returns and Replacements / Packing, collection and return costs",
+      "source_path": "policies/returns.md",
+      "source_alias": "C020",
+      "intent_family": "02ec7b55-f727-51b0-bf3d-ff9263cc5771",
+      "duplicate_group": "1b125006aaef"
+    },
+    {
+      "question_id": "Q0116",
+      "question": "Under what conditions does Still cover the approved return transport?",
+      "question_type": "direct",
+      "evidence_quotes": [
+        "Still covers the approved return transport for an item verified as damaged on arrival, faulty, incorrect or incomplete."
+      ],
+      "source_chunk_id": "02ec7b55-f727-51b0-bf3d-ff9263cc5771",
+      "source_heading": "Still Returns and Replacements / Packing, collection and return costs",
+      "source_path": "policies/returns.md",
+      "source_alias": "C020",
+      "intent_family": "02ec7b55-f727-51b0-bf3d-ff9263cc5771",
+      "duplicate_group": "35909db7cd7a"
+    },
+    {
+      "question_id": "Q0117",
+      "question": "How should I prepare the box before sending it back?",
+      "question_type": "paraphrase",
+      "evidence_quotes": [
+        "Pack the correct item securely with its tags, accessories and supplied parts."
+      ],
+      "source_chunk_id": "02ec7b55-f727-51b0-bf3d-ff9263cc5771",
+      "source_heading": "Still Returns and Replacements / Packing, collection and return costs",
+      "source_path": "policies/returns.md",
+      "source_alias": "C020",
+      "intent_family": "02ec7b55-f727-51b0-bf3d-ff9263cc5771",
+      "duplicate_group": "919b8c113d50"
+    },
+    {
+      "question_id": "Q0118",
+      "question": "When can I be charged for return shipping?",
+      "question_type": "paraphrase",
+      "evidence_quotes": [
+        "For change-of-mind returns, any return transport charge must be disclosed before you agree to the arrangement. There is no fixed charge published in this policy."
+      ],
+      "source_chunk_id": "02ec7b55-f727-51b0-bf3d-ff9263cc5771",
+      "source_heading": "Still Returns and Replacements / Packing, collection and return costs",
+      "source_path": "policies/returns.md",
+      "source_alias": "C020",
+      "intent_family": "02ec7b55-f727-51b0-bf3d-ff9263cc5771",
+      "duplicate_group": "498e24b4a6e7"
+    },
+    {
+      "question_id": "Q0119",
+      "question": "I received a shoe that arrived damaged. What steps should I follow to return it according to the policy?",
+      "question_type": "scenario",
+      "evidence_quotes": [
+        "Still covers the approved return transport for an item verified as damaged on arrival, faulty, incorrect or incomplete."
+      ],
+      "source_chunk_id": "02ec7b55-f727-51b0-bf3d-ff9263cc5771",
+      "source_heading": "Still Returns and Replacements / Packing, collection and return costs",
+      "source_path": "policies/returns.md",
+      "source_alias": "C020",
+      "intent_family": "02ec7b55-f727-51b0-bf3d-ff9263cc5771",
+      "duplicate_group": "774275536b76"
+    },
+    {
+      "question_id": "Q0120",
+      "question": "I want to return an item because I changed my mind. What do I need to know about any possible shipping fees?",
+      "question_type": "scenario",
+      "evidence_quotes": [
+        "For change-of-mind returns, any return transport charge must be disclosed before you agree to the arrangement. There is no fixed charge published in this policy."
+      ],
+      "source_chunk_id": "02ec7b55-f727-51b0-bf3d-ff9263cc5771",
+      "source_heading": "Still Returns and Replacements / Packing, collection and return costs",
+      "source_path": "policies/returns.md",
+      "source_alias": "C020",
+      "intent_family": "02ec7b55-f727-51b0-bf3d-ff9263cc5771",
+      "duplicate_group": "6fa058d637ec"
+    },
+    {
+      "question_id": "Q0121",
+      "question": "What does a replacement provide according to Still Returns and Replacements?",
+      "question_type": "direct",
+      "evidence_quotes": [
+        "A replacement provides the same product when an approved problem can be resolved and stock is available."
+      ],
+      "source_chunk_id": "94bba8a6-02e5-55f0-973e-7ddc83571090",
+      "source_heading": "Still Returns and Replacements / Replacements, exchanges and refunds",
+      "source_path": "policies/returns.md",
+      "source_alias": "C021",
+      "intent_family": "94bba8a6-02e5-55f0-973e-7ddc83571090",
+      "duplicate_group": "4674e75e5556"
+    },
+    {
+      "question_id": "Q0122",
+      "question": "Under what conditions can a size or colour exchange be offered?",
+      "question_type": "direct",
+      "evidence_quotes": [
+        "A size or colour exchange depends on availability and review of the returned item."
+      ],
+      "source_chunk_id": "94bba8a6-02e5-55f0-973e-7ddc83571090",
+      "source_heading": "Still Returns and Replacements / Replacements, exchanges and refunds",
+      "source_path": "policies/returns.md",
+      "source_alias": "C021",
+      "intent_family": "94bba8a6-02e5-55f0-973e-7ddc83571090",
+      "duplicate_group": "2a4434f7fab1"
+    },
+    {
+      "question_id": "Q0123",
+      "question": "How does Still handle a replacement request if the item isn’t in stock?",
+      "question_type": "paraphrase",
+      "evidence_quotes": [
+        "If the requested replacement or exchange is unavailable, customer care will explain the available resolution, including a refund where approved."
+      ],
+      "source_chunk_id": "94bba8a6-02e5-55f0-973e-7ddc83571090",
+      "source_heading": "Still Returns and Replacements / Replacements, exchanges and refunds",
+      "source_path": "policies/returns.md",
+      "source_alias": "C021",
+      "intent_family": "94bba8a6-02e5-55f0-973e-7ddc83571090",
+      "duplicate_group": "b13ec04b0e0e"
+    },
+    {
+      "question_id": "Q0124",
+      "question": "What role does a support chat play in processing returns, replacements, or refunds?",
+      "question_type": "paraphrase",
+      "evidence_quotes": [
+        "A support chat cannot itself complete a return, replacement or refund."
+      ],
+      "source_chunk_id": "94bba8a6-02e5-55f0-973e-7ddc83571090",
+      "source_heading": "Still Returns and Replacements / Replacements, exchanges and refunds",
+      "source_path": "policies/returns.md",
+      "source_alias": "C021",
+      "intent_family": "94bba8a6-02e5-55f0-973e-7ddc83571090",
+      "duplicate_group": "9e4d7f586f56"
+    },
+    {
+      "question_id": "Q0125",
+      "question": "If a customer returns a product that is missing parts, what will Still’s customer care do?",
+      "question_type": "scenario",
+      "evidence_quotes": [
+        "Returns may be inspected for identity, completeness and condition. If a return cannot be accepted, customer care will explain the reason and available next steps."
+      ],
+      "source_chunk_id": "94bba8a6-02e5-55f0-973e-7ddc83571090",
+      "source_heading": "Still Returns and Replacements / Replacements, exchanges and refunds",
+      "source_path": "policies/returns.md",
+      "source_alias": "C021",
+      "intent_family": "94bba8a6-02e5-55f0-973e-7ddc83571090",
+      "duplicate_group": "64346bd9717a"
+    },
+    {
+      "question_id": "Q0126",
+      "question": "A buyer wants to exchange a shirt for a different colour but the item is out of stock; what outcome does Still’s policy suggest?",
+      "question_type": "scenario",
+      "evidence_quotes": [
+        "If the requested replacement or exchange is unavailable, customer care will explain the available resolution, including a refund where approved."
+      ],
+      "source_chunk_id": "94bba8a6-02e5-55f0-973e-7ddc83571090",
+      "source_heading": "Still Returns and Replacements / Replacements, exchanges and refunds",
+      "source_path": "policies/returns.md",
+      "source_alias": "C021",
+      "intent_family": "94bba8a6-02e5-55f0-973e-7ddc83571090",
+      "duplicate_group": "664de537fe3f"
+    },
+    {
+      "question_id": "Q0127",
+      "question": "Who is identified as the provider of an item when buying on Still?",
+      "question_type": "direct",
+      "evidence_quotes": [
+        "The seller named on a product identifies who offers that item."
+      ],
+      "source_chunk_id": "18463018-aaae-550b-8d04-42b5ce9bcd25",
+      "source_heading": "Still Marketplace and Sellers / Buying from sellers on Still",
+      "source_path": "policies/sellers.md",
+      "source_alias": "C022",
+      "intent_family": "18463018-aaae-550b-8d04-42b5ce9bcd25",
+      "duplicate_group": "1c9cda9176ac"
+    },
+    {
+      "question_id": "Q0128",
+      "question": "Can items in the same shopping bag be shipped separately?",
+      "question_type": "direct",
+      "evidence_quotes": [
+        "Products in the same shopping bag may come from different sellers and may arrive in separate shipments."
+      ],
+      "source_chunk_id": "18463018-aaae-550b-8d04-42b5ce9bcd25",
+      "source_heading": "Still Marketplace and Sellers / Buying from sellers on Still",
+      "source_path": "policies/sellers.md",
+      "source_alias": "C022",
+      "intent_family": "18463018-aaae-550b-8d04-42b5ce9bcd25",
+      "duplicate_group": "31259a899845"
+    },
+    {
+      "question_id": "Q0129",
+      "question": "What should I check before ordering a product on Still?",
+      "question_type": "paraphrase",
+      "evidence_quotes": [
+        "Before ordering, review the product description, size, colour, material, included items, price and seller name."
+      ],
+      "source_chunk_id": "18463018-aaae-550b-8d04-42b5ce9bcd25",
+      "source_heading": "Still Marketplace and Sellers / Buying from sellers on Still",
+      "source_path": "policies/sellers.md",
+      "source_alias": "C022",
+      "intent_family": "18463018-aaae-550b-8d04-42b5ce9bcd25",
+      "duplicate_group": "bea1d1810c45"
+    },
+    {
+      "question_id": "Q0130",
+      "question": "Do photos and customer opinions influence the choice of a product on Still?",
+      "question_type": "paraphrase",
+      "evidence_quotes": [
+        "Photos and customer opinions can help you choose"
+      ],
+      "source_chunk_id": "18463018-aaae-550b-8d04-42b5ce9bcd25",
+      "source_heading": "Still Marketplace and Sellers / Buying from sellers on Still",
+      "source_path": "policies/sellers.md",
+      "source_alias": "C022",
+      "intent_family": "18463018-aaae-550b-8d04-42b5ce9bcd25",
+      "duplicate_group": "3e3f4fd429e8"
+    },
+    {
+      "question_id": "Q0131",
+      "question": "If I add a shirt from Seller A and shoes from Seller B to the same cart, will I receive one combined shipment or separate ones?",
+      "question_type": "scenario",
+      "evidence_quotes": [
+        "Products in the same shopping bag may come from different sellers and may arrive in separate shipments."
+      ],
+      "source_chunk_id": "18463018-aaae-550b-8d04-42b5ce9bcd25",
+      "source_heading": "Still Marketplace and Sellers / Buying from sellers on Still",
+      "source_path": "policies/sellers.md",
+      "source_alias": "C022",
+      "intent_family": "18463018-aaae-550b-8d04-42b5ce9bcd25",
+      "duplicate_group": "f7083ece6d28"
+    },
+    {
+      "question_id": "Q0132",
+      "question": "When I place an order, how does Still know which exact product I purchased?",
+      "question_type": "scenario",
+      "evidence_quotes": [
+        "the selected product and order details identify what you purchased."
+      ],
+      "source_chunk_id": "18463018-aaae-550b-8d04-42b5ce9bcd25",
+      "source_heading": "Still Marketplace and Sellers / Buying from sellers on Still",
+      "source_path": "policies/sellers.md",
+      "source_alias": "C022",
+      "intent_family": "18463018-aaae-550b-8d04-42b5ce9bcd25",
+      "duplicate_group": "80d74566bb82"
+    },
+    {
+      "question_id": "Q0133",
+      "question": "What common shopping terms does Still provide for all sellers?",
+      "question_type": "direct",
+      "evidence_quotes": [
+        "Still's Payments, Shipping and Delivery, Returns and Replacements, and Refunds policies provide the common shopping terms."
+      ],
+      "source_chunk_id": "9e00236f-9e06-50b7-b17a-0c36580294fd",
+      "source_heading": "Still Marketplace and Sellers / Store policies and seller terms",
+      "source_path": "policies/sellers.md",
+      "source_alias": "C023",
+      "intent_family": "9e00236f-9e06-50b7-b17a-0c36580294fd",
+      "duplicate_group": "fe553cfc085f"
+    },
+    {
+      "question_id": "Q0134",
+      "question": "Are seller‑specific policies automatically applied to all items sold by that seller?",
+      "question_type": "direct",
+      "evidence_quotes": [
+        "A seller-specific term applies only where it is explicitly published for that seller and item."
+      ],
+      "source_chunk_id": "9e00236f-9e06-50b7-b17a-0c36580294fd",
+      "source_heading": "Still Marketplace and Sellers / Store policies and seller terms",
+      "source_path": "policies/sellers.md",
+      "source_alias": "C023",
+      "intent_family": "9e00236f-9e06-50b7-b17a-0c36580294fd",
+      "duplicate_group": "b6a06a1bed88"
+    },
+    {
+      "question_id": "Q0135",
+      "question": "Do statements about one seller's policies automatically cover another seller's products?",
+      "question_type": "paraphrase",
+      "evidence_quotes": [
+        "A statement about one seller does not apply automatically to another seller's products."
+      ],
+      "source_chunk_id": "9e00236f-9e06-50b7-b17a-0c36580294fd",
+      "source_heading": "Still Marketplace and Sellers / Store policies and seller terms",
+      "source_path": "policies/sellers.md",
+      "source_alias": "C023",
+      "intent_family": "9e00236f-9e06-50b7-b17a-0c36580294fd",
+      "duplicate_group": "7f8b78385f29"
+    },
+    {
+      "question_id": "Q0136",
+      "question": "Can I expect Still to have separate return windows for each individual seller?",
+      "question_type": "paraphrase",
+      "evidence_quotes": [
+        "Still does not currently publish individual seller policy supplements, separate seller return windows or seller-specific service guarantees in this policy."
+      ],
+      "source_chunk_id": "9e00236f-9e06-50b7-b17a-0c36580294fd",
+      "source_heading": "Still Marketplace and Sellers / Store policies and seller terms",
+      "source_path": "policies/sellers.md",
+      "source_alias": "C023",
+      "intent_family": "9e00236f-9e06-50b7-b17a-0c36580294fd",
+      "duplicate_group": "8f4fdf667f0a"
+    },
+    {
+      "question_id": "Q0137",
+      "question": "If I need a term that isn’t listed in Still’s general policy, what should I do?",
+      "question_type": "scenario",
+      "evidence_quotes": [
+        "Please contact Still customer care if you need a term that is not available."
+      ],
+      "source_chunk_id": "9e00236f-9e06-50b7-b17a-0c36580294fd",
+      "source_heading": "Still Marketplace and Sellers / Store policies and seller terms",
+      "source_path": "policies/sellers.md",
+      "source_alias": "C023",
+      "intent_family": "9e00236f-9e06-50b7-b17a-0c36580294fd",
+      "duplicate_group": "91a6cb380e83"
+    },
+    {
+      "question_id": "Q0138",
+      "question": "A friend bought an item from a different marketplace and wants to know if that marketplace’s policy applies to their Still purchase; what’s the answer?",
+      "question_type": "scenario",
+      "evidence_quotes": [
+        "Another marketplace's policy is not part of your Still purchase."
+      ],
+      "source_chunk_id": "9e00236f-9e06-50b7-b17a-0c36580294fd",
+      "source_heading": "Still Marketplace and Sellers / Store policies and seller terms",
+      "source_path": "policies/sellers.md",
+      "source_alias": "C023",
+      "intent_family": "9e00236f-9e06-50b7-b17a-0c36580294fd",
+      "duplicate_group": "5a526ca5c6e2"
+    },
+    {
+      "question_id": "Q0139",
+      "question": "What does a seller service rating summarise?",
+      "question_type": "direct",
+      "evidence_quotes": [
+        "A seller service rating summarises customer feedback about the seller's service."
+      ],
+      "source_chunk_id": "c9e135f8-c3f8-5758-894b-cc981a78bdc0",
+      "source_heading": "Still Marketplace and Sellers / Seller service ratings",
+      "source_path": "policies/sellers.md",
+      "source_alias": "C024",
+      "intent_family": "c9e135f8-c3f8-5758-894b-cc981a78bdc0",
+      "duplicate_group": "328ca94fa1b6"
+    },
+    {
+      "question_id": "Q0140",
+      "question": "What is indicated when a seller has no ratings displayed?",
+      "question_type": "direct",
+      "evidence_quotes": [
+        "A seller with no ratings has no average score; this does not mean the seller has received a zero-star rating."
+      ],
+      "source_chunk_id": "c9e135f8-c3f8-5758-894b-cc981a78bdc0",
+      "source_heading": "Still Marketplace and Sellers / Seller service ratings",
+      "source_path": "policies/sellers.md",
+      "source_alias": "C024",
+      "intent_family": "c9e135f8-c3f8-5758-894b-cc981a78bdc0",
+      "duplicate_group": "e91204a8367e"
+    },
+    {
+      "question_id": "Q0141",
+      "question": "How does the system show a seller’s average score and rating count?",
+      "question_type": "paraphrase",
+      "evidence_quotes": [
+        "Where available, Still displays an average score and the number of ratings behind it."
+      ],
+      "source_chunk_id": "c9e135f8-c3f8-5758-894b-cc981a78bdc0",
+      "source_heading": "Still Marketplace and Sellers / Seller service ratings",
+      "source_path": "policies/sellers.md",
+      "source_alias": "C024",
+      "intent_family": "c9e135f8-c3f8-5758-894b-cc981a78bdc0",
+      "duplicate_group": "0d218585433b"
+    },
+    {
+      "question_id": "Q0142",
+      "question": "Does the displayed summary guarantee future service quality?",
+      "question_type": "paraphrase",
+      "evidence_quotes": [
+        "The displayed summary is not an individual review history, a guarantee of future service or a certification of every item a seller offers."
+      ],
+      "source_chunk_id": "c9e135f8-c3f8-5758-894b-cc981a78bdc0",
+      "source_heading": "Still Marketplace and Sellers / Seller service ratings",
+      "source_path": "policies/sellers.md",
+      "source_alias": "C024",
+      "intent_family": "c9e135f8-c3f8-5758-894b-cc981a78bdc0",
+      "duplicate_group": "235680ba5506"
+    },
+    {
+      "question_id": "Q0143",
+      "question": "If I see a seller with an average score based on a small number of ratings, what does that tell me about the feedback amount?",
+      "question_type": "scenario",
+      "evidence_quotes": [
+        "Averages based on different numbers of ratings may represent different amounts of feedback."
+      ],
+      "source_chunk_id": "c9e135f8-c3f8-5758-894b-cc981a78bdc0",
+      "source_heading": "Still Marketplace and Sellers / Seller service ratings",
+      "source_path": "policies/sellers.md",
+      "source_alias": "C024",
+      "intent_family": "c9e135f8-c3f8-5758-894b-cc981a78bdc0",
+      "duplicate_group": "67d608599614"
+    },
+    {
+      "question_id": "Q0144",
+      "question": "I’m looking at a seller that shows no average score; does that mean they have a zero-star rating?",
+      "question_type": "scenario",
+      "evidence_quotes": [
+        "A seller with no ratings has no average score; this does not mean the seller has received a zero-star rating."
+      ],
+      "source_chunk_id": "c9e135f8-c3f8-5758-894b-cc981a78bdc0",
+      "source_heading": "Still Marketplace and Sellers / Seller service ratings",
+      "source_path": "policies/sellers.md",
+      "source_alias": "C024",
+      "intent_family": "c9e135f8-c3f8-5758-894b-cc981a78bdc0",
+      "duplicate_group": "3595064cedb0"
+    },
+    {
+      "question_id": "Q0145",
+      "question": "What do product ratings and reviews describe?",
+      "question_type": "direct",
+      "evidence_quotes": [
+        "Product ratings and reviews describe customer experiences with a particular product."
+      ],
+      "source_chunk_id": "3945cf77-58e2-5841-9aa5-fc2b177fa676",
+      "source_heading": "Still Marketplace and Sellers / Product ratings and customer reviews",
+      "source_path": "policies/sellers.md",
+      "source_alias": "C025",
+      "intent_family": "3945cf77-58e2-5841-9aa5-fc2b177fa676",
+      "duplicate_group": "e581a7002cc1"
+    },
+    {
+      "question_id": "Q0146",
+      "question": "Are product reviews linked to the seller's service rating?",
+      "question_type": "direct",
+      "evidence_quotes": [
+        "They are separate from the seller's service rating."
+      ],
+      "source_chunk_id": "3945cf77-58e2-5841-9aa5-fc2b177fa676",
+      "source_heading": "Still Marketplace and Sellers / Product ratings and customer reviews",
+      "source_path": "policies/sellers.md",
+      "source_alias": "C025",
+      "intent_family": "3945cf77-58e2-5841-9aa5-fc2b177fa676",
+      "duplicate_group": "e1970bb3644a"
+    },
+    {
+      "question_id": "Q0147",
+      "question": "How are opinions about fit, comfort, colour, and durability characterized?",
+      "question_type": "paraphrase",
+      "evidence_quotes": [
+        "Fit, comfort, colour and durability comments are opinions and can vary with personal preference and use."
+      ],
+      "source_chunk_id": "3945cf77-58e2-5841-9aa5-fc2b177fa676",
+      "source_heading": "Still Marketplace and Sellers / Product ratings and customer reviews",
+      "source_path": "policies/sellers.md",
+      "source_alias": "C025",
+      "intent_family": "3945cf77-58e2-5841-9aa5-fc2b177fa676",
+      "duplicate_group": "a23f129a2f85"
+    },
+    {
+      "question_id": "Q0148",
+      "question": "Do reviews affect the return window or warranty?",
+      "question_type": "paraphrase",
+      "evidence_quotes": [
+        "A review is not a change to the return window, a warranty or a promise that a product will perform identically for every customer."
+      ],
+      "source_chunk_id": "3945cf77-58e2-5841-9aa5-fc2b177fa676",
+      "source_heading": "Still Marketplace and Sellers / Product ratings and customer reviews",
+      "source_path": "policies/sellers.md",
+      "source_alias": "C025",
+      "intent_family": "3945cf77-58e2-5841-9aa5-fc2b177fa676",
+      "duplicate_group": "2d83be3d48b5"
+    },
+    {
+      "question_id": "Q0149",
+      "question": "If I see a review that isn’t tied to a purchase, should I consider it a verified endorsement?",
+      "question_type": "scenario",
+      "evidence_quotes": [
+        "A review that is not linked to a purchase should not be treated as a verified-purchase endorsement."
+      ],
+      "source_chunk_id": "3945cf77-58e2-5841-9aa5-fc2b177fa676",
+      "source_heading": "Still Marketplace and Sellers / Product ratings and customer reviews",
+      "source_path": "policies/sellers.md",
+      "source_alias": "C025",
+      "intent_family": "3945cf77-58e2-5841-9aa5-fc2b177fa676",
+      "duplicate_group": "bb1782274094"
+    },
+    {
+      "question_id": "Q0150",
+      "question": "As a buyer noticing misleading product information, what should I do?",
+      "question_type": "scenario",
+      "evidence_quotes": [
+        "Report misleading or suspicious product information to Still customer care."
+      ],
+      "source_chunk_id": "3945cf77-58e2-5841-9aa5-fc2b177fa676",
+      "source_heading": "Still Marketplace and Sellers / Product ratings and customer reviews",
+      "source_path": "policies/sellers.md",
+      "source_alias": "C025",
+      "intent_family": "3945cf77-58e2-5841-9aa5-fc2b177fa676",
+      "duplicate_group": "06476e4e372d"
+    },
+    {
+      "question_id": "Q0151",
+      "question": "What should a customer do if they receive a wrong item?",
+      "question_type": "direct",
+      "evidence_quotes": [
+        "For a wrong item, missing contents, damaged delivery or delayed refund, contact Still customer care with the order number, item and seller name if available."
+      ],
+      "source_chunk_id": "89d54695-a934-5dc0-8b53-07480371e76d",
+      "source_heading": "Still Marketplace and Sellers / Order problems and seller communication",
+      "source_path": "policies/sellers.md",
+      "source_alias": "C026",
+      "intent_family": "89d54695-a934-5dc0-8b53-07480371e76d",
+      "duplicate_group": "c5ae3968f2ee"
+    },
+    {
+      "question_id": "Q0152",
+      "question": "Does Still provide seller phone numbers or email addresses to customers?",
+      "question_type": "direct",
+      "evidence_quotes": [
+        "Still does not provide seller phone numbers, email addresses, private business records or a direct seller messaging service through support chat."
+      ],
+      "source_chunk_id": "89d54695-a934-5dc0-8b53-07480371e76d",
+      "source_heading": "Still Marketplace and Sellers / Order problems and seller communication",
+      "source_path": "policies/sellers.md",
+      "source_alias": "C026",
+      "intent_family": "89d54695-a934-5dc0-8b53-07480371e76d",
+      "duplicate_group": "053e2fa187eb"
+    },
+    {
+      "question_id": "Q0153",
+      "question": "How can I report a missing part in my order?",
+      "question_type": "paraphrase",
+      "evidence_quotes": [
+        "For a wrong item, missing contents, damaged delivery or delayed refund, contact Still customer care with the order number, item and seller name if available."
+      ],
+      "source_chunk_id": "89d54695-a934-5dc0-8b53-07480371e76d",
+      "source_heading": "Still Marketplace and Sellers / Order problems and seller communication",
+      "source_path": "policies/sellers.md",
+      "source_alias": "C026",
+      "intent_family": "89d54695-a934-5dc0-8b53-07480371e76d",
+      "duplicate_group": "d41c677d3e19"
+    },
+    {
+      "question_id": "Q0154",
+      "question": "Can I talk to the seller directly through Still's support chat?",
+      "question_type": "paraphrase",
+      "evidence_quotes": [
+        "Still does not provide seller phone numbers, email addresses, private business records or a direct seller messaging service through support chat."
+      ],
+      "source_chunk_id": "89d54695-a934-5dc0-8b53-07480371e76d",
+      "source_heading": "Still Marketplace and Sellers / Order problems and seller communication",
+      "source_path": "policies/sellers.md",
+      "source_alias": "C026",
+      "intent_family": "89d54695-a934-5dc0-8b53-07480371e76d",
+      "duplicate_group": "d986a74f94b0"
+    },
+    {
+      "question_id": "Q0155",
+      "question": "I ordered a product that arrived damaged and I have the order number; what steps should I take to get help?",
+      "question_type": "scenario",
+      "evidence_quotes": [
+        "For a wrong item, missing contents, damaged delivery or delayed refund, contact Still customer care with the order number, item and seller name if available."
+      ],
+      "source_chunk_id": "89d54695-a934-5dc0-8b53-07480371e76d",
+      "source_heading": "Still Marketplace and Sellers / Order problems and seller communication",
+      "source_path": "policies/sellers.md",
+      "source_alias": "C026",
+      "intent_family": "89d54695-a934-5dc0-8b53-07480371e76d",
+      "duplicate_group": "94603dfd340b"
+    },
+    {
+      "question_id": "Q0156",
+      "question": "I want to ask the seller about my refund, but I only have a support reference; should I contact the seller directly?",
+      "question_type": "scenario",
+      "evidence_quotes": [
+        "Do not move a payment or refund conversation to an unverified contact claiming to represent a seller."
+      ],
+      "source_chunk_id": "89d54695-a934-5dc0-8b53-07480371e76d",
+      "source_heading": "Still Marketplace and Sellers / Order problems and seller communication",
+      "source_path": "policies/sellers.md",
+      "source_alias": "C026",
+      "intent_family": "89d54695-a934-5dc0-8b53-07480371e76d",
+      "duplicate_group": "d47d6c57c898"
+    },
+    {
+      "question_id": "Q0157",
+      "question": "Does a seller rating create an extra warranty period?",
+      "question_type": "direct",
+      "evidence_quotes": [
+        "A seller rating, positive review or general product description does not create an extra warranty period."
+      ],
+      "source_chunk_id": "6cee05eb-3049-5dd5-8255-eefdf72f8139",
+      "source_heading": "Still Marketplace and Sellers / Warranties and seller commitments",
+      "source_path": "policies/sellers.md",
+      "source_alias": "C027",
+      "intent_family": "6cee05eb-3049-5dd5-8255-eefdf72f8139",
+      "duplicate_group": "dea6f9debd09"
+    },
+    {
+      "question_id": "Q0158",
+      "question": "Can a product problem be reported when no additional warranty information is available?",
+      "question_type": "direct",
+      "evidence_quotes": [
+        "A product problem can still be reported when no additional warranty information is available."
+      ],
+      "source_chunk_id": "6cee05eb-3049-5dd5-8255-eefdf72f8139",
+      "source_heading": "Still Marketplace and Sellers / Warranties and seller commitments",
+      "source_path": "policies/sellers.md",
+      "source_alias": "C027",
+      "intent_family": "6cee05eb-3049-5dd5-8255-eefdf72f8139",
+      "duplicate_group": "08c17d021e19"
+    },
+    {
+      "question_id": "Q0159",
+      "question": "Is an extra warranty only valid if it was specifically provided with the item?",
+      "question_type": "paraphrase",
+      "evidence_quotes": [
+        "An additional warranty or product guarantee applies only if it was explicitly supplied for the item."
+      ],
+      "source_chunk_id": "6cee05eb-3049-5dd5-8255-eefdf72f8139",
+      "source_heading": "Still Marketplace and Sellers / Warranties and seller commitments",
+      "source_path": "policies/sellers.md",
+      "source_alias": "C027",
+      "intent_family": "6cee05eb-3049-5dd5-8255-eefdf72f8139",
+      "duplicate_group": "4414cb113811"
+    },
+    {
+      "question_id": "Q0160",
+      "question": "Do positive reviews or a high seller rating give me any extra protection for my purchase?",
+      "question_type": "paraphrase",
+      "evidence_quotes": [
+        "A seller rating, positive review or general product description does not create an extra warranty period."
+      ],
+      "source_chunk_id": "6cee05eb-3049-5dd5-8255-eefdf72f8139",
+      "source_heading": "Still Marketplace and Sellers / Warranties and seller commitments",
+      "source_path": "policies/sellers.md",
+      "source_alias": "C027",
+      "intent_family": "6cee05eb-3049-5dd5-8255-eefdf72f8139",
+      "duplicate_group": "143261c1bfbb"
+    },
+    {
+      "question_id": "Q0161",
+      "question": "I received a product that broke, but the seller only has a 5‑star rating and no warranty paperwork. What can I do about a replacement?",
+      "question_type": "scenario",
+      "evidence_quotes": [
+        "A seller's responsibility, replacement availability or compensation cannot be established from its rating alone.",
+        "A product problem can still be reported when no additional warranty information is available."
+      ],
+      "source_chunk_id": "6cee05eb-3049-5dd5-8255-eefdf72f8139",
+      "source_heading": "Still Marketplace and Sellers / Warranties and seller commitments",
+      "source_path": "policies/sellers.md",
+      "source_alias": "C027",
+      "intent_family": "6cee05eb-3049-5dd5-8255-eefdf72f8139",
+      "duplicate_group": "2bc753ec1a4e"
+    },
+    {
+      "question_id": "Q0162",
+      "question": "My item arrived without any warranty documents. If it fails, can I still contact customer care to report the issue?",
+      "question_type": "scenario",
+      "evidence_quotes": [
+        "A product problem can still be reported when no additional warranty information is available.",
+        "Customer care can help identify the information available for an order and review a reported issue."
+      ],
+      "source_chunk_id": "6cee05eb-3049-5dd5-8255-eefdf72f8139",
+      "source_heading": "Still Marketplace and Sellers / Warranties and seller commitments",
+      "source_path": "policies/sellers.md",
+      "source_alias": "C027",
+      "intent_family": "6cee05eb-3049-5dd5-8255-eefdf72f8139",
+      "duplicate_group": "76f9fe083967"
+    },
+    {
+      "question_id": "Q0163",
+      "question": "How many calendar days after placing an order does Still's standard checkout schedule delivery?",
+      "question_type": "direct",
+      "evidence_quotes": [
+        "Standard checkout schedules delivery five calendar days after the order is placed."
+      ],
+      "source_chunk_id": "3d76ea2c-da5d-56b3-847a-339fc3406dc3",
+      "source_heading": "Still Shipping and Delivery / Delivery dates and coverage",
+      "source_path": "policies/shipping.md",
+      "source_alias": "C028",
+      "intent_family": "3d76ea2c-da5d-56b3-847a-339fc3406dc3",
+      "duplicate_group": "8ec259871a3d"
+    },
+    {
+      "question_id": "Q0164",
+      "question": "What should a customer do if they are unsure whether their location is covered by Still's delivery service?",
+      "question_type": "direct",
+      "evidence_quotes": [
+        "Please contact customer care if delivery coverage for your location is unclear."
+      ],
+      "source_chunk_id": "3d76ea2c-da5d-56b3-847a-339fc3406dc3",
+      "source_heading": "Still Shipping and Delivery / Delivery dates and coverage",
+      "source_path": "policies/shipping.md",
+      "source_alias": "C028",
+      "intent_family": "3d76ea2c-da5d-56b3-847a-339fc3406dc3",
+      "duplicate_group": "ac25dbb1f6e6"
+    },
+    {
+      "question_id": "Q0165",
+      "question": "Can I rely on the general delivery schedule shown in the order details to confirm that my order has arrived?",
+      "question_type": "paraphrase",
+      "evidence_quotes": [
+        "A general delivery schedule is not confirmation that a particular order has arrived"
+      ],
+      "source_chunk_id": "3d76ea2c-da5d-56b3-847a-339fc3406dc3",
+      "source_heading": "Still Shipping and Delivery / Delivery dates and coverage",
+      "source_path": "policies/shipping.md",
+      "source_alias": "C028",
+      "intent_family": "3d76ea2c-da5d-56b3-847a-339fc3406dc3",
+      "duplicate_group": "b6d92fb69148"
+    },
+    {
+      "question_id": "Q0166",
+      "question": "Is there an option to upgrade to express delivery or ship internationally with Still?",
+      "question_type": "paraphrase",
+      "evidence_quotes": [
+        "Still does not currently publish an international shipping service or an express-delivery upgrade."
+      ],
+      "source_chunk_id": "3d76ea2c-da5d-56b3-847a-339fc3406dc3",
+      "source_heading": "Still Shipping and Delivery / Delivery dates and coverage",
+      "source_path": "policies/shipping.md",
+      "source_alias": "C028",
+      "intent_family": "3d76ea2c-da5d-56b3-847a-339fc3406dc3",
+      "duplicate_group": "ec3a1d40162e"
+    },
+    {
+      "question_id": "Q0167",
+      "question": "If I have an existing order that shows a different delivery promise than the standard five‑day schedule, which date should I consider the true expected delivery?",
+      "question_type": "scenario",
+      "evidence_quotes": [
+        "An existing order or an individual parcel may have a different recorded delivery promise; the date shown for that parcel takes priority over the general order date."
+      ],
+      "source_chunk_id": "3d76ea2c-da5d-56b3-847a-339fc3406dc3",
+      "source_heading": "Still Shipping and Delivery / Delivery dates and coverage",
+      "source_path": "policies/shipping.md",
+      "source_alias": "C028",
+      "intent_family": "3d76ea2c-da5d-56b3-847a-339fc3406dc3",
+      "duplicate_group": "007c899e0305"
+    },
+    {
+      "question_id": "Q0168",
+      "question": "My address is in a remote area and I'm not sure if Still can deliver there; what information does the policy provide about delivery availability?",
+      "question_type": "scenario",
+      "evidence_quotes": [
+        "Delivery availability depends on the address and fulfilment arrangements for the order."
+      ],
+      "source_chunk_id": "3d76ea2c-da5d-56b3-847a-339fc3406dc3",
+      "source_heading": "Still Shipping and Delivery / Delivery dates and coverage",
+      "source_path": "policies/shipping.md",
+      "source_alias": "C028",
+      "intent_family": "3d76ea2c-da5d-56b3-847a-339fc3406dc3",
+      "duplicate_group": "347795f52019"
+    },
+    {
+      "question_id": "Q0169",
+      "question": "Are delivery charges included in the checkout total before confirming a purchase?",
+      "question_type": "direct",
+      "evidence_quotes": [
+        "Any delivery charge must be included in the checkout total before you confirm the purchase."
+      ],
+      "source_chunk_id": "5ec30f6b-55b9-557f-bb64-f9f5e3b4e01c",
+      "source_heading": "Still Shipping and Delivery / Delivery charges and order details",
+      "source_path": "policies/shipping.md",
+      "source_alias": "C029",
+      "intent_family": "5ec30f6b-55b9-557f-bb64-f9f5e3b4e01c",
+      "duplicate_group": "e4843c077872"
+    },
+    {
+      "question_id": "Q0170",
+      "question": "Does changing the address in my profile automatically update the address on an existing order?",
+      "question_type": "direct",
+      "evidence_quotes": [
+        "Changing an address in your profile does not change an existing order."
+      ],
+      "source_chunk_id": "5ec30f6b-55b9-557f-bb64-f9f5e3b4e01c",
+      "source_heading": "Still Shipping and Delivery / Delivery charges and order details",
+      "source_path": "policies/shipping.md",
+      "source_alias": "C029",
+      "intent_family": "5ec30f6b-55b9-557f-bb64-f9f5e3b4e01c",
+      "duplicate_group": "55c255ee7226"
+    },
+    {
+      "question_id": "Q0171",
+      "question": "Do I need to pay for shipping separately after I place an order on Still?",
+      "question_type": "paraphrase",
+      "evidence_quotes": [
+        "No separate delivery payment is due outside Still"
+      ],
+      "source_chunk_id": "5ec30f6b-55b9-557f-bb64-f9f5e3b4e01c",
+      "source_heading": "Still Shipping and Delivery / Delivery charges and order details",
+      "source_path": "policies/shipping.md",
+      "source_alias": "C029",
+      "intent_family": "5ec30f6b-55b9-557f-bb64-f9f5e3b4e01c",
+      "duplicate_group": "a0f0178790e1"
+    },
+    {
+      "question_id": "Q0172",
+      "question": "Is there a free‑shipping minimum amount I can reach to avoid delivery fees?",
+      "question_type": "paraphrase",
+      "evidence_quotes": [
+        "there is no published free-shipping threshold."
+      ],
+      "source_chunk_id": "5ec30f6b-55b9-557f-bb64-f9f5e3b4e01c",
+      "source_heading": "Still Shipping and Delivery / Delivery charges and order details",
+      "source_path": "policies/shipping.md",
+      "source_alias": "C029",
+      "intent_family": "5ec30f6b-55b9-557f-bb64-f9f5e3b4e01c",
+      "duplicate_group": "246d1eb999cb"
+    },
+    {
+      "question_id": "Q0173",
+      "question": "I just placed an order but notice the address is wrong; what should I do?",
+      "question_type": "scenario",
+      "evidence_quotes": [
+        "Contact Still customer care promptly if an order has an address error."
+      ],
+      "source_chunk_id": "5ec30f6b-55b9-557f-bb64-f9f5e3b4e01c",
+      "source_heading": "Still Shipping and Delivery / Delivery charges and order details",
+      "source_path": "policies/shipping.md",
+      "source_alias": "C029",
+      "intent_family": "5ec30f6b-55b9-557f-bb64-f9f5e3b4e01c",
+      "duplicate_group": "d97498bf4d01"
+    },
+    {
+      "question_id": "Q0174",
+      "question": "Can I request a faster delivery or reschedule my shipment through the support chat?",
+      "question_type": "scenario",
+      "evidence_quotes": [
+        "Address changes, faster delivery, cancellation and delivery rescheduling are not available as automatic actions in support chat."
+      ],
+      "source_chunk_id": "5ec30f6b-55b9-557f-bb64-f9f5e3b4e01c",
+      "source_heading": "Still Shipping and Delivery / Delivery charges and order details",
+      "source_path": "policies/shipping.md",
+      "source_alias": "C029",
+      "intent_family": "5ec30f6b-55b9-557f-bb64-f9f5e3b4e01c",
+      "duplicate_group": "a4507aeb1e30"
+    },
+    {
+      "question_id": "Q0175",
+      "question": "Where can I check the shipment status and tracking events for my order?",
+      "question_type": "direct",
+      "evidence_quotes": [
+        "Open the order details to check shipment status, tracking events"
+      ],
+      "source_chunk_id": "68bd4c96-2625-59e7-a52d-b0c8cdccdd8b",
+      "source_heading": "Still Shipping and Delivery / Tracking your delivery",
+      "source_path": "policies/shipping.md",
+      "source_alias": "C030",
+      "intent_family": "68bd4c96-2625-59e7-a52d-b0c8cdccdd8b",
+      "duplicate_group": "cce198f78955"
+    },
+    {
+      "question_id": "Q0176",
+      "question": "Does a gap between scans mean my parcel is lost?",
+      "question_type": "direct",
+      "evidence_quotes": [
+        "A gap between scans does not necessarily mean the parcel is lost"
+      ],
+      "source_chunk_id": "68bd4c96-2625-59e7-a52d-b0c8cdccdd8b",
+      "source_heading": "Still Shipping and Delivery / Tracking your delivery",
+      "source_path": "policies/shipping.md",
+      "source_alias": "C030",
+      "intent_family": "68bd4c96-2625-59e7-a52d-b0c8cdccdd8b",
+      "duplicate_group": "4985c50dddab"
+    },
+    {
+      "question_id": "Q0177",
+      "question": "How do I view the most recent tracking update for my package?",
+      "question_type": "paraphrase",
+      "evidence_quotes": [
+        "Tracking updates reflect the latest event received for that parcel"
+      ],
+      "source_chunk_id": "68bd4c96-2625-59e7-a52d-b0c8cdccdd8b",
+      "source_heading": "Still Shipping and Delivery / Tracking your delivery",
+      "source_path": "policies/shipping.md",
+      "source_alias": "C030",
+      "intent_family": "68bd4c96-2625-59e7-a52d-b0c8cdccdd8b",
+      "duplicate_group": "d7477d0ba1b6"
+    },
+    {
+      "question_id": "Q0178",
+      "question": "If I see an older scan, can I assume it shows where the package is right now?",
+      "question_type": "paraphrase",
+      "evidence_quotes": [
+        "an older scan does not establish its current physical location"
+      ],
+      "source_chunk_id": "68bd4c96-2625-59e7-a52d-b0c8cdccdd8b",
+      "source_heading": "Still Shipping and Delivery / Tracking your delivery",
+      "source_path": "policies/shipping.md",
+      "source_alias": "C030",
+      "intent_family": "68bd4c96-2625-59e7-a52d-b0c8cdccdd8b",
+      "duplicate_group": "6a1055f33dd7"
+    },
+    {
+      "question_id": "Q0179",
+      "question": "I placed an order but haven’t received a tracking number or delivery date yet; what should I do?",
+      "question_type": "scenario",
+      "evidence_quotes": [
+        "If an order has no tracking reference or delivery date yet, customer care can help clarify the information available"
+      ],
+      "source_chunk_id": "68bd4c96-2625-59e7-a52d-b0c8cdccdd8b",
+      "source_heading": "Still Shipping and Delivery / Tracking your delivery",
+      "source_path": "policies/shipping.md",
+      "source_alias": "C030",
+      "intent_family": "68bd4c96-2625-59e7-a52d-b0c8cdccdd8b",
+      "duplicate_group": "0de8354b582b"
+    },
+    {
+      "question_id": "Q0180",
+      "question": "I contacted support to get a new delivery date—will that reset the original promised date?",
+      "question_type": "scenario",
+      "evidence_quotes": [
+        "A new delivery date is confirmed only when an update is recorded; contacting support does not automatically reset the original promise"
+      ],
+      "source_chunk_id": "68bd4c96-2625-59e7-a52d-b0c8cdccdd8b",
+      "source_heading": "Still Shipping and Delivery / Tracking your delivery",
+      "source_path": "policies/shipping.md",
+      "source_alias": "C030",
+      "intent_family": "68bd4c96-2625-59e7-a52d-b0c8cdccdd8b",
+      "duplicate_group": "61826e87578a"
+    },
+    {
+      "question_id": "Q0181",
+      "question": "Can items in a single order be shipped in more than one parcel?",
+      "question_type": "direct",
+      "evidence_quotes": [
+        "Items in one order may travel in more than one parcel."
+      ],
+      "source_chunk_id": "31b7b2e8-ac69-55c6-b3bd-c489d6088361",
+      "source_heading": "Still Shipping and Delivery / Split shipments and separately arriving items",
+      "source_path": "policies/shipping.md",
+      "source_alias": "C031",
+      "intent_family": "31b7b2e8-ac69-55c6-b3bd-c489d6088361",
+      "duplicate_group": "dedcb7df7687"
+    },
+    {
+      "question_id": "Q0182",
+      "question": "What should a customer do if an item that was supposed to be in a delivered parcel is missing?",
+      "question_type": "direct",
+      "evidence_quotes": [
+        "If an item assigned to a delivered parcel is absent, keep the packaging and contact customer care with the order number and item name."
+      ],
+      "source_chunk_id": "31b7b2e8-ac69-55c6-b3bd-c489d6088361",
+      "source_heading": "Still Shipping and Delivery / Split shipments and separately arriving items",
+      "source_path": "policies/shipping.md",
+      "source_alias": "C031",
+      "intent_family": "31b7b2e8-ac69-55c6-b3bd-c489d6088361",
+      "duplicate_group": "068513935eaa"
+    },
+    {
+      "question_id": "Q0183",
+      "question": "Do different parcels from the same order have separate tracking histories and delivery dates?",
+      "question_type": "paraphrase",
+      "evidence_quotes": [
+        "Each parcel can have its own tracking history, delivery date and item allocation."
+      ],
+      "source_chunk_id": "31b7b2e8-ac69-55c6-b3bd-c489d6088361",
+      "source_heading": "Still Shipping and Delivery / Split shipments and separately arriving items",
+      "source_path": "policies/shipping.md",
+      "source_alias": "C031",
+      "intent_family": "31b7b2e8-ac69-55c6-b3bd-c489d6088361",
+      "duplicate_group": "642ef49d8562"
+    },
+    {
+      "question_id": "Q0184",
+      "question": "If I notice an item missing after a parcel arrives, how can I verify whether it’s still on its way in another shipment?",
+      "question_type": "paraphrase",
+      "evidence_quotes": [
+        "If an item appears missing, compare the contents with the items assigned to that parcel and check whether another shipment is still on its way."
+      ],
+      "source_chunk_id": "31b7b2e8-ac69-55c6-b3bd-c489d6088361",
+      "source_heading": "Still Shipping and Delivery / Split shipments and separately arriving items",
+      "source_path": "policies/shipping.md",
+      "source_alias": "C031",
+      "intent_family": "31b7b2e8-ac69-55c6-b3bd-c489d6088361",
+      "duplicate_group": "767a01e260c8"
+    },
+    {
+      "question_id": "Q0185",
+      "question": "I received one box from my order but some items aren’t in it. What steps should I follow to resolve this?",
+      "question_type": "scenario",
+      "evidence_quotes": [
+        "One parcel being delivered does not mean every item in the order has been delivered.",
+        "If an item appears missing, compare the contents with the items assigned to that parcel and check whether another shipment is still on its way."
+      ],
+      "source_chunk_id": "31b7b2e8-ac69-55c6-b3bd-c489d6088361",
+      "source_heading": "Still Shipping and Delivery / Split shipments and separately arriving items",
+      "source_path": "policies/shipping.md",
+      "source_alias": "C031",
+      "intent_family": "31b7b2e8-ac69-55c6-b3bd-c489d6088361",
+      "duplicate_group": "5c7d89d5a3fa"
+    },
+    {
+      "question_id": "Q0186",
+      "question": "My order’s first parcel arrived, but an item listed for that parcel is absent. How do I contact support correctly?",
+      "question_type": "scenario",
+      "evidence_quotes": [
+        "If an item assigned to a delivered parcel is absent, keep the packaging and contact customer care with the order number and item name."
+      ],
+      "source_chunk_id": "31b7b2e8-ac69-55c6-b3bd-c489d6088361",
+      "source_heading": "Still Shipping and Delivery / Split shipments and separately arriving items",
+      "source_path": "policies/shipping.md",
+      "source_alias": "C031",
+      "intent_family": "31b7b2e8-ac69-55c6-b3bd-c489d6088361",
+      "duplicate_group": "f9903cea65ea"
+    },
+    {
+      "question_id": "Q0187",
+      "question": "What should I do if the promised delivery date has passed and my parcel is still undelivered?",
+      "question_type": "direct",
+      "evidence_quotes": [
+        "If the promised delivery date has passed and the parcel is still undelivered, contact Still customer care."
+      ],
+      "source_chunk_id": "bc3bbc3d-ffda-5e03-b551-70017311635f",
+      "source_heading": "Still Shipping and Delivery / Delayed delivery",
+      "source_path": "policies/shipping.md",
+      "source_alias": "C032",
+      "intent_family": "bc3bbc3d-ffda-5e03-b551-70017311635f",
+      "duplicate_group": "c98abc9dfd8a"
+    },
+    {
+      "question_id": "Q0188",
+      "question": "Will a delivery investigation ensure that the package arrives the next day?",
+      "question_type": "direct",
+      "evidence_quotes": [
+        "An investigation does not guarantee arrival the next day"
+      ],
+      "source_chunk_id": "bc3bbc3d-ffda-5e03-b551-70017311635f",
+      "source_heading": "Still Shipping and Delivery / Delayed delivery",
+      "source_path": "policies/shipping.md",
+      "source_alias": "C032",
+      "intent_family": "bc3bbc3d-ffda-5e03-b551-70017311635f",
+      "duplicate_group": "9fbaa9b8ffe7"
+    },
+    {
+      "question_id": "Q0189",
+      "question": "How can I get help when my shipment is late according to the original promise?",
+      "question_type": "paraphrase",
+      "evidence_quotes": [
+        "If the promised delivery date has passed and the parcel is still undelivered, contact Still customer care."
+      ],
+      "source_chunk_id": "bc3bbc3d-ffda-5e03-b551-70017311635f",
+      "source_heading": "Still Shipping and Delivery / Delayed delivery",
+      "source_path": "policies/shipping.md",
+      "source_alias": "C032",
+      "intent_family": "bc3bbc3d-ffda-5e03-b551-70017311635f",
+      "duplicate_group": "573cf5ead42c"
+    },
+    {
+      "question_id": "Q0190",
+      "question": "Does opening an investigation mean I’ll get a refund or a replacement automatically?",
+      "question_type": "paraphrase",
+      "evidence_quotes": [
+        "An investigation does not guarantee arrival the next day, a new dispatch, a refund or a replacement."
+      ],
+      "source_chunk_id": "bc3bbc3d-ffda-5e03-b551-70017311635f",
+      "source_heading": "Still Shipping and Delivery / Delayed delivery",
+      "source_path": "policies/shipping.md",
+      "source_alias": "C032",
+      "intent_family": "bc3bbc3d-ffda-5e03-b551-70017311635f",
+      "duplicate_group": "882ace722628"
+    },
+    {
+      "question_id": "Q0191",
+      "question": "I received a notification that my delivery was promised for yesterday, but there’s no record of that promise. What can I do?",
+      "question_type": "scenario",
+      "evidence_quotes": [
+        "If no delivery promise is recorded, customer care will need to clarify it before confirming that a promised date has been missed."
+      ],
+      "source_chunk_id": "bc3bbc3d-ffda-5e03-b551-70017311635f",
+      "source_heading": "Still Shipping and Delivery / Delayed delivery",
+      "source_path": "policies/shipping.md",
+      "source_alias": "C032",
+      "intent_family": "bc3bbc3d-ffda-5e03-b551-70017311635f",
+      "duplicate_group": "dde22a044a5f"
+    },
+    {
+      "question_id": "Q0192",
+      "question": "My parcel is late and I’ve already opened a support case. Can I expect the original delivery promise to be kept?",
+      "question_type": "scenario",
+      "evidence_quotes": [
+        "The investigation preserves the original delivery promise and the parcel's recorded tracking history."
+      ],
+      "source_chunk_id": "bc3bbc3d-ffda-5e03-b551-70017311635f",
+      "source_heading": "Still Shipping and Delivery / Delayed delivery",
+      "source_path": "policies/shipping.md",
+      "source_alias": "C032",
+      "intent_family": "bc3bbc3d-ffda-5e03-b551-70017311635f",
+      "duplicate_group": "10637d1c6138"
+    },
+    {
+      "question_id": "Q0193",
+      "question": "What steps should you take if tracking shows a parcel as delivered but you have not received it?",
+      "question_type": "direct",
+      "evidence_quotes": [
+        "If tracking says delivered but you have not received the parcel, check the delivery message, your building's reception or security desk, and whether a household member accepted it."
+      ],
+      "source_chunk_id": "2198e7bb-f4af-554e-9e07-ce40c9f46cd0",
+      "source_heading": "Still Shipping and Delivery / Marked delivered but not received",
+      "source_path": "policies/shipping.md",
+      "source_alias": "C033",
+      "intent_family": "2198e7bb-f4af-554e-9e07-ce40c9f46cd0",
+      "duplicate_group": "d642207778f8"
+    },
+    {
+      "question_id": "Q0194",
+      "question": "When must you report a missing parcel that was marked delivered to Still customer care?",
+      "question_type": "direct",
+      "evidence_quotes": [
+        "report it to Still customer care as soon as possible, preferably within seven calendar days of the delivery notification"
+      ],
+      "source_chunk_id": "2198e7bb-f4af-554e-9e07-ce40c9f46cd0",
+      "source_heading": "Still Shipping and Delivery / Marked delivered but not received",
+      "source_path": "policies/shipping.md",
+      "source_alias": "C033",
+      "intent_family": "2198e7bb-f4af-554e-9e07-ce40c9f46cd0",
+      "duplicate_group": "01bc9c50c923"
+    },
+    {
+      "question_id": "Q0195",
+      "question": "How can I find out where a delivered package might be if I didn’t get it?",
+      "question_type": "paraphrase",
+      "evidence_quotes": [
+        "check the delivery message, your building's reception or security desk, and whether a household member accepted it. Check any safe place mentioned in the delivery instructions."
+      ],
+      "source_chunk_id": "2198e7bb-f4af-554e-9e07-ce40c9f46cd0",
+      "source_heading": "Still Shipping and Delivery / Marked delivered but not received",
+      "source_path": "policies/shipping.md",
+      "source_alias": "C033",
+      "intent_family": "2198e7bb-f4af-554e-9e07-ce40c9f46cd0",
+      "duplicate_group": "dcadcb6690dc"
+    },
+    {
+      "question_id": "Q0196",
+      "question": "What information do I need to include when I report a parcel that was marked delivered but is missing?",
+      "question_type": "paraphrase",
+      "evidence_quotes": [
+        "Include the order number and the checks already made."
+      ],
+      "source_chunk_id": "2198e7bb-f4af-554e-9e07-ce40c9f46cd0",
+      "source_heading": "Still Shipping and Delivery / Marked delivered but not received",
+      "source_path": "policies/shipping.md",
+      "source_alias": "C033",
+      "intent_family": "2198e7bb-f4af-554e-9e07-ce40c9f46cd0",
+      "duplicate_group": "35170accfe19"
+    },
+    {
+      "question_id": "Q0197",
+      "question": "I live in a condo where packages are left at the front desk. The tracking says my order was delivered, but I can’t locate it. What should I do next?",
+      "question_type": "scenario",
+      "evidence_quotes": [
+        "If tracking says delivered but you have not received the parcel, check the delivery message, your building's reception or security desk, and whether a household member accepted it."
+      ],
+      "source_chunk_id": "2198e7bb-f4af-554e-9e07-ce40c9f46cd0",
+      "source_heading": "Still Shipping and Delivery / Marked delivered but not received",
+      "source_path": "policies/shipping.md",
+      "source_alias": "C033",
+      "intent_family": "2198e7bb-f4af-554e-9e07-ce40c9f46cd0",
+      "duplicate_group": "fcc33d7e7e88"
+    },
+    {
+      "question_id": "Q0198",
+      "question": "My roommate says they didn’t see the package, and the delivery notice mentions a safe place. The parcel is marked delivered but is nowhere to be found. How do I proceed with Still?",
+      "question_type": "scenario",
+      "evidence_quotes": [
+        "report it to Still customer care as soon as possible, preferably within seven calendar days of the delivery notification. Include the order number and the checks already made."
+      ],
+      "source_chunk_id": "2198e7bb-f4af-554e-9e07-ce40c9f46cd0",
+      "source_heading": "Still Shipping and Delivery / Marked delivered but not received",
+      "source_path": "policies/shipping.md",
+      "source_alias": "C033",
+      "intent_family": "2198e7bb-f4af-554e-9e07-ce40c9f46cd0",
+      "duplicate_group": "0222024c806b"
+    },
+    {
+      "question_id": "Q0199",
+      "question": "What steps should be taken when a parcel is visibly damaged or appears tampered with?",
+      "question_type": "direct",
+      "evidence_quotes": [
+        "If a parcel is visibly damaged or appears tampered with, note the issue and take photos where it is safe to do so. Keep the outer packaging, shipping label and contents until customer care has explained the next steps."
+      ],
+      "source_chunk_id": "9bea5062-0313-5641-b834-005df7f6646b",
+      "source_heading": "Still Shipping and Delivery / Damaged parcels and missing contents",
+      "source_path": "policies/shipping.md",
+      "source_alias": "C034",
+      "intent_family": "9bea5062-0313-5641-b834-005df7f6646b",
+      "duplicate_group": "06cc25249bbf"
+    },
+    {
+      "question_id": "Q0200",
+      "question": "Does a delivery problem automatically authorize a replacement or refund according to the policy?",
+      "question_type": "direct",
+      "evidence_quotes": [
+        "These reports are reviewed individually; a delivery problem does not automatically authorise a replacement or refund."
+      ],
+      "source_chunk_id": "9bea5062-0313-5641-b834-005df7f6646b",
+      "source_heading": "Still Shipping and Delivery / Damaged parcels and missing contents",
+      "source_path": "policies/shipping.md",
+      "source_alias": "C034",
+      "intent_family": "9bea5062-0313-5641-b834-005df7f6646b",
+      "duplicate_group": "01ec03ea2f2a"
+    },
+    {
+      "question_id": "Q0201",
+      "question": "How should I handle a parcel that looks damaged before sending it back?",
+      "question_type": "paraphrase",
+      "evidence_quotes": [
+        "Do not send a damaged item back without return instructions."
+      ],
+      "source_chunk_id": "9bea5062-0313-5641-b834-005df7f6646b",
+      "source_heading": "Still Shipping and Delivery / Damaged parcels and missing contents",
+      "source_path": "policies/shipping.md",
+      "source_alias": "C034",
+      "intent_family": "9bea5062-0313-5641-b834-005df7f6646b",
+      "duplicate_group": "f80381684a71"
+    },
+    {
+      "question_id": "Q0202",
+      "question": "Is it required to keep the original packaging and label when reporting a problem with a delivery?",
+      "question_type": "paraphrase",
+      "evidence_quotes": [
+        "Keep the outer packaging, shipping label and contents until customer care has explained the next steps."
+      ],
+      "source_chunk_id": "9bea5062-0313-5641-b834-005df7f6646b",
+      "source_heading": "Still Shipping and Delivery / Damaged parcels and missing contents",
+      "source_path": "policies/shipping.md",
+      "source_alias": "C034",
+      "intent_family": "9bea5062-0313-5641-b834-005df7f6646b",
+      "duplicate_group": "f0814e3a8b76"
+    },
+    {
+      "question_id": "Q0203",
+      "question": "I received a box that is torn and missing some items inside; what should I do next?",
+      "question_type": "scenario",
+      "evidence_quotes": [
+        "If a parcel is visibly damaged or appears tampered with, note the issue and take photos where it is safe to do so.",
+        "For a wrong product, a damaged product or missing contents inside a delivered parcel, see Still's Returns and Replacements policy."
+      ],
+      "source_chunk_id": "9bea5062-0313-5641-b834-005df7f6646b",
+      "source_heading": "Still Shipping and Delivery / Damaged parcels and missing contents",
+      "source_path": "policies/shipping.md",
+      "source_alias": "C034",
+      "intent_family": "9bea5062-0313-5641-b834-005df7f6646b",
+      "duplicate_group": "92f82e8c6531"
+    },
+    {
+      "question_id": "Q0204",
+      "question": "My order arrived with the wrong product and the packaging is damaged—can I expect an immediate replacement?",
+      "question_type": "scenario",
+      "evidence_quotes": [
+        "These reports are reviewed individually; a delivery problem does not automatically authorise a replacement or refund."
+      ],
+      "source_chunk_id": "9bea5062-0313-5641-b834-005df7f6646b",
+      "source_heading": "Still Shipping and Delivery / Damaged parcels and missing contents",
+      "source_path": "policies/shipping.md",
+      "source_alias": "C034",
+      "intent_family": "9bea5062-0313-5641-b834-005df7f6646b",
+      "duplicate_group": "bedfe190eb53"
+    }
+  ]
+}

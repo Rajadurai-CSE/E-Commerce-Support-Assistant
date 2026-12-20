@@ -1,0 +1,55 @@
+{
+  "request_sha256": "8b329201fdf8ebc737afb41f88ba8307f6d4dd9d7ffe9f56b921ad96410c276c",
+  "created_at": "2026-12-17T16:10:37.856618+00:00",
+  "output": {
+    "annotations": [
+      {
+        "question_id": "Q0040",
+        "judgments": [
+          {
+            "chunk_id": "C001",
+            "relevance": 1,
+            "evidence_quote": "",
+            "reason": "mentions label but not reference guidance"
+          },
+          {
+            "chunk_id": "C003",
+            "relevance": 2,
+            "evidence_quote": "A saved dummy card shows a label and a four-digit suffix so that you can distinguish it from another saved profile.",
+            "reason": "directly describes how to refer to profile"
+          },
+          {
+            "chunk_id": "C005",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "about checkout problems, not profile reference"
+          },
+          {
+            "chunk_id": "C006",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "covers refunds, unrelated"
+          },
+          {
+            "chunk_id": "C007",
+            "relevance": 2,
+            "evidence_quote": "For a payment-profile reference, use only its saved label or masked last four digits.",
+            "reason": "explicit instruction on reference format"
+          },
+          {
+            "chunk_id": "C025",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "about product reviews, irrelevant"
+          },
+          {
+            "chunk_id": "C029",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "covers shipping, irrelevant"
+          }
+        ]
+      }
+    ]
+  }
+}

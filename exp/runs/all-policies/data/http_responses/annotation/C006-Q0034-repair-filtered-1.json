@@ -1,0 +1,19 @@
+{
+  "finish_reason": "stop",
+  "usage": {
+    "queue_time": 0.156869314,
+    "prompt_tokens": 2620,
+    "prompt_time": 0.168395404,
+    "completion_tokens": 491,
+    "completion_time": 1.797054165,
+    "total_tokens": 3111,
+    "total_time": 1.965449569,
+    "prompt_tokens_details": {
+      "cached_tokens": 1024
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 67
+    }
+  },
+  "content": "{\n  \"annotations\": [\n    {\n      \"question_id\": \"Q0034\",\n      \"judgments\": [\n        {\n          \"chunk_id\": \"C001\",\n          \"relevance\": 1,\n          \"evidence_quote\": \"Still currently uses dummy payments. No money is collected\",\n          \"reason\": \"gives context that charges are not from Still\"\n        },\n        {\n          \"chunk_id\": \"C002\",\n          \"relevance\": 0,\n          \"evidence_quote\": \"\",\n          \"reason\": \"does not address unexpected charge\"\n        },\n        {\n          \"chunk_id\": \"C003\",\n          \"relevance\": 0,\n          \"evidence_quote\": \"\",\n          \"reason\": \"no guidance on unexpected charge\"\n        },\n        {\n          \"chunk_id\": \"C005\",\n          \"relevance\": 0,\n          \"evidence_quote\": \"\",\n          \"reason\": \"no guidance on unexpected charge\"\n        },\n        {\n          \"chunk_id\": \"C006\",\n          \"relevance\": 2,\n          \"evidence_quote\": \"If you see an unexpected real-world charge, contact your payment provider through its official channel\",\n          \"reason\": \"direct advice for unexpected charge\"\n        },\n        {\n          \"chunk_id\": \"C007\",\n          \"relevance\": 0,\n          \"evidence_quote\": \"\",\n          \"reason\": \"does not address unexpected charge\"\n        },\n        {\n          \"chunk_id\": \"C018\",\n          \"relevance\": 0,\n          \"evidence_quote\": \"\",\n          \"reason\": \"irrelevant to bank charge\"\n        },\n        {\n          \"chunk_id\": \"C023\",\n          \"relevance\": 0,\n          \"evidence_quote\": \"\",\n          \"reason\": \"irrelevant to bank charge\"\n        },\n        {\n          \"chunk_id\": \"C025\",\n          \"relevance\": 0,\n          \"evidence_quote\": \"\",\n          \"reason\": \"irrelevant to bank charge\"\n        }\n      ]\n    }\n  ]\n}"
+}

@@ -1,0 +1,50 @@
+{
+  "request_sha256": "cfd699be2fa5521fd9d0798e8167350dd910435d5c401eb0b0b8dd06aab63512",
+  "created_at": "2026-12-17T15:48:21.194579+00:00",
+  "output": {
+    "questions": [
+      {
+        "question": "Within how many days should a customer report a damaged or faulty item after delivery?",
+        "question_type": "direct",
+        "evidence_quotes": [
+          "preferably within seven calendar days of delivery."
+        ]
+      },
+      {
+        "question": "What information must be included when contacting Still customer care about a problem?",
+        "question_type": "direct",
+        "evidence_quotes": [
+          "Include the order number, item name, a description of the problem and, where possible, photos of the item, packaging and shipping label."
+        ]
+      },
+      {
+        "question": "How soon after receiving an order should I let Still know if something's wrong?",
+        "question_type": "paraphrase",
+        "evidence_quotes": [
+          "preferably within seven calendar days of delivery."
+        ]
+      },
+      {
+        "question": "What details should I send to Still’s support when I have an issue with my purchase?",
+        "question_type": "paraphrase",
+        "evidence_quotes": [
+          "Include the order number, item name, a description of the problem and, where possible, photos of the item, packaging and shipping label."
+        ]
+      },
+      {
+        "question": "If I receive a package that’s missing an item, what should I check before contacting customer care?",
+        "question_type": "scenario",
+        "evidence_quotes": [
+          "For a missing item, first check whether it is listed in a separate shipment."
+        ]
+      },
+      {
+        "question": "I found a product that’s faulty but noticed it after the seven‑day window; does the policy still allow me to report it?",
+        "question_type": "scenario",
+        "evidence_quotes": [
+          "The seven-day reporting recommendation is not a separate automatic rejection deadline for faults discovered later."
+        ]
+      }
+    ]
+  }
+}

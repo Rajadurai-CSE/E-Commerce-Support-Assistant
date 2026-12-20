@@ -1,0 +1,17 @@
+{
+  "request_sha256": "3d4541b89fb80764ee24820f2edb3d2364232ce3d977dd687f02ffd325d3d857",
+  "finish_reason": "stop",
+  "usage": {
+    "queue_time": 0.365531426,
+    "prompt_tokens": 2132,
+    "prompt_time": 0.126900095,
+    "completion_tokens": 160,
+    "completion_time": 0.165428021,
+    "total_tokens": 2292,
+    "total_time": 0.292328116,
+    "completion_tokens_details": {
+      "reasoning_tokens": 39
+    }
+  },
+  "content": "{\"labels\":{\"Q0057\":{\"C002\":[0,\"\",\"No mention of refund method\"],\"C008\":[0,\"\",\"No mention of refund method\"],\"C009\":[0,\"\",\"No mention of refund method\"],\"C011\":[0,\"\",\"No mention of refund method\"],\"C014\":[0,\"\",\"No mention of refund method\"],\"C015\":[0,\"\",\"No mention of refund method\"],\"C020\":[0,\"\",\"No mention of refund method\"],\"C021\":[0,\"\",\"No mention of refund method\"]}}}"
+}

@@ -1,0 +1,20 @@
+{
+  "request_sha256": "276c54f2a690e8629102f16871d051a94f88ffd2a63dbb5a927cf690771f0712",
+  "finish_reason": "stop",
+  "usage": {
+    "queue_time": 0.367248443,
+    "prompt_tokens": 1147,
+    "prompt_time": 0.031747994,
+    "completion_tokens": 203,
+    "completion_time": 0.214487434,
+    "total_tokens": 1350,
+    "total_time": 0.246235428,
+    "prompt_tokens_details": {
+      "cached_tokens": 768
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 172
+    }
+  },
+  "content": "{\"labels\":{\"Q0115\":{\"C015\":[2,\"with original tags attached\",\"direct support\"]}}}"
+}

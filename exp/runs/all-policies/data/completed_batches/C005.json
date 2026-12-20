@@ -1,0 +1,408 @@
+{
+  "question_ids": [
+    "Q0025",
+    "Q0026",
+    "Q0027",
+    "Q0028",
+    "Q0029",
+    "Q0030"
+  ],
+  "annotations": [
+    {
+      "question_id": "Q0025",
+      "correction_calls": 0,
+      "judgments": [
+        {
+          "chunk_id": "f8bb8d78-3aed-5d0c-8505-f541ddfd4d34",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "does not mention simulated_paid"
+        },
+        {
+          "chunk_id": "c978c43a-56b3-5c40-8162-68d1ac8837e5",
+          "relevance": 2,
+          "evidence_quote": "The order records a simulated paid status; no card is charged",
+          "reason": "directly defines simulated_paid"
+        },
+        {
+          "chunk_id": "cbaa02ff-17a6-5cac-b1b0-b8ffc2fd17d1",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "no mention of simulated_paid"
+        },
+        {
+          "chunk_id": "d1350702-6e61-579f-b48f-71771820af91",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "unrelated to simulated_paid"
+        },
+        {
+          "chunk_id": "7936e5b0-8837-5849-970d-4b006530ef54",
+          "relevance": 2,
+          "evidence_quote": "An order may show `simulated_paid` for a dummy card or `simulated_pending` for dummy cash on delivery.",
+          "reason": "directly explains simulated_paid"
+        },
+        {
+          "chunk_id": "b130e504-f7de-51ed-8b40-e982bea6613f",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "does not discuss simulated_paid"
+        },
+        {
+          "chunk_id": "cf25a5f7-8226-5fae-8943-24c2311fb84c",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "irrelevant"
+        },
+        {
+          "chunk_id": "c9e135f8-c3f8-5758-894b-cc981a78bdc0",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "irrelevant"
+        }
+      ]
+    },
+    {
+      "question_id": "Q0026",
+      "correction_calls": 0,
+      "judgments": [
+        {
+          "chunk_id": "f8bb8d78-3aed-5d0c-8505-f541ddfd4d34",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "no checkout‑failure steps"
+        },
+        {
+          "chunk_id": "c978c43a-56b3-5c40-8162-68d1ac8837e5",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "does not address checkout failure"
+        },
+        {
+          "chunk_id": "d1350702-6e61-579f-b48f-71771820af91",
+          "relevance": 1,
+          "evidence_quote": "If checkout is interrupted, check your order history before starting a new purchase.",
+          "reason": "provides useful context"
+        },
+        {
+          "chunk_id": "7936e5b0-8837-5849-970d-4b006530ef54",
+          "relevance": 2,
+          "evidence_quote": "If checkout fails, check that the selected address and payment profile belong to the customer and that the products remain available. If the issue continues, contact Still customer care with the error and any order number already created.",
+          "reason": "direct steps for failed checkout"
+        },
+        {
+          "chunk_id": "b130e504-f7de-51ed-8b40-e982bea6613f",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "irrelevant"
+        },
+        {
+          "chunk_id": "c395f2e4-e2d8-523f-82bc-fe2546896305",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "unrelated"
+        },
+        {
+          "chunk_id": "8e14f59a-a651-55f9-bf4a-e9bbb4306631",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "unrelated"
+        },
+        {
+          "chunk_id": "48fb979c-151c-50f1-8dde-5f616fde14b6",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "unrelated"
+        },
+        {
+          "chunk_id": "3945cf77-58e2-5841-9aa5-fc2b177fa676",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "unrelated"
+        },
+        {
+          "chunk_id": "2198e7bb-f4af-554e-9e07-ce40c9f46cd0",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "unrelated"
+        },
+        {
+          "chunk_id": "9bea5062-0313-5641-b834-005df7f6646b",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "unrelated"
+        }
+      ]
+    },
+    {
+      "question_id": "Q0027",
+      "correction_calls": 0,
+      "judgments": [
+        {
+          "chunk_id": "f8bb8d78-3aed-5d0c-8505-f541ddfd4d34",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "does not mention simulated_pending"
+        },
+        {
+          "chunk_id": "c978c43a-56b3-5c40-8162-68d1ac8837e5",
+          "relevance": 2,
+          "evidence_quote": "Dummy cash on delivery | The order records a simulated payment-pending status; no cash is collected",
+          "reason": "directly defines simulated_pending"
+        },
+        {
+          "chunk_id": "d1350702-6e61-579f-b48f-71771820af91",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "unrelated"
+        },
+        {
+          "chunk_id": "7936e5b0-8837-5849-970d-4b006530ef54",
+          "relevance": 2,
+          "evidence_quote": "An order may show `simulated_paid` for a dummy card or `simulated_pending` for dummy cash on delivery.",
+          "reason": "directly mentions simulated_pending"
+        },
+        {
+          "chunk_id": "b130e504-f7de-51ed-8b40-e982bea6613f",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "no mention"
+        },
+        {
+          "chunk_id": "bb88d3e0-3c33-53be-b2e2-29ca977a6719",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "about refunds, not status meaning"
+        },
+        {
+          "chunk_id": "a9945bba-e35d-5673-a682-7b978fe2aa0f",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "unrelated"
+        },
+        {
+          "chunk_id": "3d76ea2c-da5d-56b3-847a-339fc3406dc3",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "unrelated"
+        },
+        {
+          "chunk_id": "bc3bbc3d-ffda-5e03-b551-70017311635f",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "unrelated"
+        }
+      ]
+    },
+    {
+      "question_id": "Q0028",
+      "correction_calls": 0,
+      "judgments": [
+        {
+          "chunk_id": "f8bb8d78-3aed-5d0c-8505-f541ddfd4d34",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "no avoidance instruction"
+        },
+        {
+          "chunk_id": "c978c43a-56b3-5c40-8162-68d1ac8837e5",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "unrelated"
+        },
+        {
+          "chunk_id": "d1350702-6e61-579f-b48f-71771820af91",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "unrelated"
+        },
+        {
+          "chunk_id": "7936e5b0-8837-5849-970d-4b006530ef54",
+          "relevance": 2,
+          "evidence_quote": "Do not submit payment credentials to troubleshoot the problem.",
+          "reason": "directly states what to avoid"
+        },
+        {
+          "chunk_id": "b130e504-f7de-51ed-8b40-e982bea6613f",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "unrelated"
+        },
+        {
+          "chunk_id": "99babe78-3177-5583-9ab2-b13de1394bcb",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "unrelated"
+        },
+        {
+          "chunk_id": "48fb979c-151c-50f1-8dde-5f616fde14b6",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "unrelated"
+        },
+        {
+          "chunk_id": "02ec7b55-f727-51b0-bf3d-ff9263cc5771",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "unrelated"
+        },
+        {
+          "chunk_id": "3945cf77-58e2-5841-9aa5-fc2b177fa676",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "unrelated"
+        },
+        {
+          "chunk_id": "2198e7bb-f4af-554e-9e07-ce40c9f46cd0",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "unrelated"
+        },
+        {
+          "chunk_id": "9bea5062-0313-5641-b834-005df7f6646b",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "unrelated"
+        }
+      ]
+    },
+    {
+      "question_id": "Q0029",
+      "correction_calls": 0,
+      "judgments": [
+        {
+          "chunk_id": "f8bb8d78-3aed-5d0c-8505-f541ddfd4d34",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "no contact info"
+        },
+        {
+          "chunk_id": "c978c43a-56b3-5c40-8162-68d1ac8837e5",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "unrelated"
+        },
+        {
+          "chunk_id": "d1350702-6e61-579f-b48f-71771820af91",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "unrelated"
+        },
+        {
+          "chunk_id": "7936e5b0-8837-5849-970d-4b006530ef54",
+          "relevance": 2,
+          "evidence_quote": "If the issue continues, contact Still customer care with the error and any order number already created.",
+          "reason": "directs to contact Still customer care"
+        },
+        {
+          "chunk_id": "b130e504-f7de-51ed-8b40-e982bea6613f",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "unrelated"
+        },
+        {
+          "chunk_id": "bb88d3e0-3c33-53be-b2e2-29ca977a6719",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "about refunds"
+        },
+        {
+          "chunk_id": "6cee05eb-3049-5dd5-8255-eefdf72f8139",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "unrelated"
+        },
+        {
+          "chunk_id": "68bd4c96-2625-59e7-a52d-b0c8cdccdd8b",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "unrelated"
+        },
+        {
+          "chunk_id": "bc3bbc3d-ffda-5e03-b551-70017311635f",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "unrelated"
+        },
+        {
+          "chunk_id": "2198e7bb-f4af-554e-9e07-ce40c9f46cd0",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "unrelated"
+        }
+      ]
+    },
+    {
+      "question_id": "Q0030",
+      "correction_calls": 0,
+      "judgments": [
+        {
+          "chunk_id": "f8bb8d78-3aed-5d0c-8505-f541ddfd4d34",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "no guidance"
+        },
+        {
+          "chunk_id": "c978c43a-56b3-5c40-8162-68d1ac8837e5",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "unrelated"
+        },
+        {
+          "chunk_id": "cbaa02ff-17a6-5cac-b1b0-b8ffc2fd17d1",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "unrelated"
+        },
+        {
+          "chunk_id": "d1350702-6e61-579f-b48f-71771820af91",
+          "relevance": 1,
+          "evidence_quote": "If checkout is interrupted, check your order history before starting a new purchase.",
+          "reason": "useful context for next steps"
+        },
+        {
+          "chunk_id": "7936e5b0-8837-5849-970d-4b006530ef54",
+          "relevance": 2,
+          "evidence_quote": "If the issue continues, contact Still customer care with the error and any order number already created.",
+          "reason": "direct recommendation"
+        },
+        {
+          "chunk_id": "b130e504-f7de-51ed-8b40-e982bea6613f",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "unrelated"
+        },
+        {
+          "chunk_id": "ccdc433a-8f51-5d40-ab4a-e85f61df6182",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "unrelated to next action"
+        },
+        {
+          "chunk_id": "48fb979c-151c-50f1-8dde-5f616fde14b6",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "unrelated"
+        },
+        {
+          "chunk_id": "3d76ea2c-da5d-56b3-847a-339fc3406dc3",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "unrelated"
+        },
+        {
+          "chunk_id": "5ec30f6b-55b9-557f-bb64-f9f5e3b4e01c",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "unrelated"
+        },
+        {
+          "chunk_id": "2198e7bb-f4af-554e-9e07-ce40c9f46cd0",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "unrelated"
+        }
+      ]
+    }
+  ]
+}

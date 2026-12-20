@@ -1,0 +1,17 @@
+{
+  "request_sha256": "a071cc8acfdd6969d02858850255b3774b6eae0e9b6f7994d3255de8a2a1c0cd",
+  "finish_reason": "stop",
+  "usage": {
+    "queue_time": 0.38872362,
+    "prompt_tokens": 4023,
+    "prompt_time": 0.330759184,
+    "completion_tokens": 618,
+    "completion_time": 0.625376904,
+    "total_tokens": 4641,
+    "total_time": 0.956136088,
+    "completion_tokens_details": {
+      "reasoning_tokens": 26
+    }
+  },
+  "content": "{\"labels\":{\"Q0049\":{\"C008\":[0,\"\",\"irrelevant\"],\"C009\":[2,\"The refund is based on the amount paid for the approved item or adjustment\",\"direct support\"],\"C010\":[0,\"\",\"irrelevant\"],\"C011\":[0,\"\",\"irrelevant\"],\"C014\":[0,\"\",\"irrelevant\"],\"C015\":[0,\"\",\"irrelevant\"],\"C019\":[0,\"\",\"irrelevant\"],\"C021\":[0,\"\",\"irrelevant\"]},\"Q0050\":{\"C006\":[0,\"\",\"irrelevant\"],\"C008\":[0,\"\",\"irrelevant\"],\"C009\":[2,\"A full delivery-charge refund is not automatic when only part of an order is returned\",\"direct support\"],\"C010\":[0,\"\",\"irrelevant\"],\"C018\":[0,\"\",\"irrelevant\"],\"C020\":[0,\"\",\"irrelevant\"],\"C029\":[0,\"\",\"irrelevant\"],\"C030\":[0,\"\",\"irrelevant\"],\"C033\":[0,\"\",\"irrelevant\"]},\"Q0051\":{\"C008\":[0,\"\",\"irrelevant\"],\"C009\":[2,\"A full delivery-charge refund is not automatic when only part of an order is returned\",\"direct support\"],\"C010\":[0,\"\",\"irrelevant\"],\"C014\":[0,\"\",\"irrelevant\"],\"C019\":[0,\"\",\"irrelevant\"],\"C020\":[0,\"\",\"irrelevant\"],\"C023\":[0,\"\",\"irrelevant\"],\"C029\":[0,\"\",\"irrelevant\"],\"C030\":[0,\"\",\"irrelevant\"],\"C031\":[0,\"\",\"irrelevant\"],\"C034\":[0,\"\",\"irrelevant\"]},\"Q0052\":{\"C002\":[0,\"\",\"irrelevant\"],\"C004\":[0,\"\",\"irrelevant\"],\"C006\":[0,\"\",\"irrelevant\"],\"C008\":[0,\"\",\"irrelevant\"],\"C009\":[0,\"\",\"irrelevant\"],\"C010\":[0,\"\",\"irrelevant\"],\"C014\":[0,\"\",\"irrelevant\"],\"C027\":[0,\"\",\"irrelevant\"],\"C033\":[0,\"\",\"irrelevant\"]},\"Q0053\":{\"C008\":[0,\"\",\"irrelevant\"],\"C009\":[0,\"\",\"irrelevant\"],\"C010\":[0,\"\",\"irrelevant\"],\"C014\":[0,\"\",\"irrelevant\"],\"C019\":[0,\"\",\"irrelevant\"],\"C021\":[0,\"\",\"irrelevant\"],\"C023\":[0,\"\",\"irrelevant\"]},\"Q0054\":{\"C008\":[0,\"\",\"irrelevant\"],\"C009\":[0,\"\",\"irrelevant\"],\"C010\":[0,\"\",\"irrelevant\"],\"C014\":[0,\"\",\"irrelevant\"],\"C019\":[0,\"\",\"irrelevant\"],\"C020\":[0,\"\",\"irrelevant\"],\"C021\":[0,\"\",\"irrelevant\"]}}}"
+}

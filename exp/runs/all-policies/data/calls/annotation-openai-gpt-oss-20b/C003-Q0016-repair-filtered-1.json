@@ -1,0 +1,50 @@
+{
+  "request_sha256": "b638b2778e5ce735f8d5ef972cf087c46888df5a893610849dc313ebf3609e3f",
+  "created_at": "2026-12-17T16:19:24.525882+00:00",
+  "output": {
+    "labels": {
+      "Q0016": {
+        "C001": [
+          1,
+          "",
+          "provides context about dummy payments"
+        ],
+        "C002": [
+          0,
+          "",
+          "does not mention selecting a profile"
+        ],
+        "C003": [
+          2,
+          "Choose a payment profile belonging to the customer placing the order.",
+          "directly answers which profile to select"
+        ],
+        "C004": [
+          0,
+          "",
+          "irrelevant to payment profile selection"
+        ],
+        "C005": [
+          0,
+          "",
+          "irrelevant to payment profile selection"
+        ],
+        "C007": [
+          1,
+          "",
+          "provides context on not sharing card details"
+        ],
+        "C029": [
+          0,
+          "",
+          "irrelevant to payment profile selection"
+        ],
+        "C033": [
+          0,
+          "",
+          "irrelevant to payment profile selection"
+        ]
+      }
+    }
+  }
+}

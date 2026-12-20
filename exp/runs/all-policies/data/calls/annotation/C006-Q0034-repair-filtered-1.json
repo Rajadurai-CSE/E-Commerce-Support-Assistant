@@ -1,0 +1,67 @@
+{
+  "request_sha256": "eb94104e9c4c199167eda3a7e6136d1196cec7d91acb25fbdcc36222b9f0cddb",
+  "created_at": "2026-12-17T16:13:06.471529+00:00",
+  "output": {
+    "annotations": [
+      {
+        "question_id": "Q0034",
+        "judgments": [
+          {
+            "chunk_id": "C001",
+            "relevance": 1,
+            "evidence_quote": "Still currently uses dummy payments. No money is collected",
+            "reason": "gives context that charges are not from Still"
+          },
+          {
+            "chunk_id": "C002",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "does not address unexpected charge"
+          },
+          {
+            "chunk_id": "C003",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "no guidance on unexpected charge"
+          },
+          {
+            "chunk_id": "C005",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "no guidance on unexpected charge"
+          },
+          {
+            "chunk_id": "C006",
+            "relevance": 2,
+            "evidence_quote": "If you see an unexpected real-world charge, contact your payment provider through its official channel",
+            "reason": "direct advice for unexpected charge"
+          },
+          {
+            "chunk_id": "C007",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "does not address unexpected charge"
+          },
+          {
+            "chunk_id": "C018",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "irrelevant to bank charge"
+          },
+          {
+            "chunk_id": "C023",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "irrelevant to bank charge"
+          },
+          {
+            "chunk_id": "C025",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "irrelevant to bank charge"
+          }
+        ]
+      }
+    ]
+  }
+}

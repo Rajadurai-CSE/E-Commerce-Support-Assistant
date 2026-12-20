@@ -1,0 +1,40 @@
+{
+  "request_sha256": "52acfa83ea81440f10e5af5f3be2d6b49d6645b40ec75d83f7629eb4a3c3aec7",
+  "created_at": "2026-12-17T16:24:52.546627+00:00",
+  "output": {
+    "labels": {
+      "Q0018": {
+        "C001": [
+          0,
+          "",
+          "No mention of post‑order payment label changes"
+        ],
+        "C002": [
+          0,
+          "",
+          "No mention of post‑order payment label changes"
+        ],
+        "C004": [
+          0,
+          "",
+          "No mention of post‑order payment label changes"
+        ],
+        "C005": [
+          0,
+          "",
+          "No mention of post‑order payment label changes"
+        ],
+        "C007": [
+          0,
+          "",
+          "No mention of post‑order payment label changes"
+        ],
+        "C029": [
+          0,
+          "",
+          "No mention of post‑order payment label changes"
+        ]
+      }
+    }
+  }
+}

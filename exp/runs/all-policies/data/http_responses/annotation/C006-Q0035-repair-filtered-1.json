@@ -1,0 +1,19 @@
+{
+  "finish_reason": "stop",
+  "usage": {
+    "queue_time": 0.157249294,
+    "prompt_tokens": 3012,
+    "prompt_time": 0.102827195,
+    "completion_tokens": 798,
+    "completion_time": 2.005400448,
+    "total_tokens": 3810,
+    "total_time": 2.108227643,
+    "prompt_tokens_details": {
+      "cached_tokens": 1024
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 293
+    }
+  },
+  "content": "{\n  \"annotations\": [\n    {\n      \"question_id\": \"Q0035\",\n      \"judgments\": [\n        {\n          \"chunk_id\": \"C001\",\n          \"relevance\": 0,\n          \"evidence_quote\": \"\",\n          \"reason\": \"no refund status info\"\n        },\n        {\n          \"chunk_id\": \"C002\",\n          \"relevance\": 0,\n          \"evidence_quote\": \"\",\n          \"reason\": \"no refund status info\"\n        },\n        {\n          \"chunk_id\": \"C005\",\n          \"relevance\": 0,\n          \"evidence_quote\": \"\",\n          \"reason\": \"no refund status info\"\n        },\n        {\n          \"chunk_id\": \"C006\",\n          \"relevance\": 2,\n          \"evidence_quote\": \"Pending, processing, completed and failed statuses describe those records; they do not move money\",\n          \"reason\": \"states failed status does not move money\"\n        },\n        {\n          \"chunk_id\": \"C007\",\n          \"relevance\": 0,\n          \"evidence_quote\": \"\",\n          \"reason\": \"no refund status info\"\n        },\n        {\n          \"chunk_id\": \"C008\",\n          \"relevance\": 1,\n          \"evidence_quote\": \"\",\n          \"reason\": \"provides general refund context\"\n        },\n        {\n          \"chunk_id\": \"C010\",\n          \"relevance\": 0,\n          \"evidence_quote\": \"\",\n          \"reason\": \"no refund status info\"\n        },\n        {\n          \"chunk_id\": \"C011\",\n          \"relevance\": 2,\n          \"evidence_quote\": \"Failed | The recorded refund attempt was unsuccessful and needs review\",\n          \"reason\": \"defines failed status\"\n        },\n        {\n          \"chunk_id\": \"C012\",\n          \"relevance\": 0,\n          \"evidence_quote\": \"\",\n          \"reason\": \"no failed status info\"\n        },\n        {\n          \"chunk_id\": \"C014\",\n          \"relevance\": 2,\n          \"evidence_quote\": \"A failed refund needs review and is not a successful refund\",\n          \"reason\": \"explains meaning of failed refund\"\n        },\n        {\n          \"chunk_id\": \"C018\",\n          \"relevance\": 0,\n          \"evidence_quote\": \"\",\n          \"reason\": \"no refund status info\"\n        }\n      ]\n    }\n  ]\n}"
+}

@@ -1,0 +1,17 @@
+{
+  "request_sha256": "465f2ebda69d73d85cd8a22889a03614f649826579ab6d3df1ae394b3eda5908",
+  "finish_reason": "stop",
+  "usage": {
+    "queue_time": 0.251723065,
+    "prompt_tokens": 1046,
+    "prompt_time": 0.05247344,
+    "completion_tokens": 53,
+    "completion_time": 0.058344752,
+    "total_tokens": 1099,
+    "total_time": 0.110818192,
+    "completion_tokens_details": {
+      "reasoning_tokens": 20
+    }
+  },
+  "content": "{\"labels\":{\"Q0022\":{\"C001\":[0,\"\",\"No mention of price changes affecting checkout total\"]}}}"
+}

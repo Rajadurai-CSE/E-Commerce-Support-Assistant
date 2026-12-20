@@ -1,0 +1,360 @@
+{
+  "question_ids": [
+    "Q0043",
+    "Q0044",
+    "Q0045",
+    "Q0046",
+    "Q0047",
+    "Q0048"
+  ],
+  "annotations": [
+    {
+      "question_id": "Q0043",
+      "correction_calls": 0,
+      "judgments": [
+        {
+          "chunk_id": "b130e504-f7de-51ed-8b40-e982bea6613f",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not about refund situations"
+        },
+        {
+          "chunk_id": "8bf096a0-8f84-55ed-a15c-c135376241a1",
+          "relevance": 2,
+          "evidence_quote": "A refund may follow an approved return, a confirmed missing or incorrect item, a delivery investigation or another order adjustment confirmed by Still customer care.",
+          "reason": "direct refund situations"
+        },
+        {
+          "chunk_id": "cf25a5f7-8226-5fae-8943-24c2311fb84c",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "refund amount details"
+        },
+        {
+          "chunk_id": "3baee577-1796-5259-a3e6-6001f2b621e5",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "refund method"
+        },
+        {
+          "chunk_id": "c395f2e4-e2d8-523f-82bc-fe2546896305",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "refund status"
+        },
+        {
+          "chunk_id": "a9945bba-e35d-5673-a682-7b978fe2aa0f",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "overdue refund"
+        },
+        {
+          "chunk_id": "8e14f59a-a651-55f9-bf4a-e9bbb4306631",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "failed refunds"
+        }
+      ]
+    },
+    {
+      "question_id": "Q0044",
+      "correction_calls": 0,
+      "judgments": [
+        {
+          "chunk_id": "8bf096a0-8f84-55ed-a15c-c135376241a1",
+          "relevance": 2,
+          "evidence_quote": "Reporting a problem does not automatically approve a refund.",
+          "reason": "no guarantee"
+        },
+        {
+          "chunk_id": "cf25a5f7-8226-5fae-8943-24c2311fb84c",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "refund amount"
+        },
+        {
+          "chunk_id": "3baee577-1796-5259-a3e6-6001f2b621e5",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "refund method"
+        },
+        {
+          "chunk_id": "c395f2e4-e2d8-523f-82bc-fe2546896305",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "refund status"
+        },
+        {
+          "chunk_id": "8e14f59a-a651-55f9-bf4a-e9bbb4306631",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "failed refunds"
+        },
+        {
+          "chunk_id": "48fb979c-151c-50f1-8dde-5f616fde14b6",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "damaged item reporting"
+        },
+        {
+          "chunk_id": "94bba8a6-02e5-55f0-973e-7ddc83571090",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "replacement/exchange"
+        },
+        {
+          "chunk_id": "6cee05eb-3049-5dd5-8255-eefdf72f8139",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "seller warranties"
+        }
+      ]
+    },
+    {
+      "question_id": "Q0045",
+      "correction_calls": 0,
+      "judgments": [
+        {
+          "chunk_id": "8bf096a0-8f84-55ed-a15c-c135376241a1",
+          "relevance": 2,
+          "evidence_quote": "Reporting a problem does not automatically approve a refund.",
+          "reason": "no guarantee"
+        },
+        {
+          "chunk_id": "cf25a5f7-8226-5fae-8943-24c2311fb84c",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "refund amount"
+        },
+        {
+          "chunk_id": "3baee577-1796-5259-a3e6-6001f2b621e5",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "refund method"
+        },
+        {
+          "chunk_id": "c395f2e4-e2d8-523f-82bc-fe2546896305",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "refund status"
+        },
+        {
+          "chunk_id": "a9945bba-e35d-5673-a682-7b978fe2aa0f",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "overdue refund"
+        },
+        {
+          "chunk_id": "8e14f59a-a651-55f9-bf4a-e9bbb4306631",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "failed refunds"
+        },
+        {
+          "chunk_id": "94ceb7b1-a4cd-5fbe-aacb-1db83be73689",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "return request"
+        },
+        {
+          "chunk_id": "9e00236f-9e06-50b7-b17a-0c36580294fd",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "seller terms"
+        },
+        {
+          "chunk_id": "89d54695-a934-5dc0-8b53-07480371e76d",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "seller communication"
+        },
+        {
+          "chunk_id": "9bea5062-0313-5641-b834-005df7f6646b",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "delivery damage"
+        }
+      ]
+    },
+    {
+      "question_id": "Q0046",
+      "correction_calls": 0,
+      "judgments": [
+        {
+          "chunk_id": "8bf096a0-8f84-55ed-a15c-c135376241a1",
+          "relevance": 2,
+          "evidence_quote": "If a refund has already been arranged, its amount, status and promised completion date appear in the order's refund details.",
+          "reason": "refund details"
+        },
+        {
+          "chunk_id": "cf25a5f7-8226-5fae-8943-24c2311fb84c",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "refund amount"
+        },
+        {
+          "chunk_id": "3baee577-1796-5259-a3e6-6001f2b621e5",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "refund method"
+        },
+        {
+          "chunk_id": "c395f2e4-e2d8-523f-82bc-fe2546896305",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "refund status"
+        },
+        {
+          "chunk_id": "bb88d3e0-3c33-53be-b2e2-29ca977a6719",
+          "relevance": 2,
+          "evidence_quote": "Your refund's promised completion date, when available, is shown in the refund details.",
+          "reason": "completion date"
+        },
+        {
+          "chunk_id": "a9945bba-e35d-5673-a682-7b978fe2aa0f",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "overdue refund"
+        },
+        {
+          "chunk_id": "8e14f59a-a651-55f9-bf4a-e9bbb4306631",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "failed refunds"
+        }
+      ]
+    },
+    {
+      "question_id": "Q0047",
+      "correction_calls": 0,
+      "judgments": [
+        {
+          "chunk_id": "8bf096a0-8f84-55ed-a15c-c135376241a1",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "refund situations"
+        },
+        {
+          "chunk_id": "cf25a5f7-8226-5fae-8943-24c2311fb84c",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "refund amount"
+        },
+        {
+          "chunk_id": "3baee577-1796-5259-a3e6-6001f2b621e5",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "refund method"
+        },
+        {
+          "chunk_id": "c395f2e4-e2d8-523f-82bc-fe2546896305",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "refund status"
+        },
+        {
+          "chunk_id": "8e14f59a-a651-55f9-bf4a-e9bbb4306631",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "failed refunds"
+        },
+        {
+          "chunk_id": "48fb979c-151c-50f1-8dde-5f616fde14b6",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "damaged item reporting"
+        },
+        {
+          "chunk_id": "94ceb7b1-a4cd-5fbe-aacb-1db83be73689",
+          "relevance": 2,
+          "evidence_quote": "Contact Still customer care with your order number, the item you want to return and the reason. A request is reviewed against the delivery date, category and item condition.",
+          "reason": "return steps"
+        },
+        {
+          "chunk_id": "2198e7bb-f4af-554e-9e07-ce40c9f46cd0",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "missing parcel"
+        },
+        {
+          "chunk_id": "9bea5062-0313-5641-b834-005df7f6646b",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "delivery damage"
+        }
+      ]
+    },
+    {
+      "question_id": "Q0048",
+      "correction_calls": 1,
+      "judgments": [
+        {
+          "chunk_id": "8bf096a0-8f84-55ed-a15c-c135376241a1",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "refund situations"
+        },
+        {
+          "chunk_id": "cf25a5f7-8226-5fae-8943-24c2311fb84c",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "refund amount"
+        },
+        {
+          "chunk_id": "3baee577-1796-5259-a3e6-6001f2b621e5",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "refund method"
+        },
+        {
+          "chunk_id": "c395f2e4-e2d8-523f-82bc-fe2546896305",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "refund status"
+        },
+        {
+          "chunk_id": "bb88d3e0-3c33-53be-b2e2-29ca977a6719",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "refund completion date"
+        },
+        {
+          "chunk_id": "a9945bba-e35d-5673-a682-7b978fe2aa0f",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "overdue refund"
+        },
+        {
+          "chunk_id": "8e14f59a-a651-55f9-bf4a-e9bbb4306631",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "failed refunds"
+        },
+        {
+          "chunk_id": "94bba8a6-02e5-55f0-973e-7ddc83571090",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "replacement/exchange"
+        },
+        {
+          "chunk_id": "9e00236f-9e06-50b7-b17a-0c36580294fd",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "seller terms"
+        },
+        {
+          "chunk_id": "99babe78-3177-5583-9ab2-b13de1394bcb",
+          "relevance": 2,
+          "evidence_quote": "Items returned because of fit, colour or a change of mind must be unused, unwashed and undamaged, with original tags attached.",
+          "reason": "condition check"
+        },
+        {
+          "chunk_id": "fe0c1214-543b-53d4-b54d-e48b580215f6",
+          "relevance": 2,
+          "evidence_quote": "14 calendar days from delivery | Unused and unwashed, with tags and any supplied accessories",
+          "reason": "condition check"
+        }
+      ]
+    }
+  ]
+}

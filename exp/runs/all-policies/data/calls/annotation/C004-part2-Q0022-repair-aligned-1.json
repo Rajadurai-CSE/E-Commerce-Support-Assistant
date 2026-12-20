@@ -1,0 +1,85 @@
+{
+  "request_sha256": "35f691e605e4a9c2d16e6d437272ad7ef1515e9c8df7d19a8f68cdedd585be25",
+  "created_at": "2026-12-17T16:00:36.883511+00:00",
+  "output": {
+    "annotations": [
+      {
+        "question_id": "Q0022",
+        "judgments": [
+          {
+            "chunk_id": "C001",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "dummy payments unrelated to price change"
+          },
+          {
+            "chunk_id": "C003",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "saved payment profile not about price change"
+          },
+          {
+            "chunk_id": "C004",
+            "relevance": 2,
+            "evidence_quote": "The saved order total is calculated from the catalog prices when the order is placed; a later price change does not rewrite it.",
+            "reason": "states later price change does not affect total"
+          },
+          {
+            "chunk_id": "C005",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "checkout problems not price related"
+          },
+          {
+            "chunk_id": "C006",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "refunds unrelated to price change"
+          },
+          {
+            "chunk_id": "C008",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "refund policy not relevant"
+          },
+          {
+            "chunk_id": "C009",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "refund amount not relevant"
+          },
+          {
+            "chunk_id": "C017",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "return eligibility not relevant"
+          },
+          {
+            "chunk_id": "C020",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "return transport costs not relevant"
+          },
+          {
+            "chunk_id": "C028",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "delivery dates not relevant"
+          },
+          {
+            "chunk_id": "C029",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "delivery charges not relevant"
+          },
+          {
+            "chunk_id": "C030",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "tracking not relevant"
+          }
+        ]
+      }
+    ]
+  }
+}

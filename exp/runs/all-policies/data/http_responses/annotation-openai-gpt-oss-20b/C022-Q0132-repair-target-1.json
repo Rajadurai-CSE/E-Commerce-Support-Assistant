@@ -1,0 +1,17 @@
+{
+  "request_sha256": "f8d74a42d6bd01835a31738f09845605e6849739a1d7d51448c600b8d34bdf78",
+  "finish_reason": "stop",
+  "usage": {
+    "queue_time": 0.283058144,
+    "prompt_tokens": 1127,
+    "prompt_time": 0.073102701,
+    "completion_tokens": 76,
+    "completion_time": 0.083783387,
+    "total_tokens": 1203,
+    "total_time": 0.156886088,
+    "completion_tokens_details": {
+      "reasoning_tokens": 39
+    }
+  },
+  "content": "{\"labels\":{\"Q0132\":{\"C022\":[2,\"The selected product and order details identify what you purchased.\",\"direct support\"]}}}"
+}

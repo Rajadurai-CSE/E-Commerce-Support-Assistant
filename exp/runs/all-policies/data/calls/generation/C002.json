@@ -1,0 +1,50 @@
+{
+  "request_sha256": "697d9b3332504392102cbf2b37141e19e88da424e65d009689e1b8f0b069edb0",
+  "created_at": "2026-12-17T15:45:17.696974+00:00",
+  "output": {
+    "questions": [
+      {
+        "question": "What payment status is recorded when a customer uses the saved dummy card at checkout?",
+        "question_type": "direct",
+        "evidence_quotes": [
+          "Saved dummy card | The order records a simulated paid status; no card is charged"
+        ]
+      },
+      {
+        "question": "What happens to the order status when the dummy cash on delivery method is selected?",
+        "question_type": "direct",
+        "evidence_quotes": [
+          "Dummy cash on delivery | The order records a simulated payment-pending status; no cash is collected"
+        ]
+      },
+      {
+        "question": "If I pick the saved dummy card, does the system actually charge my real card?",
+        "question_type": "paraphrase",
+        "evidence_quotes": [
+          "Saved dummy card | The order records a simulated paid status; no card is charged"
+        ]
+      },
+      {
+        "question": "When I choose dummy cash on delivery, will any cash be taken from me at delivery?",
+        "question_type": "paraphrase",
+        "evidence_quotes": [
+          "Dummy cash on delivery | The order records a simulated payment-pending status; no cash is collected"
+        ]
+      },
+      {
+        "question": "I have a real Visa card that shows its brand label during checkout; will Still validate this card before completing the order?",
+        "question_type": "scenario",
+        "evidence_quotes": [
+          "A familiar card‑brand label does not indicate that a real card has been validated."
+        ]
+      },
+      {
+        "question": "My store wants to offer UPI payments, but I see that Still doesn’t list it; can I still use UPI for checkout?",
+        "question_type": "scenario",
+        "evidence_quotes": [
+          "Still does not currently offer live UPI, net banking, wallets, EMI, gift-card redemption or bank offers."
+        ]
+      }
+    ]
+  }
+}

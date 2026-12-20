@@ -1,0 +1,15 @@
+{
+  "request_sha256": "ac29db2d203cd61f7184a962bde8ba28f626b8e347bac7ffdafeb816d997f0cf",
+  "created_at": "2026-12-17T16:41:55.961724+00:00",
+  "output": {
+    "labels": {
+      "Q0114": {
+        "C016": [
+          2,
+          "Unused and unwashed, with tags and any supplied accessories",
+          "directly states condition for return"
+        ]
+      }
+    }
+  }
+}

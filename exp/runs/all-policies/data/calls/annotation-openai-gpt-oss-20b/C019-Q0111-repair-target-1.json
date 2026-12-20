@@ -1,0 +1,15 @@
+{
+  "request_sha256": "71d3146b1433acdff1d8228b58f1a5c2481d62079065e6f7f92004ae45409a5a",
+  "created_at": "2026-12-17T16:41:26.014273+00:00",
+  "output": {
+    "labels": {
+      "Q0111": {
+        "C020": [
+          0,
+          "",
+          "No information about what to provide to support team is stated"
+        ]
+      }
+    }
+  }
+}

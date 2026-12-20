@@ -1,0 +1,20 @@
+{
+  "request_sha256": "81d3f9a7dfa93412870b1b3d5ea3cd9865c4a02a07e84c2218ed971777ee2e0d",
+  "finish_reason": "stop",
+  "usage": {
+    "queue_time": 0.367913317,
+    "prompt_tokens": 2038,
+    "prompt_time": 0.165083539,
+    "completion_tokens": 181,
+    "completion_time": 0.190068817,
+    "total_tokens": 2219,
+    "total_time": 0.355152356,
+    "prompt_tokens_details": {
+      "cached_tokens": 768
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 37
+    }
+  },
+  "content": "{\"labels\":{\"Q0056\":{\"C001\":[0,\"\",\"No mention of sending refunds to another account\"],\"C007\":[0,\"\",\"No mention of sending refunds to another account\"],\"C008\":[0,\"\",\"No mention of sending refunds to another account\"],\"C009\":[0,\"\",\"No mention of sending refunds to another account\"],\"C011\":[0,\"\",\"No mention of sending refunds to another account\"],\"C019\":[0,\"\",\"No mention of sending refunds to another account\"],\"C021\":[0,\"\",\"No mention of sending refunds to another account\"],\"C026\":[0,\"\",\"No mention of sending refunds to another account\"]}}}"
+}

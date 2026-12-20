@@ -1,0 +1,50 @@
+{
+  "request_sha256": "506ff46d9b54db35b48e5db8d12d39d0d210f6cc05b7f03200a430e75092ec64",
+  "created_at": "2026-12-17T15:49:39.608936+00:00",
+  "output": {
+    "questions": [
+      {
+        "question": "What do product ratings and reviews describe?",
+        "question_type": "direct",
+        "evidence_quotes": [
+          "Product ratings and reviews describe customer experiences with a particular product."
+        ]
+      },
+      {
+        "question": "Are product reviews linked to the seller's service rating?",
+        "question_type": "direct",
+        "evidence_quotes": [
+          "They are separate from the seller's service rating."
+        ]
+      },
+      {
+        "question": "How are opinions about fit, comfort, colour, and durability characterized?",
+        "question_type": "paraphrase",
+        "evidence_quotes": [
+          "Fit, comfort, colour and durability comments are opinions and can vary with personal preference and use."
+        ]
+      },
+      {
+        "question": "Do reviews affect the return window or warranty?",
+        "question_type": "paraphrase",
+        "evidence_quotes": [
+          "A review is not a change to the return window, a warranty or a promise that a product will perform identically for every customer."
+        ]
+      },
+      {
+        "question": "If I see a review that isn’t tied to a purchase, should I consider it a verified endorsement?",
+        "question_type": "scenario",
+        "evidence_quotes": [
+          "A review that is not linked to a purchase should not be treated as a verified-purchase endorsement."
+        ]
+      },
+      {
+        "question": "As a buyer noticing misleading product information, what should I do?",
+        "question_type": "scenario",
+        "evidence_quotes": [
+          "Report misleading or suspicious product information to Still customer care."
+        ]
+      }
+    ]
+  }
+}

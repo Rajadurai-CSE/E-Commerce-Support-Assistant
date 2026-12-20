@@ -1,0 +1,20 @@
+{
+  "request_sha256": "1e0b6ea4c8a274acfb44715ada59988f5bcb5534773899fefa09ee04aba97984",
+  "finish_reason": "stop",
+  "usage": {
+    "queue_time": 0.364949423,
+    "prompt_tokens": 1165,
+    "prompt_time": 0.409639431,
+    "completion_tokens": 172,
+    "completion_time": 0.174924751,
+    "total_tokens": 1337,
+    "total_time": 0.584564182,
+    "prompt_tokens_details": {
+      "cached_tokens": 768
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 88
+    }
+  },
+  "content": "{\"labels\":{\"Q0119\":{\"C018\":[2,\"Please contact Still customer care as soon as you notice a problem, preferably within seven calendar days of delivery. Include the order number, item name, a description of the problem and, where possible, photos of the item, packaging and shipping label. Keep the packaging until the review is complete.\",\"direct support\"]}}}"
+}

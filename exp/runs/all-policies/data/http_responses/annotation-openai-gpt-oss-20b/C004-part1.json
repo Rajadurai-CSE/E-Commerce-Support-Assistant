@@ -1,0 +1,16 @@
+{
+  "finish_reason": "stop",
+  "usage": {
+    "queue_time": 0.386039978,
+    "prompt_tokens": 3864,
+    "prompt_time": 0.280392137,
+    "completion_tokens": 572,
+    "completion_time": 0.622466685,
+    "total_tokens": 4436,
+    "total_time": 0.902858822,
+    "completion_tokens_details": {
+      "reasoning_tokens": 120
+    }
+  },
+  "content": "{\"labels\":{\"Q0019\":{\"C004\":[2,\"Still displays prices and order amounts in Indian rupees.\",\"currency shown\"],\"C001\":[0,\"\",\"not about currency\"],\"C003\":[0,\"\",\"not about currency\"],\"C005\":[0,\"\",\"not about currency\"],\"C006\":[0,\"\",\"not about currency\"],\"C007\":[0,\"\",\"not about currency\"],\"C009\":[0,\"\",\"not about currency\"],\"C021\":[0,\"\",\"not about currency\"],\"C022\":[0,\"\",\"not about currency\"],\"C024\":[0,\"\",\"not about currency\"],\"C025\":[0,\"\",\"not about currency\"]},\"Q0020\":{\"C001\":[0,\"\",\"not about order placement\"],\"C003\":[0,\"\",\"not about order placement\"],\"C004\":[2,\"An order is placed when an order confirmation and order number are available.\",\"order placed\"],\"C005\":[0,\"\",\"not about order placement\"],\"C006\":[0,\"\",\"not about order placement\"],\"C008\":[0,\"\",\"not about order placement\"],\"C009\":[0,\"\",\"not about order placement\"],\"C015\":[0,\"\",\"not about order placement\"],\"C028\":[0,\"\",\"not about order placement\"],\"C029\":[0,\"\",\"not about order placement\"],\"C030\":[0,\"\",\"not about order placement\"]},\"Q0021\":{\"C001\":[0,\"\",\"not about checkout success\"],\"C003\":[0,\"\",\"not about checkout success\"],\"C004\":[2,\"An order is placed when an order confirmation and order number are available.\",\"checkout success\"],\"C005\":[0,\"\",\"not about checkout success\"],\"C006\":[0,\"\",\"not about checkout success\"],\"C009\":[0,\"\",\"not about checkout success\"],\"C010\":[0,\"\",\"not about checkout success\"],\"C014\":[0,\"\",\"not about checkout success\"],\"C018\":[0,\"\",\"not about checkout success\"],\"C020\":[0,\"\",\"not about checkout success\"],\"C030\":[0,\"\",\"not about checkout success\"],\"C033\":[0,\"\",\"not about checkout success\"]}}}"
+}

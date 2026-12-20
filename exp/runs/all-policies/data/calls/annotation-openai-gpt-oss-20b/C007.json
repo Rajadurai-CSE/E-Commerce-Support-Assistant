@@ -1,0 +1,300 @@
+{
+  "request_sha256": "a304c72967053a141361ba62d413b6266571fa117f8ce22a50ba9202f971b96a",
+  "created_at": "2026-12-17T16:26:00.951250+00:00",
+  "output": {
+    "labels": {
+      "Q0037": {
+        "C001": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C003": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C005": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C006": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C007": [
+          2,
+          "Never send a full card number, CVV, ATM PIN, UPI PIN, banking password or OTP in chat, reviews, support tickets or attachments.",
+          "direct support"
+        ],
+        "C010": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C025": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C026": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C029": [
+          0,
+          "",
+          "irrelevant"
+        ]
+      },
+      "Q0038": {
+        "C001": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C003": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C006": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C007": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C008": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C010": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C012": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C013": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C014": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C019": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C021": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C025": [
+          0,
+          "",
+          "irrelevant"
+        ]
+      },
+      "Q0039": {
+        "C001": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C003": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C005": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C006": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C007": [
+          2,
+          "Never send a full card number, CVV, ATM PIN, UPI PIN, banking password or OTP in chat, reviews, support tickets or attachments.",
+          "direct support"
+        ],
+        "C011": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C014": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C025": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C026": [
+          0,
+          "",
+          "irrelevant"
+        ]
+      },
+      "Q0040": {
+        "C001": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C003": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C005": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C006": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C007": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C025": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C029": [
+          0,
+          "",
+          "irrelevant"
+        ]
+      },
+      "Q0041": {
+        "C001": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C003": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C006": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C007": [
+          2,
+          "Still will not ask you to scan a QR code, approve a collect request, install remote-access software or transfer money to unlock a refund.",
+          "direct support"
+        ],
+        "C008": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C010": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C014": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C019": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C025": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C026": [
+          0,
+          "",
+          "irrelevant"
+        ]
+      },
+      "Q0042": {
+        "C001": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C003": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C006": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C007": [
+          2,
+          "Still will not ask you to scan a QR code, approve a collect request, install remote-access software or transfer money to unlock a refund.",
+          "direct support"
+        ],
+        "C008": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C010": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C013": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C014": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C019": [
+          0,
+          "",
+          "irrelevant"
+        ]
+      }
+    }
+  }
+}

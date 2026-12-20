@@ -1,0 +1,17 @@
+{
+  "request_sha256": "7c51bd2e314d454fde1effa9a75bf299891af11e2286aafd14d4f091298e6167",
+  "finish_reason": "stop",
+  "usage": {
+    "queue_time": 0.365259895,
+    "prompt_tokens": 1867,
+    "prompt_time": 0.093209082,
+    "completion_tokens": 150,
+    "completion_time": 0.154677899,
+    "total_tokens": 2017,
+    "total_time": 0.247886981,
+    "completion_tokens_details": {
+      "reasoning_tokens": 35
+    }
+  },
+  "content": "{\"labels\":{\"Q0016\":{\"C001\":[0,\"\",\"No instruction on which profile to select\"],\"C002\":[0,\"\",\"Lists methods but not which to choose\"],\"C004\":[0,\"\",\"Discusses prices, not payment profile\"],\"C005\":[0,\"\",\"Mentions status, not selection\"],\"C007\":[0,\"\",\"Security advice, not selection\"],\"C029\":[0,\"\",\"Delivery info, not payment\"],\"C033\":[0,\"\",\"Delivery issue, not payment\"]}}}"
+}

@@ -1,0 +1,50 @@
+{
+  "request_sha256": "d3f6629a2a65c8cf65c51f78342dbc135582de59ea3b74c1c6d26e679899a4b3",
+  "created_at": "2026-12-17T15:49:18.495630+00:00",
+  "output": {
+    "questions": [
+      {
+        "question": "What common shopping terms does Still provide for all sellers?",
+        "question_type": "direct",
+        "evidence_quotes": [
+          "Still's Payments, Shipping and Delivery, Returns and Replacements, and Refunds policies provide the common shopping terms."
+        ]
+      },
+      {
+        "question": "Are seller‑specific policies automatically applied to all items sold by that seller?",
+        "question_type": "direct",
+        "evidence_quotes": [
+          "A seller-specific term applies only where it is explicitly published for that seller and item."
+        ]
+      },
+      {
+        "question": "Do statements about one seller's policies automatically cover another seller's products?",
+        "question_type": "paraphrase",
+        "evidence_quotes": [
+          "A statement about one seller does not apply automatically to another seller's products."
+        ]
+      },
+      {
+        "question": "Can I expect Still to have separate return windows for each individual seller?",
+        "question_type": "paraphrase",
+        "evidence_quotes": [
+          "Still does not currently publish individual seller policy supplements, separate seller return windows or seller-specific service guarantees in this policy."
+        ]
+      },
+      {
+        "question": "If I need a term that isn’t listed in Still’s general policy, what should I do?",
+        "question_type": "scenario",
+        "evidence_quotes": [
+          "Please contact Still customer care if you need a term that is not available."
+        ]
+      },
+      {
+        "question": "A friend bought an item from a different marketplace and wants to know if that marketplace’s policy applies to their Still purchase; what’s the answer?",
+        "question_type": "scenario",
+        "evidence_quotes": [
+          "Another marketplace's policy is not part of your Still purchase."
+        ]
+      }
+    ]
+  }
+}

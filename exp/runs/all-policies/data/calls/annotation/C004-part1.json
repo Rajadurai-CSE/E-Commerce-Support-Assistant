@@ -1,0 +1,227 @@
+{
+  "request_sha256": "35d991b11f678c336074e27639c7b8254cc85f4d76ed4e2ced2df4c820f3a37b",
+  "created_at": "2026-12-17T16:00:11.231724+00:00",
+  "output": {
+    "annotations": [
+      {
+        "question_id": "Q0019",
+        "judgments": [
+          {
+            "chunk_id": "C001",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "does not mention currency"
+          },
+          {
+            "chunk_id": "C003",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "no currency information"
+          },
+          {
+            "chunk_id": "C004",
+            "relevance": 2,
+            "evidence_quote": "Still displays prices and order amounts in Indian rupees.",
+            "reason": "directly states currency"
+          },
+          {
+            "chunk_id": "C005",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "irrelevant to currency"
+          },
+          {
+            "chunk_id": "C006",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "irrelevant"
+          },
+          {
+            "chunk_id": "C007",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "irrelevant"
+          },
+          {
+            "chunk_id": "C009",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "irrelevant"
+          },
+          {
+            "chunk_id": "C021",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "irrelevant"
+          },
+          {
+            "chunk_id": "C022",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "irrelevant"
+          },
+          {
+            "chunk_id": "C024",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "irrelevant"
+          },
+          {
+            "chunk_id": "C025",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "irrelevant"
+          }
+        ]
+      },
+      {
+        "question_id": "Q0020",
+        "judgments": [
+          {
+            "chunk_id": "C001",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "no placement info"
+          },
+          {
+            "chunk_id": "C003",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "no placement info"
+          },
+          {
+            "chunk_id": "C004",
+            "relevance": 2,
+            "evidence_quote": "An order is placed when an order confirmation and order number are available.",
+            "reason": "directly defines when order is placed"
+          },
+          {
+            "chunk_id": "C005",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "irrelevant"
+          },
+          {
+            "chunk_id": "C006",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "irrelevant"
+          },
+          {
+            "chunk_id": "C008",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "irrelevant"
+          },
+          {
+            "chunk_id": "C009",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "irrelevant"
+          },
+          {
+            "chunk_id": "C015",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "irrelevant"
+          },
+          {
+            "chunk_id": "C028",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "irrelevant"
+          },
+          {
+            "chunk_id": "C029",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "irrelevant"
+          },
+          {
+            "chunk_id": "C030",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "irrelevant"
+          }
+        ]
+      },
+      {
+        "question_id": "Q0021",
+        "judgments": [
+          {
+            "chunk_id": "C001",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "no checkout success info"
+          },
+          {
+            "chunk_id": "C003",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "no checkout success info"
+          },
+          {
+            "chunk_id": "C004",
+            "relevance": 2,
+            "evidence_quote": "An order is placed when an order confirmation and order number are available. A loading screen or a failed request is not a confirmation.",
+            "reason": "states how to know checkout succeeded"
+          },
+          {
+            "chunk_id": "C005",
+            "relevance": 1,
+            "evidence_quote": "",
+            "reason": "gives context on checkout failures"
+          },
+          {
+            "chunk_id": "C006",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "irrelevant"
+          },
+          {
+            "chunk_id": "C009",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "irrelevant"
+          },
+          {
+            "chunk_id": "C010",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "irrelevant"
+          },
+          {
+            "chunk_id": "C014",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "irrelevant"
+          },
+          {
+            "chunk_id": "C018",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "irrelevant"
+          },
+          {
+            "chunk_id": "C020",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "irrelevant"
+          },
+          {
+            "chunk_id": "C030",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "irrelevant"
+          },
+          {
+            "chunk_id": "C033",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "irrelevant"
+          }
+        ]
+      }
+    ]
+  }
+}

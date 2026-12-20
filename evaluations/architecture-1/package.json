@@ -1,0 +1,6 @@
+{
+  "name": "ecommerce-architecture-1-evaluation",
+  "private": true,
+  "version": "1.0.0",
+  "devDependencies": { "promptfoo": "0.126.0" }
+}

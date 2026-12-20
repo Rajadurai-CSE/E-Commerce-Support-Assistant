@@ -1,0 +1,45 @@
+{
+  "request_sha256": "89c09294a231fa91551147df59d8f84bcc3bb98455fe635b763cdf8aef0d289f",
+  "created_at": "2026-12-17T16:19:54.182115+00:00",
+  "output": {
+    "labels": {
+      "Q0018": {
+        "C001": [
+          0,
+          "",
+          "no payment change info"
+        ],
+        "C002": [
+          0,
+          "",
+          "no payment change info"
+        ],
+        "C003": [
+          2,
+          "The order keeps the payment label selected when it was placed. A later profile change does not alter that order's purchase details.",
+          "direct support"
+        ],
+        "C004": [
+          0,
+          "",
+          "no payment change info"
+        ],
+        "C005": [
+          0,
+          "",
+          "no payment change info"
+        ],
+        "C007": [
+          0,
+          "",
+          "no payment change info"
+        ],
+        "C029": [
+          0,
+          "",
+          "no payment change info"
+        ]
+      }
+    }
+  }
+}

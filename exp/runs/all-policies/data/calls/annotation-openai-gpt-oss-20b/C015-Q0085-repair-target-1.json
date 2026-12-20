@@ -1,0 +1,15 @@
+{
+  "request_sha256": "4c28776edae8c7047a4f0adac00a089277411ea4102fb9f6e29d9cf6258667f6",
+  "created_at": "2026-12-17T16:32:18.970522+00:00",
+  "output": {
+    "labels": {
+      "Q0085": {
+        "C016": [
+          2,
+          "Clothing, including jeans, T-shirts, jackets and layers 14 calendar days from delivery",
+          "direct support"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,285 @@
+{
+  "request_sha256": "4c653db469d24f4725a0dcfab84b12775291c71c30277658432b703c71a4d082",
+  "created_at": "2026-12-17T16:26:14.563402+00:00",
+  "output": {
+    "labels": {
+      "Q0043": {
+        "C006": [
+          0,
+          "",
+          "not about refund situations"
+        ],
+        "C008": [
+          2,
+          "A refund may follow an approved return, a confirmed missing or incorrect item, a delivery investigation or another order adjustment confirmed by Still customer care.",
+          "direct refund situations"
+        ],
+        "C009": [
+          0,
+          "",
+          "refund amount details"
+        ],
+        "C010": [
+          0,
+          "",
+          "refund method"
+        ],
+        "C011": [
+          0,
+          "",
+          "refund status"
+        ],
+        "C013": [
+          0,
+          "",
+          "overdue refund"
+        ],
+        "C014": [
+          0,
+          "",
+          "failed refunds"
+        ]
+      },
+      "Q0044": {
+        "C008": [
+          2,
+          "Reporting a problem does not automatically approve a refund.",
+          "no guarantee"
+        ],
+        "C009": [
+          0,
+          "",
+          "refund amount"
+        ],
+        "C010": [
+          0,
+          "",
+          "refund method"
+        ],
+        "C011": [
+          0,
+          "",
+          "refund status"
+        ],
+        "C014": [
+          0,
+          "",
+          "failed refunds"
+        ],
+        "C018": [
+          0,
+          "",
+          "damaged item reporting"
+        ],
+        "C021": [
+          0,
+          "",
+          "replacement/exchange"
+        ],
+        "C027": [
+          0,
+          "",
+          "seller warranties"
+        ]
+      },
+      "Q0045": {
+        "C008": [
+          2,
+          "Reporting a problem does not automatically approve a refund.",
+          "no guarantee"
+        ],
+        "C009": [
+          0,
+          "",
+          "refund amount"
+        ],
+        "C010": [
+          0,
+          "",
+          "refund method"
+        ],
+        "C011": [
+          0,
+          "",
+          "refund status"
+        ],
+        "C013": [
+          0,
+          "",
+          "overdue refund"
+        ],
+        "C014": [
+          0,
+          "",
+          "failed refunds"
+        ],
+        "C018": [
+          0,
+          "",
+          "damaged item reporting"
+        ],
+        "C019": [
+          0,
+          "",
+          "return request"
+        ],
+        "C023": [
+          0,
+          "",
+          "seller terms"
+        ],
+        "C026": [
+          0,
+          "",
+          "seller communication"
+        ],
+        "C034": [
+          0,
+          "",
+          "delivery damage"
+        ]
+      },
+      "Q0046": {
+        "C008": [
+          2,
+          "If a refund has already been arranged, its amount, status and promised completion date appear in the order's refund details.",
+          "refund details"
+        ],
+        "C009": [
+          0,
+          "",
+          "refund amount"
+        ],
+        "C010": [
+          0,
+          "",
+          "refund method"
+        ],
+        "C011": [
+          0,
+          "",
+          "refund status"
+        ],
+        "C012": [
+          2,
+          "Your refund's promised completion date, when available, is shown in the refund details.",
+          "completion date"
+        ],
+        "C013": [
+          0,
+          "",
+          "overdue refund"
+        ],
+        "C014": [
+          0,
+          "",
+          "failed refunds"
+        ]
+      },
+      "Q0047": {
+        "C008": [
+          0,
+          "",
+          "refund situations"
+        ],
+        "C009": [
+          0,
+          "",
+          "refund amount"
+        ],
+        "C010": [
+          0,
+          "",
+          "refund method"
+        ],
+        "C011": [
+          0,
+          "",
+          "refund status"
+        ],
+        "C014": [
+          0,
+          "",
+          "failed refunds"
+        ],
+        "C018": [
+          0,
+          "",
+          "damaged item reporting"
+        ],
+        "C019": [
+          2,
+          "Contact Still customer care with your order number, the item you want to return and the reason. A request is reviewed against the delivery date, category and item condition.",
+          "return steps"
+        ],
+        "C033": [
+          0,
+          "",
+          "missing parcel"
+        ],
+        "C034": [
+          0,
+          "",
+          "delivery damage"
+        ]
+      },
+      "Q0048": {
+        "C008": [
+          0,
+          "",
+          "refund situations"
+        ],
+        "C009": [
+          0,
+          "",
+          "refund amount"
+        ],
+        "C010": [
+          0,
+          "",
+          "refund method"
+        ],
+        "C011": [
+          0,
+          "",
+          "refund status"
+        ],
+        "C012": [
+          0,
+          "",
+          "refund completion date"
+        ],
+        "C013": [
+          0,
+          "",
+          "overdue refund"
+        ],
+        "C014": [
+          0,
+          "",
+          "failed refunds"
+        ],
+        "C015": [
+          2,
+          "Still accepts requests to return eligible clothing, footwear, bags and accessories within fourteen calendar days of delivery. Items returned because of fit, colour or a change of mind must be unused, unwashed and undamaged, with original tags attached.",
+          "condition check"
+        ],
+        "C016": [
+          2,
+          "| Item category | Request window | Condition for a change-of-mind return | ... | 14 calendar days from delivery | Unused and unwashed, with tags and any supplied accessories |",
+          "condition check"
+        ],
+        "C021": [
+          0,
+          "",
+          "replacement/exchange"
+        ],
+        "C023": [
+          0,
+          "",
+          "seller terms"
+        ]
+      }
+    }
+  }
+}

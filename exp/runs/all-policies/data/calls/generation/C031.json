@@ -1,0 +1,51 @@
+{
+  "request_sha256": "9be24bbc5d0098d549744083bb7503395e23c10d25c53673b4ab9416f1a67078",
+  "created_at": "2026-12-17T15:50:33.725186+00:00",
+  "output": {
+    "questions": [
+      {
+        "question": "Can items in a single order be shipped in more than one parcel?",
+        "question_type": "direct",
+        "evidence_quotes": [
+          "Items in one order may travel in more than one parcel."
+        ]
+      },
+      {
+        "question": "What should a customer do if an item that was supposed to be in a delivered parcel is missing?",
+        "question_type": "direct",
+        "evidence_quotes": [
+          "If an item assigned to a delivered parcel is absent, keep the packaging and contact customer care with the order number and item name."
+        ]
+      },
+      {
+        "question": "Do different parcels from the same order have separate tracking histories and delivery dates?",
+        "question_type": "paraphrase",
+        "evidence_quotes": [
+          "Each parcel can have its own tracking history, delivery date and item allocation."
+        ]
+      },
+      {
+        "question": "If I notice an item missing after a parcel arrives, how can I verify whether it’s still on its way in another shipment?",
+        "question_type": "paraphrase",
+        "evidence_quotes": [
+          "If an item appears missing, compare the contents with the items assigned to that parcel and check whether another shipment is still on its way."
+        ]
+      },
+      {
+        "question": "I received one box from my order but some items aren’t in it. What steps should I follow to resolve this?",
+        "question_type": "scenario",
+        "evidence_quotes": [
+          "One parcel being delivered does not mean every item in the order has been delivered.",
+          "If an item appears missing, compare the contents with the items assigned to that parcel and check whether another shipment is still on its way."
+        ]
+      },
+      {
+        "question": "My order’s first parcel arrived, but an item listed for that parcel is absent. How do I contact support correctly?",
+        "question_type": "scenario",
+        "evidence_quotes": [
+          "If an item assigned to a delivered parcel is absent, keep the packaging and contact customer care with the order number and item name."
+        ]
+      }
+    ]
+  }
+}

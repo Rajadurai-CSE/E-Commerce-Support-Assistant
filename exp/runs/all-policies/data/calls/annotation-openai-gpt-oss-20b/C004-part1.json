@@ -1,0 +1,184 @@
+{
+  "request_sha256": "bea4c6f4f2e28113e97005c3a2b0c5cd606e1e0e52598db7e2299b44ae3d6674",
+  "created_at": "2026-12-17T16:20:25.203243+00:00",
+  "output": {
+    "labels": {
+      "Q0019": {
+        "C004": [
+          2,
+          "Still displays prices and order amounts in Indian rupees.",
+          "currency shown"
+        ],
+        "C001": [
+          0,
+          "",
+          "not about currency"
+        ],
+        "C003": [
+          0,
+          "",
+          "not about currency"
+        ],
+        "C005": [
+          0,
+          "",
+          "not about currency"
+        ],
+        "C006": [
+          0,
+          "",
+          "not about currency"
+        ],
+        "C007": [
+          0,
+          "",
+          "not about currency"
+        ],
+        "C009": [
+          0,
+          "",
+          "not about currency"
+        ],
+        "C021": [
+          0,
+          "",
+          "not about currency"
+        ],
+        "C022": [
+          0,
+          "",
+          "not about currency"
+        ],
+        "C024": [
+          0,
+          "",
+          "not about currency"
+        ],
+        "C025": [
+          0,
+          "",
+          "not about currency"
+        ]
+      },
+      "Q0020": {
+        "C001": [
+          0,
+          "",
+          "not about order placement"
+        ],
+        "C003": [
+          0,
+          "",
+          "not about order placement"
+        ],
+        "C004": [
+          2,
+          "An order is placed when an order confirmation and order number are available.",
+          "order placed"
+        ],
+        "C005": [
+          0,
+          "",
+          "not about order placement"
+        ],
+        "C006": [
+          0,
+          "",
+          "not about order placement"
+        ],
+        "C008": [
+          0,
+          "",
+          "not about order placement"
+        ],
+        "C009": [
+          0,
+          "",
+          "not about order placement"
+        ],
+        "C015": [
+          0,
+          "",
+          "not about order placement"
+        ],
+        "C028": [
+          0,
+          "",
+          "not about order placement"
+        ],
+        "C029": [
+          0,
+          "",
+          "not about order placement"
+        ],
+        "C030": [
+          0,
+          "",
+          "not about order placement"
+        ]
+      },
+      "Q0021": {
+        "C001": [
+          0,
+          "",
+          "not about checkout success"
+        ],
+        "C003": [
+          0,
+          "",
+          "not about checkout success"
+        ],
+        "C004": [
+          2,
+          "An order is placed when an order confirmation and order number are available.",
+          "checkout success"
+        ],
+        "C005": [
+          0,
+          "",
+          "not about checkout success"
+        ],
+        "C006": [
+          0,
+          "",
+          "not about checkout success"
+        ],
+        "C009": [
+          0,
+          "",
+          "not about checkout success"
+        ],
+        "C010": [
+          0,
+          "",
+          "not about checkout success"
+        ],
+        "C014": [
+          0,
+          "",
+          "not about checkout success"
+        ],
+        "C018": [
+          0,
+          "",
+          "not about checkout success"
+        ],
+        "C020": [
+          0,
+          "",
+          "not about checkout success"
+        ],
+        "C030": [
+          0,
+          "",
+          "not about checkout success"
+        ],
+        "C033": [
+          0,
+          "",
+          "not about checkout success"
+        ]
+      }
+    }
+  }
+}

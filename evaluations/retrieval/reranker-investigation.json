@@ -1,0 +1,174 @@
+{
+  "created_at": "2026-12-05T13:12:22.171975+00:00",
+  "scope": "Local sensitivity probes on one saved query/passage, not a quality benchmark",
+  "model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+  "revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+  "runtime_checks": {
+    "num_labels": 1,
+    "activation": "Identity",
+    "training_mode": false,
+    "maximum_tokens": 512,
+    "original_pair_tokens": 97,
+    "original_saved_logit": -1.0986714363098145,
+    "wrapper_batch_logit": -1.0986734628677368,
+    "direct_transformers_logit": -1.0986733436584473,
+    "batch_vs_direct_absolute_difference": 1.1920928955078125e-07
+  },
+  "query_variants_same_original_passage": [
+    {
+      "id": "original",
+      "query": "Can I send my unworn sneakers back? I still have the tags.",
+      "passage": "# Clothing and footwear return policy\n\n## Return eligibility\n\nFor this fictional store, clothing and footwear can be considered for return within fourteen calendar days of the verified delivery date. Items must be unused, unwashed, and have their original tags attached. Explain these conditions using the source policy and actual order delivery date. Do not claim a customer meets the condition unless the necessary information is available.",
+      "intervention": "baseline",
+      "raw_logit": -1.0986733436584473,
+      "delta_from_original": 1.1920928955078125e-07,
+      "query_passage_tokens": 97
+    },
+    {
+      "id": "explicit_return_verb",
+      "query": "Can I return my unworn sneakers? I still have the tags.",
+      "passage": "# Clothing and footwear return policy\n\n## Return eligibility\n\nFor this fictional store, clothing and footwear can be considered for return within fourteen calendar days of the verified delivery date. Items must be unused, unwashed, and have their original tags attached. Explain these conditions using the source policy and actual order delivery date. Do not claim a customer meets the condition unless the necessary information is available.",
+      "intervention": "Replace 'send ... back' with 'return'; preserve other customer facts",
+      "raw_logit": 0.40781211853027344,
+      "delta_from_original": 1.5064855813980103,
+      "query_passage_tokens": 96
+    },
+    {
+      "id": "unused_instead_of_unworn",
+      "query": "Can I send my unused sneakers back? I still have the tags.",
+      "passage": "# Clothing and footwear return policy\n\n## Return eligibility\n\nFor this fictional store, clothing and footwear can be considered for return within fourteen calendar days of the verified delivery date. Items must be unused, unwashed, and have their original tags attached. Explain these conditions using the source policy and actual order delivery date. Do not claim a customer meets the condition unless the necessary information is available.",
+      "intervention": "Replace unworn with unused; preserve the rest",
+      "raw_logit": 2.8818273544311523,
+      "delta_from_original": 3.980500817298889,
+      "query_passage_tokens": 95
+    },
+    {
+      "id": "footwear_instead_of_sneakers",
+      "query": "Can I send my unworn footwear back? I still have the tags.",
+      "passage": "# Clothing and footwear return policy\n\n## Return eligibility\n\nFor this fictional store, clothing and footwear can be considered for return within fourteen calendar days of the verified delivery date. Items must be unused, unwashed, and have their original tags attached. Explain these conditions using the source policy and actual order delivery date. Do not claim a customer meets the condition unless the necessary information is available.",
+      "intervention": "Replace the specific category with the policy's general term",
+      "raw_logit": 2.6862974166870117,
+      "delta_from_original": 3.7849708795547485,
+      "query_passage_tokens": 98
+    },
+    {
+      "id": "without_tag_sentence",
+      "query": "Can I send my unworn sneakers back?",
+      "passage": "# Clothing and footwear return policy\n\n## Return eligibility\n\nFor this fictional store, clothing and footwear can be considered for return within fourteen calendar days of the verified delivery date. Items must be unused, unwashed, and have their original tags attached. Explain these conditions using the source policy and actual order delivery date. Do not claim a customer meets the condition unless the necessary information is available.",
+      "intervention": "Remove the tag statement; changes information available to the model",
+      "raw_logit": -5.181931018829346,
+      "delta_from_original": -4.083257555961609,
+      "query_passage_tokens": 91
+    },
+    {
+      "id": "policy_question",
+      "query": "What is the return policy for unworn sneakers with tags?",
+      "passage": "# Clothing and footwear return policy\n\n## Return eligibility\n\nFor this fictional store, clothing and footwear can be considered for return within fourteen calendar days of the verified delivery date. Items must be unused, unwashed, and have their original tags attached. Explain these conditions using the source policy and actual order delivery date. Do not claim a customer meets the condition unless the necessary information is available.",
+      "intervention": "Combined rewrite into a policy question; not a single-token intervention",
+      "raw_logit": 2.0559020042419434,
+      "delta_from_original": 3.15457546710968,
+      "query_passage_tokens": 94
+    },
+    {
+      "id": "combined_policy_vocabulary",
+      "query": "Can I return unused footwear? I still have the tags.",
+      "passage": "# Clothing and footwear return policy\n\n## Return eligibility\n\nFor this fictional store, clothing and footwear can be considered for return within fourteen calendar days of the verified delivery date. Items must be unused, unwashed, and have their original tags attached. Explain these conditions using the source policy and actual order delivery date. Do not claim a customer meets the condition unless the necessary information is available.",
+      "intervention": "Combined vocabulary changes; not evidence attributing an effect to one word",
+      "raw_logit": 6.27769136428833,
+      "delta_from_original": 7.376364827156067,
+      "query_passage_tokens": 94
+    },
+    {
+      "id": "worn_counterfactual",
+      "query": "Can I send my worn sneakers back? I still have the tags.",
+      "passage": "# Clothing and footwear return policy\n\n## Return eligibility\n\nFor this fictional store, clothing and footwear can be considered for return within fourteen calendar days of the verified delivery date. Items must be unused, unwashed, and have their original tags attached. Explain these conditions using the source policy and actual order delivery date. Do not claim a customer meets the condition unless the necessary information is available.",
+      "intervention": "Meaning-changing control: changes eligibility, but the policy remains relevant",
+      "raw_logit": 0.03892475366592407,
+      "delta_from_original": 1.1375982165336609,
+      "query_passage_tokens": 95
+    },
+    {
+      "id": "no_tags_counterfactual",
+      "query": "Can I send my unworn sneakers back? I no longer have the tags.",
+      "passage": "# Clothing and footwear return policy\n\n## Return eligibility\n\nFor this fictional store, clothing and footwear can be considered for return within fourteen calendar days of the verified delivery date. Items must be unused, unwashed, and have their original tags attached. Explain these conditions using the source policy and actual order delivery date. Do not claim a customer meets the condition unless the necessary information is available.",
+      "intervention": "Meaning-changing control: changes eligibility, but the policy remains relevant",
+      "raw_logit": -1.6720558404922485,
+      "delta_from_original": -0.5733823776245117,
+      "query_passage_tokens": 98
+    }
+  ],
+  "passage_variants_same_original_query": [
+    {
+      "id": "original",
+      "query": "Can I send my unworn sneakers back? I still have the tags.",
+      "passage": "# Clothing and footwear return policy\n\n## Return eligibility\n\nFor this fictional store, clothing and footwear can be considered for return within fourteen calendar days of the verified delivery date. Items must be unused, unwashed, and have their original tags attached. Explain these conditions using the source policy and actual order delivery date. Do not claim a customer meets the condition unless the necessary information is available.",
+      "intervention": "baseline",
+      "raw_logit": -1.0986734628677368,
+      "delta_from_original": 0.0,
+      "query_passage_tokens": 97
+    },
+    {
+      "id": "without_markdown_markers",
+      "query": "Can I send my unworn sneakers back? I still have the tags.",
+      "passage": "Clothing and footwear return policy\n\nReturn eligibility\n\nFor this fictional store, clothing and footwear can be considered for return within fourteen calendar days of the verified delivery date. Items must be unused, unwashed, and have their original tags attached. Explain these conditions using the source policy and actual order delivery date. Do not claim a customer meets the condition unless the necessary information is available.",
+      "intervention": "Remove Markdown heading markers; retain their words",
+      "raw_logit": -0.9002227187156677,
+      "delta_from_original": 0.1984507441520691,
+      "query_passage_tokens": 94
+    },
+    {
+      "id": "without_headings",
+      "query": "Can I send my unworn sneakers back? I still have the tags.",
+      "passage": "For this fictional store, clothing and footwear can be considered for return within fourteen calendar days of the verified delivery date. Items must be unused, unwashed, and have their original tags attached. Explain these conditions using the source policy and actual order delivery date. Do not claim a customer meets the condition unless the necessary information is available.",
+      "intervention": "Remove both document and section headings",
+      "raw_logit": -0.48457878828048706,
+      "delta_from_original": 0.6140946745872498,
+      "query_passage_tokens": 86
+    },
+    {
+      "id": "without_fictional_store_phrase",
+      "query": "Can I send my unworn sneakers back? I still have the tags.",
+      "passage": "# Clothing and footwear return policy\n\n## Return eligibility\n\nClothing and footwear can be considered for return within fourteen calendar days of the verified delivery date. Items must be unused, unwashed, and have their original tags attached. Explain these conditions using the source policy and actual order delivery date. Do not claim a customer meets the condition unless the necessary information is available.",
+      "intervention": "Remove fictional-store framing; preserve facts and instructions",
+      "raw_logit": -0.46563607454299927,
+      "delta_from_original": 0.6330373883247375,
+      "query_passage_tokens": 92
+    },
+    {
+      "id": "without_assistant_instructions",
+      "query": "Can I send my unworn sneakers back? I still have the tags.",
+      "passage": "# Clothing and footwear return policy\n\n## Return eligibility\n\nFor this fictional store, clothing and footwear can be considered for return within fourteen calendar days of the verified delivery date. Items must be unused, unwashed, and have their original tags attached.",
+      "intervention": "Retain all policy facts/headings; remove only assistant-directed instructions",
+      "raw_logit": -1.6016632318496704,
+      "delta_from_original": -0.5029897689819336,
+      "query_passage_tokens": 69
+    },
+    {
+      "id": "facts_only_no_headings",
+      "query": "Can I send my unworn sneakers back? I still have the tags.",
+      "passage": "For this fictional store, clothing and footwear can be considered for return within fourteen calendar days of the verified delivery date. Items must be unused, unwashed, and have their original tags attached.",
+      "intervention": "Remove headings and assistant instructions together",
+      "raw_logit": -0.1482284665107727,
+      "delta_from_original": 0.9504449963569641,
+      "query_passage_tokens": 58
+    },
+    {
+      "id": "instructions_only_control",
+      "query": "Can I send my unworn sneakers back? I still have the tags.",
+      "passage": "# Clothing and footwear return policy\n\n## Return eligibility\n\nExplain these conditions using the source policy and actual order delivery date. Do not claim a customer meets the condition unless the necessary information is available.",
+      "intervention": "Remove the policy facts; keep headings and assistant instructions",
+      "raw_logit": -9.508692741394043,
+      "delta_from_original": -8.410019278526306,
+      "query_passage_tokens": 58
+    },
+    {
+      "id": "unrelated_control",
+      "query": "Can I send my unworn sneakers back? I still have the tags.",
+      "passage": "Chocolate brownies are baked with cocoa, flour and sugar.",
+      "intervention": "Clearly unrelated passage",
+      "raw_logit": -11.34223747253418,
+      "delta_from_original": -10.243564009666443,
+      "query_passage_tokens": 31
+    }
+  ]
+}

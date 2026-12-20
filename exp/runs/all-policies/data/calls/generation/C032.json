@@ -1,0 +1,50 @@
+{
+  "request_sha256": "4fa6fe39458b96abcaac92930b3e1013f6849001adb927281172e0edc62ed00b",
+  "created_at": "2026-12-17T15:50:42.870613+00:00",
+  "output": {
+    "questions": [
+      {
+        "question": "What should I do if the promised delivery date has passed and my parcel is still undelivered?",
+        "question_type": "direct",
+        "evidence_quotes": [
+          "If the promised delivery date has passed and the parcel is still undelivered, contact Still customer care."
+        ]
+      },
+      {
+        "question": "Will a delivery investigation ensure that the package arrives the next day?",
+        "question_type": "direct",
+        "evidence_quotes": [
+          "An investigation does not guarantee arrival the next day"
+        ]
+      },
+      {
+        "question": "How can I get help when my shipment is late according to the original promise?",
+        "question_type": "paraphrase",
+        "evidence_quotes": [
+          "If the promised delivery date has passed and the parcel is still undelivered, contact Still customer care."
+        ]
+      },
+      {
+        "question": "Does opening an investigation mean I’ll get a refund or a replacement automatically?",
+        "question_type": "paraphrase",
+        "evidence_quotes": [
+          "An investigation does not guarantee arrival the next day, a new dispatch, a refund or a replacement."
+        ]
+      },
+      {
+        "question": "I received a notification that my delivery was promised for yesterday, but there’s no record of that promise. What can I do?",
+        "question_type": "scenario",
+        "evidence_quotes": [
+          "If no delivery promise is recorded, customer care will need to clarify it before confirming that a promised date has been missed."
+        ]
+      },
+      {
+        "question": "My parcel is late and I’ve already opened a support case. Can I expect the original delivery promise to be kept?",
+        "question_type": "scenario",
+        "evidence_quotes": [
+          "The investigation preserves the original delivery promise and the parcel's recorded tracking history."
+        ]
+      }
+    ]
+  }
+}

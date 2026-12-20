@@ -1,0 +1,50 @@
+{
+  "request_sha256": "81d3f9a7dfa93412870b1b3d5ea3cd9865c4a02a07e84c2218ed971777ee2e0d",
+  "created_at": "2026-12-17T16:28:13.677043+00:00",
+  "output": {
+    "labels": {
+      "Q0056": {
+        "C001": [
+          0,
+          "",
+          "No mention of sending refunds to another account"
+        ],
+        "C007": [
+          0,
+          "",
+          "No mention of sending refunds to another account"
+        ],
+        "C008": [
+          0,
+          "",
+          "No mention of sending refunds to another account"
+        ],
+        "C009": [
+          0,
+          "",
+          "No mention of sending refunds to another account"
+        ],
+        "C011": [
+          0,
+          "",
+          "No mention of sending refunds to another account"
+        ],
+        "C019": [
+          0,
+          "",
+          "No mention of sending refunds to another account"
+        ],
+        "C021": [
+          0,
+          "",
+          "No mention of sending refunds to another account"
+        ],
+        "C026": [
+          0,
+          "",
+          "No mention of sending refunds to another account"
+        ]
+      }
+    }
+  }
+}

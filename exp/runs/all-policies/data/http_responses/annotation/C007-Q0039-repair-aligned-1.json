@@ -1,0 +1,19 @@
+{
+  "finish_reason": "stop",
+  "usage": {
+    "queue_time": 0.318206458,
+    "prompt_tokens": 2588,
+    "prompt_time": 0.05936147,
+    "completion_tokens": 606,
+    "completion_time": 0.891049958,
+    "total_tokens": 3194,
+    "total_time": 0.950411428,
+    "prompt_tokens_details": {
+      "cached_tokens": 768
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 135
+    }
+  },
+  "content": "{\n  \"annotations\": [\n    {\n      \"question_id\": \"Q0039\",\n      \"judgments\": [\n        {\n          \"chunk_id\": \"C001\",\n          \"relevance\": 0,\n          \"evidence_quote\": \"\",\n          \"reason\": \"does not mention sharing card number or OTP\"\n        },\n        {\n          \"chunk_id\": \"C003\",\n          \"relevance\": 0,\n          \"evidence_quote\": \"\",\n          \"reason\": \"only describes saved payment profiles\"\n        },\n        {\n          \"chunk_id\": \"C005\",\n          \"relevance\": 0,\n          \"evidence_quote\": \"\",\n          \"reason\": \"covers checkout problems, no sharing guidance\"\n        },\n        {\n          \"chunk_id\": \"C006\",\n          \"relevance\": 0,\n          \"evidence_quote\": \"\",\n          \"reason\": \"discusses refunds and charges, not sharing details\"\n        },\n        {\n          \"chunk_id\": \"C007\",\n          \"relevance\": 2,\n          \"evidence_quote\": \"Never send a full card number, CVV, ATM PIN, UPI PIN, banking password or OTP in chat, reviews, support tickets or attachments.\",\n          \"reason\": \"explicitly forbids sharing full card number or OTP\"\n        },\n        {\n          \"chunk_id\": \"C011\",\n          \"relevance\": 2,\n          \"evidence_quote\": \"Do not share a full card number, CVV, PIN, password or one-time password.\",\n          \"reason\": \"direct prohibition of sharing card number or OTP\"\n        },\n        {\n          \"chunk_id\": \"C014\",\n          \"relevance\": 0,\n          \"evidence_quote\": \"\",\n          \"reason\": \"focuses on failed refunds, no sharing instruction\"\n        },\n        {\n          \"chunk_id\": \"C025\",\n          \"relevance\": 0,\n          \"evidence_quote\": \"\",\n          \"reason\": \"about product reviews, unrelated to sharing details\"\n        },\n        {\n          \"chunk_id\": \"C026\",\n          \"relevance\": 0,\n          \"evidence_quote\": \"\",\n          \"reason\": \"covers order problems and seller contact, not sharing info\"\n        }\n      ]\n    }\n  ]\n}"
+}

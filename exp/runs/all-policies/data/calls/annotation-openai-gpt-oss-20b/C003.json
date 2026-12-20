@@ -1,0 +1,50 @@
+{
+  "request_sha256": "4dd10f68cf0d9081121413697af78e88ab85373cbd8e8194c69075c7eae9e94d",
+  "created_at": "2026-12-17T16:18:25.147620+00:00",
+  "output": {
+    "labels": {
+      "Q0013": {
+        "C003": [
+          2,
+          "A saved dummy card shows a label and a four-digit suffix so that you can distinguish it from another saved profile.",
+          "provides exact display info"
+        ]
+      },
+      "Q0014": {
+        "C003": [
+          2,
+          "The order keeps the payment label selected when it was placed. A later profile change does not alter that order's purchase details.",
+          "states no change"
+        ]
+      },
+      "Q0015": {
+        "C003": [
+          2,
+          "It does not contain a full card number or CVV.",
+          "missing info"
+        ]
+      },
+      "Q0016": {
+        "C003": [
+          2,
+          "Choose a payment profile belonging to the customer placing the order.",
+          "guides selection"
+        ]
+      },
+      "Q0017": {
+        "C003": [
+          2,
+          "A saved dummy card shows a label and a four-digit suffix",
+          "visible part"
+        ]
+      },
+      "Q0018": {
+        "C003": [
+          2,
+          "The order keeps the payment label selected when it was placed. A later profile change does not alter that order's purchase details.",
+          "no change after update"
+        ]
+      }
+    }
+  }
+}

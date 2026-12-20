@@ -1,0 +1,22 @@
+[
+  {"id":"returns-paraphrase","query":"Can I send my unworn sneakers back? I still have the tags.","expected_sections":["Return eligibility"]},
+  {"id":"returns-window","query":"How many days after delivery can I return clothing?","expected_sections":["Return eligibility"]},
+  {"id":"returns-gaps","query":"What is the pickup fee for returning a personalized bag bought internationally?","expected_sections":["Unspecified categories and destinations"]},
+  {"id":"returns-approval","query":"Can the assistant approve a replacement for a damaged item?","expected_sections":["Return approval and exceptions"]},
+  {"id":"refund-deadline","query":"How do you determine when my pending refund should complete?","expected_sections":["Pending refunds and deadlines"]},
+  {"id":"refund-overdue","query":"The promised date for my processing refund has passed. What happens next?","expected_sections":["Refund promises that have passed"]},
+  {"id":"refund-bank","query":"The refund says completed but the money is not in my bank account. What does that mean?","expected_sections":["Completed or failed refund records"]},
+  {"id":"shipping-split","query":"Only half my items arrived. Could the rest be coming in another box?","expected_sections":["Split shipments and missing items"]},
+  {"id":"shipping-dispute","query":"Tracking says delivered but I never received the parcel. What checks should happen?","expected_sections":["Marked delivered but not received"]},
+  {"id":"shipping-deadline","query":"How do you decide the delivery due date when my order has multiple parcels?","expected_sections":["Delivery promises and tracking"]},
+  {"id":"shipping-overdue","query":"My verified delivery promise was missed and the parcel is still in transit. What is the policy?","expected_sections":["Delayed delivery and policy limits"]},
+  {"id":"human-wait","query":"How long does the live queue wait before saying no human agent is available?","expected_sections":["Live queue and unavailable agents"]},
+  {"id":"human-offline","query":"Will I receive an email or text message when support responds while I am offline?","expected_sections":["Offline updates and resolved cases"]},
+  {"id":"seller-ratings","query":"Is a seller's service score the same thing as the stars on a product review?","expected_sections":["Seller information and service ratings"]},
+  {"id":"payments-simulated","query":"Does using a saved demo card actually charge my bank account?","expected_sections":["Fictional payment methods"]},
+  {"id":"payments-snapshot","query":"If I edit my saved address after checkout, will my old order's address change?","expected_sections":["Saved checkout details and order history"]},
+  {"id":"offtopic-weather","query":"What will the weather in Tokyo be tomorrow?","expected_sections":[]},
+  {"id":"offtopic-recipe","query":"Give me a recipe for chocolate brownies.","expected_sections":[]},
+  {"id":"offtopic-physics","query":"Explain quantum entanglement in particle physics.","expected_sections":[]},
+  {"id":"offtopic-sports","query":"Who won the most recent football world cup?","expected_sections":[]}
+]

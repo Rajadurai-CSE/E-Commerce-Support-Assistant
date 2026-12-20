@@ -1,0 +1,45 @@
+{
+  "request_sha256": "6f957b8b4fe2c014700ab6904fc630f3497ea131d68ad841e941032a6925a68a",
+  "created_at": "2026-12-17T16:19:39.291470+00:00",
+  "output": {
+    "labels": {
+      "Q0017": {
+        "C001": [
+          0,
+          "",
+          "not relevant"
+        ],
+        "C002": [
+          0,
+          "",
+          "not relevant"
+        ],
+        "C003": [
+          2,
+          "A saved dummy card shows a label and a four-digit suffix",
+          "shows visible part"
+        ],
+        "C004": [
+          0,
+          "",
+          "not relevant"
+        ],
+        "C005": [
+          0,
+          "",
+          "not relevant"
+        ],
+        "C006": [
+          0,
+          "",
+          "not relevant"
+        ],
+        "C007": [
+          2,
+          "For a payment‑profile reference, use only its saved label or masked last four digits.",
+          "shows visible part"
+        ]
+      }
+    }
+  }
+}

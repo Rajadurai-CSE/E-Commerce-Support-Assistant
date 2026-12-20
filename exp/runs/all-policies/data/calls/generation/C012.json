@@ -1,0 +1,50 @@
+{
+  "request_sha256": "3df10107e77d8a49e7a045b484121ec144f473629a2a4d7e6a3fbec25b3c752a",
+  "created_at": "2026-12-17T15:46:47.034652+00:00",
+  "output": {
+    "questions": [
+      {
+        "question": "Where is the promised completion date for a refund displayed?",
+        "question_type": "direct",
+        "evidence_quotes": [
+          "Your refund's promised completion date, when available, is shown in the refund details."
+        ]
+      },
+      {
+        "question": "Does the policy establish a single waiting period that applies to every refund?",
+        "question_type": "direct",
+        "evidence_quotes": [
+          "This policy does not add a universal number of days to every refund"
+        ]
+      },
+      {
+        "question": "How can I find out the expected finish date for my refund if it isn’t listed?",
+        "question_type": "paraphrase",
+        "evidence_quotes": [
+          "If no promised date is available, customer care can help clarify the case"
+        ]
+      },
+      {
+        "question": "Are the dates for delivery, return collection, and refund completion all the same?",
+        "question_type": "paraphrase",
+        "evidence_quotes": [
+          "A delivery date, return collection date and refund completion date describe different events."
+        ]
+      },
+      {
+        "question": "I checked my refund details and there’s no promised completion date; what should I do next?",
+        "question_type": "scenario",
+        "evidence_quotes": [
+          "If no promised date is available, customer care can help clarify the case"
+        ]
+      },
+      {
+        "question": "My order’s delivery and return collection dates are known, but I’m unsure about the refund timeline—does the policy say these dates are linked?",
+        "question_type": "scenario",
+        "evidence_quotes": [
+          "A delivery date, return collection date and refund completion date describe different events."
+        ]
+      }
+    ]
+  }
+}

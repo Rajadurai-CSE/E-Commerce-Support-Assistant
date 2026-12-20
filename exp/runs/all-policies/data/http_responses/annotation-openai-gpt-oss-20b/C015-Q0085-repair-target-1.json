@@ -1,0 +1,17 @@
+{
+  "request_sha256": "4c28776edae8c7047a4f0adac00a089277411ea4102fb9f6e29d9cf6258667f6",
+  "finish_reason": "stop",
+  "usage": {
+    "queue_time": 0.251869189,
+    "prompt_tokens": 1203,
+    "prompt_time": 0.069200799,
+    "completion_tokens": 106,
+    "completion_time": 0.11340331,
+    "total_tokens": 1309,
+    "total_time": 0.182604109,
+    "completion_tokens_details": {
+      "reasoning_tokens": 61
+    }
+  },
+  "content": "{\"labels\":{\"Q0085\":{\"C016\":[2,\"Clothing, including jeans, T-shirts, jackets and layers 14 calendar days from delivery\",\"direct support\"]}}}"
+}

@@ -1,0 +1,50 @@
+{
+  "request_sha256": "5b19c3f987682b4064cf1f4f4b74f6666f9b6c3073f3cad374a5e4d51f2f6c13",
+  "created_at": "2026-12-17T15:50:13.293865+00:00",
+  "output": {
+    "questions": [
+      {
+        "question": "Where can I check the shipment status and tracking events for my order?",
+        "question_type": "direct",
+        "evidence_quotes": [
+          "Open the order details to check shipment status, tracking events"
+        ]
+      },
+      {
+        "question": "Does a gap between scans mean my parcel is lost?",
+        "question_type": "direct",
+        "evidence_quotes": [
+          "A gap between scans does not necessarily mean the parcel is lost"
+        ]
+      },
+      {
+        "question": "How do I view the most recent tracking update for my package?",
+        "question_type": "paraphrase",
+        "evidence_quotes": [
+          "Tracking updates reflect the latest event received for that parcel"
+        ]
+      },
+      {
+        "question": "If I see an older scan, can I assume it shows where the package is right now?",
+        "question_type": "paraphrase",
+        "evidence_quotes": [
+          "an older scan does not establish its current physical location"
+        ]
+      },
+      {
+        "question": "I placed an order but haven’t received a tracking number or delivery date yet; what should I do?",
+        "question_type": "scenario",
+        "evidence_quotes": [
+          "If an order has no tracking reference or delivery date yet, customer care can help clarify the information available"
+        ]
+      },
+      {
+        "question": "I contacted support to get a new delivery date—will that reset the original promised date?",
+        "question_type": "scenario",
+        "evidence_quotes": [
+          "A new delivery date is confirmed only when an update is recorded; contacting support does not automatically reset the original promise"
+        ]
+      }
+    ]
+  }
+}

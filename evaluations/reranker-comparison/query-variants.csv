@@ -1,0 +1,37 @@
+model,id,query,intervention,target_rank,target_raw_logit,target_margin_over_best_other,below_zero_diagnostic_only
+minilm-l6,original,Can I send my unworn sneakers back? I still have the tags.,baseline,1,-1.0986709594726562,7.808221817016602,True
+minilm-l6,explicit_return_verb,Can I return my unworn sneakers? I still have the tags.,Replace 'send ... back' with 'return'; preserve other customer facts,1,0.4078112244606018,7.889988005161285,False
+minilm-l6,unused_instead_of_unworn,Can I send my unused sneakers back? I still have the tags.,Replace unworn with unused; preserve the rest,1,2.8818273544311523,9.169791221618652,False
+minilm-l6,footwear_instead_of_sneakers,Can I send my unworn footwear back? I still have the tags.,Replace the specific category with the policy's general term,1,2.6862964630126953,6.378832578659058,False
+minilm-l6,without_tag_sentence,Can I send my unworn sneakers back?,Remove the tag statement; changes information available to the model,1,-5.1819353103637695,3.0071592330932617,True
+minilm-l6,policy_question,What is the return policy for unworn sneakers with tags?,Combined rewrite into a policy question; not a single-token intervention,1,2.05590558052063,5.263718366622925,False
+minilm-l6,combined_policy_vocabulary,Can I return unused footwear? I still have the tags.,Combined vocabulary changes; not evidence attributing an effect to one word,1,6.277691841125488,6.642791271209717,False
+minilm-l6,worn_counterfactual,Can I send my worn sneakers back? I still have the tags.,"Meaning-changing control: changes eligibility, but the policy remains relevant",1,0.038926295936107635,6.753897838294506,False
+minilm-l6,no_tags_counterfactual,Can I send my unworn sneakers back? I no longer have the tags.,"Meaning-changing control: changes eligibility, but the policy remains relevant",1,-1.672054409980774,6.930097460746765,True
+minilm-l12,original,Can I send my unworn sneakers back? I still have the tags.,baseline,1,1.4361867904663086,8.939748764038086,False
+minilm-l12,explicit_return_verb,Can I return my unworn sneakers? I still have the tags.,Replace 'send ... back' with 'return'; preserve other customer facts,1,2.2381043434143066,8.9613356590271,False
+minilm-l12,unused_instead_of_unworn,Can I send my unused sneakers back? I still have the tags.,Replace unworn with unused; preserve the rest,1,3.922794818878174,9.99731969833374,False
+minilm-l12,footwear_instead_of_sneakers,Can I send my unworn footwear back? I still have the tags.,Replace the specific category with the policy's general term,1,4.29189920425415,7.043059587478638,False
+minilm-l12,without_tag_sentence,Can I send my unworn sneakers back?,Remove the tag statement; changes information available to the model,1,-1.340114712715149,4.77125871181488,True
+minilm-l12,policy_question,What is the return policy for unworn sneakers with tags?,Combined rewrite into a policy question; not a single-token intervention,1,4.265842437744141,5.891628742218018,False
+minilm-l12,combined_policy_vocabulary,Can I return unused footwear? I still have the tags.,Combined vocabulary changes; not evidence attributing an effect to one word,1,6.51905632019043,6.70087069272995,False
+minilm-l12,worn_counterfactual,Can I send my worn sneakers back? I still have the tags.,"Meaning-changing control: changes eligibility, but the policy remains relevant",1,1.6637318134307861,7.302326440811157,False
+minilm-l12,no_tags_counterfactual,Can I send my unworn sneakers back? I no longer have the tags.,"Meaning-changing control: changes eligibility, but the policy remains relevant",1,0.7473350763320923,8.337461113929749,False
+mixedbread-xsmall,original,Can I send my unworn sneakers back? I still have the tags.,baseline,1,-1.2690649032592773,0.7102786302566528,True
+mixedbread-xsmall,explicit_return_verb,Can I return my unworn sneakers? I still have the tags.,Replace 'send ... back' with 'return'; preserve other customer facts,1,-1.4670984745025635,0.7783770561218262,True
+mixedbread-xsmall,unused_instead_of_unworn,Can I send my unused sneakers back? I still have the tags.,Replace unworn with unused; preserve the rest,1,-1.1350882053375244,1.2113263607025146,True
+mixedbread-xsmall,footwear_instead_of_sneakers,Can I send my unworn footwear back? I still have the tags.,Replace the specific category with the policy's general term,1,-0.27453920245170593,1.222371369600296,True
+mixedbread-xsmall,without_tag_sentence,Can I send my unworn sneakers back?,Remove the tag statement; changes information available to the model,1,-0.7385656833648682,0.7422459125518799,True
+mixedbread-xsmall,policy_question,What is the return policy for unworn sneakers with tags?,Combined rewrite into a policy question; not a single-token intervention,1,-1.5488044023513794,0.6648565530776978,True
+mixedbread-xsmall,combined_policy_vocabulary,Can I return unused footwear? I still have the tags.,Combined vocabulary changes; not evidence attributing an effect to one word,1,0.22248747944831848,2.3624456226825714,False
+mixedbread-xsmall,worn_counterfactual,Can I send my worn sneakers back? I still have the tags.,"Meaning-changing control: changes eligibility, but the policy remains relevant",1,-1.6322238445281982,0.7191736698150635,True
+mixedbread-xsmall,no_tags_counterfactual,Can I send my unworn sneakers back? I no longer have the tags.,"Meaning-changing control: changes eligibility, but the policy remains relevant",1,-1.508191704750061,0.8542479276657104,True
+bge-base,original,Can I send my unworn sneakers back? I still have the tags.,baseline,1,-2.3336634635925293,5.227445125579834,True
+bge-base,explicit_return_verb,Can I return my unworn sneakers? I still have the tags.,Replace 'send ... back' with 'return'; preserve other customer facts,1,-0.20620682835578918,6.711377114057541,True
+bge-base,unused_instead_of_unworn,Can I send my unused sneakers back? I still have the tags.,Replace unworn with unused; preserve the rest,1,-0.24155965447425842,7.83988031744957,True
+bge-base,footwear_instead_of_sneakers,Can I send my unworn footwear back? I still have the tags.,Replace the specific category with the policy's general term,1,0.8214738368988037,7.256442308425903,False
+bge-base,without_tag_sentence,Can I send my unworn sneakers back?,Remove the tag statement; changes information available to the model,1,-5.690549373626709,1.1338615417480469,True
+bge-base,policy_question,What is the return policy for unworn sneakers with tags?,Combined rewrite into a policy question; not a single-token intervention,1,0.8670878410339355,5.836465358734131,False
+bge-base,combined_policy_vocabulary,Can I return unused footwear? I still have the tags.,Combined vocabulary changes; not evidence attributing an effect to one word,1,4.209091663360596,9.761067390441895,False
+bge-base,worn_counterfactual,Can I send my worn sneakers back? I still have the tags.,"Meaning-changing control: changes eligibility, but the policy remains relevant",1,-3.36684250831604,4.164550065994263,True
+bge-base,no_tags_counterfactual,Can I send my unworn sneakers back? I no longer have the tags.,"Meaning-changing control: changes eligibility, but the policy remains relevant",1,-1.8280302286148071,5.359710097312927,True

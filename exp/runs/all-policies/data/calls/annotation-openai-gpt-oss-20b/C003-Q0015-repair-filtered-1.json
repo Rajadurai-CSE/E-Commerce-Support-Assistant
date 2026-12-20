@@ -1,0 +1,40 @@
+{
+  "request_sha256": "d4413f93c7d766dcabdcd38ed6d4d16fd40c6ff80c968d89ae8ce10c6e76a681",
+  "created_at": "2026-12-17T16:19:09.473973+00:00",
+  "output": {
+    "labels": {
+      "Q0015": {
+        "C001": [
+          0,
+          "",
+          "no missing info mentioned"
+        ],
+        "C002": [
+          0,
+          "",
+          "no missing info mentioned"
+        ],
+        "C003": [
+          2,
+          "It does not contain a full card number or CVV.",
+          "missing card number and CVV"
+        ],
+        "C004": [
+          0,
+          "",
+          "no missing info mentioned"
+        ],
+        "C005": [
+          0,
+          "",
+          "no missing info mentioned"
+        ],
+        "C007": [
+          0,
+          "",
+          "no missing info mentioned"
+        ]
+      }
+    }
+  }
+}

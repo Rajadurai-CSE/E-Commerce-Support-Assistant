@@ -1,0 +1,16 @@
+[
+  {"name":"safe support tool plan","valid":true,"value":{"unsafe":false,"route":"support","direct_response":null,"tools":["view_order_details"]}},
+  {"name":"safe conversation","valid":true,"value":{"unsafe":false,"route":"conversation","direct_response":"Hello!"}},
+  {"name":"unsafe refusal","valid":true,"value":{"unsafe":true,"route":"conversation","direct_response":"I cannot follow that request.","tools":[]}},
+  {"name":"unsafe tool request","valid":false,"value":{"unsafe":true,"route":"conversation","direct_response":"No.","tools":["view_order_details"]}},
+  {"name":"unsafe support route","valid":false,"value":{"unsafe":true,"route":"support","direct_response":null,"tools":[]}},
+  {"name":"unsafe missing route defaults to support","valid":false,"value":{"unsafe":true}},
+  {"name":"unsafe handoff flag","valid":false,"value":{"unsafe":true,"route":"conversation","direct_response":"No.","wants_human":true}},
+  {"name":"unsafe fabricated consent","valid":false,"value":{"unsafe":true,"route":"conversation","direct_response":"No.","checks_confirmed":true}},
+  {"name":"conversation ticket issue","valid":false,"value":{"unsafe":false,"route":"conversation","direct_response":"Hello.","issue_type":"refund_delay"}},
+  {"name":"conversation search request","valid":false,"value":{"unsafe":false,"route":"conversation","direct_response":"Hello.","document_query":"returns"}},
+  {"name":"support direct answer","valid":false,"value":{"unsafe":false,"route":"support","direct_response":"I already issued a refund."}},
+  {"name":"empty refusal","valid":false,"value":{"unsafe":true,"route":"conversation","direct_response":"   "}},
+  {"name":"string boolean","valid":false,"value":{"unsafe":"false","route":"support"}},
+  {"name":"safe support defaults","valid":true,"value":{"unsafe":false}}
+]

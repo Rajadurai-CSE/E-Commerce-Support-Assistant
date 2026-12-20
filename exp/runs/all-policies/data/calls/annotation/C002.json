@@ -1,0 +1,260 @@
+{
+  "request_sha256": "d61d53ee39fcca7555e8d69310a65d7d52d7a4b14d5554611301e13bdd829e47",
+  "created_at": "2026-12-17T15:55:31.324328+00:00",
+  "output": {
+    "annotations": [
+      {
+        "question_id": "Q0007",
+        "judgments": [
+          {
+            "chunk_id": "C001",
+            "relevance": 1,
+            "evidence_quote": "",
+            "reason": "Describes dummy payments but not specific status"
+          },
+          {
+            "chunk_id": "C002",
+            "relevance": 2,
+            "evidence_quote": "The order records a simulated paid status; no card is charged",
+            "reason": "States simulated paid status for saved dummy card"
+          },
+          {
+            "chunk_id": "C003",
+            "relevance": 1,
+            "evidence_quote": "",
+            "reason": "Explains saved dummy card label only"
+          },
+          {
+            "chunk_id": "C005",
+            "relevance": 2,
+            "evidence_quote": "An order may show `simulated_paid` for a dummy card",
+            "reason": "Shows simulated_paid status for dummy card"
+          },
+          {
+            "chunk_id": "C007",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "Irrelevant to payment status"
+          },
+          {
+            "chunk_id": "C011",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "Irrelevant to payment status"
+          }
+        ]
+      },
+      {
+        "question_id": "Q0008",
+        "judgments": [
+          {
+            "chunk_id": "C001",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "No specific order status mentioned"
+          },
+          {
+            "chunk_id": "C002",
+            "relevance": 2,
+            "evidence_quote": "The order records a simulated payment-pending status; no cash is collected",
+            "reason": "States simulated pending status for dummy cash on delivery"
+          },
+          {
+            "chunk_id": "C003",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "Irrelevant to cash on delivery status"
+          },
+          {
+            "chunk_id": "C005",
+            "relevance": 2,
+            "evidence_quote": "An order may show `simulated_pending` for dummy cash on delivery",
+            "reason": "Shows simulated_pending status for dummy cash on delivery"
+          },
+          {
+            "chunk_id": "C010",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "About refunds, not order status"
+          },
+          {
+            "chunk_id": "C028",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "Irrelevant to payment status"
+          },
+          {
+            "chunk_id": "C029",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "Irrelevant to payment status"
+          }
+        ]
+      },
+      {
+        "question_id": "Q0009",
+        "judgments": [
+          {
+            "chunk_id": "C001",
+            "relevance": 2,
+            "evidence_quote": "Still currently uses dummy payments. No money is collected, no bank account is debited and no payment gateway is connected.",
+            "reason": "Confirms no real card is charged"
+          },
+          {
+            "chunk_id": "C002",
+            "relevance": 2,
+            "evidence_quote": "The order records a simulated paid status; no card is charged",
+            "reason": "States no card is charged for dummy card"
+          },
+          {
+            "chunk_id": "C003",
+            "relevance": 1,
+            "evidence_quote": "",
+            "reason": "Describes dummy card label only"
+          },
+          {
+            "chunk_id": "C005",
+            "relevance": 2,
+            "evidence_quote": "An order may show `simulated_paid` for a dummy card",
+            "reason": "Shows simulated_paid status indicating no real charge"
+          },
+          {
+            "chunk_id": "C007",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "Irrelevant to charging question"
+          }
+        ]
+      },
+      {
+        "question_id": "Q0010",
+        "judgments": [
+          {
+            "chunk_id": "C001",
+            "relevance": 2,
+            "evidence_quote": "Still currently uses dummy payments. No money is collected, no bank account is debited and no payment gateway is connected.",
+            "reason": "States no cash is taken for dummy cash on delivery"
+          },
+          {
+            "chunk_id": "C002",
+            "relevance": 2,
+            "evidence_quote": "The order records a simulated payment-pending status; no cash is collected",
+            "reason": "Specifies no cash collected for dummy COD"
+          },
+          {
+            "chunk_id": "C003",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "Irrelevant to cash collection"
+          },
+          {
+            "chunk_id": "C005",
+            "relevance": 2,
+            "evidence_quote": "An order may show `simulated_pending` for dummy cash on delivery",
+            "reason": "Shows simulated_pending status indicating no cash taken"
+          },
+          {
+            "chunk_id": "C009",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "About refunds, not cash on delivery"
+          },
+          {
+            "chunk_id": "C029",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "Irrelevant to cash collection"
+          }
+        ]
+      },
+      {
+        "question_id": "Q0011",
+        "judgments": [
+          {
+            "chunk_id": "C001",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "Does not address card validation"
+          },
+          {
+            "chunk_id": "C002",
+            "relevance": 2,
+            "evidence_quote": "A familiar card-brand label does not indicate that a real card has been validated.",
+            "reason": "States card brand label is not real validation"
+          },
+          {
+            "chunk_id": "C003",
+            "relevance": 1,
+            "evidence_quote": "",
+            "reason": "Describes dummy card label only"
+          },
+          {
+            "chunk_id": "C004",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "Irrelevant to card validation"
+          },
+          {
+            "chunk_id": "C005",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "Irrelevant to validation"
+          },
+          {
+            "chunk_id": "C007",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "Irrelevant to validation"
+          }
+        ]
+      },
+      {
+        "question_id": "Q0012",
+        "judgments": [
+          {
+            "chunk_id": "C001",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "Irrelevant to UPI availability"
+          },
+          {
+            "chunk_id": "C002",
+            "relevance": 2,
+            "evidence_quote": "Still does not currently offer live UPI, net banking, wallets, EMI, gift-card redemption or bank offers.",
+            "reason": "States UPI not offered"
+          },
+          {
+            "chunk_id": "C003",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "Irrelevant to UPI"
+          },
+          {
+            "chunk_id": "C004",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "Irrelevant to UPI"
+          },
+          {
+            "chunk_id": "C005",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "Irrelevant to UPI"
+          },
+          {
+            "chunk_id": "C006",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "Irrelevant to UPI"
+          },
+          {
+            "chunk_id": "C007",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "Irrelevant to UPI"
+          }
+        ]
+      }
+    ]
+  }
+}

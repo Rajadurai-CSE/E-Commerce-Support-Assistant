@@ -1,0 +1,50 @@
+{
+  "request_sha256": "8905cbccc0b7c9f7bdefc60b2b474dcb95aeaa78aaeff25dfe0d393ade24fb18",
+  "created_at": "2026-12-17T15:45:26.336673+00:00",
+  "output": {
+    "questions": [
+      {
+        "question": "What do the statuses pending, processing, completed, and failed describe for refund records?",
+        "question_type": "direct",
+        "evidence_quotes": [
+          "Pending, processing, completed and failed statuses describe those records; they do not move money."
+        ]
+      },
+      {
+        "question": "Why can a real‑world bank charge not be confirmed as a Still payment?",
+        "question_type": "direct",
+        "evidence_quotes": [
+          "Because Still does not collect money, an actual bank charge cannot be confirmed as a Still payment from an order record."
+        ]
+      },
+      {
+        "question": "How are refunds handled in Still’s system?",
+        "question_type": "paraphrase",
+        "evidence_quotes": [
+          "Refund records at Still are also simulated."
+        ]
+      },
+      {
+        "question": "If I notice an unexpected charge on my bank statement, what should I do?",
+        "question_type": "paraphrase",
+        "evidence_quotes": [
+          "If you see an unexpected real-world charge, contact your payment provider through its official channel."
+        ]
+      },
+      {
+        "question": "A user receives a notice that their refund is marked as \"failed\"—what does that mean for the money?",
+        "question_type": "scenario",
+        "evidence_quotes": [
+          "Pending, processing, completed and failed statuses describe those records; they do not move money."
+        ]
+      },
+      {
+        "question": "Someone asks me to send another payment to release a Still refund; how should I respond?",
+        "question_type": "scenario",
+        "evidence_quotes": [
+          "Never make a second payment to someone claiming they need it to release a Still refund."
+        ]
+      }
+    ]
+  }
+}

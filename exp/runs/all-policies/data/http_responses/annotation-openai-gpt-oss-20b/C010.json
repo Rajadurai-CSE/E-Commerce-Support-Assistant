@@ -1,0 +1,17 @@
+{
+  "request_sha256": "5019e7d739b98a60c7c7e9280fa0862d4ec5144fdb676e4643bfae36960471ab",
+  "finish_reason": "stop",
+  "usage": {
+    "queue_time": 0.367265883,
+    "prompt_tokens": 4181,
+    "prompt_time": 0.244148462,
+    "completion_tokens": 462,
+    "completion_time": 0.488435132,
+    "total_tokens": 4643,
+    "total_time": 0.732583594,
+    "completion_tokens_details": {
+      "reasoning_tokens": 262
+    }
+  },
+  "content": "{\"labels\":{\"Q0055\":{\"C010\":[2,\"An approved refund is associated with the payment method recorded for the order.\",\"direct support\"]},\"Q0056\":{\"C010\":[2,\"A refund cannot be redirected to another person's account through support chat.\",\"direct support\"]},\"Q0057\":{\"C010\":[2,\"customer care must review the available resolution rather than requesting new financial credentials in a message.\",\"direct support\"]},\"Q0058\":{\"C007\":[2,\"Never send a full card number, CVV, ATM PIN, UPI PIN, banking password or OTP in chat.\",\"direct support\"]},\"Q0059\":{\"C010\":[2,\"If the original method cannot be used, customer care must review the available resolution rather than requesting new financial credentials in a message.\",\"direct support\"]},\"Q0060\":{\"C010\":[2,\"A refund record does not by itself establish a bank credit or a real-money transfer.\",\"direct support\"]}}}"
+}

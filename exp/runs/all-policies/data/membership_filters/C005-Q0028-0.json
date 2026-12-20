@@ -1,0 +1,11 @@
+{
+  "method": "retain only explicitly requested question-candidate pairs",
+  "excluded_judgments": [
+    {
+      "chunk_id": "C007",
+      "relevance": 2,
+      "evidence_quote": "Never send a full card number, CVV, ATM PIN, UPI PIN, banking password or OTP in chat, reviews, support tickets or attachments.",
+      "reason": "directly states what to avoid"
+    }
+  ]
+}

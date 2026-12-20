@@ -1,0 +1,324 @@
+{
+  "question_ids": [
+    "Q0073",
+    "Q0074",
+    "Q0075",
+    "Q0076",
+    "Q0077",
+    "Q0078"
+  ],
+  "annotations": [
+    {
+      "question_id": "Q0073",
+      "correction_calls": 0,
+      "judgments": [
+        {
+          "chunk_id": "8bf096a0-8f84-55ed-a15c-c135376241a1",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not relevant"
+        },
+        {
+          "chunk_id": "c395f2e4-e2d8-523f-82bc-fe2546896305",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not relevant"
+        },
+        {
+          "chunk_id": "bb88d3e0-3c33-53be-b2e2-29ca977a6719",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not relevant"
+        },
+        {
+          "chunk_id": "a9945bba-e35d-5673-a682-7b978fe2aa0f",
+          "relevance": 2,
+          "evidence_quote": "Contact Still customer care if a pending or processing refund has passed its promised completion date.",
+          "reason": "direct support"
+        },
+        {
+          "chunk_id": "8e14f59a-a651-55f9-bf4a-e9bbb4306631",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not relevant"
+        },
+        {
+          "chunk_id": "bc3bbc3d-ffda-5e03-b551-70017311635f",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not relevant"
+        }
+      ]
+    },
+    {
+      "question_id": "Q0074",
+      "correction_calls": 0,
+      "judgments": [
+        {
+          "chunk_id": "8bf096a0-8f84-55ed-a15c-c135376241a1",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not relevant"
+        },
+        {
+          "chunk_id": "3baee577-1796-5259-a3e6-6001f2b621e5",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not relevant"
+        },
+        {
+          "chunk_id": "bb88d3e0-3c33-53be-b2e2-29ca977a6719",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not relevant"
+        },
+        {
+          "chunk_id": "a9945bba-e35d-5673-a682-7b978fe2aa0f",
+          "relevance": 2,
+          "evidence_quote": "Opening an investigation does not complete the refund or replace the original promised date.",
+          "reason": "direct support"
+        },
+        {
+          "chunk_id": "8e14f59a-a651-55f9-bf4a-e9bbb4306631",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not relevant"
+        },
+        {
+          "chunk_id": "68bd4c96-2625-59e7-a52d-b0c8cdccdd8b",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not relevant"
+        },
+        {
+          "chunk_id": "bc3bbc3d-ffda-5e03-b551-70017311635f",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not relevant"
+        }
+      ]
+    },
+    {
+      "question_id": "Q0075",
+      "correction_calls": 0,
+      "judgments": [
+        {
+          "chunk_id": "8bf096a0-8f84-55ed-a15c-c135376241a1",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not relevant"
+        },
+        {
+          "chunk_id": "3baee577-1796-5259-a3e6-6001f2b621e5",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not relevant"
+        },
+        {
+          "chunk_id": "c395f2e4-e2d8-523f-82bc-fe2546896305",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not relevant"
+        },
+        {
+          "chunk_id": "bb88d3e0-3c33-53be-b2e2-29ca977a6719",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not relevant"
+        },
+        {
+          "chunk_id": "a9945bba-e35d-5673-a682-7b978fe2aa0f",
+          "relevance": 2,
+          "evidence_quote": "Contact Still customer care if a pending or processing refund has passed its promised completion date.",
+          "reason": "direct support"
+        },
+        {
+          "chunk_id": "8e14f59a-a651-55f9-bf4a-e9bbb4306631",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not relevant"
+        },
+        {
+          "chunk_id": "18463018-aaae-550b-8d04-42b5ce9bcd25",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not relevant"
+        },
+        {
+          "chunk_id": "6cee05eb-3049-5dd5-8255-eefdf72f8139",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not relevant"
+        },
+        {
+          "chunk_id": "68bd4c96-2625-59e7-a52d-b0c8cdccdd8b",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not relevant"
+        }
+      ]
+    },
+    {
+      "question_id": "Q0076",
+      "correction_calls": 0,
+      "judgments": [
+        {
+          "chunk_id": "8bf096a0-8f84-55ed-a15c-c135376241a1",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not relevant"
+        },
+        {
+          "chunk_id": "3baee577-1796-5259-a3e6-6001f2b621e5",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not relevant"
+        },
+        {
+          "chunk_id": "bb88d3e0-3c33-53be-b2e2-29ca977a6719",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not relevant"
+        },
+        {
+          "chunk_id": "a9945bba-e35d-5673-a682-7b978fe2aa0f",
+          "relevance": 2,
+          "evidence_quote": "You can ask for human assistance if you need further help.",
+          "reason": "direct support"
+        },
+        {
+          "chunk_id": "8e14f59a-a651-55f9-bf4a-e9bbb4306631",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not relevant"
+        },
+        {
+          "chunk_id": "fe0c1214-543b-53d4-b54d-e48b580215f6",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not relevant"
+        },
+        {
+          "chunk_id": "ba16d89a-dd10-5b5c-932e-d0765b616859",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not relevant"
+        },
+        {
+          "chunk_id": "bc3bbc3d-ffda-5e03-b551-70017311635f",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not relevant"
+        }
+      ]
+    },
+    {
+      "question_id": "Q0077",
+      "correction_calls": 0,
+      "judgments": [
+        {
+          "chunk_id": "d1350702-6e61-579f-b48f-71771820af91",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not relevant"
+        },
+        {
+          "chunk_id": "8bf096a0-8f84-55ed-a15c-c135376241a1",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not relevant"
+        },
+        {
+          "chunk_id": "3baee577-1796-5259-a3e6-6001f2b621e5",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not relevant"
+        },
+        {
+          "chunk_id": "bb88d3e0-3c33-53be-b2e2-29ca977a6719",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not relevant"
+        },
+        {
+          "chunk_id": "a9945bba-e35d-5673-a682-7b978fe2aa0f",
+          "relevance": 2,
+          "evidence_quote": "The issue can be investigated under the existing case so that its history is retained.",
+          "reason": "direct support"
+        },
+        {
+          "chunk_id": "8e14f59a-a651-55f9-bf4a-e9bbb4306631",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not relevant"
+        },
+        {
+          "chunk_id": "94ceb7b1-a4cd-5fbe-aacb-1db83be73689",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not relevant"
+        },
+        {
+          "chunk_id": "68bd4c96-2625-59e7-a52d-b0c8cdccdd8b",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not relevant"
+        },
+        {
+          "chunk_id": "bc3bbc3d-ffda-5e03-b551-70017311635f",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not relevant"
+        }
+      ]
+    },
+    {
+      "question_id": "Q0078",
+      "correction_calls": 1,
+      "judgments": [
+        {
+          "chunk_id": "b130e504-f7de-51ed-8b40-e982bea6613f",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not relevant"
+        },
+        {
+          "chunk_id": "8bf096a0-8f84-55ed-a15c-c135376241a1",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not relevant"
+        },
+        {
+          "chunk_id": "bb88d3e0-3c33-53be-b2e2-29ca977a6719",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not relevant"
+        },
+        {
+          "chunk_id": "8e14f59a-a651-55f9-bf4a-e9bbb4306631",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not relevant"
+        },
+        {
+          "chunk_id": "68bd4c96-2625-59e7-a52d-b0c8cdccdd8b",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not relevant"
+        },
+        {
+          "chunk_id": "bc3bbc3d-ffda-5e03-b551-70017311635f",
+          "relevance": 0,
+          "evidence_quote": "",
+          "reason": "not relevant"
+        },
+        {
+          "chunk_id": "a9945bba-e35d-5673-a682-7b978fe2aa0f",
+          "relevance": 2,
+          "evidence_quote": "Any confirmed update will be available in your order or support conversation;",
+          "reason": "direct support"
+        }
+      ]
+    }
+  ]
+}

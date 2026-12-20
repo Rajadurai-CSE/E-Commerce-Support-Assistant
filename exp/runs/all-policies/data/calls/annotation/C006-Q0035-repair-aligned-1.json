@@ -1,0 +1,79 @@
+{
+  "request_sha256": "cf4d21e1782be0d83b919de631d9382a5f6025dae1007df81e1d24e9ce768c72",
+  "created_at": "2026-12-17T16:06:44.070918+00:00",
+  "output": {
+    "annotations": [
+      {
+        "question_id": "Q0035",
+        "judgments": [
+          {
+            "chunk_id": "C001",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "no refund status info"
+          },
+          {
+            "chunk_id": "C002",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "no refund status info"
+          },
+          {
+            "chunk_id": "C005",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "no refund status info"
+          },
+          {
+            "chunk_id": "C006",
+            "relevance": 2,
+            "evidence_quote": "Pending, processing, completed and failed statuses describe those records; they do not move money",
+            "reason": "states failed status does not move money"
+          },
+          {
+            "chunk_id": "C007",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "no refund status info"
+          },
+          {
+            "chunk_id": "C008",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "no refund status info"
+          },
+          {
+            "chunk_id": "C010",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "no refund status info"
+          },
+          {
+            "chunk_id": "C011",
+            "relevance": 2,
+            "evidence_quote": "Failed | The recorded refund attempt was unsuccessful and needs review",
+            "reason": "defines failed status"
+          },
+          {
+            "chunk_id": "C012",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "no failed status info"
+          },
+          {
+            "chunk_id": "C014",
+            "relevance": 2,
+            "evidence_quote": "A failed refund needs review and is not a successful refund",
+            "reason": "explains meaning of failed refund"
+          },
+          {
+            "chunk_id": "C018",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "no refund status info"
+          }
+        ]
+      }
+    ]
+  }
+}

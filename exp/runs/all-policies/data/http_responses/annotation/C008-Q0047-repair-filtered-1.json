@@ -1,0 +1,19 @@
+{
+  "finish_reason": "stop",
+  "usage": {
+    "queue_time": 0.051542355,
+    "prompt_tokens": 2756,
+    "prompt_time": 0.08200243,
+    "completion_tokens": 663,
+    "completion_time": 1.957229151,
+    "total_tokens": 3419,
+    "total_time": 2.039231581,
+    "prompt_tokens_details": {
+      "cached_tokens": 1024
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 194
+    }
+  },
+  "content": "{\n  \"annotations\": [\n    {\n      \"question_id\": \"Q0047\",\n      \"judgments\": [\n        {\n          \"chunk_id\": \"C008\",\n          \"relevance\": 0,\n          \"evidence_quote\": \"\",\n          \"reason\": \"Mentions change‑of‑mind returns, not wrong‑item refunds\"\n        },\n        {\n          \"chunk_id\": \"C009\",\n          \"relevance\": 0,\n          \"evidence_quote\": \"\",\n          \"reason\": \"Irrelevant\"\n        },\n        {\n          \"chunk_id\": \"C010\",\n          \"relevance\": 0,\n          \"evidence_quote\": \"\",\n          \"reason\": \"Irrelevant\"\n        },\n        {\n          \"chunk_id\": \"C011\",\n          \"relevance\": 0,\n          \"evidence_quote\": \"\",\n          \"reason\": \"Irrelevant\"\n        },\n        {\n          \"chunk_id\": \"C014\",\n          \"relevance\": 0,\n          \"evidence_quote\": \"\",\n          \"reason\": \"Irrelevant\"\n        },\n        {\n          \"chunk_id\": \"C018\",\n          \"relevance\": 2,\n          \"evidence_quote\": \"Please contact Still customer care as soon as you notice a problem, preferably within seven calendar days of delivery. Include the order number, item name, a description of the problem and, where possible, photos of the item, packaging and shipping label.\",\n          \"reason\": \"Describes steps before refund is confirmed for wrong items\"\n        },\n        {\n          \"chunk_id\": \"C019\",\n          \"relevance\": 2,\n          \"evidence_quote\": \"Contact Still customer care with your order number, the item you want to return and the reason.\",\n          \"reason\": \"Specifies required contact before refund confirmation\"\n        },\n        {\n          \"chunk_id\": \"C033\",\n          \"relevance\": 0,\n          \"evidence_quote\": \"\",\n          \"reason\": \"Irrelevant to wrong‑item refund steps\"\n        },\n        {\n          \"chunk_id\": \"C034\",\n          \"relevance\": 0,\n          \"evidence_quote\": \"\",\n          \"reason\": \"Irrelevant\"\n        }\n      ]\n    }\n  ]\n}"
+}

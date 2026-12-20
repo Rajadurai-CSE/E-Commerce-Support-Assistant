@@ -1,0 +1,55 @@
+{
+  "request_sha256": "330967e83397c154d163f44e81c910b751506d2c898c46b46364784b296f3846",
+  "created_at": "2026-12-17T15:57:41.004475+00:00",
+  "output": {
+    "annotations": [
+      {
+        "question_id": "Q0008",
+        "judgments": [
+          {
+            "chunk_id": "C001",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "No order status mentioned"
+          },
+          {
+            "chunk_id": "C002",
+            "relevance": 2,
+            "evidence_quote": "The order records a simulated payment-pending status; no cash is collected",
+            "reason": "States simulated pending status for dummy cash on delivery"
+          },
+          {
+            "chunk_id": "C003",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "Irrelevant to cash on delivery status"
+          },
+          {
+            "chunk_id": "C005",
+            "relevance": 2,
+            "evidence_quote": "`simulated_pending` for dummy cash on delivery",
+            "reason": "Shows simulated_pending status for dummy cash on delivery"
+          },
+          {
+            "chunk_id": "C010",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "About refunds, not order status"
+          },
+          {
+            "chunk_id": "C028",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "Irrelevant to payment status"
+          },
+          {
+            "chunk_id": "C029",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "Irrelevant to payment status"
+          }
+        ]
+      }
+    ]
+  }
+}

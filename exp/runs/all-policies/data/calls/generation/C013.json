@@ -1,0 +1,53 @@
+{
+  "request_sha256": "ea237f94c1f149cca2380a728b93964e62d50cf3f796a5fda47e824e75b7ff53",
+  "created_at": "2026-12-17T15:47:19.134460+00:00",
+  "output": {
+    "questions": [
+      {
+        "question": "What should you do if a pending or processing refund has passed its promised completion date?",
+        "question_type": "direct",
+        "evidence_quotes": [
+          "Contact Still customer care if a pending or processing refund has passed its promised completion date."
+        ]
+      },
+      {
+        "question": "Will opening an investigation create a new refund completion date?",
+        "question_type": "direct",
+        "evidence_quotes": [
+          "Opening an investigation does not complete the refund or replace the original promised date.",
+          "investigation does not guarantee a new completion date."
+        ]
+      },
+      {
+        "question": "How can I get help when my refund is overdue?",
+        "question_type": "paraphrase",
+        "evidence_quotes": [
+          "Contact Still customer care if a pending or processing refund has passed its promised completion date."
+        ]
+      },
+      {
+        "question": "Does asking for a human assistant change the refund timeline?",
+        "question_type": "paraphrase",
+        "evidence_quotes": [
+          "You can ask for human assistance if you need further help.",
+          "investigation does not guarantee a new completion date."
+        ]
+      },
+      {
+        "question": "I have an order number and a support reference for a refund that’s still pending; can I open an investigation without starting a new case?",
+        "question_type": "scenario",
+        "evidence_quotes": [
+          "Keep your order number and any existing support reference handy.",
+          "The issue can be investigated under the existing case so that its history is retained."
+        ]
+      },
+      {
+        "question": "My refund is still processing past the promised date, and I want to know where to find updates; where will confirmed updates appear?",
+        "question_type": "scenario",
+        "evidence_quotes": [
+          "Any confirmed update will be available in your order or support conversation;"
+        ]
+      }
+    ]
+  }
+}

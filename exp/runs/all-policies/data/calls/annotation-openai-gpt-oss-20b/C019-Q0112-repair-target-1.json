@@ -1,0 +1,20 @@
+{
+  "request_sha256": "0976b93e5deb383ef8e9a1f49bcddb9509841c9e78a30a27a7e347ec4ec09390",
+  "created_at": "2026-12-17T16:41:40.758739+00:00",
+  "output": {
+    "labels": {
+      "Q0112": {
+        "C008": [
+          2,
+          "A refund may follow an approved return",
+          "directly states when refund follows return"
+        ],
+        "C007": [
+          0,
+          "",
+          "not about return timing"
+        ]
+      }
+    }
+  }
+}

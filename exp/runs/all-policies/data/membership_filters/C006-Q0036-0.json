@@ -1,0 +1,11 @@
+{
+  "method": "retain only explicitly requested question-candidate pairs",
+  "excluded_judgments": [
+    {
+      "chunk_id": "C014",
+      "relevance": 2,
+      "evidence_quote": "Still customer care will not ask you to pay a fee, scan a payment QR code, share an OTP or install remote-access software to receive a refund",
+      "reason": "states refund will not require extra payment"
+    }
+  ]
+}

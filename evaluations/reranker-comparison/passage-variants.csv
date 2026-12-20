@@ -1,0 +1,33 @@
+model,id,intervention,raw_logit,delta_from_original
+minilm-l6,original,baseline,-1.0986709594726562,0.0
+minilm-l6,without_markdown_markers,Remove Markdown heading markers; retain their words,-0.9002244472503662,0.19844651222229004
+minilm-l6,without_headings,Remove both document and section headings,-0.48457643389701843,0.6140945255756378
+minilm-l6,without_fictional_store_phrase,Remove fictional-store framing; preserve facts and instructions,-0.46563541889190674,0.6330355405807495
+minilm-l6,without_assistant_instructions,Retain all policy facts/headings; remove only assistant-directed instructions,-1.6016623973846436,-0.5029914379119873
+minilm-l6,facts_only_no_headings,Remove headings and assistant instructions together,-0.14823150634765625,0.950439453125
+minilm-l6,instructions_only_control,Remove the policy facts; keep headings and assistant instructions,-9.508691787719727,-8.41002082824707
+minilm-l6,unrelated_control,Clearly unrelated passage,-11.34223747253418,-10.243566513061523
+minilm-l12,original,baseline,1.43618643283844,0.0
+minilm-l12,without_markdown_markers,Remove Markdown heading markers; retain their words,1.4024724960327148,-0.0337139368057251
+minilm-l12,without_headings,Remove both document and section headings,2.721867322921753,1.285680890083313
+minilm-l12,without_fictional_store_phrase,Remove fictional-store framing; preserve facts and instructions,1.7029821872711182,0.2667957544326782
+minilm-l12,without_assistant_instructions,Retain all policy facts/headings; remove only assistant-directed instructions,0.6668403148651123,-0.7693461179733276
+minilm-l12,facts_only_no_headings,Remove headings and assistant instructions together,2.8243772983551025,1.3881908655166626
+minilm-l12,instructions_only_control,Remove the policy facts; keep headings and assistant instructions,-8.117517471313477,-9.553703904151917
+minilm-l12,unrelated_control,Clearly unrelated passage,-11.286579132080078,-12.722765564918518
+mixedbread-xsmall,original,baseline,-1.269063949584961,0.0
+mixedbread-xsmall,without_markdown_markers,Remove Markdown heading markers; retain their words,-1.2291827201843262,0.039881229400634766
+mixedbread-xsmall,without_headings,Remove both document and section headings,-1.543677568435669,-0.274613618850708
+mixedbread-xsmall,without_fictional_store_phrase,Remove fictional-store framing; preserve facts and instructions,-1.0046494007110596,0.26441454887390137
+mixedbread-xsmall,without_assistant_instructions,Retain all policy facts/headings; remove only assistant-directed instructions,-0.9333596229553223,0.33570432662963867
+mixedbread-xsmall,facts_only_no_headings,Remove headings and assistant instructions together,-1.2477149963378906,0.021348953247070312
+mixedbread-xsmall,instructions_only_control,Remove the policy facts; keep headings and assistant instructions,-1.8737099170684814,-0.6046459674835205
+mixedbread-xsmall,unrelated_control,Clearly unrelated passage,-4.729247570037842,-3.460183620452881
+bge-base,original,baseline,-2.3336644172668457,0.0
+bge-base,without_markdown_markers,Remove Markdown heading markers; retain their words,-1.668650507926941,0.6650139093399048
+bge-base,without_headings,Remove both document and section headings,-1.6083070039749146,0.7253574132919312
+bge-base,without_fictional_store_phrase,Remove fictional-store framing; preserve facts and instructions,-1.6182457208633423,0.7154186964035034
+bge-base,without_assistant_instructions,Retain all policy facts/headings; remove only assistant-directed instructions,-2.5245790481567383,-0.19091463088989258
+bge-base,facts_only_no_headings,Remove headings and assistant instructions together,-1.6036516427993774,0.7300127744674683
+bge-base,instructions_only_control,Remove the policy facts; keep headings and assistant instructions,-7.075276851654053,-4.741612434387207
+bge-base,unrelated_control,Clearly unrelated passage,-10.195087432861328,-7.861423015594482

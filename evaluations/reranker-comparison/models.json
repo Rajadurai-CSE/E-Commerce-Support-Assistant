@@ -1,0 +1,175 @@
+[
+  {
+    "name": "minilm-l6",
+    "model_id": "cross-encoder/ms-marco-MiniLM-L6-v2",
+    "revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+    "model_type": "bert",
+    "architectures": [
+      "BertForSequenceClassification"
+    ],
+    "config": {
+      "_name_or_path": "cross-encoder/ms-marco-MiniLM-L-12-v2",
+      "architectures": [
+        "BertForSequenceClassification"
+      ],
+      "attention_probs_dropout_prob": 0.1,
+      "gradient_checkpointing": false,
+      "hidden_act": "gelu",
+      "hidden_dropout_prob": 0.1,
+      "hidden_size": 384,
+      "id2label": {
+        "0": "LABEL_0"
+      },
+      "initializer_range": 0.02,
+      "intermediate_size": 1536,
+      "label2id": {
+        "LABEL_0": 0
+      },
+      "layer_norm_eps": 1e-12,
+      "max_position_embeddings": 512,
+      "model_type": "bert",
+      "num_attention_heads": 12,
+      "num_hidden_layers": 6,
+      "pad_token_id": 0,
+      "position_embedding_type": "absolute",
+      "transformers_version": "4.4.2",
+      "type_vocab_size": 2,
+      "use_cache": true,
+      "vocab_size": 30522,
+      "sbert_ce_default_activation_function": "torch.nn.modules.linear.Identity"
+    }
+  },
+  {
+    "name": "minilm-l12",
+    "model_id": "cross-encoder/ms-marco-MiniLM-L12-v2",
+    "revision": "7b0235231ca2674cb8ca8f022859a6eba2b1c968",
+    "model_type": "bert",
+    "architectures": [
+      "BertForSequenceClassification"
+    ],
+    "config": {
+      "_name_or_path": "microsoft/MiniLM-L12-H384-uncased",
+      "architectures": [
+        "BertForSequenceClassification"
+      ],
+      "attention_probs_dropout_prob": 0.1,
+      "gradient_checkpointing": false,
+      "hidden_act": "gelu",
+      "hidden_dropout_prob": 0.1,
+      "hidden_size": 384,
+      "id2label": {
+        "0": "LABEL_0"
+      },
+      "initializer_range": 0.02,
+      "intermediate_size": 1536,
+      "label2id": {
+        "LABEL_0": 0
+      },
+      "layer_norm_eps": 1e-12,
+      "max_position_embeddings": 512,
+      "model_type": "bert",
+      "num_attention_heads": 12,
+      "num_hidden_layers": 12,
+      "pad_token_id": 0,
+      "position_embedding_type": "absolute",
+      "transformers_version": "4.4.2",
+      "type_vocab_size": 2,
+      "use_cache": true,
+      "vocab_size": 30522,
+      "sbert_ce_default_activation_function": "torch.nn.modules.linear.Identity"
+    }
+  },
+  {
+    "name": "mixedbread-xsmall",
+    "model_id": "mixedbread-ai/mxbai-rerank-xsmall-v1",
+    "revision": "b5c6e9da73abc3711f593f705371cdbe9e0fe422",
+    "model_type": "deberta-v2",
+    "architectures": [
+      "DebertaV2ForSequenceClassification"
+    ],
+    "config": {
+      "_name_or_path": "mixedbread-ai/mxbai-rerank-xsmall-v1",
+      "architectures": [
+        "DebertaV2ForSequenceClassification"
+      ],
+      "attention_probs_dropout_prob": 0.1,
+      "hidden_act": "gelu",
+      "hidden_dropout_prob": 0.1,
+      "hidden_size": 384,
+      "id2label": {
+        "0": "LABEL_0"
+      },
+      "initializer_range": 0.02,
+      "intermediate_size": 1536,
+      "label2id": {
+        "LABEL_0": 0
+      },
+      "layer_norm_eps": 1e-07,
+      "max_position_embeddings": 512,
+      "max_relative_positions": -1,
+      "model_type": "deberta-v2",
+      "norm_rel_ebd": "layer_norm",
+      "num_attention_heads": 6,
+      "num_hidden_layers": 12,
+      "pad_token_id": 0,
+      "pooler_dropout": 0,
+      "pooler_hidden_act": "gelu",
+      "pooler_hidden_size": 384,
+      "pos_att_type": [
+        "p2c",
+        "c2p"
+      ],
+      "position_biased_input": false,
+      "position_buckets": 256,
+      "relative_attention": true,
+      "share_att_key": true,
+      "torch_dtype": "float16",
+      "transformers_version": "4.38.1",
+      "type_vocab_size": 0,
+      "vocab_size": 128100
+    }
+  },
+  {
+    "name": "bge-base",
+    "model_id": "BAAI/bge-reranker-base",
+    "revision": "2cfc18c9415c912f9d8155881c133215df768a70",
+    "model_type": "xlm-roberta",
+    "architectures": [
+      "XLMRobertaForSequenceClassification"
+    ],
+    "config": {
+      "_name_or_path": "xlm-roberta-base",
+      "architectures": [
+        "XLMRobertaForSequenceClassification"
+      ],
+      "attention_probs_dropout_prob": 0.1,
+      "bos_token_id": 0,
+      "classifier_dropout": null,
+      "eos_token_id": 2,
+      "hidden_act": "gelu",
+      "hidden_dropout_prob": 0.1,
+      "hidden_size": 768,
+      "id2label": {
+        "0": "LABEL_0"
+      },
+      "initializer_range": 0.02,
+      "intermediate_size": 3072,
+      "label2id": {
+        "LABEL_0": 0
+      },
+      "layer_norm_eps": 1e-05,
+      "max_position_embeddings": 514,
+      "model_type": "xlm-roberta",
+      "num_attention_heads": 12,
+      "num_hidden_layers": 12,
+      "output_past": true,
+      "pad_token_id": 1,
+      "position_embedding_type": "absolute",
+      "torch_dtype": "float32",
+      "transformers_version": "4.30.0",
+      "type_vocab_size": 1,
+      "use_cache": true,
+      "vocab_size": 250002
+    }
+  }
+]

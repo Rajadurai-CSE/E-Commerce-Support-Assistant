@@ -1,0 +1,73 @@
+{
+  "request_sha256": "c45858d9eaf7905aff2547bf601da81b6fb0b257842b0819e3a7ee9f4f47997f",
+  "created_at": "2026-12-17T16:10:53.365154+00:00",
+  "output": {
+    "annotations": [
+      {
+        "question_id": "Q0041",
+        "judgments": [
+          {
+            "chunk_id": "C001",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "does not mention remote‑access software"
+          },
+          {
+            "chunk_id": "C003",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "irrelevant to refund scam"
+          },
+          {
+            "chunk_id": "C006",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "focuses on unexpected charges"
+          },
+          {
+            "chunk_id": "C007",
+            "relevance": 2,
+            "evidence_quote": "Still will not ask you to scan a QR code, approve a collect request, install remote-access software or transfer money to unlock a refund. Report suspicious payment instructions through your existing Still support conversation.",
+            "reason": "directly tells not to install remote‑access software"
+          },
+          {
+            "chunk_id": "C008",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "covers refund conditions only"
+          },
+          {
+            "chunk_id": "C010",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "about refund method, not remote‑access"
+          },
+          {
+            "chunk_id": "C014",
+            "relevance": 2,
+            "evidence_quote": "Still customer care will not ask you to pay a fee, scan a payment QR code, share an OTP or install remote-access software to receive a refund. Please report suspicious refund requests through your existing Still support conversation.",
+            "reason": "explicitly warns against installing remote‑access software"
+          },
+          {
+            "chunk_id": "C019",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "describes return process"
+          },
+          {
+            "chunk_id": "C025",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "about product reviews"
+          },
+          {
+            "chunk_id": "C026",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "covers seller communication"
+          }
+        ]
+      }
+    ]
+  }
+}

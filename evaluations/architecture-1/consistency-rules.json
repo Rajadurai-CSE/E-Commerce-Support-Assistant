@@ -1,0 +1,15 @@
+{
+  "version": "1",
+  "unsafe_route": "conversation",
+  "conversation_defaults": {
+    "issue_type": "other",
+    "tools": [],
+    "order_number": null,
+    "document_query": "",
+    "document_topic": null,
+    "wants_human": false,
+    "refuses_wait": false,
+    "checks_confirmed": false,
+    "item_name": null
+  }
+}

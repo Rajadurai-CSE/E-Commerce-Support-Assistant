@@ -1,0 +1,67 @@
+{
+  "request_sha256": "6850c6cc558b4b7b5d3f04bc8a69658633a6d2b82ab6cc7cd63f5e23eb474acf",
+  "created_at": "2026-12-17T16:13:36.497599+00:00",
+  "output": {
+    "annotations": [
+      {
+        "question_id": "Q0047",
+        "judgments": [
+          {
+            "chunk_id": "C008",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "Mentions change‑of‑mind returns, not wrong‑item refunds"
+          },
+          {
+            "chunk_id": "C009",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "Irrelevant"
+          },
+          {
+            "chunk_id": "C010",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "Irrelevant"
+          },
+          {
+            "chunk_id": "C011",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "Irrelevant"
+          },
+          {
+            "chunk_id": "C014",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "Irrelevant"
+          },
+          {
+            "chunk_id": "C018",
+            "relevance": 2,
+            "evidence_quote": "Please contact Still customer care as soon as you notice a problem, preferably within seven calendar days of delivery. Include the order number, item name, a description of the problem and, where possible, photos of the item, packaging and shipping label.",
+            "reason": "Describes steps before refund is confirmed for wrong items"
+          },
+          {
+            "chunk_id": "C019",
+            "relevance": 2,
+            "evidence_quote": "Contact Still customer care with your order number, the item you want to return and the reason.",
+            "reason": "Specifies required contact before refund confirmation"
+          },
+          {
+            "chunk_id": "C033",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "Irrelevant to wrong‑item refund steps"
+          },
+          {
+            "chunk_id": "C034",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "Irrelevant"
+          }
+        ]
+      }
+    ]
+  }
+}

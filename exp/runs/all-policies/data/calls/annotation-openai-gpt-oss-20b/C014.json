@@ -1,0 +1,270 @@
+{
+  "request_sha256": "9f469e85431a61b89cb17d523cce5ffdb101d0e1d4a41bbbe133aa109a12b61e",
+  "created_at": "2026-12-17T16:31:29.572027+00:00",
+  "output": {
+    "labels": {
+      "Q0079": {
+        "C014": [
+          2,
+          "Still customer care will not ask you to pay a fee, scan a payment QR code, share an OTP or install remote-access software to receive a refund.",
+          "direct support"
+        ],
+        "C011": [
+          2,
+          "| Failed | The recorded refund attempt was unsuccessful and needs review |",
+          "direct support"
+        ],
+        "C006": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C008": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C010": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C012": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C013": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C024": [
+          0,
+          "",
+          "irrelevant"
+        ]
+      },
+      "Q0080": {
+        "C014": [
+          2,
+          "If a refund is marked completed but you believe the outcome is incorrect, explain the discrepancy to customer care.",
+          "direct support"
+        ],
+        "C008": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C010": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C011": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C013": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C025": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C033": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C034": [
+          0,
+          "",
+          "irrelevant"
+        ]
+      },
+      "Q0081": {
+        "C004": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C006": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C008": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C009": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C010": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C011": [
+          2,
+          "| Failed | The recorded refund attempt was unsuccessful and needs review |",
+          "direct support"
+        ],
+        "C013": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C014": [
+          2,
+          "A failed refund needs review and is not a successful refund.",
+          "direct support"
+        ]
+      },
+      "Q0082": {
+        "C006": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C008": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C010": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C011": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C013": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C014": [
+          2,
+          "If a refund is marked completed but you believe the outcome is incorrect, explain the discrepancy to customer care.",
+          "direct support"
+        ],
+        "C018": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C025": [
+          0,
+          "",
+          "irrelevant"
+        ]
+      },
+      "Q0083": {
+        "C007": [
+          2,
+          "Still will not ask you to scan a QR code, approve a collect request, install remote‑access software or transfer money to unlock a refund.",
+          "direct support"
+        ],
+        "C008": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C010": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C011": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C013": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C014": [
+          2,
+          "Still customer care will not ask you to pay a fee, scan a payment QR code, share an OTP or install remote-access software to receive a refund.",
+          "direct support"
+        ],
+        "C019": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C030": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C033": [
+          0,
+          "",
+          "irrelevant"
+        ]
+      },
+      "Q0084": {
+        "C006": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C007": [
+          2,
+          "Still will not ask you to scan a QR code, approve a collect request, install remote‑access software or transfer money to unlock a refund.",
+          "direct support"
+        ],
+        "C008": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C010": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C011": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C013": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C014": [
+          2,
+          "Still customer care will not ask you to pay a fee, scan a payment QR code, share an OTP or install remote-access software to receive a refund.",
+          "direct support"
+        ],
+        "C019": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C026": [
+          0,
+          "",
+          "irrelevant"
+        ]
+      }
+    }
+  }
+}

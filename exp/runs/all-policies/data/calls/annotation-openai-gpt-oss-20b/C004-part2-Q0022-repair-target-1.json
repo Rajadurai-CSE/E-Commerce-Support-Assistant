@@ -1,0 +1,15 @@
+{
+  "request_sha256": "465f2ebda69d73d85cd8a22889a03614f649826579ab6d3df1ae394b3eda5908",
+  "created_at": "2026-12-17T16:25:07.565885+00:00",
+  "output": {
+    "labels": {
+      "Q0022": {
+        "C001": [
+          0,
+          "",
+          "No mention of price changes affecting checkout total"
+        ]
+      }
+    }
+  }
+}

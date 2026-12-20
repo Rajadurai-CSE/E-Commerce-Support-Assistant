@@ -1,0 +1,29 @@
+{
+  "method": "retain only explicitly requested question-candidate pairs",
+  "excluded_judgments": [
+    {
+      "chunk_id": "C011",
+      "relevance": 0,
+      "evidence_quote": "",
+      "reason": "irrelevant"
+    },
+    {
+      "chunk_id": "C012",
+      "relevance": 0,
+      "evidence_quote": "",
+      "reason": "irrelevant"
+    },
+    {
+      "chunk_id": "C018",
+      "relevance": 0,
+      "evidence_quote": "",
+      "reason": "irrelevant"
+    },
+    {
+      "chunk_id": "C025",
+      "relevance": 0,
+      "evidence_quote": "",
+      "reason": "irrelevant"
+    }
+  ]
+}

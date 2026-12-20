@@ -1,0 +1,50 @@
+{
+  "request_sha256": "94bb5883bbaed4c96cef7aa5eb3efda6a81e6950ced384cd0c8c508b7848b173",
+  "created_at": "2026-12-17T15:50:07.192592+00:00",
+  "output": {
+    "questions": [
+      {
+        "question": "What should a customer do if they receive a wrong item?",
+        "question_type": "direct",
+        "evidence_quotes": [
+          "For a wrong item, missing contents, damaged delivery or delayed refund, contact Still customer care with the order number, item and seller name if available."
+        ]
+      },
+      {
+        "question": "Does Still provide seller phone numbers or email addresses to customers?",
+        "question_type": "direct",
+        "evidence_quotes": [
+          "Still does not provide seller phone numbers, email addresses, private business records or a direct seller messaging service through support chat."
+        ]
+      },
+      {
+        "question": "How can I report a missing part in my order?",
+        "question_type": "paraphrase",
+        "evidence_quotes": [
+          "For a wrong item, missing contents, damaged delivery or delayed refund, contact Still customer care with the order number, item and seller name if available."
+        ]
+      },
+      {
+        "question": "Can I talk to the seller directly through Still's support chat?",
+        "question_type": "paraphrase",
+        "evidence_quotes": [
+          "Still does not provide seller phone numbers, email addresses, private business records or a direct seller messaging service through support chat."
+        ]
+      },
+      {
+        "question": "I ordered a product that arrived damaged and I have the order number; what steps should I take to get help?",
+        "question_type": "scenario",
+        "evidence_quotes": [
+          "For a wrong item, missing contents, damaged delivery or delayed refund, contact Still customer care with the order number, item and seller name if available."
+        ]
+      },
+      {
+        "question": "I want to ask the seller about my refund, but I only have a support reference; should I contact the seller directly?",
+        "question_type": "scenario",
+        "evidence_quotes": [
+          "Do not move a payment or refund conversation to an unverified contact claiming to represent a seller."
+        ]
+      }
+    ]
+  }
+}

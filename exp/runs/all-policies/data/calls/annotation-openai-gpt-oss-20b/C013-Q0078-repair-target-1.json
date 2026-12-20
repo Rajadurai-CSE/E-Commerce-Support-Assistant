@@ -1,0 +1,15 @@
+{
+  "request_sha256": "308505d7446f021db9dc910823853ccc06c9e1dc3d0a59a10f123fd228e51fbb",
+  "created_at": "2026-12-17T16:31:13.133844+00:00",
+  "output": {
+    "labels": {
+      "Q0078": {
+        "C013": [
+          2,
+          "Any confirmed update will be available in your order or support conversation;",
+          "direct support"
+        ]
+      }
+    }
+  }
+}

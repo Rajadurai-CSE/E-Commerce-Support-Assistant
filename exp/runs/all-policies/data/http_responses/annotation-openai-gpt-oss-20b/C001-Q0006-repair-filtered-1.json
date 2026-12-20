@@ -1,0 +1,16 @@
+{
+  "finish_reason": "stop",
+  "usage": {
+    "queue_time": 0.159897048,
+    "prompt_tokens": 2538,
+    "prompt_time": 0.240910415,
+    "completion_tokens": 358,
+    "completion_time": 0.376105914,
+    "total_tokens": 2896,
+    "total_time": 0.617016329,
+    "completion_tokens_details": {
+      "reasoning_tokens": 103
+    }
+  },
+  "content": "{\"labels\":{\"Q0006\":{\"C001\":[2,\"No money is collected, no bank account is debited and no payment gateway is connected\",\"policy states no funds move\"],\"C002\":[2,\"no card is charged\",\"policy states no funds move\"],\"C005\":[2,\"These are demonstration statuses, not evidence of a charge\",\"policy states no funds move\"],\"C006\":[2,\"Because Still does not collect money, an actual bank charge cannot be confirmed as a Still payment from an order record\",\"policy states no funds move\"],\"C011\":[2,\"A completed status describes the order record. If you cannot reconcile it with the outcome you expected, contact customer care\",\"refunds are simulated, no real money\"],\"C014\":[2,\"Still customer care will not ask you to pay a fee, scan a payment QR code, share an OTP or install remote-access software to receive a refund\",\"no real money\"],\"C023\":[0,\"\",\"not about funds\"],\"C026\":[2,\"Still does not provide seller phone numbers, email addresses, private business records or a direct seller messaging service through support chat\",\"no funds\"],\"C032\":[0,\"\",\"not about funds\"]}}}"
+}

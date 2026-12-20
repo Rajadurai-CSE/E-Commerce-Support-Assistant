@@ -1,0 +1,50 @@
+{
+  "request_sha256": "ad40485994336d0e927828a42b376617d09c9a9b34a237182c21375300ed06a2",
+  "created_at": "2026-12-17T15:47:41.368643+00:00",
+  "output": {
+    "questions": [
+      {
+        "question": "What is the return window for clothing items?",
+        "question_type": "direct",
+        "evidence_quotes": [
+          "Clothing, including jeans, T‑shirts, jackets and layers | 14 calendar days from delivery | Unused and unwashed, with tags and any supplied accessories"
+        ]
+      },
+      {
+        "question": "What condition must footwear meet for a change‑of‑mind return?",
+        "question_type": "direct",
+        "evidence_quotes": [
+          "Footwear | 14 calendar days from delivery | Tried on indoors only, clean soles, tags and original shoe box"
+        ]
+      },
+      {
+        "question": "How long do I have to send back a bag if I change my mind?",
+        "question_type": "paraphrase",
+        "evidence_quotes": [
+          "Bags | 14 calendar days from delivery | Unused, with tags, straps and any included accessories"
+        ]
+      },
+      {
+        "question": "When can I return accessories, and what state should they be in?",
+        "question_type": "paraphrase",
+        "evidence_quotes": [
+          "Accessories | 14 calendar days from delivery | Unused, complete and with tags; hygiene seals intact where supplied"
+        ]
+      },
+      {
+        "question": "I bought a jacket but realized I don’t want it; it’s still unworn with tags. Within what time can I request a return?",
+        "question_type": "scenario",
+        "evidence_quotes": [
+          "Clothing, including jeans, T‑shirts, jackets and layers | 14 calendar days from delivery | Unused and unwashed, with tags and any supplied accessories"
+        ]
+      },
+      {
+        "question": "My shoes arrived but I only tried them on inside and kept the box; they’re clean. According to policy, am I eligible for a change‑of‑mind return?",
+        "question_type": "scenario",
+        "evidence_quotes": [
+          "Footwear | 14 calendar days from delivery | Tried on indoors only, clean soles, tags and original shoe box"
+        ]
+      }
+    ]
+  }
+}

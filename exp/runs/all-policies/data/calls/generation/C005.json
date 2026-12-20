@@ -1,0 +1,50 @@
+{
+  "request_sha256": "b6273fe5c1dcbd70260b66160c223bbb980268ccc0cdd40c02a0f42024750181",
+  "created_at": "2026-12-17T15:45:47.732669+00:00",
+  "output": {
+    "questions": [
+      {
+        "question": "What does the status `simulated_paid` represent in Still Payments?",
+        "question_type": "direct",
+        "evidence_quotes": [
+          "An order may show `simulated_paid` for a dummy card or `simulated_pending` for dummy cash on delivery. These are demonstration statuses, not evidence of a charge, bank authorisation or outstanding real-money debt."
+        ]
+      },
+      {
+        "question": "According to the policy, what steps should be taken when a checkout attempt fails?",
+        "question_type": "direct",
+        "evidence_quotes": [
+          "If checkout fails, check that the selected address and payment profile belong to the customer and that the products remain available. If the issue continues, contact Still customer care with the error and any order number already created."
+        ]
+      },
+      {
+        "question": "Can you explain the meaning of `simulated_pending` in plain language?",
+        "question_type": "paraphrase",
+        "evidence_quotes": [
+          "An order may show `simulated_paid` for a dummy card or `simulated_pending` for dummy cash on delivery. These are demonstration statuses, not evidence of a charge, bank authorisation or outstanding real-money debt."
+        ]
+      },
+      {
+        "question": "What should a customer avoid doing when trying to fix a checkout problem?",
+        "question_type": "paraphrase",
+        "evidence_quotes": [
+          "Do not submit payment credentials to troubleshoot the problem."
+        ]
+      },
+      {
+        "question": "If I see a `simulated_pending` status on my order while testing a dummy cash‑on‑delivery flow, who should I contact for help?",
+        "question_type": "scenario",
+        "evidence_quotes": [
+          "If the issue continues, contact Still customer care with the error and any order number already created."
+        ]
+      },
+      {
+        "question": "Suppose my checkout keeps failing even though the address and payment profile are correct; what is the recommended next action?",
+        "question_type": "scenario",
+        "evidence_quotes": [
+          "If the issue continues, contact Still customer care with the error and any order number already created."
+        ]
+      }
+    ]
+  }
+}

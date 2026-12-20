@@ -1,0 +1,50 @@
+{
+  "request_sha256": "6ea1dde762e4f35f06b47bf4d319249ca6ddadedc480d9ec7ac8745982c1f46b",
+  "created_at": "2026-12-17T15:47:08.954830+00:00",
+  "output": {
+    "questions": [
+      {
+        "question": "What does the policy say about a failed refund?",
+        "question_type": "direct",
+        "evidence_quotes": [
+          "A failed refund needs review and is not a successful refund."
+        ]
+      },
+      {
+        "question": "If a refund is marked completed but you believe the outcome is incorrect, what action should you take?",
+        "question_type": "direct",
+        "evidence_quotes": [
+          "If a refund is marked completed but you believe the outcome is incorrect, explain the discrepancy to customer care."
+        ]
+      },
+      {
+        "question": "How is a failed refund described in the guidelines?",
+        "question_type": "paraphrase",
+        "evidence_quotes": [
+          "A failed refund needs review and is not a successful refund."
+        ]
+      },
+      {
+        "question": "What should you do when you think a completed refund record is wrong?",
+        "question_type": "paraphrase",
+        "evidence_quotes": [
+          "If a refund is marked completed but you believe the outcome is incorrect, explain the discrepancy to customer care."
+        ]
+      },
+      {
+        "question": "I received a message asking me to scan a QR code to get my refund. According to the policy, how should I respond?",
+        "question_type": "scenario",
+        "evidence_quotes": [
+          "Still customer care will not ask you to pay a fee, scan a payment QR code, share an OTP or install remote-access software to receive a refund."
+        ]
+      },
+      {
+        "question": "A support agent is requesting that I install remote‑access software before they process my refund. What does the policy advise in this situation?",
+        "question_type": "scenario",
+        "evidence_quotes": [
+          "Still customer care will not ask you to pay a fee, scan a payment QR code, share an OTP or install remote-access software to receive a refund."
+        ]
+      }
+    ]
+  }
+}

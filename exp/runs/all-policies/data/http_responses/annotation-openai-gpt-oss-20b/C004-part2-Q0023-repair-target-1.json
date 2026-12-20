@@ -1,0 +1,17 @@
+{
+  "request_sha256": "4259e66470a3a9cf6eacd894ebeece1f651843692963b27245b318b000bce38b",
+  "finish_reason": "stop",
+  "usage": {
+    "queue_time": 0.367888755,
+    "prompt_tokens": 1044,
+    "prompt_time": 0.069363193,
+    "completion_tokens": 97,
+    "completion_time": 0.106507676,
+    "total_tokens": 1141,
+    "total_time": 0.175870869,
+    "completion_tokens_details": {
+      "reasoning_tokens": 63
+    }
+  },
+  "content": "{\"labels\":{\"Q0023\":{\"C001\":[0,\"\",\"No mention of what to do when internet drops\"]}}}"
+}

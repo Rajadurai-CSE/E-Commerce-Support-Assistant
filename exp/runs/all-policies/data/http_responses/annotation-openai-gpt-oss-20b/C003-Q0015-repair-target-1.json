@@ -1,0 +1,17 @@
+{
+  "request_sha256": "f8d4b48a3a2afc1e2e0a9b71f0f87f96a11adfda1dc03392af81c587eac608a2",
+  "finish_reason": "stop",
+  "usage": {
+    "queue_time": 0.252562661,
+    "prompt_tokens": 1571,
+    "prompt_time": 0.079082204,
+    "completion_tokens": 399,
+    "completion_time": 0.418712596,
+    "total_tokens": 1970,
+    "total_time": 0.4977948,
+    "completion_tokens_details": {
+      "reasoning_tokens": 270
+    }
+  },
+  "content": "{\"labels\":{\"Q0015\":{\"C001\":[2,\"No money is collected, no bank account is debited and no payment gateway is connected.\",\"shows no real transaction\"],\"C002\":[2,\"The order records a simulated paid status; no card is charged\",\"shows no real charge\"],\"C004\":[0,\"\",\"not about card details\"],\"C005\":[2,\"An order may show `simulated_paid` for a dummy card or `simulated_pending` for dummy cash on delivery\",\"shows simulated status\"],\"C007\":[0,\"\",\"not about card details\"]}}}"
+}

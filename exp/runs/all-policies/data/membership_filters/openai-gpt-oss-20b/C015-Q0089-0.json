@@ -1,0 +1,11 @@
+{
+  "method": "retain only explicitly requested question-candidate pairs",
+  "excluded_judgments": [
+    {
+      "chunk_id": "C018",
+      "relevance": 0,
+      "evidence_quote": "",
+      "reason": "Not about return window"
+    }
+  ]
+}

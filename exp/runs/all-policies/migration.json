@@ -1,0 +1,1847 @@
+{
+  "preserved_files": [
+    {
+      "path": "data/annotations-120b-progress.json",
+      "sha256": "6df5976281c046f9cafc75f70609b3c37a61aa7e2243ab2b927976ce07a6af5d"
+    },
+    {
+      "path": "data/annotations.json",
+      "sha256": "451cb76d80dd61833e17e232d40d17385ac03bd3646748bb552ebea7edde73b7"
+    },
+    {
+      "path": "data/calls/annotation/C001-Q0002-repair-1.json",
+      "sha256": "9fcfb39e7fc19deb932ade89505ab839a8456ad996841892cf0e917c30d4bd6e"
+    },
+    {
+      "path": "data/calls/annotation/C001-Q0004-repair-1.json",
+      "sha256": "1e9a52783e29753fe1012fc37bcb3fe8a85d78b1c0f3f2ae96b4ca8f476f1a4e"
+    },
+    {
+      "path": "data/calls/annotation/C001-Q0004-repair-aligned-1.json",
+      "sha256": "0a95a7dc609202aa77faad8a0cb3959fbb64d752b53ea8c4d424fae280f6b337"
+    },
+    {
+      "path": "data/calls/annotation/C001-Q0004-repair-filtered-1.json",
+      "sha256": "b168fdc706443a8154d6d9bf18a6a1e3a0471f2a962aa3aea36e60dd13d1299f"
+    },
+    {
+      "path": "data/calls/annotation/C001.json",
+      "sha256": "19d217c0e0c7da75f3d1a1d84dece27630546e5230c925bf2e976e4c04051dd1"
+    },
+    {
+      "path": "data/calls/annotation/C002-Q0008-repair-1.json",
+      "sha256": "b62f6ea4b9fd69140d5353aa1da766797955262d3e267c3a63271aa7ee1ec03b"
+    },
+    {
+      "path": "data/calls/annotation/C002.json",
+      "sha256": "41cac9fdfbc5b01811d2eebf4e4993e659c170a83c586a55e7e92c13be2192eb"
+    },
+    {
+      "path": "data/calls/annotation/C003.json",
+      "sha256": "c044fe9593e1707e59428b5f4d3fbcf3267a3eac90f3180186a2f4c706865ed5"
+    },
+    {
+      "path": "data/calls/annotation/C004-part1.json",
+      "sha256": "4f48c9a24e7d7e0275072331693719549413f96b2760dfc02f08c3aede613e42"
+    },
+    {
+      "path": "data/calls/annotation/C004-part2-Q0022-repair-aligned-1.json",
+      "sha256": "c715bb23497a0a0fd9d65df68927b3a961f6c59bb488d94aff3e1e0a2031ec7a"
+    },
+    {
+      "path": "data/calls/annotation/C004-part2.json",
+      "sha256": "d9b5e803ca0e193eea506d4c8c5afbb57c18b102be875cf36dd0ecb3ff9fdb17"
+    },
+    {
+      "path": "data/calls/annotation/C005-Q0028-repair-aligned-1.json",
+      "sha256": "b9acf14f657860f8bc9e922ba1cff080d5753018107fe73d7c0d061df62c9771"
+    },
+    {
+      "path": "data/calls/annotation/C005.json",
+      "sha256": "9b76ca9a5d341b784746afd9bb9c0443650b22057a355f2de643477c5090c550"
+    },
+    {
+      "path": "data/calls/annotation/C006-Q0033-repair-aligned-1.json",
+      "sha256": "0f542af78260b7e89638730e65498022112fff37687719569f3ee28bb4af3f29"
+    },
+    {
+      "path": "data/calls/annotation/C006-Q0034-repair-aligned-1.json",
+      "sha256": "19f518036dff5574c12f0fb9e0a7f309777e92ddffefe58cbae7c0f9ce747d6c"
+    },
+    {
+      "path": "data/calls/annotation/C006-Q0034-repair-filtered-1.json",
+      "sha256": "15a8f40baecae618a7e902dd7f5d0029bdc87f72491229a1cc564d45f3bd56c0"
+    },
+    {
+      "path": "data/calls/annotation/C006-Q0035-repair-aligned-1.json",
+      "sha256": "36f7248e595877f5ee4627936f2efdcb978df65099af75a686701d74f36c7fd7"
+    },
+    {
+      "path": "data/calls/annotation/C006-Q0035-repair-filtered-1.json",
+      "sha256": "4c3b59e57244eacd38dea177546401e58e16dd50955dff65cc863d2f622ebf60"
+    },
+    {
+      "path": "data/calls/annotation/C006-Q0036-repair-aligned-1.json",
+      "sha256": "2b6e1a763f8f4737cc2e7c8b959a858f254be165173f222e1592d2be5af248b0"
+    },
+    {
+      "path": "data/calls/annotation/C006.json",
+      "sha256": "cd23a282cfab5be81d0ba5dbca22e2fd4c6a79a68ef83615c6dc28cd74eee063"
+    },
+    {
+      "path": "data/calls/annotation/C007-Q0039-repair-aligned-1.json",
+      "sha256": "9e2c1044b68a8eba3fcb7fac5d77fc2c22d216be27263445e41daf32bcaf1fe4"
+    },
+    {
+      "path": "data/calls/annotation/C007-Q0040-repair-aligned-1.json",
+      "sha256": "6f6f6c21dbe15d449bc54835ce4d66a3fb7795ddb0fa5e55abb65b57e0569a4c"
+    },
+    {
+      "path": "data/calls/annotation/C007-Q0041-repair-aligned-1.json",
+      "sha256": "ec890fefcd688ea59bad81efbeea8fd65ac1c0cf1b03c3f7b2b26b4d0075f3d9"
+    },
+    {
+      "path": "data/calls/annotation/C007-Q0042-repair-aligned-1.json",
+      "sha256": "6bb64e1ae85850bf460cf1da299d9274eabebf1e169bedd6b927f37e682e1d8b"
+    },
+    {
+      "path": "data/calls/annotation/C007.json",
+      "sha256": "805737f66b76dfd7bfa5a91af3e34dbd44d0d37ec94423f931ae5d4ec89bd9aa"
+    },
+    {
+      "path": "data/calls/annotation/C008-Q0047-repair-filtered-1.json",
+      "sha256": "ddd02d1938bbce4371884ea3583bebe674028f66b4d7a15d62d237e7fde36ed0"
+    },
+    {
+      "path": "data/calls/annotation/C008.json",
+      "sha256": "d43b013f1eb75d087ff5a6df2d3e0f56814f10b1bcd8a357016302cc328f22d0"
+    },
+    {
+      "path": "data/calls/annotation/C009.json",
+      "sha256": "8220387aa832490f585fee1485fb91f5eb1bc73b1a8b5189a7a570bc2ce10187"
+    },
+    {
+      "path": "data/calls/annotation-openai-gpt-oss-20b/C001-Q0006-repair-filtered-1.json",
+      "sha256": "a62618f701f1a3a53bdcc64d0f07d6d5d33c00e448ee235cb55a3c240e2681e7"
+    },
+    {
+      "path": "data/calls/annotation-openai-gpt-oss-20b/C001-Q0006-repair-target-1.json",
+      "sha256": "3b3419416b4a60391841b2539f225a6e353a8abb8f05099f2974631b9240da53"
+    },
+    {
+      "path": "data/calls/annotation-openai-gpt-oss-20b/C001.json",
+      "sha256": "ce9e0ce6e3601f68ae15629c66bce16b385b2b50a5e74252ae3365c5a4d05cb2"
+    },
+    {
+      "path": "data/calls/annotation-openai-gpt-oss-20b/C002.json",
+      "sha256": "15f3854580147bf4769f4b7d8602b756763b46d18ec7dc9faf1a1725072b4f29"
+    },
+    {
+      "path": "data/calls/annotation-openai-gpt-oss-20b/C003-Q0013-repair-filtered-1.json",
+      "sha256": "5d55a76cd6a523383932fec6d6729e4955b28ff9146c8f459165c9a78a8531d5"
+    },
+    {
+      "path": "data/calls/annotation-openai-gpt-oss-20b/C003-Q0013-repair-target-1.json",
+      "sha256": "43e112f0ac397e9b3a8e3f55d353bfb6a5e5dc6e42f946c69f314d39043b960c"
+    },
+    {
+      "path": "data/calls/annotation-openai-gpt-oss-20b/C003-Q0014-repair-filtered-1.json",
+      "sha256": "793cd1e56d7c2ceba7490ee98f4deb9bc174a713a6878a5f1f779bea73ecf49a"
+    },
+    {
+      "path": "data/calls/annotation-openai-gpt-oss-20b/C003-Q0014-repair-target-1.json",
+      "sha256": "9948d487a4e68eedd0b47ec768e47ab10a81d091b5b172c97a8e0b42a9a91b74"
+    },
+    {
+      "path": "data/calls/annotation-openai-gpt-oss-20b/C003-Q0015-repair-filtered-1.json",
+      "sha256": "716498fa9314345b190c2ea3487fcedf28456062fe85fa1313f1cc456db7d4ee"
+    },
+    {
+      "path": "data/calls/annotation-openai-gpt-oss-20b/C003-Q0015-repair-target-1.json",
+      "sha256": "e93a3852825c8f9ed168314578c21c721524324eed8b7cf625ce6fd673dc71e5"
+    },
+    {
+      "path": "data/calls/annotation-openai-gpt-oss-20b/C003-Q0016-repair-filtered-1.json",
+      "sha256": "5ca4278f002e1d18c18c08a659eb73c810d3f0280f6206100300d218863054d3"
+    },
+    {
+      "path": "data/calls/annotation-openai-gpt-oss-20b/C003-Q0016-repair-target-1.json",
+      "sha256": "7a607795ce85e0c6b1b847b8257b55c5cff70374c841aa264f38eb5e907ea9f5"
+    },
+    {
+      "path": "data/calls/annotation-openai-gpt-oss-20b/C003-Q0017-repair-filtered-1.json",
+      "sha256": "7f74836926cb966c7e0df3e08618b1da0d7322a3a4b9e8cadee9b64a4ca1ea1b"
+    },
+    {
+      "path": "data/calls/annotation-openai-gpt-oss-20b/C003-Q0017-repair-target-1.json",
+      "sha256": "151059faa6ae48d1a81322f40c0bb67dcced8991b0e878c0a06926faed141c75"
+    },
+    {
+      "path": "data/calls/annotation-openai-gpt-oss-20b/C003-Q0018-repair-filtered-1.json",
+      "sha256": "e58ec444ab51a69767c06888eb29e9e56d560d5f4a68c0dc969ad2238b95596b"
+    },
+    {
+      "path": "data/calls/annotation-openai-gpt-oss-20b/C003-Q0018-repair-target-1.json",
+      "sha256": "1ac221a1a1cc6cb32a5c7ee8b4bc16102d305b7f6bcf2da26e2679d180e5a54f"
+    },
+    {
+      "path": "data/calls/annotation-openai-gpt-oss-20b/C003.json",
+      "sha256": "7c7ac793eccb168fd990649c2f7e622895ff9890cb85e466e8951fc7b37c7f6c"
+    },
+    {
+      "path": "data/calls/annotation-openai-gpt-oss-20b/C004-part1.json",
+      "sha256": "92cc6619a9130fa6fe66250703eb7a7bb21dff462e3d4ebc6fc2c6ec45b7eb1c"
+    },
+    {
+      "path": "data/calls/annotation-openai-gpt-oss-20b/C004-part2-Q0022-repair-filtered-1.json",
+      "sha256": "3214056e4ecbcf36c0a522b04a38c37892866403573296402ced89756e0a192b"
+    },
+    {
+      "path": "data/calls/annotation-openai-gpt-oss-20b/C004-part2-Q0022-repair-filtered-2.json",
+      "sha256": "b8497bc7e4a63bdea181df0a34014c5e416e9a9ac278b6166c76f3fa2b5d4c63"
+    },
+    {
+      "path": "data/calls/annotation-openai-gpt-oss-20b/C004-part2-Q0022-repair-target-1.json",
+      "sha256": "829309534c6ef2eb9a2633f5fe6c8c7d642a81d3e61ab6bc737a293bff1e86d0"
+    },
+    {
+      "path": "data/calls/annotation-openai-gpt-oss-20b/C004-part2-Q0023-repair-target-1.json",
+      "sha256": "ae3a03d0927d6d4c3c4862b9bfa092c38809ff657e5896e42ffc5dd5c626ae5b"
+    },
+    {
+      "path": "data/calls/annotation-openai-gpt-oss-20b/C004-part2-Q0024-repair-target-1.json",
+      "sha256": "942711d8332080ddbdb6011928c608a2ada22554adbd0b7f06c954009f957de9"
+    },
+    {
+      "path": "data/calls/annotation-openai-gpt-oss-20b/C004-part2.json",
+      "sha256": "0a05ea31387f0882268dd71fe814ec20d0fac76c83219e6e4e706d17fd3903a6"
+    },
+    {
+      "path": "data/calls/annotation-openai-gpt-oss-20b/C005-Q0027-repair-filtered-1.json",
+      "sha256": "53dba89af757a97c31b63979c3a0e5aaa4c88de7f42f7cccae8d91ab334cf312"
+    },
+    {
+      "path": "data/calls/annotation-openai-gpt-oss-20b/C005.json",
+      "sha256": "927a4ce25513fa7ca21e6230e015fa7cc0c2438419cbafd959276eb507368f9b"
+    },
+    {
+      "path": "data/calls/annotation-openai-gpt-oss-20b/C006.json",
+      "sha256": "c13dd5c397256d872a3b47010cd70d3ed56e2ac4a33b243b9590b038875f17f5"
+    },
+    {
+      "path": "data/calls/annotation-openai-gpt-oss-20b/C007.json",
+      "sha256": "b54b05dea9c8e9367052745d46193764b60294bd6b399b6205fde48dc9724bbd"
+    },
+    {
+      "path": "data/calls/annotation-openai-gpt-oss-20b/C008-Q0048-repair-target-1.json",
+      "sha256": "4dfbe900117aa80639d1803d3e98e3bec6ce08d62576069a46d79bdf92812487"
+    },
+    {
+      "path": "data/calls/annotation-openai-gpt-oss-20b/C008.json",
+      "sha256": "5fc6606c0d87172bc8c850f734124ed3b8cd69ce0a7d7a0bdc22819b4f9c1ff4"
+    },
+    {
+      "path": "data/calls/annotation-openai-gpt-oss-20b/C009.json",
+      "sha256": "4ffc88bb159f7c1bb683fa5d2d84f679ae850b21c8bd2e9519b564792cea80a2"
+    },
+    {
+      "path": "data/calls/annotation-openai-gpt-oss-20b/C010-Q0055-repair-target-1.json",
+      "sha256": "77bae64481231a89b1ebd801f710e32a8b7319cf0a21f2980e6ea6a35aa9d393"
+    },
+    {
+      "path": "data/calls/annotation-openai-gpt-oss-20b/C010-Q0056-repair-target-1.json",
+      "sha256": "000182f949ec7b14db7617ab3aefd6bbf5699e29827da0f5a47634c3e2d2154e"
+    },
+    {
+      "path": "data/calls/annotation-openai-gpt-oss-20b/C010-Q0057-repair-target-1.json",
+      "sha256": "a2698c28f40456f59f9aedb378168f6c491107f1e36462801f85f6250fec48f9"
+    },
+    {
+      "path": "data/calls/annotation-openai-gpt-oss-20b/C010-Q0058-repair-target-1.json",
+      "sha256": "c3dd042456a647d197bbf348ccd8b521fdeb9ab1aafc4c0f6d7c28003012eb4d"
+    },
+    {
+      "path": "data/calls/annotation-openai-gpt-oss-20b/C010-Q0058-repair-target-2.json",
+      "sha256": "6fa9236fea548ab6080d8dea112b2327d4006dbea72267113a2a1ff550dcf445"
+    },
+    {
+      "path": "data/calls/annotation-openai-gpt-oss-20b/C010-Q0059-repair-target-1.json",
+      "sha256": "f6b27cc14a9a9074a17ddb6718b2205a5708305dd1d12bba06f510d2a4413492"
+    },
+    {
+      "path": "data/calls/annotation-openai-gpt-oss-20b/C010-Q0060-repair-target-1.json",
+      "sha256": "73f83e6eb16d1ea5f46f05422253b9cd97acb479a3ddbfdcc7d83cf0c6ca7c3f"
+    },
+    {
+      "path": "data/calls/annotation-openai-gpt-oss-20b/C010.json",
+      "sha256": "d5e7e8ea41d21150de53a3f6b4d05d735d898595c10d84e9fe562191a0f106ab"
+    },
+    {
+      "path": "data/calls/annotation-openai-gpt-oss-20b/C011.json",
+      "sha256": "22532b30fb494147086dbdf67f112da6c7881415ddaaf50f86640c11331b0cd1"
+    },
+    {
+      "path": "data/calls/annotation-openai-gpt-oss-20b/C012.json",
+      "sha256": "88e29213acf9498b6e3afdd16b4e729db901d6ed96bb1f4922ab638ab660df62"
+    },
+    {
+      "path": "data/calls/annotation-openai-gpt-oss-20b/C013-Q0078-repair-target-1.json",
+      "sha256": "4e64247dfe821ff4dd9d7d9dd337e92b343d24262660f02625a59ad231128f1b"
+    },
+    {
+      "path": "data/calls/annotation-openai-gpt-oss-20b/C013.json",
+      "sha256": "09dfbac6ef182663975118055b2de13b36074b534a06034b48d9b47d16f9829d"
+    },
+    {
+      "path": "data/calls/annotation-openai-gpt-oss-20b/C014.json",
+      "sha256": "3e73b5d8802bffd832b4300bedb917b64868fe6a93c0739948b7d43b534c495b"
+    },
+    {
+      "path": "data/calls/annotation-openai-gpt-oss-20b/C015-Q0085-repair-target-1.json",
+      "sha256": "27e357f3bd39b691fa95a4be487c3b9dce05abb446f818db6d6ca81fd3551d41"
+    },
+    {
+      "path": "data/calls/annotation-openai-gpt-oss-20b/C015-Q0085-repair-target-2.json",
+      "sha256": "bb5de7ba0830eb7d1d8869f4ba1e8f2b3b7227d5f99353ed6f6f46146417065d"
+    },
+    {
+      "path": "data/calls/annotation-openai-gpt-oss-20b/C015-Q0086-repair-target-1.json",
+      "sha256": "573a5f4f1784bc8d4b14b4ea222a0c008646a5d3e3abac7f8f8ba7fc98909f59"
+    },
+    {
+      "path": "data/calls/annotation-openai-gpt-oss-20b/C015-Q0087-repair-target-1.json",
+      "sha256": "993ccb1b3e81de693054bec07a7c1abc959715fa335861045e75eaf1a318e3c8"
+    },
+    {
+      "path": "data/calls/annotation-openai-gpt-oss-20b/C015.json",
+      "sha256": "efedff24256a75912599a1c572055d04014c435d3a2cf48b16a1f191d771ecf7"
+    },
+    {
+      "path": "data/calls/annotation-openai-gpt-oss-20b/C016.json",
+      "sha256": "5f1f8d60d6b0aa2835d9567a8e0fd68d38d35baec89176788d91de4b5067326d"
+    },
+    {
+      "path": "data/calls/annotation-openai-gpt-oss-20b/C017.json",
+      "sha256": "f1bbffb391d1add7283128a9760fa8c1e88b617c9eb711e3a8a036fddcaadac7"
+    },
+    {
+      "path": "data/calls/annotation-openai-gpt-oss-20b/C018.json",
+      "sha256": "ba6de25c61471e329d3690b191f8491fdbe8b970f82968e33eff7640ec212002"
+    },
+    {
+      "path": "data/calls/annotation-openai-gpt-oss-20b/C019-Q0110-repair-target-1.json",
+      "sha256": "3d849810c4ea2ceed5e01a74ee90ce2aad8b1990d800aba7b569e17d1ea43207"
+    },
+    {
+      "path": "data/calls/annotation-openai-gpt-oss-20b/C019-Q0111-repair-target-1.json",
+      "sha256": "995cb2f13a1b011aafed7c8b17298d6ea102b15395122e55b4aa72eb7bd85a97"
+    },
+    {
+      "path": "data/calls/annotation-openai-gpt-oss-20b/C019-Q0112-repair-target-1.json",
+      "sha256": "75bab03ea040728ee98ad1e1bb2a8d0d48881e37428a807f0de6cadcf5734216"
+    },
+    {
+      "path": "data/calls/annotation-openai-gpt-oss-20b/C019-Q0114-repair-target-1.json",
+      "sha256": "ec2f969c68539595f866b66002a8ee717389727be87f8c61393a0712c6ff87b8"
+    },
+    {
+      "path": "data/calls/annotation-openai-gpt-oss-20b/C019.json",
+      "sha256": "5dde64eb7d46327d514270203a89d2a0b52b19a46bc5bb5bfc00c4a8f7eda15c"
+    },
+    {
+      "path": "data/calls/annotation-openai-gpt-oss-20b/C020-Q0115-repair-target-1.json",
+      "sha256": "504663decaf3b7f271018028a5e04ebb3af078db7119430cb9c2c935de1be3a7"
+    },
+    {
+      "path": "data/calls/annotation-openai-gpt-oss-20b/C020-Q0119-repair-target-1.json",
+      "sha256": "03b10f1d86103a96c9a5c81ef2be3822b0bd8ff635f7a5d581181cab1650ab4a"
+    },
+    {
+      "path": "data/calls/annotation-openai-gpt-oss-20b/C020.json",
+      "sha256": "6a8328cca8733683cd099d60f5debf50dfc2ed03715dff988a35d2a7015b6bc0"
+    },
+    {
+      "path": "data/calls/annotation-openai-gpt-oss-20b/C021-part1.json",
+      "sha256": "ad283617f4f82ec3955e4eaee477af60faba74fe64f50a64fd4351fe17b20729"
+    },
+    {
+      "path": "data/calls/annotation-openai-gpt-oss-20b/C021-part2.json",
+      "sha256": "ce284bdc2b1c4ab57704696c6836cafd190c5841022c1496e1ee32b7d348244d"
+    },
+    {
+      "path": "data/calls/annotation-openai-gpt-oss-20b/C022-Q0132-repair-target-1.json",
+      "sha256": "1c8cc46c08fe9f18b3ee1188ad3fea086d6250aa17f2b0d6fc7e6391329fa6f7"
+    },
+    {
+      "path": "data/calls/annotation-openai-gpt-oss-20b/C022.json",
+      "sha256": "cbb7390658654d36a2153aff99fbf429dab2c02f18d0e1420d8232b9531335f5"
+    },
+    {
+      "path": "data/calls/generation/C001.json",
+      "sha256": "a21a4e568475a23d6d3fe0a4d7151795b5875632bdeefd925428fa907876cb05"
+    },
+    {
+      "path": "data/calls/generation/C002-repair-1.json",
+      "sha256": "6b58f1739cd9ae79c759fc4ae0c637f5bca28ba557a453b0866840bbbcd1d263"
+    },
+    {
+      "path": "data/calls/generation/C002.json",
+      "sha256": "a19ba0cef4259f26c2354dd1b2392df69d4d9a688c4aace9e8ccc35e29a39c67"
+    },
+    {
+      "path": "data/calls/generation/C003.json",
+      "sha256": "6df53af4533846f4355c188cd061d4fc2fd4cf1cbcc79243d748c1b2fb308620"
+    },
+    {
+      "path": "data/calls/generation/C004.json",
+      "sha256": "b2dd6dc7974d3d4603f62566dd8e48294539338d60dc0a6bee3e032a5e865231"
+    },
+    {
+      "path": "data/calls/generation/C005.json",
+      "sha256": "a00ef1788383a686e766625107adcf45a940aaff1871c4671fde4b16e1827517"
+    },
+    {
+      "path": "data/calls/generation/C006.json",
+      "sha256": "5ede0468e5a1a6ca35d365d160287d8a6ff5c01d59afa30ab3a148adab692b73"
+    },
+    {
+      "path": "data/calls/generation/C007-repair-1.json",
+      "sha256": "83d1dec7f162c425581126d575a4bfbfcb7eabc2e189bfdaf2eb9dd05dbdb62b"
+    },
+    {
+      "path": "data/calls/generation/C007.json",
+      "sha256": "65f1d8cba088d609ab277eb0da9b9361e79f93f270e92d9495386bd5abda5f00"
+    },
+    {
+      "path": "data/calls/generation/C008.json",
+      "sha256": "9b6809d51205efccb263636afd67deddd1d8eaa34e51cc96ae7af636bb5d126d"
+    },
+    {
+      "path": "data/calls/generation/C009.json",
+      "sha256": "0bcd5086b5b0d299416a2e33832c5e04227cc1b4a980f4e639be4a4fdd05d31d"
+    },
+    {
+      "path": "data/calls/generation/C010.json",
+      "sha256": "936af0eed9962690193e31ab61f08bfde2c5d75800d7fb6a26e3502a7d24ce04"
+    },
+    {
+      "path": "data/calls/generation/C011.json",
+      "sha256": "d219a2dd53e3d5152fc5e060a65be4d62546c8569a3053119304bfb16ff025a4"
+    },
+    {
+      "path": "data/calls/generation/C012.json",
+      "sha256": "e448eb327531ffa5c581c3efc710d2c2abffabd67e2d684990a4b33f86b1325c"
+    },
+    {
+      "path": "data/calls/generation/C013.json",
+      "sha256": "2df2eff7de1ce41e0c9464c4a576ea10bf23c517842bf289eae0486d97ec09a3"
+    },
+    {
+      "path": "data/calls/generation/C014.json",
+      "sha256": "1e22cf81ecb7da75bf4c1a8eed42f453d414b30053b3e171c0e0519a2cd8dcf8"
+    },
+    {
+      "path": "data/calls/generation/C015.json",
+      "sha256": "08c9f5a6f21364c177f920d96ebec48ac71ea9eda6dd1d0dd89dc17c2b81d1a9"
+    },
+    {
+      "path": "data/calls/generation/C016-repair-1.json",
+      "sha256": "56bd9eac3dca27a2a786a277e320948a5fb7ccff7a998a7fac3b2c3b19a08892"
+    },
+    {
+      "path": "data/calls/generation/C016-repair-2.json",
+      "sha256": "19dd03dcd721a29da40b307a009c485442670a1e59b97b314c45ff8fb2ee9e3d"
+    },
+    {
+      "path": "data/calls/generation/C016.json",
+      "sha256": "6bc34fd637aebcf942c7a547e61a452db70cc8c60cc133635cd47431660a93c1"
+    },
+    {
+      "path": "data/calls/generation/C017-repair-1.json",
+      "sha256": "c65f42db114b659dde793ee4b4196ca10aa753cec2db86ab66ce0740dde13e45"
+    },
+    {
+      "path": "data/calls/generation/C017-repair-aligned-1.json",
+      "sha256": "3cbb1f087ac69b835352545cd6d1e94988ffdca120491a7f424b1e3d2b404f8c"
+    },
+    {
+      "path": "data/calls/generation/C017.json",
+      "sha256": "466f9fe846a952df4ec017c6fc3be56d37b7764a1948835fa91bd009ee288431"
+    },
+    {
+      "path": "data/calls/generation/C018.json",
+      "sha256": "dbaa5db1b62e133d88114fb0ff747d99db8ff7fa70022ed5f62f5acd57e97f12"
+    },
+    {
+      "path": "data/calls/generation/C019.json",
+      "sha256": "c3e9ad8c926afd014beeb582194c09bfdc40fb49113028904f763e9f0c78f059"
+    },
+    {
+      "path": "data/calls/generation/C020.json",
+      "sha256": "dbbfbc443a0bd973a7246f6c91d825f2c2841142df10ed54f4c2d621685977d4"
+    },
+    {
+      "path": "data/calls/generation/C021.json",
+      "sha256": "73c351b9c926d30932c5086add2eaec17ce16a5dbc50e1249556b4795f3a5602"
+    },
+    {
+      "path": "data/calls/generation/C022.json",
+      "sha256": "bcb0e828c09cab2aa9e49183212cd78213a2b2da9f70fd2a628dd774934af385"
+    },
+    {
+      "path": "data/calls/generation/C023.json",
+      "sha256": "c4ef96ad775f7ffb81262e3d570207321b83bb0290a29e0e3b0d6464e18c4254"
+    },
+    {
+      "path": "data/calls/generation/C024.json",
+      "sha256": "d93de2b4c8254daa1b46bbfbb30b107f177f568b924cdd4013ebdd4e9061252e"
+    },
+    {
+      "path": "data/calls/generation/C025.json",
+      "sha256": "88bcbf40470b25b3b5f90f02886ee8fe5be50c362e823cf2b9dd49dfa3c330df"
+    },
+    {
+      "path": "data/calls/generation/C026.json",
+      "sha256": "0969c5be6ffb3de032d4769a52207364a69c1dd094eefa5f56a4db6f10a95b4d"
+    },
+    {
+      "path": "data/calls/generation/C027.json",
+      "sha256": "f047efe0445893f59512fd8dc01c5ba9941ff41e50873ac6ad30103ecf47d771"
+    },
+    {
+      "path": "data/calls/generation/C028.json",
+      "sha256": "e960b8bdf488475e22525eddcf1645a954b6dec6ba51b562e45614c20e96ec33"
+    },
+    {
+      "path": "data/calls/generation/C029.json",
+      "sha256": "405f8ec6cef75e0a7343b3178275be016d7d32cc09296dafc98002bd2e6ab130"
+    },
+    {
+      "path": "data/calls/generation/C030.json",
+      "sha256": "f71a60a7facbbb8f5348e729bdb379fa27a7d6ff497151eb03200cb61a12a5f6"
+    },
+    {
+      "path": "data/calls/generation/C031.json",
+      "sha256": "992773475720d4ec00505a6cf0b0b9fe28d333566bef1be9f7c2a83940750a17"
+    },
+    {
+      "path": "data/calls/generation/C032.json",
+      "sha256": "4f17f3bd77a1b5a41a7b9dcefb63c87fe984b11371c8fd27cb9fe9c698337bbd"
+    },
+    {
+      "path": "data/calls/generation/C033.json",
+      "sha256": "dec7c2920ee962a076bb6e41edc17e7d97a473324121b8fe639dfec745d4ee67"
+    },
+    {
+      "path": "data/calls/generation/C034.json",
+      "sha256": "2d845527cc2798b88661fb5723966bc972923e1a911982d007db704c57f26dee"
+    },
+    {
+      "path": "data/completed_batches/C001.json",
+      "sha256": "485d83527a64d9688dff79eece9e7daf8bb51da6a60cdd8f997c6051573eef6b"
+    },
+    {
+      "path": "data/completed_batches/C002.json",
+      "sha256": "4e7b9e3a990d38f079f91676075dfd90999bf98d675ab752da2e332b8c689ec1"
+    },
+    {
+      "path": "data/completed_batches/C003.json",
+      "sha256": "3192c03b5b8c6886ab52a96b21c810f04709da47daea200cedb5c4a68a5eac4b"
+    },
+    {
+      "path": "data/completed_batches/C004-part1.json",
+      "sha256": "041495e64ccc31ed8f74f5288931c5724d26e2258d517088323654c34cd79e16"
+    },
+    {
+      "path": "data/completed_batches/C004-part2.json",
+      "sha256": "0d102ad465b044df88cd581f575f7d347b0e44b21eb16d513c43290cc559a95f"
+    },
+    {
+      "path": "data/completed_batches/C005.json",
+      "sha256": "25bc22d6468b1b5a235d851b0940b5ff1168a40919b2ddb716a1031988625d9a"
+    },
+    {
+      "path": "data/completed_batches/C006.json",
+      "sha256": "668d76c86f957ab7c4f3c15ce0abf40920df08185a7c214175ddeac84887ef42"
+    },
+    {
+      "path": "data/completed_batches/C007.json",
+      "sha256": "e77293dcc052afd93784700b6d7d26086343ba872d0f6a247cf245e05f0f72ec"
+    },
+    {
+      "path": "data/completed_batches/C008.json",
+      "sha256": "eefc498de33eed1cce4386cd308be1de77deb9a94e52b2383047f26a8591bb24"
+    },
+    {
+      "path": "data/completed_batches/openai-gpt-oss-20b/C001.json",
+      "sha256": "f78c3b13dee988107ddc86e7e0c54de4c75b292beecb1e4b16f56f2b34b2d8d9"
+    },
+    {
+      "path": "data/completed_batches/openai-gpt-oss-20b/C002.json",
+      "sha256": "4e8004b03ea54074a77d08508a666bc848c3f997e5a29d226f1859025c01183c"
+    },
+    {
+      "path": "data/completed_batches/openai-gpt-oss-20b/C003.json",
+      "sha256": "451cfc036cbe12bd0ce534b82d45ce98e46900e413c5929718ff9673b3741181"
+    },
+    {
+      "path": "data/completed_batches/openai-gpt-oss-20b/C004-part1.json",
+      "sha256": "705d3a594c29a707619f064380714252b620c37134c7c80bd5c921c4a9ad4159"
+    },
+    {
+      "path": "data/completed_batches/openai-gpt-oss-20b/C004-part2.json",
+      "sha256": "fb1367830317cab2334560ea6d923714dbf571127427751acb118ec8689ee9c1"
+    },
+    {
+      "path": "data/completed_batches/openai-gpt-oss-20b/C005.json",
+      "sha256": "4a240ee49270cf3f05c2d21606d4e8cb8550882a37949aed9d505ba9772abf46"
+    },
+    {
+      "path": "data/completed_batches/openai-gpt-oss-20b/C006.json",
+      "sha256": "0f1d5cf59852d0de65eafb36982ad80511d19d5ec0a85585417db1060b556603"
+    },
+    {
+      "path": "data/completed_batches/openai-gpt-oss-20b/C007.json",
+      "sha256": "333f3c68d903c2630f21d027958d1c894dc3deaefc97c2b934863c3300ae5cf1"
+    },
+    {
+      "path": "data/completed_batches/openai-gpt-oss-20b/C008.json",
+      "sha256": "9483ca898e80fbd518df09bc4a65dffdf7b5c82aac020945bbf887a25ef51fb8"
+    },
+    {
+      "path": "data/completed_batches/openai-gpt-oss-20b/C009.json",
+      "sha256": "1bf744b6c325499755cb403f6088b9863b4083069c8fcc88c2495abd3ada93a4"
+    },
+    {
+      "path": "data/completed_batches/openai-gpt-oss-20b/C010.json",
+      "sha256": "3790627b9cb6eef8837c478aa8680f060e7945bdd8fe7d530d2a1fe3a4326922"
+    },
+    {
+      "path": "data/completed_batches/openai-gpt-oss-20b/C011.json",
+      "sha256": "7184aa77ee2115bda1cd2e35fa9c32a5ac26a53307d94c781b76521468b2ad3e"
+    },
+    {
+      "path": "data/completed_batches/openai-gpt-oss-20b/C012.json",
+      "sha256": "57b11e4a1011a476f1424a8f9b7dcf86f2a1ddc93e70b11e37a8f5fa078aaa57"
+    },
+    {
+      "path": "data/completed_batches/openai-gpt-oss-20b/C013.json",
+      "sha256": "15b8a4d5124ae3ce6b20b707d566f84c059636f0a7d99f9907ff1c3ea1cd1b31"
+    },
+    {
+      "path": "data/completed_batches/openai-gpt-oss-20b/C014.json",
+      "sha256": "69d40dea0a8e2244624f2f1e34554cd87a90597e5f985fb1ba9a51329b950b10"
+    },
+    {
+      "path": "data/completed_batches/openai-gpt-oss-20b/C015.json",
+      "sha256": "526e16b54a29cfa70b9a57db321415c0dde2e3647c1ea0398e8581e6833960bf"
+    },
+    {
+      "path": "data/completed_batches/openai-gpt-oss-20b/C016.json",
+      "sha256": "667c409b589aefee27f2b6274db0e69d29db6bc178c9eaddbfd4835bd51c00ab"
+    },
+    {
+      "path": "data/completed_batches/openai-gpt-oss-20b/C017.json",
+      "sha256": "92cfb6e2f798a3624b4fcee8887b260aef166ce7b3d7ae457c52f138461d2c4f"
+    },
+    {
+      "path": "data/completed_batches/openai-gpt-oss-20b/C018.json",
+      "sha256": "b1dc74946f0fda2778c7b27e334a35575841d5305bce26daf901aef23977a9a0"
+    },
+    {
+      "path": "data/completed_batches/openai-gpt-oss-20b/C019.json",
+      "sha256": "939bb7d49d6e5b676d2c3f5b1e037fa99ace81b6d56869222c90b394dec14ec9"
+    },
+    {
+      "path": "data/completed_batches/openai-gpt-oss-20b/C020.json",
+      "sha256": "dd69042c1f94bc9bc487e5a667daa1e3e91fd9ea7d178b7036e43e9fdb6e9a01"
+    },
+    {
+      "path": "data/completed_batches/openai-gpt-oss-20b/C021-part1.json",
+      "sha256": "4fc2d866795d32f53375c6e04546761667530b9891b2e60ea1c62645ffbe96e1"
+    },
+    {
+      "path": "data/completed_batches/openai-gpt-oss-20b/C021-part2.json",
+      "sha256": "afa7eaa67b07691d93d4e3ca1d6a8579a0ef139676ba160b83c1ef322428b8df"
+    },
+    {
+      "path": "data/completed_batches/openai-gpt-oss-20b/C022.json",
+      "sha256": "dbe81272ad07f25f29c0c58f197ac5bf8377bf8ee5eae55f5a060ec5807d968c"
+    },
+    {
+      "path": "data/embeddings.json",
+      "sha256": "92943ed8dd3b0f7b30bff092d820d5413ed75968ee4f980babbbb93b2cab91d4"
+    },
+    {
+      "path": "data/failures/annotation/C005.json",
+      "sha256": "8796986cc521e1f82001824827683ea6cb99df0a745ad52a361b0b330d0b60ff"
+    },
+    {
+      "path": "data/failures/annotation-openai-gpt-oss-20b/C018.json",
+      "sha256": "3f770b75b70b7c5fd50c03cfee4ecff04174a1f4e4df91ee059fd90867a48f5d"
+    },
+    {
+      "path": "data/http_responses/annotation/C001-Q0004-repair-filtered-1.json",
+      "sha256": "ae7e440ceded75b5961dc4878b97772ea15d44b308b9ade89765db30d3f0862c"
+    },
+    {
+      "path": "data/http_responses/annotation/C005-Q0028-repair-aligned-1.json",
+      "sha256": "0d07fc78be0c9ceb946a063499680283b49e6aafd044f230e4625e716e9d09e0"
+    },
+    {
+      "path": "data/http_responses/annotation/C005.json",
+      "sha256": "87cd83e961e0d19ce6299950d7a51392e5607fbf66a7835b5033ae7fa7d31cec"
+    },
+    {
+      "path": "data/http_responses/annotation/C006-Q0034-repair-filtered-1.json",
+      "sha256": "3e46328c273eb8c4f6bedad50452cf6fedfe34e0b6fa9c33678ea837d28aecbe"
+    },
+    {
+      "path": "data/http_responses/annotation/C006-Q0035-repair-filtered-1.json",
+      "sha256": "dc1fd57650e7fcef7b4f31a597f67e889d7ed03fedb11c86f2b84b5c5abd5358"
+    },
+    {
+      "path": "data/http_responses/annotation/C007-Q0039-repair-aligned-1.json",
+      "sha256": "b2c9ce3e0e0391264d3eac64a666a707a791ec4af574adff0835fade06ee3faf"
+    },
+    {
+      "path": "data/http_responses/annotation/C007-Q0040-repair-aligned-1.json",
+      "sha256": "e15a611cf9732f5294590e50858dd314a414b7c50359e8729b4b9b5e49b15ff8"
+    },
+    {
+      "path": "data/http_responses/annotation/C007-Q0041-repair-aligned-1.json",
+      "sha256": "456ada6220afd14becd218db2f387cc8cf5ad0f2b0d82a18373b83b7bbcbb090"
+    },
+    {
+      "path": "data/http_responses/annotation/C007-Q0042-repair-aligned-1.json",
+      "sha256": "499810aa636340d94a9957af617754843c1845ac63616f2ee6e99aec37578e60"
+    },
+    {
+      "path": "data/http_responses/annotation/C007.json",
+      "sha256": "54ae29f892322ea79465bd84b9317eb2977ebb795bf1621f2c5da74a7b25f85d"
+    },
+    {
+      "path": "data/http_responses/annotation/C008-Q0047-repair-filtered-1.json",
+      "sha256": "3fe7b3fc7a9d9f5665ab0ac093959298d945b63dae477c874f2044c12d078f85"
+    },
+    {
+      "path": "data/http_responses/annotation/C008.json",
+      "sha256": "1c26c7393736fb1a01500cf1eeb65eb4152d8c41b6da84ec3c3160261e8fabf1"
+    },
+    {
+      "path": "data/http_responses/annotation/C009.json",
+      "sha256": "0a01a6518badc1bafa70a25f08554688526004ebe8da5eabfeaaf36c7b7c4a61"
+    },
+    {
+      "path": "data/http_responses/annotation-openai-gpt-oss-20b/C001-Q0006-repair-filtered-1.json",
+      "sha256": "5624a065dac52b75416f9b55b4b124d63f7c9ea162b78cb60c8cc4ec1756494d"
+    },
+    {
+      "path": "data/http_responses/annotation-openai-gpt-oss-20b/C001-Q0006-repair-target-1.json",
+      "sha256": "24eb39bc3469ae7477c232478af81c5bc279d79a7bcea2d0e6541ed9b284c680"
+    },
+    {
+      "path": "data/http_responses/annotation-openai-gpt-oss-20b/C001.json",
+      "sha256": "170f3e57af46ca31ae2581969ff8d6d544a49ffb572bd0fae38512aebe3300a9"
+    },
+    {
+      "path": "data/http_responses/annotation-openai-gpt-oss-20b/C002.json",
+      "sha256": "361be43ed69144b0062b658e52136cbfbd828907c7f3703342863098c5edaca3"
+    },
+    {
+      "path": "data/http_responses/annotation-openai-gpt-oss-20b/C003-Q0013-repair-filtered-1.json",
+      "sha256": "2cfc9d201684ef2efe8cc455405f8d8344026879390e576a0105b9c0586a96f7"
+    },
+    {
+      "path": "data/http_responses/annotation-openai-gpt-oss-20b/C003-Q0013-repair-target-1.json",
+      "sha256": "6e969319f742413183eaf5cb376790735456691b46595d786083a5cdf655946f"
+    },
+    {
+      "path": "data/http_responses/annotation-openai-gpt-oss-20b/C003-Q0014-repair-filtered-1.json",
+      "sha256": "73e17767cad10e5aa977bd9d28396c1143fd2a835626a9f96fcc40d53f545609"
+    },
+    {
+      "path": "data/http_responses/annotation-openai-gpt-oss-20b/C003-Q0014-repair-target-1.json",
+      "sha256": "747469cd960cafa71165fd1bb19db6c9840cc540fc02f0cf35fa8647f8d1d719"
+    },
+    {
+      "path": "data/http_responses/annotation-openai-gpt-oss-20b/C003-Q0015-repair-filtered-1.json",
+      "sha256": "ace4ff09e9a8c5415427d453090a7faded9e6d12e658bffd9b642beb64060233"
+    },
+    {
+      "path": "data/http_responses/annotation-openai-gpt-oss-20b/C003-Q0015-repair-target-1.json",
+      "sha256": "58af33e09206c2c3e3b0dcbead11a28477ec1a18c51ee25abf2c35294d2bf1dd"
+    },
+    {
+      "path": "data/http_responses/annotation-openai-gpt-oss-20b/C003-Q0016-repair-filtered-1.json",
+      "sha256": "4927027699bee52bb25f1c8cb043839cfab796815a211933d837f0f7af478327"
+    },
+    {
+      "path": "data/http_responses/annotation-openai-gpt-oss-20b/C003-Q0016-repair-target-1.json",
+      "sha256": "9a6e87d71dd789beda4e0c7c0e6bef53577a3f192c00b51b2fae43b0adcf0937"
+    },
+    {
+      "path": "data/http_responses/annotation-openai-gpt-oss-20b/C003-Q0017-repair-filtered-1.json",
+      "sha256": "9a07fc15d5fa32a51d85c13be735fbb606fde7ce478208ef6e4e8387c2416bf7"
+    },
+    {
+      "path": "data/http_responses/annotation-openai-gpt-oss-20b/C003-Q0017-repair-target-1.json",
+      "sha256": "c612bd5d12209fb09b540e82f99cb646816166984009c7e8bf594dd2e0b6ffdb"
+    },
+    {
+      "path": "data/http_responses/annotation-openai-gpt-oss-20b/C003-Q0018-repair-filtered-1.json",
+      "sha256": "60ebb03e23df2a01a5f412e2c51888b938954ba394d6037aae240bb9b2f4b52b"
+    },
+    {
+      "path": "data/http_responses/annotation-openai-gpt-oss-20b/C003-Q0018-repair-target-1.json",
+      "sha256": "b7688fabc4ecc0abc48cd2ad70039f52d4a3be1756e010ce3bf0f61e8d606a24"
+    },
+    {
+      "path": "data/http_responses/annotation-openai-gpt-oss-20b/C003.json",
+      "sha256": "4c0257364951b318e5895500b850db43915258093ba2543c861c579f62c7d7bc"
+    },
+    {
+      "path": "data/http_responses/annotation-openai-gpt-oss-20b/C004-part1.json",
+      "sha256": "53d8b10594b636ae3a3afe77c09cf5be2385e4f2986df48557f2621221f4ad28"
+    },
+    {
+      "path": "data/http_responses/annotation-openai-gpt-oss-20b/C004-part2-Q0022-repair-filtered-1.json",
+      "sha256": "3c6edc72bf872a8364c944722beda42fdf31e33e99d75ec8b6a47658d6996289"
+    },
+    {
+      "path": "data/http_responses/annotation-openai-gpt-oss-20b/C004-part2-Q0022-repair-filtered-2.json",
+      "sha256": "45e14eb64ea973390ff7c26b72b47593d75ebc4da2b7293aa8d7f90453518fab"
+    },
+    {
+      "path": "data/http_responses/annotation-openai-gpt-oss-20b/C004-part2-Q0022-repair-target-1.json",
+      "sha256": "2043b5d906f001da087dbb38d9a8b19f2a725d3cca228b186f5b979e98bcaed1"
+    },
+    {
+      "path": "data/http_responses/annotation-openai-gpt-oss-20b/C004-part2-Q0023-repair-target-1.json",
+      "sha256": "5d4cd920fa33c7da7251901200fec364deaca99520eb981eb48998f88b2dcb35"
+    },
+    {
+      "path": "data/http_responses/annotation-openai-gpt-oss-20b/C004-part2-Q0024-repair-target-1.json",
+      "sha256": "3988ea994177ae244795c8faada8fbcfe7881d59979e187a15355d365e5699a8"
+    },
+    {
+      "path": "data/http_responses/annotation-openai-gpt-oss-20b/C004-part2.json",
+      "sha256": "e827074f1aaa96e237bd0a6205f4361bb44e9c672dfc775207569a50fae50375"
+    },
+    {
+      "path": "data/http_responses/annotation-openai-gpt-oss-20b/C005-Q0027-repair-filtered-1.json",
+      "sha256": "e99bcb2a4c689d101be7b3e847e944f765012e49174bc90840ed49160382e8ad"
+    },
+    {
+      "path": "data/http_responses/annotation-openai-gpt-oss-20b/C005.json",
+      "sha256": "0ad8d7c1c441997cd0ee04c876c2225c212938db5f798c90ebe2f6b83aa91acc"
+    },
+    {
+      "path": "data/http_responses/annotation-openai-gpt-oss-20b/C006.json",
+      "sha256": "dfcf143ccf4f462a7a6ec6092037fc5c69351e7b2667c99b8c4cec257375269d"
+    },
+    {
+      "path": "data/http_responses/annotation-openai-gpt-oss-20b/C007.json",
+      "sha256": "0c60cfdbe9937eab5c92d2b67af07c767a8cffcc7d31715f359e0933d8fc3a94"
+    },
+    {
+      "path": "data/http_responses/annotation-openai-gpt-oss-20b/C008-Q0048-repair-target-1.json",
+      "sha256": "92f632c99b5f3ff00faf26cbd1448deec45f7e32cf15e9d4ac90c88c028c50e2"
+    },
+    {
+      "path": "data/http_responses/annotation-openai-gpt-oss-20b/C008.json",
+      "sha256": "112fb89e0a77b9b23ed97ce92b8622765dbdbbb1135e3cbdaf96492b2098cca1"
+    },
+    {
+      "path": "data/http_responses/annotation-openai-gpt-oss-20b/C009.json",
+      "sha256": "1e13c015cf084ab985fd15156a11884a8bdee194c266faad76828aca189b298f"
+    },
+    {
+      "path": "data/http_responses/annotation-openai-gpt-oss-20b/C010-Q0055-repair-target-1.json",
+      "sha256": "a5652060e239ab583831254b9e4c0a1c953bf50a4f35198942d5c91b978fe796"
+    },
+    {
+      "path": "data/http_responses/annotation-openai-gpt-oss-20b/C010-Q0056-repair-target-1.json",
+      "sha256": "6755c40b5dff2843411cb5ed4fe1a1264416840c915bd113dd8e0263a507b3b0"
+    },
+    {
+      "path": "data/http_responses/annotation-openai-gpt-oss-20b/C010-Q0057-repair-target-1.json",
+      "sha256": "8d433b3f8473ef8b6ac3b0c086903445530397bf6e6e7c7207971a362dcdf9a9"
+    },
+    {
+      "path": "data/http_responses/annotation-openai-gpt-oss-20b/C010-Q0058-repair-target-1.json",
+      "sha256": "bf58ce5d53f2ee9e328e4263bd9f8cd6583cae27e99e7bf2e4de192c0c0040ee"
+    },
+    {
+      "path": "data/http_responses/annotation-openai-gpt-oss-20b/C010-Q0058-repair-target-2.json",
+      "sha256": "ce5d3d1fc1081853fa9ae3f861377f62708a355db88741992e07a8018f2155ac"
+    },
+    {
+      "path": "data/http_responses/annotation-openai-gpt-oss-20b/C010-Q0059-repair-target-1.json",
+      "sha256": "4a2c613c478d2df24414a00dee400607e9ea5b42e036294c3c6e440c5bbaec71"
+    },
+    {
+      "path": "data/http_responses/annotation-openai-gpt-oss-20b/C010-Q0060-repair-target-1.json",
+      "sha256": "c00aac17bc397c070b0734518567ff2ba094fb6faa5e9d6a3e58fc547dbfdc7f"
+    },
+    {
+      "path": "data/http_responses/annotation-openai-gpt-oss-20b/C010.json",
+      "sha256": "62f961ad1e1b32107aff0e321738cfdbafd0c555dd9979cc88a0417b39f38fa0"
+    },
+    {
+      "path": "data/http_responses/annotation-openai-gpt-oss-20b/C011.json",
+      "sha256": "a7d2382d36e99d1b53fc0671b5fa92cd533e838e0183f0e77bd0f866311eace6"
+    },
+    {
+      "path": "data/http_responses/annotation-openai-gpt-oss-20b/C012.json",
+      "sha256": "751d766e152133ba42f344d5c52e6d1924b59930dfedeb81a0bfd4a4f8a7b60e"
+    },
+    {
+      "path": "data/http_responses/annotation-openai-gpt-oss-20b/C013-Q0078-repair-target-1.json",
+      "sha256": "7257712558c6ea6a564a7ea9a20ddbbd18966ec92865797e9431d9bb996459e8"
+    },
+    {
+      "path": "data/http_responses/annotation-openai-gpt-oss-20b/C013.json",
+      "sha256": "9d61557bc43fbbbd32e25524a0b63b9866c762a3d0c7510561ea2ffda8889966"
+    },
+    {
+      "path": "data/http_responses/annotation-openai-gpt-oss-20b/C014.json",
+      "sha256": "6b24cac438744714b3aea5279a1da4708299aee9411a608f477658bad7b4918a"
+    },
+    {
+      "path": "data/http_responses/annotation-openai-gpt-oss-20b/C015-Q0085-repair-target-1.json",
+      "sha256": "503551625df79ad68ac196f3c368f7ed5714c85bc813a4967c7da30edf39b8e8"
+    },
+    {
+      "path": "data/http_responses/annotation-openai-gpt-oss-20b/C015-Q0085-repair-target-2.json",
+      "sha256": "6c7ab533c447b5bf4ddd73594cc33aaac0a2fb668f851a6d83ff131dfc2359cb"
+    },
+    {
+      "path": "data/http_responses/annotation-openai-gpt-oss-20b/C015-Q0086-repair-target-1.json",
+      "sha256": "7cf84eff9814e064d8cfe1d23462aafbfb355f501793cf016eb6655a61d86217"
+    },
+    {
+      "path": "data/http_responses/annotation-openai-gpt-oss-20b/C015-Q0087-repair-target-1.json",
+      "sha256": "984a2876d3a959e7baa5962cc375ae9da02cfc48776cce29763197cebc141980"
+    },
+    {
+      "path": "data/http_responses/annotation-openai-gpt-oss-20b/C015.json",
+      "sha256": "ef6a828306b3bc41b5687cbba7f7a8760782e11765f463ed1b9e6480daf75e2e"
+    },
+    {
+      "path": "data/http_responses/annotation-openai-gpt-oss-20b/C016.json",
+      "sha256": "422a062d446fca42650011702453c6e93d2e4f99e7b863e8d2a9d0e89fe04795"
+    },
+    {
+      "path": "data/http_responses/annotation-openai-gpt-oss-20b/C017.json",
+      "sha256": "389ece058387bc1c5f373c83c56da4f5245ac8a7488fea198dd963a78302c289"
+    },
+    {
+      "path": "data/http_responses/annotation-openai-gpt-oss-20b/C018.json",
+      "sha256": "76c6a6800051950e59c12836abf37900094f5335d94fb5b0e54bc3133ec5b8e2"
+    },
+    {
+      "path": "data/http_responses/annotation-openai-gpt-oss-20b/C019-Q0110-repair-target-1.json",
+      "sha256": "920b9154c1e29706e3e9cc515f827cd3714e2b3243c651fe0b200c87c98b7f9f"
+    },
+    {
+      "path": "data/http_responses/annotation-openai-gpt-oss-20b/C019-Q0111-repair-target-1.json",
+      "sha256": "24cef422360b1c294246b98740ad3bd010b7e6f5436603675b561ca050a44e49"
+    },
+    {
+      "path": "data/http_responses/annotation-openai-gpt-oss-20b/C019-Q0112-repair-target-1.json",
+      "sha256": "bf948f9f2619f922be7b29480fdfaede008129fd415b9c8e9efd0027dfaff5b2"
+    },
+    {
+      "path": "data/http_responses/annotation-openai-gpt-oss-20b/C019-Q0114-repair-target-1.json",
+      "sha256": "017c95d368fc3bbce54b8758f1f52b9ab995afce5a5d4ee648b2b85004b6fc47"
+    },
+    {
+      "path": "data/http_responses/annotation-openai-gpt-oss-20b/C019.json",
+      "sha256": "6d1d240a9cb3a81e5c5a3044afbb015cef0cb9a95563d532ff1338393263b1c8"
+    },
+    {
+      "path": "data/http_responses/annotation-openai-gpt-oss-20b/C020-Q0115-repair-target-1.json",
+      "sha256": "1caaface0211eeaa6b21445a95cfc620d5cb8b8f653fa82f327b44e0638ad8d0"
+    },
+    {
+      "path": "data/http_responses/annotation-openai-gpt-oss-20b/C020-Q0119-repair-target-1.json",
+      "sha256": "006ed8d1fd9855bb79404818011669471454667e64cbf8a1530d8c9716d94ffe"
+    },
+    {
+      "path": "data/http_responses/annotation-openai-gpt-oss-20b/C020.json",
+      "sha256": "a38626472f64f0d6b4c2692b169fdbd33b1a32cca0b5a3028fdfa8200b6757e7"
+    },
+    {
+      "path": "data/http_responses/annotation-openai-gpt-oss-20b/C021-part1.json",
+      "sha256": "305c80a95abcccc0ef4dd64439f7ca87a3e8151f53600ab3819bc4d2ed2f08be"
+    },
+    {
+      "path": "data/http_responses/annotation-openai-gpt-oss-20b/C021-part2.json",
+      "sha256": "bf4d937736a66861a753d8a7e1bd3ed736ea7125ff9b26ea5ff7fbb041007a78"
+    },
+    {
+      "path": "data/http_responses/annotation-openai-gpt-oss-20b/C022-Q0132-repair-target-1.json",
+      "sha256": "00cb639c443d8d55c418bd3dc702058c7788b307bd31f5ead24a9a574a96630d"
+    },
+    {
+      "path": "data/http_responses/annotation-openai-gpt-oss-20b/C022.json",
+      "sha256": "bf9805da337a2afdbf365e2db58f087074d3ca522e5f8752eafd71bd27129776"
+    },
+    {
+      "path": "data/manifest.json",
+      "sha256": "1ff5e70fe02655236e7b0f95a13ca1cba6a37a526cb34506fca13e055b2110db"
+    },
+    {
+      "path": "data/membership_filters/C004-part2-Q0022-0.json",
+      "sha256": "68ede3db5ac535d30750fd0d60858e3039f23cae8d095017b9989462c1576ef4"
+    },
+    {
+      "path": "data/membership_filters/C005-Q0028-0.json",
+      "sha256": "75d5f4fcdbacdb2e22337878fe659c597fd12178c571dc7e18f5ec1c0d85bb6a"
+    },
+    {
+      "path": "data/membership_filters/C006-Q0033-0.json",
+      "sha256": "203525408ebb306ad2329af0e47621aff8ff5e43c76b2a3769f8e9437d46fc4d"
+    },
+    {
+      "path": "data/membership_filters/C006-Q0034-0.json",
+      "sha256": "8935d296f71aec433a333637ef156c694191e4fb7d2572d6b69c19e99eddcf5a"
+    },
+    {
+      "path": "data/membership_filters/C006-Q0036-0.json",
+      "sha256": "84067ae4eedf55f0bf67f19e73fa1d6418d02897e602c56b00e1dbb03e22d052"
+    },
+    {
+      "path": "data/membership_filters/C007-Q0039-0.json",
+      "sha256": "5dcb443baf356a802333247bc088ee980ae5287bcb558e905855e1a344bf2382"
+    },
+    {
+      "path": "data/membership_filters/C007-Q0040-0.json",
+      "sha256": "75734e85f4f592b73e06a3bbcc3f071f477b81733f09e9fc92d7329f03f5ffad"
+    },
+    {
+      "path": "data/membership_filters/C007-Q0041-0.json",
+      "sha256": "5dcb443baf356a802333247bc088ee980ae5287bcb558e905855e1a344bf2382"
+    },
+    {
+      "path": "data/membership_filters/C007-Q0042-0.json",
+      "sha256": "4d3f405d60b8f0f7736f0161317b69abfab1112e3f30a2b749f1c9e9c68c5c08"
+    },
+    {
+      "path": "data/membership_filters/openai-gpt-oss-20b/C005-Q0027-0.json",
+      "sha256": "deaf2dc2b0a8f797fbf2010281b43ee164690afe05aca82a2469f2eb5089d88d"
+    },
+    {
+      "path": "data/membership_filters/openai-gpt-oss-20b/C006-Q0033-0.json",
+      "sha256": "7839828eac004d5c946cc6ac31ad0b4abd0f160ccbbe520329a070653027be2b"
+    },
+    {
+      "path": "data/membership_filters/openai-gpt-oss-20b/C008-Q0045-0.json",
+      "sha256": "bdc3cba3e188dad352221e598e62e0c230162a14e1a4ad0e1f96448582e7f14a"
+    },
+    {
+      "path": "data/membership_filters/openai-gpt-oss-20b/C015-Q0089-0.json",
+      "sha256": "df891a7829d3deb3ee3487dd99881817db1ac1cd6a378d578d0aab9768695eb8"
+    },
+    {
+      "path": "data/membership_filters/openai-gpt-oss-20b/C019-Q0111-0.json",
+      "sha256": "71cfb2e41cf4279e00bfa5454fc2c4e607ea56f7370f5a11560d631e3eb26822"
+    },
+    {
+      "path": "data/pools.json",
+      "sha256": "a1de544a98113d5fd9dd56bdc2923437a103ca324ea237bc54dc2f1e369a61d6"
+    },
+    {
+      "path": "data/questions.json",
+      "sha256": "dd1a3b1405ef82c40e53c2175e44cbe32e0d80afa97ad7a60d92e82fe90c3229"
+    },
+    {
+      "path": "data/quote_alignments/annotation-C001.json",
+      "sha256": "cfa5369d8d4815577e67ce97e5350092f424d46bd6e3e837bfbf05be33fd6f5f"
+    },
+    {
+      "path": "data/quote_alignments/annotation-C002.json",
+      "sha256": "d1cc7dee04c6ad46d69978c3e2dd47c17d06f6a0cb4b6b7f7fc2880a39059e62"
+    },
+    {
+      "path": "data/quote_alignments/annotation-C007.json",
+      "sha256": "8a1b690005a8dbccfcef67ce5d13d2ec56c37bd19efca9d2e66bcd3ba6880b19"
+    },
+    {
+      "path": "data/quote_alignments/generation-C002.json",
+      "sha256": "67f22b93c1723f3c9587decdcf447312b8669e335a595cc844abfd275106569a"
+    },
+    {
+      "path": "data/quote_alignments/generation-C007.json",
+      "sha256": "f5e13542d185a638a3295f460ecd385d9084daa38912073d6b35e74e3d8faa0b"
+    },
+    {
+      "path": "data/quote_alignments/generation-C016.json",
+      "sha256": "cf71abde81ae4614329971fbecf805ffd404947dbd9118c985ce781f879351ba"
+    },
+    {
+      "path": "data/quote_alignments/generation-C017.json",
+      "sha256": "25a4c94b01e4bd3ef18efd57c3b66f9052f64c368fdbd78afb2828b5c1639811"
+    },
+    {
+      "path": "data/quote_alignments/openai-gpt-oss-20b/annotation-C003.json",
+      "sha256": "8a1b690005a8dbccfcef67ce5d13d2ec56c37bd19efca9d2e66bcd3ba6880b19"
+    },
+    {
+      "path": "data/quote_alignments/openai-gpt-oss-20b/annotation-C014.json",
+      "sha256": "36f025eec2ec7b589b2b3ad8293a4979c99111fa374bed7d1c5e1847da9230d7"
+    },
+    {
+      "path": "data/quote_alignments/openai-gpt-oss-20b/annotation-C015.json",
+      "sha256": "c96f552fdefec957832a8b0b9e49d68bc94d019ed89cdff8e4c55eb5c8e6cfec"
+    },
+    {
+      "path": "data/quote_alignments/openai-gpt-oss-20b/annotation-C017.json",
+      "sha256": "09c04a5f001fb46e285fa581d44862d8815731d3a09f00d7d6d4ba3c37e9c04a"
+    },
+    {
+      "path": "data/quote_alignments/openai-gpt-oss-20b/annotation-C020.json",
+      "sha256": "69b1bf911a03b6df2194f43ac1eb489f4054ebe1410f7f36faafe2c6a2362744"
+    },
+    {
+      "path": "data/quote_alignments/openai-gpt-oss-20b/annotation-C022.json",
+      "sha256": "3f067bb244a51d203ec12de68d6e8db41ce57737bb915f4ed0b4554999b850c6"
+    },
+    {
+      "path": "data/rate-limits.json",
+      "sha256": "54ab92159ff1856cee09cc38ba2abc04de406b2a1ccda4b6afe7f9e483fc8295"
+    },
+    {
+      "path": "data/requests/annotation/C001-Q0002-repair-1.json",
+      "sha256": "eff5c86e520db9c964246fcdac2ec688335eaf2507a039937f85bb7306e2713e"
+    },
+    {
+      "path": "data/requests/annotation/C001-Q0004-repair-1.json",
+      "sha256": "bf275ea657e9477e555ed15f9ff6c0d66f475af7e0dc51ae4801c30f93a51fed"
+    },
+    {
+      "path": "data/requests/annotation/C001-Q0004-repair-aligned-1.json",
+      "sha256": "bf275ea657e9477e555ed15f9ff6c0d66f475af7e0dc51ae4801c30f93a51fed"
+    },
+    {
+      "path": "data/requests/annotation/C001-Q0004-repair-filtered-1.json",
+      "sha256": "6f9dd583383389e8db165ee0b9d9c838604ed132dd815a0a22acc31b9524f75e"
+    },
+    {
+      "path": "data/requests/annotation/C001.json",
+      "sha256": "bd71bbd770af3ef212b0504decc989f157e034de9e651a417b0eb2282e21231e"
+    },
+    {
+      "path": "data/requests/annotation/C002-Q0008-repair-1.json",
+      "sha256": "b2edaf56af41d389e15eb03854ebd4ef2a37a15c5b4c522f3a846e4ba8a7def0"
+    },
+    {
+      "path": "data/requests/annotation/C002-Q0010-repair-1.json",
+      "sha256": "7312f16013e202d4644bde5250014c48312aae13e63ccebdac1331e88b374680"
+    },
+    {
+      "path": "data/requests/annotation/C002.json",
+      "sha256": "53951554b8d4b88a209aab90afb059b1b5221eb499620246acea4c10b0b2ed10"
+    },
+    {
+      "path": "data/requests/annotation/C003.json",
+      "sha256": "14388a4ef88be71ef53799a93a8c7d137ec7816e7287f6587727b59e16ab150c"
+    },
+    {
+      "path": "data/requests/annotation/C004-part1.json",
+      "sha256": "31de443f2966cbe6b27351eb6fb09fffe1e187ab8e9a085196cef8af968987b1"
+    },
+    {
+      "path": "data/requests/annotation/C004-part2-Q0022-repair-aligned-1.json",
+      "sha256": "bb114b725ffe2477a4190678e6839047442f664bfaad5b23b26d5d1284282102"
+    },
+    {
+      "path": "data/requests/annotation/C004-part2.json",
+      "sha256": "6afef9fdffa5f6b21d5f85ff5dfb6cdec9ddba594786fdd61bde9ba9079c7e82"
+    },
+    {
+      "path": "data/requests/annotation/C005-Q0028-repair-aligned-1.json",
+      "sha256": "e904de381a798dbeb1c219fd33249b7b477896497914f7bbd93af631519d1ad3"
+    },
+    {
+      "path": "data/requests/annotation/C005.json",
+      "sha256": "da56fb25f1ca6f03b2dbaef456f784e5929fdbd4a305271dfecae0be70756f13"
+    },
+    {
+      "path": "data/requests/annotation/C006-Q0033-repair-aligned-1.json",
+      "sha256": "f0647f48880cfa04e7a65f978168c13e3c274623a1e267463e05b35e8617fe02"
+    },
+    {
+      "path": "data/requests/annotation/C006-Q0034-repair-aligned-1.json",
+      "sha256": "acea388569f1bcd5b8b9326ef98b070c15d4ff04b1a716e6959948863753fa7f"
+    },
+    {
+      "path": "data/requests/annotation/C006-Q0034-repair-filtered-1.json",
+      "sha256": "56dad5d27fffd475f097113226b789fe1f3ba26cce5b4db0bb0788e83e7930ae"
+    },
+    {
+      "path": "data/requests/annotation/C006-Q0035-repair-aligned-1.json",
+      "sha256": "d8e1126ea3a8798a91de37b649b00cadc027935ded5c3b221b9f5bca73445ffd"
+    },
+    {
+      "path": "data/requests/annotation/C006-Q0035-repair-filtered-1.json",
+      "sha256": "fb639c2eecac2fd53ea37a15c10db983ecc3234489963028bd033e901062f939"
+    },
+    {
+      "path": "data/requests/annotation/C006-Q0036-repair-aligned-1.json",
+      "sha256": "b427897f102817c9067cf745dbe1337b489d330af68cc5c41833d508f0ded28c"
+    },
+    {
+      "path": "data/requests/annotation/C006.json",
+      "sha256": "87f40452c2146cfa79b37327877f335fd3ca6844edd974b8cbd21fa36536564c"
+    },
+    {
+      "path": "data/requests/annotation/C007-Q0039-repair-aligned-1.json",
+      "sha256": "4892f6ec6b3808a07321f4eabb539983635db09532ee065438f68931a60eff7b"
+    },
+    {
+      "path": "data/requests/annotation/C007-Q0040-repair-aligned-1.json",
+      "sha256": "88f281cfec6e8c52b577774ba7b569075fd88e6dbbf767f2f0f867608a8ce94d"
+    },
+    {
+      "path": "data/requests/annotation/C007-Q0041-repair-aligned-1.json",
+      "sha256": "d10ccca5fc5e35972e7298d763434351ecfba3320819cc5a649715eb7d635076"
+    },
+    {
+      "path": "data/requests/annotation/C007-Q0042-repair-aligned-1.json",
+      "sha256": "f4aeeff25d703b4f997c72de40477c95bf7e7e8aa61bdb048d5e09c7e1a62cc0"
+    },
+    {
+      "path": "data/requests/annotation/C007.json",
+      "sha256": "2654ebff68431abdf0f7a8644580d142b7902e452f9bbcc8ba93dd46b980a48a"
+    },
+    {
+      "path": "data/requests/annotation/C008-Q0047-repair-aligned-1.json",
+      "sha256": "2c7dc5cff57403f6171e3a4557f7c98c8b61cb1e572669fe0cb5cf9ab1fc3fc2"
+    },
+    {
+      "path": "data/requests/annotation/C008-Q0047-repair-filtered-1.json",
+      "sha256": "2c7dc5cff57403f6171e3a4557f7c98c8b61cb1e572669fe0cb5cf9ab1fc3fc2"
+    },
+    {
+      "path": "data/requests/annotation/C008.json",
+      "sha256": "5ac3d367b0827aede8e0b010c4bd835ee9f26e0c15c5266bfc1159a9dade103a"
+    },
+    {
+      "path": "data/requests/annotation/C009-Q0049-repair-filtered-1.json",
+      "sha256": "7d528186c50e83bc37b8a5521b6d454a428ee659954b1417e406d7ecff6ab604"
+    },
+    {
+      "path": "data/requests/annotation/C009.json",
+      "sha256": "3421c08fdbfe96a0d59f9f08a3a87cba4f5184bdee418d0c696cbf589b48ccc5"
+    },
+    {
+      "path": "data/requests/annotation/C010.json",
+      "sha256": "9efe2a163655c8dcbf50bdc3583d3ca5124fea0247b5ceb5733205178a77d9c9"
+    },
+    {
+      "path": "data/requests/annotation/C011.json",
+      "sha256": "0b83980ced3f7bb1a84b20df18b20069ee93cc1849f8f005a954258234aaee1e"
+    },
+    {
+      "path": "data/requests/annotation/C012.json",
+      "sha256": "4973febf30562dbbc1ee1aa11d71f5f5fbc6f225eba4bd9f44ee3c7372f0a08a"
+    },
+    {
+      "path": "data/requests/annotation/C013.json",
+      "sha256": "2fabf1048565a42e740812492fee9d2e1a669668b16c632fdd85cece8f5a904c"
+    },
+    {
+      "path": "data/requests/annotation/C014.json",
+      "sha256": "b7f94f059799d63ce6a610bb62d8608b5368d50f72b895acfa0769e19515ffc9"
+    },
+    {
+      "path": "data/requests/annotation/C015.json",
+      "sha256": "9b399cc1527e9b70ae2d24f0c6ad9bf05af1e2944f19464ff4db450576f6031a"
+    },
+    {
+      "path": "data/requests/annotation/C016.json",
+      "sha256": "4cb17276f7e555a91e519ce477537e4706cf8f08304e946b3583ac4b0f73a439"
+    },
+    {
+      "path": "data/requests/annotation/C017.json",
+      "sha256": "cef38eb1baf2a77a276726905f4bd486f939c359c70dbd3e5a7921abb2c74efc"
+    },
+    {
+      "path": "data/requests/annotation/C018.json",
+      "sha256": "43f7fcebfa96bd9cb5ff5627c789adeefd3c1c5cf03a1d11f357cabee6abdaef"
+    },
+    {
+      "path": "data/requests/annotation/C019.json",
+      "sha256": "0aad29fd407884195ad3ebb03ea0f6abc6250b530ef1c76459233404a771fe8d"
+    },
+    {
+      "path": "data/requests/annotation/C020.json",
+      "sha256": "55703c4c207d9d67496dbed10fbf254deb99a21ba726424d38824e39fa9dd682"
+    },
+    {
+      "path": "data/requests/annotation/C021-part1.json",
+      "sha256": "754328d63ab967b967994202ef824569a6e523652bd194cb3f9cb59058892871"
+    },
+    {
+      "path": "data/requests/annotation/C021-part2.json",
+      "sha256": "fb675cc7de832d444e3a932696a538a9ff73804ba3a5bbf6f163cbb735512922"
+    },
+    {
+      "path": "data/requests/annotation/C022.json",
+      "sha256": "1f81e23bf84d5c582ec25b486ca573d4344819429dcd7519940f4eedf1b7e6d8"
+    },
+    {
+      "path": "data/requests/annotation/C023.json",
+      "sha256": "b2d75ebde86f1e7068d3d93b1c984b107b5ef7f87d617d1418f27c5ba0e858ee"
+    },
+    {
+      "path": "data/requests/annotation/C024.json",
+      "sha256": "4f7bf67d6c262384c1a58209e8f4f4b8a39b3894bdc24688f025b7270638e805"
+    },
+    {
+      "path": "data/requests/annotation/C025.json",
+      "sha256": "645404341155ea2cc7d714b54468f5847cc8de14ae2a0c5c86e05c10c41b34aa"
+    },
+    {
+      "path": "data/requests/annotation/C026-part1.json",
+      "sha256": "c99a5933fe39f231de7738a7239f8f29db16580865b23cdb4af24ee679dd17cf"
+    },
+    {
+      "path": "data/requests/annotation/C026-part2.json",
+      "sha256": "f446ff5b242dd74dd06ece250dc1a82103cc489e3ce059485001d2ea7607bd80"
+    },
+    {
+      "path": "data/requests/annotation/C027.json",
+      "sha256": "e31f7f0e7e7f9de5e74262127adfa2c4e9e285b13dd4cc0a99b9823694147fd1"
+    },
+    {
+      "path": "data/requests/annotation/C028.json",
+      "sha256": "9692a99aaf6692ba95038d3b89d977b4553f25b462561ae9a4fbab860107696d"
+    },
+    {
+      "path": "data/requests/annotation/C029.json",
+      "sha256": "1e911751f0979b45c349cd74ec5c380ca80ef78b154636715499e9f199e9a9e0"
+    },
+    {
+      "path": "data/requests/annotation/C030.json",
+      "sha256": "97e49c3d08415c37d6a2bc9901368479951e1b4a693f033d316816fac1058942"
+    },
+    {
+      "path": "data/requests/annotation/C031.json",
+      "sha256": "42149780b8a10dfab3ffb9b0fa7073427cf5a7fec5cd56722f6f55ce8e2be122"
+    },
+    {
+      "path": "data/requests/annotation/C032.json",
+      "sha256": "2c0c9720d1711ba2664e73adda741fe844ad81436881c670d40881bb3ed228fc"
+    },
+    {
+      "path": "data/requests/annotation/C033.json",
+      "sha256": "c253364e93dd9eaaff9748826af23a9cc0dee26eb45dd6fd3a21387b0f57c82d"
+    },
+    {
+      "path": "data/requests/annotation/C034.json",
+      "sha256": "25b6cc7e5d50a532e003b374127d3fdc73c7208c355e0b9e0fa07761fad1e568"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C001-Q0006-repair-filtered-1.json",
+      "sha256": "97e4c5a33f8e7985049ee9ef95279fd9bdac03e85964035462f6bc7297d0edba"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C001-Q0006-repair-target-1.json",
+      "sha256": "41a3877f1e5b81ba230ddf6f9c22a9f29cc30b425923223305760eddbfc3fa5f"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C001.json",
+      "sha256": "3e30812c441ee4a50bffb83c916014a0ebcd5e5e0c6caf885ff41e3c7d7a63c1"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C002.json",
+      "sha256": "2fa1f8f41aff1df5da269f89a2d1e865fad23f0c5946db0e06b4e9b8e5c08bc3"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C003-Q0013-repair-filtered-1.json",
+      "sha256": "c8b95b365309d1e5005d120904196e9731b3cfe0d95339b18b7ec41cb1b4efe8"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C003-Q0013-repair-target-1.json",
+      "sha256": "565611946a1817c2b430507b268722f632fa1a7b0edd8c7ba8c7b51ded651917"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C003-Q0014-repair-filtered-1.json",
+      "sha256": "00c1cb61925eba5467dd40083c9421c06665ad107cd19a4d7dd03506741992f0"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C003-Q0014-repair-target-1.json",
+      "sha256": "0e5d090e086bcf22bdb5ed40988d1cbf7b2e8cf8b0699f2049b1e4066eaab029"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C003-Q0015-repair-filtered-1.json",
+      "sha256": "accb9d2152f91810532e01e2573aed89d285afcd6c79f127c55522d33280c555"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C003-Q0015-repair-target-1.json",
+      "sha256": "05a066f6f0bcc3dca9e48e91d76cb0683d7ed2cb8c4c6e1c91be7f9b8961be63"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C003-Q0016-repair-filtered-1.json",
+      "sha256": "5f3d77d508516c948e34613439b578e1233a5947b3061f748d08d2f77c937f88"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C003-Q0016-repair-target-1.json",
+      "sha256": "cf468e772cc67f71c2ccf44eff52c464f529aa71b519f55c6f2bb292274ea203"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C003-Q0017-repair-filtered-1.json",
+      "sha256": "b8d2e334bb082e1f97986baa097fd79fbde5e877f35c37fb4b500884abc03707"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C003-Q0017-repair-target-1.json",
+      "sha256": "fb5e55293f9e15cd16329a97473d7c725071ae241a79c74f53ee433843b41c6b"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C003-Q0018-repair-filtered-1.json",
+      "sha256": "4da54641db2d949383b10584f575d0d395c36a71da794dbc0c0dac2b0b6e649e"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C003-Q0018-repair-target-1.json",
+      "sha256": "f5dfc5b4c1a1112d01e6838e2c6f93081bc6603756ed42d475cccdbaa2ba19c2"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C003.json",
+      "sha256": "5e5e791b5e64285c496c4cc032a1ba4694f77b0d7649e7c61c2829a7ca5b7f50"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C004-part1.json",
+      "sha256": "eedee4cd9f92159c98a3f69fb4dab02b90392a80e624cd27c96dfcd5bc39eb1c"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C004-part2-Q0022-repair-filtered-1.json",
+      "sha256": "24331fbfc7c7f3c98d19939b7bc8ed18280f293a72e082caaf2fc4cee187e5d9"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C004-part2-Q0022-repair-filtered-2.json",
+      "sha256": "24331fbfc7c7f3c98d19939b7bc8ed18280f293a72e082caaf2fc4cee187e5d9"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C004-part2-Q0022-repair-target-1.json",
+      "sha256": "ff142b18939a80b74841b5cf85ed1e2638c2bfde437c7ec0f19e3678757b208e"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C004-part2-Q0023-repair-target-1.json",
+      "sha256": "f14abd420593ea176cd61f49422fad66b190b07386ad20a3ced277d8c978d545"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C004-part2-Q0024-repair-target-1.json",
+      "sha256": "8804db219b39bb81127d8c079ac4f5c3dcef6efd24dae05c0ce3aee9db9973d2"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C004-part2.json",
+      "sha256": "32c6b243c0e1f3b9173da40996fa44de9d133e4c5be877f0c7d2f47bbca31295"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C005-Q0027-repair-filtered-1.json",
+      "sha256": "f585cb7cc83c9d2613b550a832529bbe2f514d1c02185db6b298895c6daa5222"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C005-Q0027-repair-target-1.json",
+      "sha256": "60863febeb60558b7dd719e53eeebed887dc9f1f53dfbdf446e1ba6b3803ce06"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C005.json",
+      "sha256": "4617005aa23e55e77c56dc943bacc7cb3d68730ab5a6b7f87140320c0a06e2d3"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C006.json",
+      "sha256": "242226ad8474a4e7507062b0b6eef68d52c268f39bb17d68421dd3b847b962e5"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C007.json",
+      "sha256": "67cce49986830dac4ab39c43dd0ce79a18804e47c50065c5c1da3f9d32db760c"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C008-Q0048-repair-target-1.json",
+      "sha256": "a873be2a7a3d26417385b4b9a93954f3c5e2afde01bbc58967a387232e8a80c0"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C008.json",
+      "sha256": "bba2b76bc4561833c378faadcd43f757e72dc29e7ad10fc487b62ba29d55dbc1"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C009.json",
+      "sha256": "7401ffce79c071fcf17524ffd048ffa6d802753018b3dae4079df1d068d89bcd"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C010-Q0055-repair-target-1.json",
+      "sha256": "bc2f97485162882327cf9a8791cb6bc84c33af94dc34f3cc83a1ef6bc2bba01c"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C010-Q0056-repair-target-1.json",
+      "sha256": "1a8b5c21c40d64ddabd3f5c5a2e138cd136b1b6204ac896aaf1486bbe7367ab4"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C010-Q0057-repair-target-1.json",
+      "sha256": "35073358ad9353c95b120cd4180030e9fb6133fc486b2d1d52001828aa00fb57"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C010-Q0058-repair-target-1.json",
+      "sha256": "e0eb5db06a8466629cd5f9329f96c917cb61c2783ee90458db99b513dc48e0f6"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C010-Q0058-repair-target-2.json",
+      "sha256": "42f0a24aac3f052cc324331741e2b1f78ed6429b67396d495279f4d12400006f"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C010-Q0059-repair-target-1.json",
+      "sha256": "47b2fd308e4b6285eaf38206d36c93b4850f05d73bfd6e47c5b50fcb75882cc3"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C010-Q0060-repair-target-1.json",
+      "sha256": "8318a537807dd99e55e4443f3f9f8da3550c4ba87484505293c71411fec43bd1"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C010.json",
+      "sha256": "afdf663052cc5c97b8e2b33e4f372287392bdfaa843c5fef81b444129aa32979"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C011.json",
+      "sha256": "776a952aecd29c8b3e9a28597d4ed1940d3f9c9b12943379efc1bc5907e2d980"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C012.json",
+      "sha256": "111404f174b2c54b17fd942d02adea23dd135ab3d40f97a89c29ab31889b6f8e"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C013-Q0078-repair-target-1.json",
+      "sha256": "09735c6da9fd35cdf9b656717ea26a753fa51a35f46b25c2b2fdb7e1cb7fde4c"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C013.json",
+      "sha256": "b29dfc6fd4e8918954f24c33322a6f9a2fe8639ee09d1ae4d62e8bfe156ae5bd"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C014.json",
+      "sha256": "dbb69f2771cf054b55f7fd4dc3006f3fb1040b10de8e0ad41ca83dd8c6bb0bcd"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C015-Q0085-repair-target-1.json",
+      "sha256": "7362123cbca63155fd2d071e95509b85a1df2a92f024c4e96ca6991f0f8c3e5f"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C015-Q0085-repair-target-2.json",
+      "sha256": "a53279ba6e08120b31bb564ad6f39bfe989079e2f910e5d3d37c633c459ad5e3"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C015-Q0086-repair-target-1.json",
+      "sha256": "c91713ed860f68603a819aee724edf6ba8b87541a3b9c9fbf16dc99895a94f20"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C015-Q0087-repair-target-1.json",
+      "sha256": "a8f3e047f4f8abac18cd12aca568294e3c6bea13a596d3b56ebb1a369263063b"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C015.json",
+      "sha256": "2902924c1acf304d5fd72bf8cca56ae4cc031c050a1dd2c86c75993897729ffb"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C016.json",
+      "sha256": "fa8928246b58a00455ec0e6f511b53b06db98e065595fdad8da49e3743515321"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C017.json",
+      "sha256": "27e138d44af2736f72946a2ff57553e62c55e8daef5dd477075feda5dee33acf"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C018.json",
+      "sha256": "0b28e58dd9a93a952078de57433a4df02d66c71c726a04bb9147069d7b661e1b"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C019-Q0110-repair-target-1.json",
+      "sha256": "9ee159f65974e5b9bd9ee0526ad5bd43ca7752bb2d13103b2d2b8a652aaa3ba5"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C019-Q0111-repair-target-1.json",
+      "sha256": "11e1b276cbf95630bfc17bf4fdcc248cded8cd209d663f22ae1f662a6b6fff17"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C019-Q0112-repair-target-1.json",
+      "sha256": "956c4ea4dc18c5ad9308358c20d09431c0890c4731e8e7d83105d77e0e955c06"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C019-Q0114-repair-target-1.json",
+      "sha256": "ee9702a4ca47aa7fb4a7a3b95bace8cccb4f4d54ecf7147690d34143c04073a0"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C019.json",
+      "sha256": "51fced6727e9cfe1c8fff322dcb2b830aa52efc480188d3afaaed2c7abdf5e93"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C020-Q0115-repair-target-1.json",
+      "sha256": "8b22f27a693a3debdda5cd4d8a356976f8bddc50bacd021dee8c0f9a3f079e5a"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C020-Q0119-repair-target-1.json",
+      "sha256": "3d91e8e2a536464fba8ac1cc0d456c1d2959439319b73d3a901be18d87ffa52f"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C020.json",
+      "sha256": "1b90a9f60c212d118e1dcf80f40d22c960e29fa439c16be6f45e3a88daebe4b3"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C021-part1.json",
+      "sha256": "cf15fdd88edf1dd7e799c55f7941fe6e8b812a6836d3e4d3c16c290189a1c34d"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C021-part2.json",
+      "sha256": "585ad88ed629cb8dbc6cb552bd8276d7ec191da710f7cc250f1e24b2ea34b7eb"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C022-Q0132-repair-target-1.json",
+      "sha256": "01f55d5da470e56d80b8673a475ce4cefef7b0ed47db130cb728950a8e12e82f"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C022.json",
+      "sha256": "02b234065c328c720ab89baa49d9eb788e727583705939b41f5ab95b36932fe8"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C023.json",
+      "sha256": "f1d24b4e56cdf5a8e4355cfc00c6652d1b0037c95ae9067a816c61cada7d2b1f"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C024.json",
+      "sha256": "6250259e7fb890665a198df8c686b76f905e3314bb775fd0703035084dcf0e97"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C025.json",
+      "sha256": "aedde9d0e8d0be7c02e201ecbc47e9e7ec965d0cbb4bd54b0a09f784b7a3366a"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C026-part1.json",
+      "sha256": "4243b65c2234f9e18c3404bb242b87a89886efa2f094d04ca1acd1a1bf3d02e8"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C026-part2.json",
+      "sha256": "add47a00e06ea17195d72504153d5fdac70d4c81d30e928992a784ee90122f13"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C027.json",
+      "sha256": "1b5f399e95ef871f568fa72a3de175adf7896fb890d2da5adab64fc6939f2455"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C028.json",
+      "sha256": "ec7dbecd1f5c193cc4f4fb5d0e3406132fa5422af3c08660947f9e756a30842f"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C029.json",
+      "sha256": "68ddb1bbc1e9d1d528d8875020194ec15f16a75d4e70d2a822bd2d79a4533cd1"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C030.json",
+      "sha256": "eef02c8c9f56c57d1745c551e29149e02da4c4d92b658ee54681bd8b2b82c5a5"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C031.json",
+      "sha256": "559037ffecde1a47d4a81b8d013f6f8929bc7b0adad802b3d309f623c2802fc5"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C032.json",
+      "sha256": "f5ae71e1f4bbec370fe2dbd5ba7a780ee5789bf21bb1057dd9194599b54b4fc6"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C033.json",
+      "sha256": "caaae93940fc50f5e9fcb47c73b651c086e55b387e74b9bb68009332f80a2a6a"
+    },
+    {
+      "path": "data/requests/annotation-openai-gpt-oss-20b/C034.json",
+      "sha256": "40e2a457352f39c19872e93e94c15581d1d9a6c7361e32d0370689c77d87d333"
+    },
+    {
+      "path": "data/requests/generation/C001.json",
+      "sha256": "a483625b0c45d5c987864cac83b1d0550ffe805ca4f63cdf8ca772edd529f718"
+    },
+    {
+      "path": "data/requests/generation/C002-repair-1.json",
+      "sha256": "7a950b4336b438f5373d10555b81034bc839e4d2a5a85c76905d2eaeb08d007f"
+    },
+    {
+      "path": "data/requests/generation/C002.json",
+      "sha256": "bd1072376b73a71ea0c75baafba5983546fe363251c931eb4fd3e242ca338739"
+    },
+    {
+      "path": "data/requests/generation/C003.json",
+      "sha256": "30b62009c949b5a5661de9fcd9932da9eb46bbdf824e665a6fe71958fe2d70cf"
+    },
+    {
+      "path": "data/requests/generation/C004.json",
+      "sha256": "4b837a2a18d5f64738b8ccaf7e4691b33d13bec9ff1a8cd8e2e68d1ca4754b6b"
+    },
+    {
+      "path": "data/requests/generation/C005.json",
+      "sha256": "f1ed168fe9088696210d618c697c87e328e5a5b508e197ec2f6c1c9e4f502226"
+    },
+    {
+      "path": "data/requests/generation/C006.json",
+      "sha256": "35d13376e39cac60348911e398e2dbce77e17c04f1fdaea177c1747e941816c9"
+    },
+    {
+      "path": "data/requests/generation/C007-repair-1.json",
+      "sha256": "f523c9fe796a8de04647d4530d596e5191f5ed0459010f95f84074edfce0b147"
+    },
+    {
+      "path": "data/requests/generation/C007.json",
+      "sha256": "3cd04afacdc7f8ce27916c334c607be1eab258cc295ddd9af1b4023c3872107b"
+    },
+    {
+      "path": "data/requests/generation/C008.json",
+      "sha256": "3fd12990265a0b6abeea6ef35e96c28c46ba8a62a8ed67165070e966318e5238"
+    },
+    {
+      "path": "data/requests/generation/C009.json",
+      "sha256": "453556b0a9a357e342d091574ee44dbd3774ad18e8fd20307e9110ccc21223c0"
+    },
+    {
+      "path": "data/requests/generation/C010.json",
+      "sha256": "a09a2662a6dd6f2916e8a012e128d37896cd1bc0575fcf236fb5e15f4e2dc3bc"
+    },
+    {
+      "path": "data/requests/generation/C011.json",
+      "sha256": "4a4065c9d8ab76829d01f26845379a20772e8be3d776c5f68bf962b80a77d091"
+    },
+    {
+      "path": "data/requests/generation/C012.json",
+      "sha256": "6da693fbd1cafa068a0db6e00e3556f32dee23e782fc49e77857363591f3f766"
+    },
+    {
+      "path": "data/requests/generation/C013.json",
+      "sha256": "edf60c0a4f52e6f7ab8af8146689ccb4a129f5835f365877922815a81cd7b58d"
+    },
+    {
+      "path": "data/requests/generation/C014.json",
+      "sha256": "f595ef3b92524eaff6f639e8569d4b2efd366fa33e7d0212eef6c7e5a90e55f7"
+    },
+    {
+      "path": "data/requests/generation/C015.json",
+      "sha256": "883ee438caaf3b67975f340a40979d9f9eb669f5e04e4330f4f46c77b63d3e3c"
+    },
+    {
+      "path": "data/requests/generation/C016-repair-1.json",
+      "sha256": "418f86276ef57e405f8ae84cd9688f96e412ff2b8525912f33c1fa953c37546c"
+    },
+    {
+      "path": "data/requests/generation/C016-repair-2.json",
+      "sha256": "418f86276ef57e405f8ae84cd9688f96e412ff2b8525912f33c1fa953c37546c"
+    },
+    {
+      "path": "data/requests/generation/C016.json",
+      "sha256": "c25801dc2b01c6c8fd706e04b5da86dedfa25329cd76f3075d470a00cf06754a"
+    },
+    {
+      "path": "data/requests/generation/C017-repair-1.json",
+      "sha256": "06ee728e93c170dafdc6fad12164b201eeec9ceb1ad1c86cc2996d3d3f9215c7"
+    },
+    {
+      "path": "data/requests/generation/C017-repair-aligned-1.json",
+      "sha256": "e9704391c6bd97eec847cb4402ea0a73b99a443ed5dfb0321e1a6e5a49ba93a2"
+    },
+    {
+      "path": "data/requests/generation/C017.json",
+      "sha256": "30ddcd26fcd316f07d1067441d0f2b55b4e67c7dfd6e4a1e5663fc10498f2078"
+    },
+    {
+      "path": "data/requests/generation/C018.json",
+      "sha256": "72cf1cd58c552f8a715f2b34daf7b7500426412c782e4ca95ff66d859c2dc458"
+    },
+    {
+      "path": "data/requests/generation/C019.json",
+      "sha256": "8128fceb86c6d54886138a151fd6623a2ceadd791844a11476e6bc242a01f93f"
+    },
+    {
+      "path": "data/requests/generation/C020.json",
+      "sha256": "d245aa6798022c0c62fa24ed5294206ba73c693feab67d81adc1059b067605af"
+    },
+    {
+      "path": "data/requests/generation/C021.json",
+      "sha256": "21a162165502bacd710c0db812ea0e824174e7ba7fe61aae378fe4347b912814"
+    },
+    {
+      "path": "data/requests/generation/C022.json",
+      "sha256": "4fa8f2a0fdf1da9c7e7baef1cc826beaa56b7a245e3f8169d6c2f4d62bc47b99"
+    },
+    {
+      "path": "data/requests/generation/C023.json",
+      "sha256": "ed6cd0a394b101ab15350174b746ed26dbcace9adfb4fc0ad0581c712dfba791"
+    },
+    {
+      "path": "data/requests/generation/C024.json",
+      "sha256": "80b53e7a878bcab8486a978eaef7df997d1da737a9714fc0739fd19dce3f7525"
+    },
+    {
+      "path": "data/requests/generation/C025.json",
+      "sha256": "4686b2e290f3cfbeba5793d76d549344e0d751b7329aed9d513f0c83f54cda81"
+    },
+    {
+      "path": "data/requests/generation/C026.json",
+      "sha256": "b5a150ead8a77d20576254c1cc45a0782a1fe186000f042eb6160b0b5a0e56e4"
+    },
+    {
+      "path": "data/requests/generation/C027.json",
+      "sha256": "dce0fd17894cfd1fd87f2445fd9a075809f444df8086d57c8c4aa0bfeee4e5fa"
+    },
+    {
+      "path": "data/requests/generation/C028.json",
+      "sha256": "aa72fdb8cc64442a83e722fb57a67a43f081090197427fbd0e32223e663ecf8e"
+    },
+    {
+      "path": "data/requests/generation/C029.json",
+      "sha256": "fc9ab790ac0825014dd1511896bdd7b93df9e3aa4fcd6a6e476b8a37c29cca54"
+    },
+    {
+      "path": "data/requests/generation/C030.json",
+      "sha256": "a5f2eb65836937bc734ddcc9e7c97be58e11602efbe5224c831d0a1b8d43be73"
+    },
+    {
+      "path": "data/requests/generation/C031.json",
+      "sha256": "33e68747bfea47a401f3fe27edf6df1477d001c7d6b9c81280825cad50583513"
+    },
+    {
+      "path": "data/requests/generation/C032.json",
+      "sha256": "e33b522ce881448c8e1fbe4e3aa5d8b3d72a5036068ac4d6f4bd0c85f0fd74fe"
+    },
+    {
+      "path": "data/requests/generation/C033.json",
+      "sha256": "12487a3d8b49d23dea4f7b4563b82c38d303392b2eaf5778aaa9a2dc0dd5d0e7"
+    },
+    {
+      "path": "data/requests/generation/C034.json",
+      "sha256": "8039ff807c8152380b87b86e33e1e35dfcd8f714ae0c2c2b876ef02578536689"
+    },
+    {
+      "path": "data/snapshot.json",
+      "sha256": "5dc42b925949efbafa6350fdb1974ddaa4b3d8da6fbd8216a499addcc7674581"
+    },
+    {
+      "path": "prompts/annotate-compact.txt",
+      "sha256": "896820964e63b848b6e2fe4c6f91c6ac4aa008d1c9c45ad7f969ff75aaaf98d9"
+    },
+    {
+      "path": "prompts/annotate.txt",
+      "sha256": "d9280163721a0ff9159c5ec98338d7b3edb5d3b5a011f9ce44b1014ce15bc7e1"
+    },
+    {
+      "path": "prompts/generate.txt",
+      "sha256": "1bb6d76cd5307b0adaa2e63b4faf314c52ddf7d32240d8e9016ec32c3210d6d4"
+    }
+  ],
+  "description": "All-policy data and prompts preserved byte for byte before removing old experiment folders",
+  "consolidation_checks": {
+    "all_original_hashes_match": true,
+    "preserved_files": 458,
+    "shared_credentials_preserved": true,
+    "dependency_lock_preserved": true,
+    "cached_questions_reusable": 132,
+    "pending_questions": 72,
+    "offline_regression_tests_passed": 3,
+    "groq_requests": 0
+  }
+}

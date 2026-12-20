@@ -1,0 +1,21 @@
+{
+  "run": "all-policies",
+  "snapshot_id": "policy-36d6c7668779",
+  "policies": 5,
+  "source_chunks": 34,
+  "questions": 204,
+  "labeled_questions": 132,
+  "pending_questions": 72,
+  "labeled_pairs": 1141,
+  "pooled_pairs": 1730,
+  "completed_checkpoint_files": 24,
+  "label_counts": {
+    "2": 190,
+    "0": 883,
+    "1": 68
+  },
+  "all_evidence_quotes_exact": true,
+  "label_provenance": "LLM-generated",
+  "ragas_retrieval_metrics_run": false,
+  "migration_inventory_files": 458
+}

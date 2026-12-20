@@ -1,0 +1,17 @@
+{
+  "request_sha256": "991de3724905919d62ed4516b672fd11599bf16344dcbfd4b2706cf6dee29092",
+  "finish_reason": "stop",
+  "usage": {
+    "queue_time": 0.285596955,
+    "prompt_tokens": 3907,
+    "prompt_time": 0.204534486,
+    "completion_tokens": 658,
+    "completion_time": 0.729375219,
+    "total_tokens": 4565,
+    "total_time": 0.933909705,
+    "completion_tokens_details": {
+      "reasoning_tokens": 6
+    }
+  },
+  "content": "{\"labels\":{\"Q0067\":{\"C003\":[0,\"\",\"not about refund dates\"],\"C008\":[0,\"\",\"no date info\"],\"C011\":[0,\"\",\"status table only\"],\"C012\":[2,\"Your refund's promised completion date, when available, is shown in the refund details.\",\"directly states where date is displayed\"],\"C013\":[0,\"\",\"overdue refund guidance\"],\"C014\":[0,\"\",\"failed refund\"],\"C032\":[0,\"\",\"delivery not refund\"]},\"Q0068\":{\"C008\":[0,\"\",\"no waiting period\"],\"C009\":[0,\"\",\"refund amount\"],\"C010\":[0,\"\",\"refund method\"],\"C011\":[0,\"\",\"status table\"],\"C012\":[1,\"This policy does not add a universal number of days to every refund or start a new waiting period each time you contact customer care.\",\"mentions waiting period but not single\"],\"C013\":[0,\"\",\"overdue refund\"],\"C023\":[0,\"\",\"seller terms\"],\"C027\":[0,\"\",\"warranty\"],\"C030\":[0,\"\",\"tracking\"]},\"Q0069\":{\"C008\":[0,\"\",\"no date\"],\"C011\":[0,\"\",\"status\"],\"C012\":[2,\"If no promised date is available, customer care can help clarify the case; an estimated completion date cannot be confirmed from the status alone.\",\"shows how to find date\"],\"C013\":[0,\"\",\"overdue\"],\"C014\":[0,\"\",\"failed\"],\"C016\":[0,\"\",\"return window\"],\"C018\":[0,\"\",\"returns\"]},\"Q0070\":{\"C008\":[0,\"\",\"no dates\"],\"C009\":[0,\"\",\"amount\"],\"C011\":[0,\"\",\"status\"],\"C012\":[1,\"A delivery date, return collection date and refund completion date describe different events.\",\"mentions different events\"],\"C013\":[0,\"\",\"overdue\"],\"C015\":[0,\"\",\"return eligibility\"],\"C019\":[0,\"\",\"requesting return\"],\"C020\":[0,\"\",\"packing\"],\"C021\":[0,\"\",\"replacements\"]},\"Q0071\":{\"C008\":[0,\"\",\"no date\"],\"C011\":[0,\"\",\"status\"],\"C012\":[2,\"If no promised date is available, customer care can help clarify the case; an estimated completion date cannot be confirmed from the status alone.\",\"directly addresses missing date\"],\"C013\":[0,\"\",\"overdue\"],\"C014\":[0,\"\",\"failed\"],\"C021\":[0,\"\",\"replacements\"],\"C032\":[0,\"\",\"delivery\"]},\"Q0072\":{\"C008\":[0,\"\",\"no dates\"],\"C009\":[0,\"\",\"amount\"],\"C011\":[0,\"\",\"status\"],\"C012\":[1,\"A delivery date, return collection date and refund completion date describe different events.\",\"mentions linkage\"],\"C013\":[0,\"\",\"overdue\"],\"C015\":[0,\"\",\"return eligibility\"],\"C019\":[0,\"\",\"requesting return\"],\"C021\":[0,\"\",\"replacements\"],\"C028\":[0,\"\",\"delivery dates\"]}}}"
+}

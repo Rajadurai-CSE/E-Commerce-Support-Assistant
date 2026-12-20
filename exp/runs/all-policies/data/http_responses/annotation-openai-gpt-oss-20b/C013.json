@@ -1,0 +1,20 @@
+{
+  "request_sha256": "2e5ac314ef4cfadab2b19758171b4af46305dfda5da9a923b22ae350653014b1",
+  "finish_reason": "stop",
+  "usage": {
+    "queue_time": 0.156333335,
+    "prompt_tokens": 3268,
+    "prompt_time": 0.439128102,
+    "completion_tokens": 770,
+    "completion_time": 0.809959741,
+    "total_tokens": 4038,
+    "total_time": 1.249087843,
+    "prompt_tokens_details": {
+      "cached_tokens": 768
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 190
+    }
+  },
+  "content": "{\"labels\":{\"Q0073\":{\"C008\":[0,\"\",\"not relevant\"],\"C011\":[0,\"\",\"not relevant\"],\"C012\":[0,\"\",\"not relevant\"],\"C013\":[2,\"Contact Still customer care if a pending or processing refund has passed its promised completion date.\",\"direct support\"],\"C014\":[0,\"\",\"not relevant\"],\"C032\":[0,\"\",\"not relevant\"]},\"Q0074\":{\"C008\":[0,\"\",\"not relevant\"],\"C010\":[0,\"\",\"not relevant\"],\"C012\":[0,\"\",\"not relevant\"],\"C013\":[2,\"Opening an investigation does not complete the refund or replace the original promised date.\",\"direct support\"],\"C014\":[0,\"\",\"not relevant\"],\"C030\":[0,\"\",\"not relevant\"],\"C032\":[0,\"\",\"not relevant\"]},\"Q0075\":{\"C008\":[0,\"\",\"not relevant\"],\"C010\":[0,\"\",\"not relevant\"],\"C011\":[0,\"\",\"not relevant\"],\"C012\":[0,\"\",\"not relevant\"],\"C013\":[2,\"Contact Still customer care if a pending or processing refund has passed its promised completion date.\",\"direct support\"],\"C014\":[0,\"\",\"not relevant\"],\"C022\":[0,\"\",\"not relevant\"],\"C027\":[0,\"\",\"not relevant\"],\"C030\":[0,\"\",\"not relevant\"]},\"Q0076\":{\"C008\":[0,\"\",\"not relevant\"],\"C010\":[0,\"\",\"not relevant\"],\"C012\":[0,\"\",\"not relevant\"],\"C013\":[2,\"You can ask for human assistance if you need further help.\",\"direct support\"],\"C014\":[0,\"\",\"not relevant\"],\"C016\":[0,\"\",\"not relevant\"],\"C017\":[0,\"\",\"not relevant\"],\"C032\":[0,\"\",\"not relevant\"]},\"Q0077\":{\"C004\":[0,\"\",\"not relevant\"],\"C008\":[0,\"\",\"not relevant\"],\"C010\":[0,\"\",\"not relevant\"],\"C012\":[0,\"\",\"not relevant\"],\"C013\":[2,\"The issue can be investigated under the existing case so that its history is retained.\",\"direct support\"],\"C014\":[0,\"\",\"not relevant\"],\"C019\":[0,\"\",\"not relevant\"],\"C030\":[0,\"\",\"not relevant\"],\"C032\":[0,\"\",\"not relevant\"]},\"Q0078\":{\"C006\":[0,\"\",\"not relevant\"],\"C008\":[0,\"\",\"not relevant\"],\"C012\":[0,\"\",\"not relevant\"],\"C013\":[2,\"Any confirmed update will be available in your order or support conversation.\",\"direct support\"],\"C014\":[0,\"\",\"not relevant\"],\"C030\":[0,\"\",\"not relevant\"],\"C032\":[0,\"\",\"not relevant\"]}}}"
+}

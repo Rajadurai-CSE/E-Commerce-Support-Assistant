@@ -1,0 +1,20 @@
+{
+  "request_sha256": "8fc9bcb77ada50cee023fe67f49130e90f9684534dd95ce2e86f3686a54d9275",
+  "finish_reason": "stop",
+  "usage": {
+    "queue_time": 0.04854055,
+    "prompt_tokens": 2112,
+    "prompt_time": 0.088588899,
+    "completion_tokens": 190,
+    "completion_time": 0.200392819,
+    "total_tokens": 2302,
+    "total_time": 0.288981718,
+    "prompt_tokens_details": {
+      "cached_tokens": 768
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 56
+    }
+  },
+  "content": "{\"labels\":{\"Q0055\":{\"C002\":[0,\"\",\"No mention of refund payment method\"],\"C006\":[0,\"\",\"Refunds are simulated, no money moved\"],\"C008\":[0,\"\",\"Describes refund conditions, not payment method\"],\"C009\":[0,\"\",\"Refund amount calculation, not payment method\"],\"C011\":[0,\"\",\"Status definitions, no payment method\"],\"C012\":[0,\"\",\"Completion dates, no payment method\"],\"C020\":[0,\"\",\"Return transport costs, no payment method\"],\"C021\":[0,\"\",\"Replacement policy, no payment method\"]}}}"
+}

@@ -1,0 +1,20 @@
+{
+  "request_sha256": "c573121bd6b425f53f364015183c62fba043db4fa157308cc068399fd2977ef1",
+  "finish_reason": "stop",
+  "usage": {
+    "queue_time": 0.048932606,
+    "prompt_tokens": 1109,
+    "prompt_time": 0.027162385,
+    "completion_tokens": 110,
+    "completion_time": 0.115016598,
+    "total_tokens": 1219,
+    "total_time": 0.142178983,
+    "prompt_tokens_details": {
+      "cached_tokens": 768
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 76
+    }
+  },
+  "content": "{\"labels\":{\"Q0110\":{\"C021\":[0,\"\",\"No instruction on pre-shipping steps is provided\"]}}}"
+}

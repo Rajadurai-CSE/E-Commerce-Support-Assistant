@@ -1,0 +1,315 @@
+{
+  "request_sha256": "9bc09991984a4d3a72c25658e02702132763e90052e6cb7ad7c66d1ce3b94cf0",
+  "created_at": "2026-12-17T16:40:21.239571+00:00",
+  "output": {
+    "labels": {
+      "Q0103": {
+        "C016": [
+          0,
+          "",
+          "not about reporting"
+        ],
+        "C017": [
+          0,
+          "",
+          "not about reporting"
+        ],
+        "C018": [
+          2,
+          "Please contact Still customer care as soon as you notice a problem, preferably within seven calendar days of delivery.",
+          "direct reporting window"
+        ],
+        "C019": [
+          0,
+          "",
+          "not about reporting"
+        ],
+        "C025": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C032": [
+          0,
+          "",
+          "not about reporting"
+        ],
+        "C033": [
+          0,
+          "",
+          "not about reporting"
+        ],
+        "C034": [
+          0,
+          "",
+          "not about reporting"
+        ]
+      },
+      "Q0104": {
+        "C007": [
+          1,
+          "Never send a full card number, CVV, ATM PIN, UPI PIN, banking password or OTP in chat, reviews, support tickets or attachments.",
+          "payment info safety"
+        ],
+        "C008": [
+          1,
+          "A refund may follow an approved return, a confirmed missing or incorrect item, a delivery investigation or another order adjustment confirmed by Still customer care.",
+          "refund context"
+        ],
+        "C015": [
+          1,
+          "Still accepts requests to return eligible clothing, footwear, bags and accessories within fourteen calendar days of delivery.",
+          "return window"
+        ],
+        "C016": [
+          1,
+          "These conditions apply to change-of-mind returns.",
+          "return conditions"
+        ],
+        "C017": [
+          1,
+          "These exclusions do not remove the option to report a product that arrived damaged, faulty, incomplete or different from its description.",
+          "fault reporting"
+        ],
+        "C018": [
+          2,
+          "Include the order number, item name, a description of the problem and, where possible, photos of the item, packaging and shipping label.",
+          "contact details"
+        ],
+        "C019": [
+          2,
+          "Contact Still customer care with your order number, the item you want to return and the reason.",
+          "contact details"
+        ],
+        "C023": [
+          1,
+          "Still's Payments, Shipping and Delivery, Returns and Replacements, and Refunds policies provide the common shopping terms.",
+          "policy context"
+        ],
+        "C026": [
+          2,
+          "For a wrong item, missing contents, damaged delivery or delayed refund, contact Still customer care with the order number, item and seller name if available.",
+          "contact details"
+        ],
+        "C029": [
+          1,
+          "Review the items, quantities, delivery address and total before placing your order.",
+          "order review"
+        ],
+        "C030": [
+          1,
+          "Open the order details to check shipment status, tracking events and any available delivery messages.",
+          "tracking context"
+        ],
+        "C032": [
+          1,
+          "If the promised delivery date has passed and the parcel is still undelivered, contact Still customer care.",
+          "delivery issue"
+        ],
+        "C033": [
+          1,
+          "If tracking says delivered but you have not received the parcel, check the delivery message, your building's reception or security desk, and whether a household member accepted it.",
+          "delivery check"
+        ]
+      },
+      "Q0105": {
+        "C016": [
+          0,
+          "",
+          "not about reporting"
+        ],
+        "C017": [
+          0,
+          "",
+          "not about reporting"
+        ],
+        "C018": [
+          2,
+          "Please contact Still customer care as soon as you notice a problem, preferably within seven calendar days of delivery.",
+          "report window"
+        ],
+        "C019": [
+          0,
+          "",
+          "not about reporting"
+        ],
+        "C025": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C028": [
+          1,
+          "Standard checkout schedules delivery five calendar days after the order is placed.",
+          "delivery schedule"
+        ],
+        "C030": [
+          1,
+          "Open the order details to check shipment status, tracking events and any available delivery messages.",
+          "tracking context"
+        ],
+        "C032": [
+          1,
+          "If the promised delivery date has passed and the parcel is still undelivered, contact Still customer care.",
+          "delivery issue"
+        ],
+        "C033": [
+          1,
+          "If tracking says delivered but you have not received the parcel, check the delivery message, your building's reception or security desk, and whether a household member accepted it.",
+          "delivery check"
+        ]
+      },
+      "Q0106": {
+        "C007": [
+          1,
+          "Never send a full card number, CVV, ATM PIN, UPI PIN, banking password or OTP in chat, reviews, support tickets or attachments.",
+          "payment safety"
+        ],
+        "C013": [
+          1,
+          "Contact Still customer care if a pending or processing refund has passed its promised completion date.",
+          "refund delay"
+        ],
+        "C016": [
+          1,
+          "These conditions apply to change-of-mind returns.",
+          "return conditions"
+        ],
+        "C017": [
+          1,
+          "These exclusions do not remove the option to report a product that arrived damaged, faulty, incomplete or different from its description.",
+          "fault reporting"
+        ],
+        "C018": [
+          2,
+          "Include the order number, item name, a description of the problem and, where possible, photos of the item, packaging and shipping label.",
+          "contact details"
+        ],
+        "C019": [
+          2,
+          "Contact Still customer care with your order number, the item you want to return and the reason.",
+          "contact details"
+        ],
+        "C025": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C026": [
+          2,
+          "For a wrong item, missing contents, damaged delivery or delayed refund, contact Still customer care with the order number, item and seller name if available.",
+          "contact details"
+        ],
+        "C032": [
+          1,
+          "If the promised delivery date has passed and the parcel is still undelivered, contact Still customer care.",
+          "delivery issue"
+        ],
+        "C034": [
+          1,
+          "If a parcel is visibly damaged or appears tampered with, note the issue and take photos where it is safe to do so.",
+          "damaged parcel"
+        ]
+      },
+      "Q0107": {
+        "C016": [
+          0,
+          "",
+          "not about missing item"
+        ],
+        "C017": [
+          0,
+          "",
+          "not about missing item"
+        ],
+        "C018": [
+          2,
+          "For a missing item, first check whether it is listed in a separate shipment.",
+          "missing item check"
+        ],
+        "C019": [
+          0,
+          "",
+          "not about missing item"
+        ],
+        "C025": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C026": [
+          1,
+          "For a wrong item, missing contents, damaged delivery or delayed refund, contact Still customer care with the order number, item and seller name if available.",
+          "missing item context"
+        ],
+        "C030": [
+          1,
+          "Open the order details to check shipment status, tracking events and any available delivery messages.",
+          "tracking context"
+        ],
+        "C031": [
+          2,
+          "If an item appears missing, compare the contents with the items assigned to that parcel and check whether another shipment is still on its way.",
+          "missing item check"
+        ],
+        "C032": [
+          1,
+          "If the promised delivery date has passed and the parcel is still undelivered, contact Still customer care.",
+          "delivery issue"
+        ],
+        "C033": [
+          1,
+          "If tracking says delivered but you have not received the parcel, check the delivery message, your building's reception or security desk, and whether a household member accepted it.",
+          "delivery check"
+        ],
+        "C034": [
+          1,
+          "If a parcel is visibly damaged or appears tampered with, note the issue and take photos where it is safe to do so.",
+          "damaged parcel"
+        ]
+      },
+      "Q0108": {
+        "C013": [
+          1,
+          "Contact Still customer care if a pending or processing refund has passed its promised completion date.",
+          "refund delay"
+        ],
+        "C016": [
+          0,
+          "",
+          "not about fault window"
+        ],
+        "C017": [
+          1,
+          "These exclusions do not remove the option to report a product that arrived damaged, faulty, incomplete or different from its description.",
+          "fault reporting"
+        ],
+        "C018": [
+          2,
+          "Please contact Still customer care as soon as you notice a problem, preferably within seven calendar days of delivery.",
+          "report window"
+        ],
+        "C019": [
+          0,
+          "",
+          "not about fault window"
+        ],
+        "C025": [
+          0,
+          "",
+          "irrelevant"
+        ],
+        "C027": [
+          1,
+          "A product problem can still be reported when no additional warranty information is available.",
+          "fault reporting"
+        ],
+        "C033": [
+          1,
+          "If tracking says delivered but you have not received the parcel, check the delivery message, your building's reception or security desk, and whether a household member accepted it.",
+          "delivery check"
+        ]
+      }
+    }
+  }
+}

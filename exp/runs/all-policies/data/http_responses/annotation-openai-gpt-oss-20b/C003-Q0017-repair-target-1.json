@@ -1,0 +1,17 @@
+{
+  "request_sha256": "02f96c363e138e1a95e27615294e184d38126bbfb33cdd3f88c7b03f6561080a",
+  "finish_reason": "stop",
+  "usage": {
+    "queue_time": 0.288383769,
+    "prompt_tokens": 1714,
+    "prompt_time": 0.085405987,
+    "completion_tokens": 178,
+    "completion_time": 0.198331133,
+    "total_tokens": 1892,
+    "total_time": 0.28373712,
+    "completion_tokens_details": {
+      "reasoning_tokens": 73
+    }
+  },
+  "content": "{\"labels\":{\"Q0017\":{\"C001\":[0,\"\",\"not about card display\"],\"C002\":[0,\"\",\"does not mention card display\"],\"C004\":[0,\"\",\"no card info\"],\"C005\":[0,\"\",\"no card info\"],\"C006\":[0,\"\",\"no card info\"],\"C007\":[2,\"For a payment-profile reference, use only its saved label or masked last four digits.\",\"directly states what is shown\"]}}}"
+}

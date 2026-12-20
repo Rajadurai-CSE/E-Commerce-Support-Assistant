@@ -1,0 +1,404 @@
+{
+  "request_sha256": "62a311a59c28dcc38d17d3bfbb3ee7f5a36fda8434cee93e9d00387d642f1b2b",
+  "created_at": "2026-12-17T16:08:25.180088+00:00",
+  "output": {
+    "annotations": [
+      {
+        "question_id": "Q0025",
+        "judgments": [
+          {
+            "chunk_id": "C001",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "does not mention simulated_paid"
+          },
+          {
+            "chunk_id": "C002",
+            "relevance": 2,
+            "evidence_quote": "The order records a simulated paid status; no card is charged",
+            "reason": "directly defines simulated_paid"
+          },
+          {
+            "chunk_id": "C003",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "no mention of simulated_paid"
+          },
+          {
+            "chunk_id": "C004",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "unrelated to simulated_paid"
+          },
+          {
+            "chunk_id": "C005",
+            "relevance": 2,
+            "evidence_quote": "An order may show `simulated_paid` for a dummy card or `simulated_pending` for dummy cash on delivery.",
+            "reason": "directly explains simulated_paid"
+          },
+          {
+            "chunk_id": "C006",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "does not discuss simulated_paid"
+          },
+          {
+            "chunk_id": "C009",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "irrelevant"
+          },
+          {
+            "chunk_id": "C024",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "irrelevant"
+          }
+        ]
+      },
+      {
+        "question_id": "Q0026",
+        "judgments": [
+          {
+            "chunk_id": "C001",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "no checkout‑failure steps"
+          },
+          {
+            "chunk_id": "C002",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "does not address checkout failure"
+          },
+          {
+            "chunk_id": "C004",
+            "relevance": 1,
+            "evidence_quote": "If checkout is interrupted, check your order history before starting a new purchase.",
+            "reason": "provides useful context"
+          },
+          {
+            "chunk_id": "C005",
+            "relevance": 2,
+            "evidence_quote": "If checkout fails, check that the selected address and payment profile belong to the customer and that the products remain available. If the issue continues, contact Still customer care with the error and any order number already created.",
+            "reason": "direct steps for failed checkout"
+          },
+          {
+            "chunk_id": "C006",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "irrelevant"
+          },
+          {
+            "chunk_id": "C011",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "unrelated"
+          },
+          {
+            "chunk_id": "C014",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "unrelated"
+          },
+          {
+            "chunk_id": "C018",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "unrelated"
+          },
+          {
+            "chunk_id": "C025",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "unrelated"
+          },
+          {
+            "chunk_id": "C033",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "unrelated"
+          },
+          {
+            "chunk_id": "C034",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "unrelated"
+          }
+        ]
+      },
+      {
+        "question_id": "Q0027",
+        "judgments": [
+          {
+            "chunk_id": "C001",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "does not mention simulated_pending"
+          },
+          {
+            "chunk_id": "C002",
+            "relevance": 2,
+            "evidence_quote": "Dummy cash on delivery | The order records a simulated payment-pending status; no cash is collected",
+            "reason": "directly defines simulated_pending"
+          },
+          {
+            "chunk_id": "C004",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "unrelated"
+          },
+          {
+            "chunk_id": "C005",
+            "relevance": 2,
+            "evidence_quote": "An order may show `simulated_paid` for a dummy card or `simulated_pending` for dummy cash on delivery.",
+            "reason": "directly mentions simulated_pending"
+          },
+          {
+            "chunk_id": "C006",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "no mention"
+          },
+          {
+            "chunk_id": "C012",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "about refunds, not status meaning"
+          },
+          {
+            "chunk_id": "C013",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "unrelated"
+          },
+          {
+            "chunk_id": "C028",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "unrelated"
+          },
+          {
+            "chunk_id": "C032",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "unrelated"
+          }
+        ]
+      },
+      {
+        "question_id": "Q0028",
+        "judgments": [
+          {
+            "chunk_id": "C001",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "no avoidance instruction"
+          },
+          {
+            "chunk_id": "C002",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "unrelated"
+          },
+          {
+            "chunk_id": "C004",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "unrelated"
+          },
+          {
+            "chunk_id": "C005",
+            "relevance": 2,
+            "evidence_quote": "Do not submit payment credentials to troubleshoot the problem.",
+            "reason": "directly states what to avoid"
+          },
+          {
+            "chunk_id": "C006",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "unrelated"
+          },
+          {
+            "chunk_id": "C015",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "unrelated"
+          },
+          {
+            "chunk_id": "C018",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "unrelated"
+          },
+          {
+            "chunk_id": "C020",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "unrelated"
+          },
+          {
+            "chunk_id": "C025",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "unrelated"
+          },
+          {
+            "chunk_id": "C033",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "unrelated"
+          },
+          {
+            "chunk_id": "C034",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "unrelated"
+          },
+          {
+            "chunk_id": "C007",
+            "relevance": 2,
+            "evidence_quote": "Never send a full card number, CVV, ATM PIN, UPI PIN, banking password or OTP in chat, reviews, support tickets or attachments.",
+            "reason": "directly states what to avoid"
+          }
+        ]
+      },
+      {
+        "question_id": "Q0029",
+        "judgments": [
+          {
+            "chunk_id": "C001",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "no contact info"
+          },
+          {
+            "chunk_id": "C002",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "unrelated"
+          },
+          {
+            "chunk_id": "C004",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "unrelated"
+          },
+          {
+            "chunk_id": "C005",
+            "relevance": 2,
+            "evidence_quote": "If the issue continues, contact Still customer care with the error and any order number already created.",
+            "reason": "directs to contact Still customer care"
+          },
+          {
+            "chunk_id": "C006",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "unrelated"
+          },
+          {
+            "chunk_id": "C012",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "about refunds"
+          },
+          {
+            "chunk_id": "C027",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "unrelated"
+          },
+          {
+            "chunk_id": "C030",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "unrelated"
+          },
+          {
+            "chunk_id": "C032",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "unrelated"
+          },
+          {
+            "chunk_id": "C033",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "unrelated"
+          }
+        ]
+      },
+      {
+        "question_id": "Q0030",
+        "judgments": [
+          {
+            "chunk_id": "C001",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "no guidance"
+          },
+          {
+            "chunk_id": "C002",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "unrelated"
+          },
+          {
+            "chunk_id": "C003",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "unrelated"
+          },
+          {
+            "chunk_id": "C004",
+            "relevance": 1,
+            "evidence_quote": "If checkout is interrupted, check your order history before starting a new purchase.",
+            "reason": "useful context for next steps"
+          },
+          {
+            "chunk_id": "C005",
+            "relevance": 2,
+            "evidence_quote": "If the issue continues, contact Still customer care with the error and any order number already created.",
+            "reason": "direct recommendation"
+          },
+          {
+            "chunk_id": "C006",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "unrelated"
+          },
+          {
+            "chunk_id": "C007",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "unrelated to next action"
+          },
+          {
+            "chunk_id": "C018",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "unrelated"
+          },
+          {
+            "chunk_id": "C028",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "unrelated"
+          },
+          {
+            "chunk_id": "C029",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "unrelated"
+          },
+          {
+            "chunk_id": "C033",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "unrelated"
+          }
+        ]
+      }
+    ]
+  }
+}

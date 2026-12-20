@@ -1,0 +1,211 @@
+{
+  "created_at": "2026-12-05T12:37:46.310778+00:00",
+  "case_id": "returns-paraphrase",
+  "query": "Can I send my unworn sneakers back? I still have the tags.",
+  "note": "Read-only rerun against current global policies. Similarity scores were not saved in the original run. Sigmoid is a numeric transform, not calibrated confidence.",
+  "eligible_chunks": 21,
+  "embedding_model": "sentence-transformers/multi-qa-MiniLM-L6-cos-v1",
+  "embedding_revision": "b207367332321f8e44f96e224ef15bc607f4dbf0",
+  "reranker_model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+  "reranker_revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+  "minimum_reranker_logit": 0.0,
+  "query_terms_for_bm25": [
+    "send",
+    "unworn",
+    "sneakers",
+    "back",
+    "still",
+    "tags"
+  ],
+  "candidates": [
+    {
+      "chunk_id": "21a019bf-15f6-5f95-a704-246012650ee9",
+      "reference": "policies/returns.md",
+      "heading_path": [
+        "Clothing and footwear return policy",
+        "Return eligibility"
+      ],
+      "bm25_score": 2.871636913074726,
+      "bm25_candidate_rank": 1,
+      "faiss_cosine_similarity": 0.5078578591346741,
+      "faiss_rank": 1,
+      "selected_by_faiss": true,
+      "rrf_score": 0.03278688524590164,
+      "rrf_rank": 1,
+      "reranker_raw_logit": -1.0986714363098145,
+      "reranker_sigmoid_for_explanation_only": 0.24998890998117074,
+      "reranker_rank": 1,
+      "accepted_by_current_cutoff": false,
+      "original_recorded_logit": -1.0986714363098145,
+      "content": "# Clothing and footwear return policy\n\n## Return eligibility\n\nFor this fictional store, clothing and footwear can be considered for return within fourteen calendar days of the verified delivery date. Items must be unused, unwashed, and have their original tags attached. Explain these conditions using the source policy and actual order delivery date. Do not claim a customer meets the condition unless the necessary information is available."
+    },
+    {
+      "chunk_id": "7bfa69ff-82dd-512f-b230-be960a9f5339",
+      "reference": "policies/returns.md",
+      "heading_path": [
+        "Clothing and footwear return policy",
+        "Return approval and exceptions"
+      ],
+      "bm25_score": 0.0,
+      "bm25_candidate_rank": null,
+      "faiss_cosine_similarity": 0.25742995738983154,
+      "faiss_rank": 3,
+      "selected_by_faiss": true,
+      "rrf_score": 0.015873015873015872,
+      "rrf_rank": 5,
+      "reranker_raw_logit": -8.906890869140625,
+      "reranker_sigmoid_for_explanation_only": 0.00013543397411761517,
+      "reranker_rank": 2,
+      "accepted_by_current_cutoff": false,
+      "original_recorded_logit": -8.906890869140625,
+      "content": "# Clothing and footwear return policy\n\n## Return approval and exceptions\n\nExplaining return eligibility is not approval of a return or a refund. The assistant cannot create a return shipment, cancel an order, issue money, or authorize a replacement. A human support operator handles requests requiring approval or an action outside the assistant's four tools. Damaged, incorrect, or missing items need clarification and human investigation rather than an invented policy exception."
+    },
+    {
+      "chunk_id": "21ffdf7c-84f5-53bc-9039-9970c9726cf9",
+      "reference": "policies/returns.md",
+      "heading_path": [
+        "Clothing and footwear return policy",
+        "Unspecified categories and destinations"
+      ],
+      "bm25_score": 0.0,
+      "bm25_candidate_rank": null,
+      "faiss_cosine_similarity": 0.3350693881511688,
+      "faiss_rank": 2,
+      "selected_by_faiss": true,
+      "rrf_score": 0.016129032258064516,
+      "rrf_rank": 3,
+      "reranker_raw_logit": -9.0208101272583,
+      "reranker_sigmoid_for_explanation_only": 0.00012085356061883897,
+      "reranker_rank": 3,
+      "accepted_by_current_cutoff": false,
+      "original_recorded_logit": -9.0208101272583,
+      "content": "# Clothing and footwear return policy\n\n## Unspecified categories and destinations\n\nThis document does not establish return eligibility for bags, international purchases, personalized items, or products whose delivery date cannot be verified. It does not list a pickup fee or reimbursement amount. Clearly acknowledge those gaps instead of borrowing a policy from another store or making a promise."
+    },
+    {
+      "chunk_id": "5f17a0cd-674b-5d3f-bb9d-122f5df6509e",
+      "reference": "policies/shipping.md",
+      "heading_path": [
+        "Delivery and shipment policy",
+        "Split shipments and missing items"
+      ],
+      "bm25_score": 1.992704751624915,
+      "bm25_candidate_rank": 3,
+      "faiss_cosine_similarity": 0.21682852506637573,
+      "faiss_rank": 4,
+      "selected_by_faiss": true,
+      "rrf_score": 0.03149801587301587,
+      "rrf_rank": 2,
+      "reranker_raw_logit": -11.047141075134277,
+      "reranker_sigmoid_for_explanation_only": 1.593238054041456e-05,
+      "reranker_rank": 4,
+      "accepted_by_current_cutoff": false,
+      "original_recorded_logit": -11.047141075134277,
+      "content": "# Delivery and shipment policy\n\n## Split shipments and missing items\n\nItems from one order may arrive in separate parcels. Check the shipment-to-item allocations before describing an item as missing from the delivered box. An item assigned to a parcel still in transit may be arriving separately. If an item recorded in a delivered parcel is missing, identify the item and perform only brief relevant checks before requesting human support. Do not arrange a replacement or change the shipment."
+    },
+    {
+      "chunk_id": "3ecc2601-2ac3-5ca4-a7b4-6f30c537460a",
+      "reference": "policies/shipping.md",
+      "heading_path": [
+        "Delivery and shipment policy",
+        "Marked delivered but not received"
+      ],
+      "bm25_score": 2.0478119844284715,
+      "bm25_candidate_rank": 2,
+      "faiss_cosine_similarity": 0.15865133702754974,
+      "faiss_rank": 9,
+      "selected_by_faiss": false,
+      "rrf_score": 0.016129032258064516,
+      "rrf_rank": 4,
+      "reranker_raw_logit": -11.052095413208008,
+      "reranker_sigmoid_for_explanation_only": 1.585364260053736e-05,
+      "reranker_rank": 5,
+      "accepted_by_current_cutoff": false,
+      "original_recorded_logit": -11.052095413208008,
+      "content": "# Delivery and shipment policy\n\n## Marked delivered but not received\n\nA carrier's delivered status does not prove that the customer received the package. Confirm the selected order, delivery-message time, and any delivery evidence available in the records. Do not claim to have inspected a photo that is unavailable. Do not repeat checks the customer already performed. If the customer still reports non-receipt, hand the conversation to human support after these brief checks."
+    },
+    {
+      "chunk_id": "38aec1e0-5f4a-5232-90e4-d85b0bc88517",
+      "reference": "policies/shipping.md",
+      "heading_path": [
+        "Delivery and shipment policy",
+        "Delayed delivery and policy limits"
+      ],
+      "bm25_score": 0.0,
+      "bm25_candidate_rank": null,
+      "faiss_cosine_similarity": 0.18276208639144897,
+      "faiss_rank": 6,
+      "selected_by_faiss": true,
+      "rrf_score": 0.015151515151515152,
+      "rrf_rank": 7,
+      "reranker_raw_logit": -11.202345848083496,
+      "reranker_sigmoid_for_explanation_only": 1.3641969968332757e-05,
+      "reranker_rank": 6,
+      "accepted_by_current_cutoff": false,
+      "original_recorded_logit": -11.202345848083496,
+      "content": "# Delivery and shipment policy\n\n## Delayed delivery and policy limits\n\nWhen a verified delivery promise has passed and the order remains undelivered, automatically create or reuse a support ticket for investigation. Preserve the original deadline and actual carrier status. Do not invent another waiting period, courier response, or arrival guarantee. International shipping coverage and delivery promises outside the fictional store's seeded data are not specified in this policy."
+    },
+    {
+      "chunk_id": "9b4af3bd-8dcc-57e8-a867-b6c7ebd907c5",
+      "reference": "policies/support.md",
+      "heading_path": [
+        "Customer support and human handoff policy",
+        "Offline updates and resolved cases"
+      ],
+      "bm25_score": 0.0,
+      "bm25_candidate_rank": null,
+      "faiss_cosine_similarity": 0.1789141297340393,
+      "faiss_rank": 8,
+      "selected_by_faiss": true,
+      "rrf_score": 0.014705882352941176,
+      "rrf_rank": 9,
+      "reranker_raw_logit": -11.334909439086914,
+      "reranker_sigmoid_for_explanation_only": 1.1948301931569305e-05,
+      "reranker_rank": 7,
+      "accepted_by_current_cutoff": false,
+      "original_recorded_logit": -11.334909439086914,
+      "content": "# Customer support and human handoff policy\n\n## Offline updates and resolved cases\n\nAn operator may investigate and post updates while the customer is offline. Updates and assignment notifications appear inside the e-commerce website when the customer returns. No actual telephone callback, SMS, or email delivery is included. A human reply appears in the same conversation. A later follow-up about the same unresolved problem reopens its existing resolved ticket; a genuinely different order or issue starts a separate conversation."
+    },
+    {
+      "chunk_id": "ed877c1e-b3ac-5f24-bb22-1415fe759742",
+      "reference": "policies/sellers.md",
+      "heading_path": [
+        "Seller information and ratings policy",
+        "Seller information and service ratings"
+      ],
+      "bm25_score": 0.0,
+      "bm25_candidate_rank": null,
+      "faiss_cosine_similarity": 0.19213628768920898,
+      "faiss_rank": 5,
+      "selected_by_faiss": true,
+      "rrf_score": 0.015384615384615385,
+      "rrf_rank": 6,
+      "reranker_raw_logit": -11.362491607666016,
+      "reranker_sigmoid_for_explanation_only": 1.1623249122148282e-05,
+      "reranker_rank": 8,
+      "accepted_by_current_cutoff": false,
+      "original_recorded_logit": -11.362491607666016,
+      "content": "# Seller information and ratings policy\n\n## Seller information and service ratings\n\nRead the seller name, description, average service rating, and number of customers represented in that rating from the catalog records. An unrated seller has zero raters and no average score. Seller ratings describe seller service; they are separate from product star ratings and product reviews. Seeded rating summaries do not provide individual seller-review histories."
+    },
+    {
+      "chunk_id": "ee5df4ad-90f0-58b7-91be-c6a11ab97527",
+      "reference": "policies/sellers.md",
+      "heading_path": [
+        "Seller information and ratings policy",
+        "Policy scope"
+      ],
+      "bm25_score": 0.0,
+      "bm25_candidate_rank": null,
+      "faiss_cosine_similarity": 0.18152882158756256,
+      "faiss_rank": 7,
+      "selected_by_faiss": true,
+      "rrf_score": 0.014925373134328358,
+      "rrf_rank": 8,
+      "reranker_raw_logit": -11.39995002746582,
+      "reranker_sigmoid_for_explanation_only": 1.1195918973314052e-05,
+      "reranker_rank": 9,
+      "accepted_by_current_cutoff": false,
+      "original_recorded_logit": -11.39995002746582,
+      "content": "# Seller information and ratings policy\n\n## Policy scope\n\nGlobal store policies apply when no seller-specific source is supplied. A policy for one seller must not be applied to a different seller. No seller-specific return extension, warranty term, phone number, email address, or external marketplace policy is documented here."
+    }
+  ]
+}

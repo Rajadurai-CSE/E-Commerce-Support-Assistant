@@ -1,0 +1,20 @@
+{
+  "request_sha256": "deaf21b758be4426eb03bfc65e160730a033fe910536124f94c4f1ff4b59da54",
+  "created_at": "2026-12-17T16:26:43.697388+00:00",
+  "output": {
+    "labels": {
+      "Q0048": {
+        "C015": [
+          2,
+          "Items returned because of fit, colour or a change of mind must be unused, unwashed and undamaged, with original tags attached.",
+          "condition check"
+        ],
+        "C016": [
+          2,
+          "14 calendar days from delivery | Unused and unwashed, with tags and any supplied accessories",
+          "condition check"
+        ]
+      }
+    }
+  }
+}

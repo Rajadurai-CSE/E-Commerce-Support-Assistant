@@ -1,0 +1,320 @@
+{
+  "request_sha256": "b2ba16bbb41a20f9fe62d7bfa8b47763a7ad77e0219a289c1ec8103e7cd7e989",
+  "created_at": "2026-12-17T16:22:10.364068+00:00",
+  "output": {
+    "labels": {
+      "Q0025": {
+        "C001": [
+          0,
+          "",
+          "not relevant"
+        ],
+        "C002": [
+          2,
+          "The order records a simulated paid status; no card is charged",
+          "direct support"
+        ],
+        "C003": [
+          0,
+          "",
+          "not relevant"
+        ],
+        "C004": [
+          0,
+          "",
+          "not relevant"
+        ],
+        "C005": [
+          2,
+          "An order may show `simulated_paid` for a dummy card or `simulated_pending` for dummy cash on delivery.",
+          "direct support"
+        ],
+        "C006": [
+          0,
+          "",
+          "not relevant"
+        ],
+        "C009": [
+          0,
+          "",
+          "not relevant"
+        ],
+        "C024": [
+          0,
+          "",
+          "not relevant"
+        ]
+      },
+      "Q0026": {
+        "C001": [
+          0,
+          "",
+          "not relevant"
+        ],
+        "C002": [
+          0,
+          "",
+          "not relevant"
+        ],
+        "C004": [
+          0,
+          "",
+          "not relevant"
+        ],
+        "C005": [
+          2,
+          "If checkout fails, check that the selected address and payment profile belong to the customer and that the products remain available. If the issue continues, contact Still customer care with the error and any order number already created.",
+          "direct support"
+        ],
+        "C006": [
+          0,
+          "",
+          "not relevant"
+        ],
+        "C011": [
+          0,
+          "",
+          "not relevant"
+        ],
+        "C014": [
+          0,
+          "",
+          "not relevant"
+        ],
+        "C018": [
+          0,
+          "",
+          "not relevant"
+        ],
+        "C025": [
+          0,
+          "",
+          "not relevant"
+        ],
+        "C033": [
+          0,
+          "",
+          "not relevant"
+        ],
+        "C034": [
+          0,
+          "",
+          "not relevant"
+        ]
+      },
+      "Q0027": {
+        "C001": [
+          0,
+          "",
+          "not relevant"
+        ],
+        "C002": [
+          2,
+          "The order records a simulated payment-pending status; no cash is collected",
+          "direct support"
+        ],
+        "C003": [
+          0,
+          "",
+          "not relevant"
+        ],
+        "C004": [
+          0,
+          "",
+          "not relevant"
+        ],
+        "C005": [
+          2,
+          "An order may show `simulated_paid` for a dummy card or `simulated_pending` for dummy cash on delivery.",
+          "direct support"
+        ],
+        "C006": [
+          0,
+          "",
+          "not relevant"
+        ],
+        "C012": [
+          0,
+          "",
+          "not relevant"
+        ],
+        "C013": [
+          0,
+          "",
+          "not relevant"
+        ],
+        "C028": [
+          0,
+          "",
+          "not relevant"
+        ]
+      },
+      "Q0028": {
+        "C001": [
+          0,
+          "",
+          "not relevant"
+        ],
+        "C002": [
+          0,
+          "",
+          "not relevant"
+        ],
+        "C004": [
+          0,
+          "",
+          "not relevant"
+        ],
+        "C005": [
+          2,
+          "Do not submit payment credentials to troubleshoot the problem.",
+          "direct support"
+        ],
+        "C006": [
+          0,
+          "",
+          "not relevant"
+        ],
+        "C015": [
+          0,
+          "",
+          "not relevant"
+        ],
+        "C018": [
+          0,
+          "",
+          "not relevant"
+        ],
+        "C020": [
+          0,
+          "",
+          "not relevant"
+        ],
+        "C025": [
+          0,
+          "",
+          "not relevant"
+        ],
+        "C033": [
+          0,
+          "",
+          "not relevant"
+        ],
+        "C034": [
+          0,
+          "",
+          "not relevant"
+        ]
+      },
+      "Q0029": {
+        "C001": [
+          0,
+          "",
+          "not relevant"
+        ],
+        "C002": [
+          0,
+          "",
+          "not relevant"
+        ],
+        "C004": [
+          0,
+          "",
+          "not relevant"
+        ],
+        "C005": [
+          2,
+          "If checkout fails, check that the selected address and payment profile belong to the customer and that the products remain available. If the issue continues, contact Still customer care with the error and any order number already created.",
+          "direct support"
+        ],
+        "C006": [
+          0,
+          "",
+          "not relevant"
+        ],
+        "C012": [
+          0,
+          "",
+          "not relevant"
+        ],
+        "C027": [
+          0,
+          "",
+          "not relevant"
+        ],
+        "C030": [
+          0,
+          "",
+          "not relevant"
+        ],
+        "C032": [
+          0,
+          "",
+          "not relevant"
+        ],
+        "C033": [
+          0,
+          "",
+          "not relevant"
+        ]
+      },
+      "Q0030": {
+        "C001": [
+          0,
+          "",
+          "not relevant"
+        ],
+        "C002": [
+          0,
+          "",
+          "not relevant"
+        ],
+        "C003": [
+          0,
+          "",
+          "not relevant"
+        ],
+        "C004": [
+          0,
+          "",
+          "not relevant"
+        ],
+        "C005": [
+          2,
+          "If checkout fails, check that the selected address and payment profile belong to the customer and that the products remain available. If the issue continues, contact Still customer care with the error and any order number already created.",
+          "direct support"
+        ],
+        "C006": [
+          0,
+          "",
+          "not relevant"
+        ],
+        "C007": [
+          0,
+          "",
+          "not relevant"
+        ],
+        "C018": [
+          0,
+          "",
+          "not relevant"
+        ],
+        "C028": [
+          0,
+          "",
+          "not relevant"
+        ],
+        "C029": [
+          0,
+          "",
+          "not relevant"
+        ],
+        "C033": [
+          0,
+          "",
+          "not relevant"
+        ]
+      }
+    }
+  }
+}

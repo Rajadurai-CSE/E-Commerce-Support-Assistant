@@ -1,0 +1,16 @@
+{
+  "finish_reason": "stop",
+  "usage": {
+    "queue_time": 0.256069165,
+    "prompt_tokens": 2774,
+    "prompt_time": 0.143813838,
+    "completion_tokens": 713,
+    "completion_time": 0.855877168,
+    "total_tokens": 3487,
+    "total_time": 0.999691006,
+    "completion_tokens_details": {
+      "reasoning_tokens": 179
+    }
+  },
+  "content": "{\"labels\":{\"Q0007\":{\"C001\":[0,\"\",\"not about payment status\"],\"C002\":[2,\"The order records a simulated paid status; no card is charged\",\"directly states status\"],\"C003\":[0,\"\",\"no status info\"],\"C005\":[0,\"\",\"status not mentioned\"],\"C007\":[0,\"\",\"no status info\"],\"C011\":[0,\"\",\"no status info\"]},\"Q0008\":{\"C001\":[0,\"\",\"no status info\"],\"C002\":[2,\"The order records a simulated payment-pending status; no cash is collected\",\"directly states status\"],\"C003\":[0,\"\",\"no status info\"],\"C005\":[0,\"\",\"status not mentioned\"],\"C010\":[0,\"\",\"no status info\"],\"C028\":[0,\"\",\"no status info\"],\"C029\":[0,\"\",\"no status info\"]},\"Q0009\":{\"C001\":[2,\"No money is collected, no bank account is debited and no payment gateway is connected\",\"directly says no charge\"],\"C002\":[0,\"\",\"does not address real card charge\"],\"C003\":[0,\"\",\"no charge info\"],\"C005\":[0,\"\",\"no charge info\"],\"C007\":[0,\"\",\"no charge info\"]},\"Q0010\":{\"C001\":[0,\"\",\"no cash info\"],\"C002\":[2,\"The order records a simulated payment-pending status; no cash is collected\",\"directly says no cash collected\"],\"C003\":[0,\"\",\"no cash info\"],\"C005\":[0,\"\",\"no cash info\"],\"C009\":[0,\"\",\"no cash info\"],\"C029\":[0,\"\",\"no cash info\"]},\"Q0011\":{\"C001\":[0,\"\",\"no validation info\"],\"C002\":[1,\"A familiar card-brand label does not indicate that a real card has been validated\",\"provides context\"],\"C003\":[0,\"\",\"no validation info\"],\"C004\":[0,\"\",\"no validation info\"],\"C005\":[0,\"\",\"no validation info\"],\"C007\":[0,\"\",\"no validation info\"]},\"Q0012\":{\"C001\":[0,\"\",\"no UPI info\"],\"C002\":[0,\"\",\"does not list UPI\"],\"C003\":[0,\"\",\"no UPI info\"],\"C004\":[0,\"\",\"no UPI info\"],\"C005\":[0,\"\",\"no UPI info\"],\"C006\":[0,\"\",\"no UPI info\"],\"C007\":[0,\"\",\"no UPI info\"]}}}"
+}

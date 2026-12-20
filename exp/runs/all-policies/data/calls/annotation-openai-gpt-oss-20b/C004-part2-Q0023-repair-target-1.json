@@ -1,0 +1,15 @@
+{
+  "request_sha256": "4259e66470a3a9cf6eacd894ebeece1f651843692963b27245b318b000bce38b",
+  "created_at": "2026-12-17T16:25:22.790285+00:00",
+  "output": {
+    "labels": {
+      "Q0023": {
+        "C001": [
+          0,
+          "",
+          "No mention of what to do when internet drops"
+        ]
+      }
+    }
+  }
+}

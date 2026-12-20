@@ -1,0 +1,57 @@
+{
+  "status": "annotation_in_progress",
+  "protocol": "all-policies-question-relevance-v1",
+  "scope": "all-current-policies",
+  "snapshot_id": "policy-36d6c7668779",
+  "question_set_sha256": "45c64b02c01d3dd3f8af39b86f9fc1df50d34683d8e049ca5f1e0289cf8009d6",
+  "question_count": 204,
+  "source_chunk_count": 34,
+  "questions_per_chunk": 6,
+  "policy_count": 5,
+  "questions_per_policy": {
+    "policies/payments.md": 42,
+    "policies/refunds.md": 42,
+    "policies/returns.md": 42,
+    "policies/sellers.md": 36,
+    "policies/shipping.md": 42
+  },
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "framework": "ragas.llms.llm_factory",
+  "endpoint": "https://api.groq.com/openai/v1",
+  "temperature": 0,
+  "max_output_tokens": 5000,
+  "workers": 2,
+  "reference_answers": false,
+  "human_review_required": false,
+  "label_provenance": "LLM-generated",
+  "exact_duplicate_groups": {},
+  "prompt_sha256": {
+    "generate.txt": "1bb6d76cd5307b0adaa2e63b4faf314c52ddf7d32240d8e9016ec32c3210d6d4",
+    "annotate.txt": "d9280163721a0ff9159c5ec98338d7b3edb5d3b5a011f9ce44b1014ce15bc7e1",
+    "annotate-compact.txt": "896820964e63b848b6e2fe4c6f91c6ac4aa008d1c9c45ad7f969ff75aaaf98d9"
+  },
+  "versions": {
+    "ragas": "0.4.4",
+    "openai": "3.68.0",
+    "instructor": "1.18.0",
+    "pydantic": "2.14.4"
+  },
+  "limitations": [
+    "Labels are LLM-generated, without human validation",
+    "Outside-pool chunks are unjudged, not irrelevant",
+    "Six questions from one source are related; split by intent family and duplicate group"
+  ],
+  "annotation_batch_count": 37,
+  "annotation_max_output_tokens": 2800,
+  "call_interval_seconds": 15.0,
+  "request_timeout_seconds": 120.0,
+  "sdk_automatic_retries": 0,
+  "annotation_model": "openai/gpt-oss-20b",
+  "generation_model": "openai/gpt-oss-120b",
+  "annotation_prompt_file": "annotate-compact.txt",
+  "annotation_wire_format": "compact arrays",
+  "model_change_reason": "Groq 120B reached its daily token limit; all final evidence uses Groq 20B consistently.",
+  "generation_workers": 2,
+  "annotation_workers": 1
+}

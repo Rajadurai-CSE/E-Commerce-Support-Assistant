@@ -1,0 +1,40 @@
+{
+  "request_sha256": "22424f17eff1fc8b859251ba19a13efb6b0432fbc6169fba7cc242ee20caf63c",
+  "created_at": "2026-12-17T16:23:52.634652+00:00",
+  "output": {
+    "labels": {
+      "Q0014": {
+        "C001": [
+          0,
+          "",
+          "No mention of payment profile changes affecting orders"
+        ],
+        "C002": [
+          0,
+          "",
+          "No mention of payment profile changes affecting orders"
+        ],
+        "C004": [
+          0,
+          "",
+          "Price changes do not rewrite order totals, not payment profile"
+        ],
+        "C007": [
+          0,
+          "",
+          "No mention of payment profile changes affecting orders"
+        ],
+        "C028": [
+          0,
+          "",
+          "No mention of payment profile changes affecting orders"
+        ],
+        "C029": [
+          0,
+          "",
+          "No mention of payment profile changes affecting orders"
+        ]
+      }
+    }
+  }
+}

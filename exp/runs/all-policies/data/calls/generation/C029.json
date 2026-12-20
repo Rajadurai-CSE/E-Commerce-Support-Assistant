@@ -1,0 +1,50 @@
+{
+  "request_sha256": "7a037c254e7db2ca590a4655523577ff96643d298a3e1be4b10dee4f8283dfe5",
+  "created_at": "2026-12-17T15:50:20.032754+00:00",
+  "output": {
+    "questions": [
+      {
+        "question": "Are delivery charges included in the checkout total before confirming a purchase?",
+        "question_type": "direct",
+        "evidence_quotes": [
+          "Any delivery charge must be included in the checkout total before you confirm the purchase."
+        ]
+      },
+      {
+        "question": "Does changing the address in my profile automatically update the address on an existing order?",
+        "question_type": "direct",
+        "evidence_quotes": [
+          "Changing an address in your profile does not change an existing order."
+        ]
+      },
+      {
+        "question": "Do I need to pay for shipping separately after I place an order on Still?",
+        "question_type": "paraphrase",
+        "evidence_quotes": [
+          "No separate delivery payment is due outside Still"
+        ]
+      },
+      {
+        "question": "Is there a free‑shipping minimum amount I can reach to avoid delivery fees?",
+        "question_type": "paraphrase",
+        "evidence_quotes": [
+          "there is no published free-shipping threshold."
+        ]
+      },
+      {
+        "question": "I just placed an order but notice the address is wrong; what should I do?",
+        "question_type": "scenario",
+        "evidence_quotes": [
+          "Contact Still customer care promptly if an order has an address error."
+        ]
+      },
+      {
+        "question": "Can I request a faster delivery or reschedule my shipment through the support chat?",
+        "question_type": "scenario",
+        "evidence_quotes": [
+          "Address changes, faster delivery, cancellation and delivery rescheduling are not available as automatic actions in support chat."
+        ]
+      }
+    ]
+  }
+}

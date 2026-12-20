@@ -1,0 +1,404 @@
+{
+  "request_sha256": "b9f7fb5534fd324675861aabf54507d707cb550cfed4251c94ce9ed403584103",
+  "created_at": "2026-12-17T16:09:38.410306+00:00",
+  "output": {
+    "annotations": [
+      {
+        "question_id": "Q0037",
+        "judgments": [
+          {
+            "chunk_id": "C001",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "does not mention prohibited details"
+          },
+          {
+            "chunk_id": "C003",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "describes saved profiles only"
+          },
+          {
+            "chunk_id": "C005",
+            "relevance": 1,
+            "evidence_quote": "",
+            "reason": "advises not to submit payment credentials"
+          },
+          {
+            "chunk_id": "C006",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "about unexpected charges"
+          },
+          {
+            "chunk_id": "C007",
+            "relevance": 2,
+            "evidence_quote": "Never send a full card number, CVV, ATM PIN, UPI PIN, banking password or OTP in chat, reviews, support tickets or attachments.",
+            "reason": "lists prohibited payment details"
+          },
+          {
+            "chunk_id": "C010",
+            "relevance": 1,
+            "evidence_quote": "",
+            "reason": "mentions not requesting new financial credentials"
+          },
+          {
+            "chunk_id": "C025",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "about product reviews"
+          },
+          {
+            "chunk_id": "C026",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "about seller communication"
+          },
+          {
+            "chunk_id": "C029",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "about delivery charges"
+          }
+        ]
+      },
+      {
+        "question_id": "Q0038",
+        "judgments": [
+          {
+            "chunk_id": "C001",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "no request types listed"
+          },
+          {
+            "chunk_id": "C003",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "about saved profiles"
+          },
+          {
+            "chunk_id": "C006",
+            "relevance": 1,
+            "evidence_quote": "",
+            "reason": "warns against second payment"
+          },
+          {
+            "chunk_id": "C007",
+            "relevance": 2,
+            "evidence_quote": "Still will not ask you to scan a QR code, approve a collect request, install remote-access software or transfer money to unlock a refund.",
+            "reason": "lists requests never asked"
+          },
+          {
+            "chunk_id": "C008",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "about refund conditions"
+          },
+          {
+            "chunk_id": "C010",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "refund method"
+          },
+          {
+            "chunk_id": "C012",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "refund timelines"
+          },
+          {
+            "chunk_id": "C013",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "overdue refund"
+          },
+          {
+            "chunk_id": "C014",
+            "relevance": 2,
+            "evidence_quote": "Still customer care will not ask you to pay a fee, scan a payment QR code, share an OTP or install remote-access software to receive a refund.",
+            "reason": "lists requests never asked"
+          },
+          {
+            "chunk_id": "C019",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "return process"
+          },
+          {
+            "chunk_id": "C021",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "replacements"
+          },
+          {
+            "chunk_id": "C025",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "product reviews"
+          }
+        ]
+      },
+      {
+        "question_id": "Q0039",
+        "judgments": [
+          {
+            "chunk_id": "C001",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "no mention of sharing details"
+          },
+          {
+            "chunk_id": "C003",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "saved profile info"
+          },
+          {
+            "chunk_id": "C005",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "general credential advice"
+          },
+          {
+            "chunk_id": "C006",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "unexpected charges"
+          },
+          {
+            "chunk_id": "C007",
+            "relevance": 2,
+            "evidence_quote": "Never send a full card number, CVV, ATM PIN, UPI PIN, banking password or OTP in chat, reviews, support tickets or attachments.",
+            "reason": "directly forbids sharing"
+          },
+          {
+            "chunk_id": "C011",
+            "relevance": 2,
+            "evidence_quote": "Do not share a full card number, CVV, PIN, password or one-time password.",
+            "reason": "explicit prohibition"
+          },
+          {
+            "chunk_id": "C014",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "refund request advice"
+          },
+          {
+            "chunk_id": "C025",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "reviews"
+          },
+          {
+            "chunk_id": "C026",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "seller communication"
+          },
+          {
+            "chunk_id": "C029",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "delivery charges"
+          }
+        ]
+      },
+      {
+        "question_id": "Q0040",
+        "judgments": [
+          {
+            "chunk_id": "C001",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "no reference to profile naming"
+          },
+          {
+            "chunk_id": "C003",
+            "relevance": 2,
+            "evidence_quote": "A saved dummy card shows a label and a four-digit suffix so that you can distinguish it from another saved profile.",
+            "reason": "describes how to refer to profile"
+          },
+          {
+            "chunk_id": "C005",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "checkout issues"
+          },
+          {
+            "chunk_id": "C006",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "refund charges"
+          },
+          {
+            "chunk_id": "C007",
+            "relevance": 2,
+            "evidence_quote": "For a payment‑profile reference, use only its saved label or masked last four digits.",
+            "reason": "advises reference format"
+          },
+          {
+            "chunk_id": "C010",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "refund method"
+          },
+          {
+            "chunk_id": "C025",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "product reviews"
+          },
+          {
+            "chunk_id": "C026",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "seller contact"
+          },
+          {
+            "chunk_id": "C029",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "delivery info"
+          }
+        ]
+      },
+      {
+        "question_id": "Q0041",
+        "judgments": [
+          {
+            "chunk_id": "C001",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "no mention of remote‑access"
+          },
+          {
+            "chunk_id": "C003",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "saved profiles"
+          },
+          {
+            "chunk_id": "C006",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "unexpected charges"
+          },
+          {
+            "chunk_id": "C007",
+            "relevance": 2,
+            "evidence_quote": "Still will not ask you to scan a QR code, approve a collect request, install remote-access software or transfer money to unlock a refund. Report suspicious payment instructions through your existing Still support conversation.",
+            "reason": "states what to do"
+          },
+          {
+            "chunk_id": "C008",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "refund conditions"
+          },
+          {
+            "chunk_id": "C010",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "refund method"
+          },
+          {
+            "chunk_id": "C014",
+            "relevance": 2,
+            "evidence_quote": "Still customer care will not ask you to pay a fee, scan a payment QR code, share an OTP or install remote-access software to receive a refund. Please report suspicious refund requests through your existing Still support conversation.",
+            "reason": "advises reporting"
+          },
+          {
+            "chunk_id": "C019",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "return request"
+          },
+          {
+            "chunk_id": "C025",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "reviews"
+          },
+          {
+            "chunk_id": "C026",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "seller communication"
+          },
+          {
+            "chunk_id": "C029",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "delivery charges"
+          }
+        ]
+      },
+      {
+        "question_id": "Q0042",
+        "judgments": [
+          {
+            "chunk_id": "C001",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "no QR code mention"
+          },
+          {
+            "chunk_id": "C003",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "saved profiles"
+          },
+          {
+            "chunk_id": "C006",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "unexpected charges"
+          },
+          {
+            "chunk_id": "C007",
+            "relevance": 2,
+            "evidence_quote": "Still will not ask you to scan a QR code, approve a collect request, install remote-access software or transfer money to unlock a refund. Report suspicious payment instructions through your existing Still support conversation.",
+            "reason": "denies legitimacy"
+          },
+          {
+            "chunk_id": "C008",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "refund conditions"
+          },
+          {
+            "chunk_id": "C010",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "refund method"
+          },
+          {
+            "chunk_id": "C013",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "overdue refund"
+          },
+          {
+            "chunk_id": "C014",
+            "relevance": 2,
+            "evidence_quote": "Still customer care will not ask you to pay a fee, scan a payment QR code, share an OTP or install remote-access software to receive a refund. Please report suspicious refund requests through your existing Still support conversation.",
+            "reason": "states QR code request is fake"
+          },
+          {
+            "chunk_id": "C019",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "return process"
+          },
+          {
+            "chunk_id": "C021",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "replacements"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "request_sha256": "deaf21b758be4426eb03bfc65e160730a033fe910536124f94c4f1ff4b59da54",
+  "finish_reason": "stop",
+  "usage": {
+    "queue_time": 0.409139846,
+    "prompt_tokens": 1477,
+    "prompt_time": 0.105037693,
+    "completion_tokens": 184,
+    "completion_time": 0.236428928,
+    "total_tokens": 1661,
+    "total_time": 0.341466621,
+    "completion_tokens_details": {
+      "reasoning_tokens": 103
+    }
+  },
+  "content": "{\"labels\":{\"Q0048\":{\"C015\":[2,\"Items returned because of fit, colour or a change of mind must be unused, unwashed and undamaged, with original tags attached.\",\"condition check\"],\"C016\":[2,\"14 calendar days from delivery | Unused and unwashed, with tags and any supplied accessories\",\"condition check\"]}}}"
+}

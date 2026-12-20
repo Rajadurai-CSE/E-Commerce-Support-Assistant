@@ -1,0 +1,23 @@
+{
+  "method": "retain only explicitly requested question-candidate pairs",
+  "excluded_judgments": [
+    {
+      "chunk_id": "C011",
+      "relevance": 2,
+      "evidence_quote": "| Status | What it means |",
+      "reason": "lists refund statuses"
+    },
+    {
+      "chunk_id": "C012",
+      "relevance": 2,
+      "evidence_quote": "Your refund's promised completion date, when available, is shown in the refund details",
+      "reason": "covers pending refunds and deadlines"
+    },
+    {
+      "chunk_id": "C013",
+      "relevance": 0,
+      "evidence_quote": "",
+      "reason": "focuses on overdue refunds only"
+    }
+  ]
+}

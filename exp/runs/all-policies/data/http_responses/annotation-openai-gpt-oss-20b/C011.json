@@ -1,0 +1,20 @@
+{
+  "request_sha256": "be6d7d6756b691c453e1253604a7df848f0a3892ca4a41367c06423e465d1c2f",
+  "finish_reason": "stop",
+  "usage": {
+    "queue_time": 0.049521774,
+    "prompt_tokens": 4143,
+    "prompt_time": 0.266606482,
+    "completion_tokens": 683,
+    "completion_time": 0.712279752,
+    "total_tokens": 4826,
+    "total_time": 0.978886234,
+    "prompt_tokens_details": {
+      "cached_tokens": 768
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 41
+    }
+  },
+  "content": "{\"labels\":{\"Q0061\":{\"C011\":[2,\"Pending | A refund record exists, but completion has not been recorded\",\"direct support\"],\"C002\":[0,\"\",\"irrelevant\"],\"C005\":[0,\"\",\"irrelevant\"],\"C006\":[0,\"\",\"irrelevant\"],\"C008\":[0,\"\",\"irrelevant\"],\"C010\":[0,\"\",\"irrelevant\"],\"C011\":[2,\"Pending | A refund record exists, but completion has not been recorded\",\"direct support\"],\"C012\":[0,\"\",\"irrelevant\"],\"C014\":[0,\"\",\"irrelevant\"]},\"Q0062\":{\"C003\":[0,\"\",\"irrelevant\"],\"C006\":[0,\"\",\"irrelevant\"],\"C008\":[0,\"\",\"irrelevant\"],\"C010\":[0,\"\",\"irrelevant\"],\"C011\":[0,\"\",\"irrelevant\"],\"C012\":[0,\"\",\"irrelevant\"],\"C013\":[0,\"\",\"irrelevant\"],\"C014\":[0,\"\",\"irrelevant\"],\"C025\":[0,\"\",\"irrelevant\"]},\"Q0063\":{\"C006\":[0,\"\",\"irrelevant\"],\"C008\":[0,\"\",\"irrelevant\"],\"C010\":[0,\"\",\"irrelevant\"],\"C011\":[0,\"\",\"irrelevant\"],\"C012\":[0,\"\",\"irrelevant\"],\"C014\":[0,\"\",\"irrelevant\"],\"C027\":[0,\"\",\"irrelevant\"],\"C031\":[0,\"\",\"irrelevant\"]},\"Q0064\":{\"C006\":[0,\"\",\"irrelevant\"],\"C008\":[0,\"\",\"irrelevant\"],\"C010\":[0,\"\",\"irrelevant\"],\"C011\":[0,\"\",\"irrelevant\"],\"C012\":[0,\"\",\"irrelevant\"],\"C013\":[0,\"\",\"irrelevant\"],\"C014\":[0,\"\",\"irrelevant\"],\"C033\":[0,\"\",\"irrelevant\"]},\"Q0065\":{\"C004\":[0,\"\",\"irrelevant\"],\"C006\":[0,\"\",\"irrelevant\"],\"C008\":[0,\"\",\"irrelevant\"],\"C010\":[0,\"\",\"irrelevant\"],\"C011\":[0,\"\",\"irrelevant\"],\"C012\":[0,\"\",\"irrelevant\"],\"C013\":[0,\"\",\"irrelevant\"],\"C014\":[0,\"\",\"irrelevant\"],\"C019\":[0,\"\",\"irrelevant\"],\"C029\":[0,\"\",\"irrelevant\"]},\"Q0066\":{\"C007\":[2,\"Never send a full card number, CVV, ATM PIN, UPI PIN, banking password or OTP in chat, reviews, support tickets or attachments.\",\"direct support\"],\"C008\":[0,\"\",\"irrelevant\"],\"C010\":[0,\"\",\"irrelevant\"],\"C011\":[0,\"\",\"irrelevant\"],\"C012\":[0,\"\",\"irrelevant\"],\"C013\":[0,\"\",\"irrelevant\"],\"C014\":[0,\"\",\"irrelevant\"],\"C023\":[0,\"\",\"irrelevant\"],\"C026\":[0,\"\",\"irrelevant\"],\"C030\":[0,\"\",\"irrelevant\"],\"C034\":[0,\"\",\"irrelevant\"]}}}"
+}

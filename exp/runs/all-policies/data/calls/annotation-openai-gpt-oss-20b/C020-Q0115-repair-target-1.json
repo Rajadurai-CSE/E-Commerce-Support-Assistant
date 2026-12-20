@@ -1,0 +1,15 @@
+{
+  "request_sha256": "276c54f2a690e8629102f16871d051a94f88ffd2a63dbb5a927cf690771f0712",
+  "created_at": "2026-12-17T16:42:26.169723+00:00",
+  "output": {
+    "labels": {
+      "Q0115": {
+        "C015": [
+          2,
+          "with original tags attached",
+          "direct support"
+        ]
+      }
+    }
+  }
+}

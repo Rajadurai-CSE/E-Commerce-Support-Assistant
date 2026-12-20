@@ -1,0 +1,49 @@
+{
+  "request_sha256": "f71727e919653a561b3ed70bc835717e89991e6a1432cb3c6c7eb2b674f2d4f8",
+  "created_at": "2026-12-17T15:56:09.250545+00:00",
+  "output": {
+    "annotations": [
+      {
+        "question_id": "Q0002",
+        "judgments": [
+          {
+            "chunk_id": "C001",
+            "relevance": 2,
+            "evidence_quote": "no payment gateway is connected.",
+            "reason": "states no gateway is connected"
+          },
+          {
+            "chunk_id": "C002",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "does not mention gateway"
+          },
+          {
+            "chunk_id": "C005",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "about checkout problems, not gateway"
+          },
+          {
+            "chunk_id": "C006",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "about refunds, not gateway"
+          },
+          {
+            "chunk_id": "C007",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "irrelevant to gateway"
+          },
+          {
+            "chunk_id": "C010",
+            "relevance": 0,
+            "evidence_quote": "",
+            "reason": "irrelevant to gateway"
+          }
+        ]
+      }
+    ]
+  }
+}

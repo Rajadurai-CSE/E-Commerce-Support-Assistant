@@ -1,0 +1,245 @@
+{
+  "request_sha256": "207e080a8ec26b31c99d81cfe3f5cf0fbeda7e345d6d3169d8f94d563c0be732",
+  "created_at": "2026-12-17T16:32:05.095852+00:00",
+  "output": {
+    "labels": {
+      "Q0085": {
+        "C015": [
+          2,
+          "Still accepts requests to return eligible clothing, footwear, bags and accessories within fourteen calendar days of delivery.",
+          "14 days window"
+        ],
+        "C016": [
+          2,
+          "Clothing, including jeans, T-shirts, jackets and layers 14 calendar days from delivery",
+          "14 days"
+        ],
+        "C012": [
+          0,
+          "",
+          "Not about return window"
+        ],
+        "C018": [
+          0,
+          "",
+          "Not about return window"
+        ],
+        "C020": [
+          0,
+          "",
+          "Not about return window"
+        ],
+        "C028": [
+          0,
+          "",
+          "Not about return window"
+        ],
+        "C032": [
+          0,
+          "",
+          "Not about return window"
+        ],
+        "C033": [
+          0,
+          "",
+          "Not about return window"
+        ]
+      },
+      "Q0086": {
+        "C008": [
+          0,
+          "",
+          "Not about footwear condition"
+        ],
+        "C015": [
+          2,
+          "Footwear must have clean soles and be returned with its original shoe box.",
+          "clean soles and original box"
+        ],
+        "C016": [
+          2,
+          "Footwear 14 calendar days from delivery; Tried on indoors only, clean soles, tags and original shoe box",
+          "clean soles and original box"
+        ],
+        "C017": [
+          0,
+          "",
+          "Not about footwear condition"
+        ],
+        "C019": [
+          0,
+          "",
+          "Not about footwear condition"
+        ],
+        "C020": [
+          0,
+          "",
+          "Not about footwear condition"
+        ],
+        "C021": [
+          0,
+          "",
+          "Not about footwear condition"
+        ]
+      },
+      "Q0087": {
+        "C008": [
+          0,
+          "",
+          "Not about clothing condition"
+        ],
+        "C015": [
+          2,
+          "Trying on clothing for fit is acceptable; wearing it outside, washing it or altering it is not.",
+          "wearing it outside, washing it or altering it is not"
+        ],
+        "C016": [
+          2,
+          "Clothing, including jeans, T-shirts, jackets and layers Unused and unwashed, with tags and any supplied accessories",
+          "Unused and unwashed"
+        ],
+        "C017": [
+          0,
+          "",
+          "Not about clothing condition"
+        ],
+        "C019": [
+          0,
+          "",
+          "Not about clothing condition"
+        ],
+        "C020": [
+          0,
+          "",
+          "Not about clothing condition"
+        ],
+        "C034": [
+          0,
+          "",
+          "Not about clothing condition"
+        ]
+      },
+      "Q0088": {
+        "C007": [
+          0,
+          "",
+          "Not about packaging"
+        ],
+        "C015": [
+          2,
+          "Please keep accessories and any included parts together.",
+          "keep accessories and any included parts together"
+        ],
+        "C016": [
+          0,
+          "",
+          "Not about packaging"
+        ],
+        "C019": [
+          0,
+          "",
+          "Not about packaging"
+        ],
+        "C020": [
+          0,
+          "",
+          "Not about packaging"
+        ],
+        "C022": [
+          0,
+          "",
+          "Not about packaging"
+        ],
+        "C031": [
+          0,
+          "",
+          "Not about packaging"
+        ],
+        "C034": [
+          0,
+          "",
+          "Not about packaging"
+        ]
+      },
+      "Q0089": {
+        "C012": [
+          0,
+          "",
+          "Not about return window"
+        ],
+        "C015": [
+          2,
+          "For items delivered separately, each item's window starts when its own parcel is delivered.",
+          "each item's window starts when its own parcel is delivered"
+        ],
+        "C016": [
+          0,
+          "",
+          "Not about return window"
+        ],
+        "C017": [
+          0,
+          "",
+          "Not about return window"
+        ],
+        "C018": [
+          0,
+          "",
+          "Not about return window"
+        ],
+        "C020": [
+          0,
+          "",
+          "Not about return window"
+        ],
+        "C028": [
+          0,
+          "",
+          "Not about return window"
+        ],
+        "C031": [
+          0,
+          "",
+          "Not about return window"
+        ]
+      },
+      "Q0090": {
+        "C015": [
+          2,
+          "Items returned because of fit, colour or a change of mind must be unused, unwashed and undamaged, with original tags attached.",
+          "unused, unwashed"
+        ],
+        "C016": [
+          0,
+          "",
+          "Not about washing"
+        ],
+        "C017": [
+          2,
+          "Used, washed, altered or customer-damaged items are not eligible.",
+          "Used, washed, altered"
+        ],
+        "C019": [
+          0,
+          "",
+          "Not about washing"
+        ],
+        "C020": [
+          0,
+          "",
+          "Not about washing"
+        ],
+        "C025": [
+          0,
+          "",
+          "Not about washing"
+        ],
+        "C034": [
+          0,
+          "",
+          "Not about washing"
+        ]
+      }
+    }
+  }
+}

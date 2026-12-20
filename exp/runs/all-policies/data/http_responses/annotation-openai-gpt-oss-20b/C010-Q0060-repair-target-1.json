@@ -1,0 +1,17 @@
+{
+  "request_sha256": "0401152b8a066fcaa14ece9c80a6d1961468cc8863e292d587afcd07ffaf78d6",
+  "finish_reason": "stop",
+  "usage": {
+    "queue_time": 0.368629798,
+    "prompt_tokens": 2142,
+    "prompt_time": 0.148700043,
+    "completion_tokens": 309,
+    "completion_time": 0.31762127,
+    "total_tokens": 2451,
+    "total_time": 0.466321313,
+    "completion_tokens_details": {
+      "reasoning_tokens": 148
+    }
+  },
+  "content": "{\"labels\":{\"Q0060\":{\"C001\":[2,\"Still currently uses dummy payments. No money is collected, no bank account is debited\",\"directly states no bank credit\"],\"C005\":[0,\"\",\"not about refunds\"],\"C008\":[2,\"Reporting a problem does not automatically approve a refund\",\"refund not automatic\"],\"C009\":[2,\"A full delivery-charge refund is not automatic when only part of an order is returned\",\"refund not automatic\"],\"C011\":[0,\"\",\"only status definitions\"],\"C012\":[0,\"\",\"deadline info only\"],\"C014\":[0,\"\",\"failed refund info only\"],\"C019\":[0,\"\",\"return request only\"],\"C029\":[0,\"\",\"shipping info only\"]}}}"
+}
