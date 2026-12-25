@@ -56,6 +56,7 @@ class MessageView(Record):
     sender_type: str
     content: str
     citations: list[dict[str, Any]]
+    selection: Literal["order", "item", "scope_changed"] | None = None
     created_at: datetime
 
 
@@ -63,6 +64,8 @@ class ConversationView(Record):
     id: UUID
     customer_id: UUID
     order_id: UUID | None
+    selected_order_item_id: UUID | None = None
+    general_chat_retention_hours: int | None = None
     issue_type: str | None
     ticket_id: UUID | None
     mode: str
@@ -117,11 +120,29 @@ class TicketView(Record):
 class ConversationCreate(BaseModel):
     order_id: UUID | None = None
     issue_type: Issue | None = None
+    resume: bool = False
+
+
+class ClearChat(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    expected_version: int = Field(ge=1)
+
+
+class ChatSelection(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    expected_version: int = Field(ge=1)
+    item_id: UUID | None
+    prompt_id: UUID | None = None
 
 
 class CustomerMessage(BaseModel):
     content: Content
     client_message_id: UUID
+
+
+class CustomerTurn(CustomerMessage):
+    # Structured storefront operations require an unchanged AI-owned conversation.
+    expected_version: int | None = Field(default=None, ge=1)
 
 
 class InternalContext(BaseModel):
@@ -134,6 +155,7 @@ class InternalContext(BaseModel):
 
 class AssistantMessage(CustomerMessage):
     customer_id: UUID
+    selection: Literal["order", "item"] | None = None
     citations: list[dict[str, Any]] = Field(default_factory=list, max_length=20)
     expected_version: int = Field(ge=1)
 

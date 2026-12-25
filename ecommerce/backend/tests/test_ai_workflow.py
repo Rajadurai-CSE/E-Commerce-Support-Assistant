@@ -35,6 +35,55 @@ def clarify():
     return FinalAnswer(kind="clarification", response="ask_issue")
 
 
+def test_elapsed_turn_stops_before_next_tool_or_mutation():
+    tools = FakeTools(make_order(overdue=True))
+    model = FakeModel(order_call("tracking"), answer=ticket_call("delivery_delay"))
+    workflow = AssistantWorkflow(tools, model, deadline=0)
+    with pytest.raises(ModelUnavailable, match="turn_timeout"):
+        run_turn(workflow, "Track this")
+    assert not tools.steps and not model.initial_calls
+
+
+def test_reused_tool_id_with_different_action_cannot_write():
+    tools = FakeTools(make_order(overdue=True))
+    lookup = order_call("tracking")
+    write = ticket_call("delivery_delay")
+    write[0]["id"] = lookup[0]["id"]
+    result = run_turn(AssistantWorkflow(tools, FakeModel(lookup, answer=write)), "Track this")
+    assert result["error_code"] == "invalid_batch" and not tools.ticket_calls
+
+
+@pytest.mark.parametrize("draft", ["", "   ", "Chat support can't approve your refund."])
+def test_policy_reply_uses_cited_draft_or_declines_without_dumping_sources(draft):
+    metadata = {
+        "document_id": "d",
+        "title": "Refund policy",
+        "reference": "p",
+    }
+    sources = [
+        {
+            **metadata,
+            "chunk_id": "s",
+            "content": "# Refunds\n\nSupport cannot approve your refund.",
+        },
+        {**metadata, "chunk_id": "t", "content": "This restriction applies to chat support."},
+    ]
+    reply = FinalAnswer(
+        kind="grounded", response="policy", answer=draft, cited_chunk_ids=["s", "t", "s"]
+    )
+    model = FakeModel(policy(), answer=reply)
+    workflow = AssistantWorkflow(FakeTools(None, passages=sources), model)
+    result = run_turn(workflow, "Can chat support approve my refund?")
+    assert model.initial_calls == model.answer_calls == 1
+    if draft.strip():
+        assert result["answer"] == draft
+        assert [c["chunk_id"] for c in result["citations"]] == ["s", "t"]
+        assert result["error_code"] is None
+    else:
+        assert result["answer"] == UNKNOWN and result["citations"] == []
+        assert result["error_code"] == "invalid_grounding"
+
+
 class FakeModel:
     def __init__(self, *plans, answer=None):
         self.plans = iter(plans)
@@ -285,18 +334,84 @@ def test_model_delay_label_cannot_create_ticket_before_verified_deadline():
 
 def test_list_orders_is_a_read_even_when_delivery_is_late():
     tools = FakeTools(make_order(overdue=True))
+    tools.conversation["order_id"] = None
     model = FakeModel([call("list_customer_orders")])
     result = run_turn(AssistantWorkflow(tools, model), "Which orders do I have?")
-    assert "DEMO-TEST" in result["answer"]
+    assert result["selection"] == "order" and "DEMO-TEST" not in result["answer"]
     assert not tools.ticket_calls and not tools.context_calls and not model.answer_calls
     assert [step["tool"] for step in tools.steps] == ["list_customer_orders"]
     assert set(model.initial_inputs[0][2]["available_tools"]) == {
         "list_customer_orders",
-        "view_order_details",
         "search_policies",
-        "create_support_ticket",
         "escalate_to_human",
     }
+
+
+def test_linked_order_is_authoritative_even_when_model_repeats_a_number():
+    tools = FakeTools(make_order())
+    model = FakeModel(
+        [call("view_order_details", order_number=tools.order["order_number"])],
+        answer=FinalAnswer(kind="grounded", response="details"),
+    )
+    result = run_turn(AssistantWorkflow(tools, model), "white cotton t shiret")
+    assert tools.order["order_number"] in result["answer"]
+    assert len(tools.steps) == 1 and not tools.context_calls
+    specs = {s["name"]: s["parameters"]["properties"] for s in model.initial_inputs[0][3]}
+    assert "order_number" not in specs["view_order_details"]
+    assert "list_customer_orders" not in specs
+
+
+def test_different_order_redirect_never_changes_scope():
+    tools = FakeTools(make_order())
+    model = FakeModel(FinalAnswer(kind="clarification", response="different_order"))
+    result = run_turn(AssistantWorkflow(tools, model), "Can you check my other order?")
+    assert "other order" in result["answer"]
+    assert not tools.steps and not tools.context_calls
+
+
+def test_selected_item_filters_split_shipments_and_refunds_by_id():
+    order = make_order(refund=True)
+    left, right = order["items"][0]["id"], str(uuid4())
+    order["items"].append({**order["items"][0], "id": right})
+    parcel = order["shipments"][0]
+    parcel["tracking_number"] = "FIRST"
+    order["shipments"].append(
+        {
+            **parcel,
+            "id": str(uuid4()),
+            "tracking_number": "SECOND",
+            "items": [{"order_item_id": right}],
+            "status": "in_transit",
+        }
+    )
+    order["refunds"][0].update(order_item_id=left, reference="FIRST-REFUND")
+    tools = FakeTools(order)
+    for item_id, response, expected, excluded in [
+        (left, "tracking", "FIRST", "SECOND"),
+        (right, "tracking", "SECOND", "FIRST"),
+        (right, "refund", "No refund", "FIRST-REFUND"),
+        (left, "refund", "FIRST-REFUND", "No refund"),
+    ]:
+        tools.conversation["selected_order_item_id"] = item_id
+        model = FakeModel(order_call(), answer=FinalAnswer(kind="grounded", response=response))
+        result = run_turn(AssistantWorkflow(tools, model), "What about this one?")
+        assert expected in result["answer"] and excluded not in result["answer"]
+        assert [row["id"] for row in result["order"]["items"]] == [item_id]
+    tools.conversation["selected_order_item_id"] = str(uuid4())
+    result = run_turn(AssistantWorkflow(tools, FakeModel(order_call())), "Where is it?")
+    assert result["error_code"] == "invalid_item" and not result.get("order")
+
+
+def test_item_ticket_uses_selected_id_with_no_name_and_duplicate_titles():
+    order = make_order()
+    selected = str(uuid4())
+    order["items"].append({**order["items"][0], "id": selected})
+    order["shipments"][0]["items"].append({"order_item_id": selected})
+    tools = FakeTools(order)
+    tools.conversation["selected_order_item_id"] = selected
+    model = FakeModel(order_call(), answer=ticket_call("damaged_product"))
+    run_turn(AssistantWorkflow(tools, model), "It is damaged")
+    assert tools.ticket_calls[0]["subject_id"] == selected
 
 
 def test_order_lookup_supplies_guidance_without_triggering_an_unrelated_delay():
@@ -467,6 +582,7 @@ def test_policy_answers_require_retrieved_valid_citations(cited, supported, mess
     assert (result["answer"] != UNKNOWN) is supported
     assert bool(result["citations"]) is supported
     if supported:
+        assert result["answer"] == "Eligible returns are within seven days."
         assert result["citations"][0]["reference"] == "policies/returns.md"
 
 
@@ -775,7 +891,6 @@ def test_gemini_sdk_pairs_signed_calls_and_uses_fresh_schemas_without_network(
     names = [f.name for t in requests[0]["config"].tools for f in t.function_declarations]
     assert set(names) == {
         "view_order_details",
-        "list_customer_orders",
         "search_policies",
         "create_support_ticket",
         "escalate_to_human",
@@ -871,6 +986,34 @@ def test_dispute_scoped_to_customer_parcel(tracking):
     else:
         assert not tools.handoffs
         assert "Which parcel" in result["answer"] or "not marked as delivered" in result["answer"]
+
+
+def test_live_chat_selection(request):
+    """Exercise the real agent with fictional records and no connection to Support."""
+    if not request.config.getoption("--live-agent"):
+        pytest.skip("Use --live-agent for synthetic order and item selection")
+    from ecommerce_api.config import Settings
+
+    settings = Settings(environment="test", llm_log_responses=False)
+    order = make_order()
+    tools = FakeTools(order)
+    tools.conversation["order_id"] = None
+    question = "Where is my blue T-shirt?"
+    general = run_turn(AssistantWorkflow(tools, ChatModel(settings)), question)
+    assert general.get("selection") == "order", general.get("answer")
+    tools.conversation.update(order_id=order["id"], selected_order_item_id=order["items"][0]["id"])
+    for text in (question, "Where is it?", "Can you check a different order instead?"):
+        result = (
+            AssistantWorkflow(tools, ChatModel(settings))
+            .graph()
+            .invoke({"text": text, "order_number": order["order_number"], "history": []})
+        )
+        print(text, result["answer"])
+        if text == question or text == "Where is it?":
+            assert "delivered" in result["answer"] and "Blue T-shirt" in result["answer"]
+        else:
+            assert "other order" in result["answer"]
+    assert not tools.ticket_calls and not tools.handoffs and not tools.context_calls
 
 
 @pytest.mark.parametrize("scenario", ["fraud", "delay", "tracking", "policy", "ticket", "dispute"])

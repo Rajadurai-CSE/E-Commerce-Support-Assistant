@@ -71,6 +71,10 @@ def test_customer_messages_are_retry_safe_and_scoped(support_client: TestClient)
     assert first.status_code == second.status_code == 200
     assert second.json()["reused"] is True
     assert len(second.json()["conversation"]["messages"]) == 1
+    stale = {**payload, "client_message_id": str(uuid4()), "expected_version": conv["version"]}
+    assert support_client.post(path, json=stale).status_code == 409
+    retry = {**payload, "expected_version": conv["version"]}
+    assert support_client.post(path, json=retry).json()["reused"] is True
     assert (
         support_client.post(path, json={**payload, "content": "Different message"}).status_code
         == 409
@@ -81,6 +85,98 @@ def test_customer_messages_are_retry_safe_and_scoped(support_client: TestClient)
         ).status_code
         == 404
     )
+
+
+def test_order_and_item_pickers_resume_only_the_saved_question(support_client):
+    client = support_client
+    root = f"/api/v1/customers/{CUSTOMER}/conversations"
+    general = client.post(root, json={"resume": True}).json()
+    question = "Where is my shirt?"
+    saved = client.post(
+        f"{root}/{general['id']}/messages",
+        json={
+            "client_message_id": str(uuid4()),
+            "content": question,
+        },
+    ).json()["conversation"]
+
+    def prompt(view, kind):
+        response = client.post(
+            f"/api/v1/internal/conversations/{view['id']}/assistant",
+            json={
+                "customer_id": str(CUSTOMER),
+                "client_message_id": str(uuid4()),
+                "expected_version": view["version"],
+                "content": "Choose one.",
+                "selection": kind,
+            },
+        )
+        assert response.status_code == 200
+        return response.json()
+
+    general = prompt(saved, "order")
+    order = create_conversation(client)
+    target = f"{root}/{order['id']}"
+    selection = {
+        "expected_version": order["version"],
+        "item_id": None,
+        "prompt_id": general["messages"][-1]["id"],
+    }
+    first = client.post(target + "/selection", json=selection)
+    assert first.status_code == 200, first.text
+    assert first.json()["message"]["content"] == question
+    replay = client.post(target + "/selection", json=selection).json()
+    assert replay["reused"] and replay["message"]["id"] == first.json()["message"]["id"]
+    assert client.post(root, json={"resume": True}).json() == general
+    view = prompt(replay["conversation"], "item")
+    item = str(identifier(f"item:{LATE_ORDER}"))
+    payload = {
+        "expected_version": view["version"],
+        "item_id": item,
+        "prompt_id": view["messages"][-1]["id"],
+    }
+    invalid = {**payload, "item_id": str(identifier(f"item:{ONTIME_ORDER}"))}
+    assert client.post(target + "/selection", json=invalid).status_code == 422
+    selected = client.post(target + "/selection", json=payload).json()
+    assert selected["message"]["content"] == question
+    view = client.post(root, json={"resume": True, "order_id": order["order_id"]}).json()
+    assert view["id"] == order["id"] and view["selected_order_item_id"] == item
+    assert view["messages"][-2]["selection"] == "scope_changed"
+    assert view["messages"][-1]["sender_type"] == "customer"
+    clear = {"item_id": None, "expected_version": view["version"]}
+    cleared = client.post(target + "/selection", json=clear).json()
+    assert cleared["message"] is None
+    assert cleared["conversation"]["selected_order_item_id"] is None
+    assert client.post(target + "/selection", json=clear).status_code == 409
+
+
+def test_selection_rejects_stale_foreign_and_fabricated_questions(support_client):
+    client = support_client
+    root = f"/api/v1/customers/{CUSTOMER}/conversations"
+    dest = create_conversation(client)
+    target = f"{root}/{dest['id']}/selection"
+    data = {"expected_version": dest["version"], "item_id": None}
+    assert client.post(target, json={**data, "content": "Injected text"}).status_code == 422
+    for customer in (OTHER_CUSTOMER, CUSTOMER):
+        source = client.post(f"/api/v1/customers/{customer}/conversations", json={}).json()
+        path = f"/api/v1/customers/{customer}/conversations/{source['id']}/messages"
+        saved = client.post(
+            path, json={"client_message_id": str(uuid4()), "content": "Help"}
+        ).json()
+        picker = client.post(
+            f"/api/v1/internal/conversations/{source['id']}/assistant",
+            json={
+                "customer_id": str(customer),
+                "client_message_id": str(uuid4()),
+                "content": "Choose",
+                "expected_version": saved["conversation"]["version"],
+                "selection": "order",
+            },
+        ).json()
+        client.post(path, json={"client_message_id": str(uuid4()), "content": "Another question"})
+        out = client.post(target, json={**data, "prompt_id": picker["messages"][-1]["id"]})
+        assert out.status_code == (404 if customer == OTHER_CUSTOMER else 409)
+    assert not client.get(f"{root}/{dest['id']}").json()["messages"]
 
 
 def test_payment_redaction_persists_and_retries_with_contacts_preserved(

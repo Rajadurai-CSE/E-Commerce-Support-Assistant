@@ -1,8 +1,9 @@
 """Validated settings supplied through the e-commerce process environment."""
 
+from pathlib import Path
 from typing import Literal, Self
 
-from pydantic import AliasChoices, Field, SecretStr, model_validator
+from pydantic import AliasChoices, Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from sqlalchemy import URL
 
@@ -32,9 +33,12 @@ class Settings(BaseSettings):
     db_connect_timeout: int = Field(default=5, ge=1, le=15)
     support_api_url: str = "http://127.0.0.1:8001"
     support_timeout_seconds: int = Field(default=10, ge=1, le=60)
+    general_chat_cleanup_interval_seconds: int = Field(default=3600, ge=1, le=86400)
     google_api_key: SecretStr | None = Field(
         default=None, validation_alias=AliasChoices("GOOGLE_API_KEY", "ECOMMERCE_GOOGLE_API_KEY")
     )
+    local_router_enabled: bool = True
+    turn_timeout_seconds: int = Field(default=75, ge=5, le=300)
     agent_max_rounds: int = Field(default=3, ge=1, le=6)
     agent_max_tool_calls: int = Field(default=6, ge=1, le=12)
     llm_model: str = "gemini-3.5-flash-lite"
@@ -66,6 +70,18 @@ class Settings(BaseSettings):
     # Raw cross-encoder logit, not a calibrated probability or a security score.
     # Current-policy smoke checks include relevant negative logits (see docs/retrieval.md).
     retrieval_min_score: float = Field(default=-3.5, allow_inf_nan=False)
+
+    @field_validator("retrieval_cache_dir")
+    @classmethod
+    def resolve_retrieval_cache(cls, value: str) -> str:
+        """Resolve the shared cache consistently for the CLI, debugger and API."""
+        path = Path(value).expanduser()
+        if path.is_absolute():
+            return str(path)
+        root = Path(__file__).resolve().parents[4]
+        if not (root / "ecommerce" / "backend" / "pyproject.toml").is_file():
+            root = Path.cwd()
+        return str((root / path).resolve())
 
     @property
     def log_model_responses(self) -> bool:

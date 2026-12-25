@@ -109,7 +109,7 @@ class SocialModel:
 
 
 def test_security_failure_cannot_publish_over_a_newer_customer_turn(monkeypatch):
-    support, session, model = LocalSupport("Hi"), LocalSession(), SocialModel()
+    support, session, model = LocalSupport("I need help"), LocalSession(), SocialModel()
 
     def fail(self, text, history):
         support.view["version"] += 1

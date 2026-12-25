@@ -50,23 +50,31 @@ def main():
             return 0
         engine = make_engine(settings, migration=args.action == "index")
         try:
-            if args.action == "status":
-                with engine.connect():
-                    print(
-                        json.dumps(
-                            {
-                                "semantic_backend": "faiss-flat-ip",
-                                "schema_ready": schema_ready(engine),
-                            }
-                        )
-                    )
-                return 0
             if not schema_ready(engine):
-                raise ValueError("Apply commerce migrations before indexing or searching")
+                raise RetrievalUnavailable("retrieval_schema_not_ready")
             with Session(engine) as session, session.begin():
                 if args.action == "index":
                     seed_knowledge(session)  # Hydrate lineage, preserving existing small-chunk IDs.
                     result = index_embeddings(session, settings)
+                elif args.action == "status":
+                    diagnostics = {}
+                    matches = search_documents(
+                        session,
+                        "How long can I return unused shoes?",
+                        settings=settings,
+                        diagnostics=diagnostics,
+                    )
+                    if settings.retrieval_mode == "hybrid" and not diagnostics.get("eligible"):
+                        raise RetrievalUnavailable("retrieval_index_not_ready")
+                    result = {
+                        "status": "ready",
+                        "schema_ready": True,
+                        "mode": settings.retrieval_mode,
+                        "semantic_backend": diagnostics.get("semantic_backend"),
+                        "eligible_chunks": diagnostics.get("eligible"),
+                        "reranked": diagnostics.get("reranked"),
+                        "probe_matches": len(matches),
+                    }
                 else:
                     diagnostics = {}
                     matches = search_documents(
@@ -83,13 +91,25 @@ def main():
     except Exception as exc:
         # Driver and Hub exceptions may include credentials/URLs. Emit only safe categories.
         code = str(exc) if isinstance(exc, RetrievalUnavailable) else type(exc).__name__
+        hints = {
+            "retrieval_schema_not_ready": "Run ecommerce-db upgrade.",
+            "retrieval_models_not_ready": (
+                "Install the retrieval extra and run ecommerce-retrieval prepare "
+                "with the same ECOMMERCE_RETRIEVAL_CACHE_DIR as the API."
+            ),
+            "retrieval_index_not_ready": "Run ecommerce-retrieval index.",
+            "retrieval_faiss_unavailable": "Install or repair the retrieval extra.",
+        }
         print(
             json.dumps(
                 {
                     "status": "failed",
                     "error_code": code,
-                    "hint": "Check retrieval dependencies, cached models, migrations "
-                    "and explicit embedding backfill.",
+                    "hint": hints.get(
+                        code,
+                        "Check retrieval dependencies, cached models, "
+                        "migrations and explicit embedding backfill.",
+                    ),
                 }
             ),
             file=sys.stderr,

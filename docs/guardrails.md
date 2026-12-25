@@ -1,6 +1,6 @@
 # Still — Payment redaction and security checks
 
-LangChain `PIIMiddleware` redacts payment information before the [Gemini security classifier](phase-5-security.md) receives each new AI chat message. Backend rules authorize each operation. Prompt Guard is optional and only inspects untrusted text from tools.
+LangChain `PIIMiddleware` redacts payment information before [NeMo routing](phases-6-10.md). The [Gemini security classifier](phase-5-security.md) checks free text that requires the agent. Backend rules authorize each operation. Prompt Guard is optional and only inspects untrusted text from tools.
 
 ## Payment privacy
 

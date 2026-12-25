@@ -9,11 +9,12 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from ecommerce_api.commerce import repository
-from ecommerce_api.commerce.models import Customer, Order, Product
+from ecommerce_api.commerce.models import Customer, Order, OrderItem, Product
 from ecommerce_api.commerce.schemas import (
     OrderDetail,
     OrderItemRead,
     OrderRead,
+    OrderSummary,
     Page,
     ProductRead,
     RefundRead,
@@ -74,7 +75,7 @@ def order_read(order: Order, now: datetime) -> OrderRead:
 
 def list_customer_orders(
     session: Session, customer_id: UUID, *, limit: int, offset: int
-) -> Page[OrderRead]:
+) -> Page[OrderSummary]:
     """Use one ownership filter and clock for the storefront and assistant."""
     require_customer(session, customer_id)
     query = (
@@ -83,8 +84,20 @@ def list_customer_orders(
         .order_by(Order.placed_at.desc(), Order.id)
     )
     now = current_time()
-    return Page[OrderRead](
-        items=[order_read(row, now) for row in session.scalars(query.limit(limit).offset(offset))],
+    orders = list(session.scalars(query.limit(limit).offset(offset)))
+    titles = defaultdict(list)
+    if orders:
+        for order_id, title in session.execute(
+            select(OrderItem.order_id, OrderItem.title_snapshot)
+            .where(OrderItem.order_id.in_([order.id for order in orders]))
+            .order_by(OrderItem.sku_snapshot, OrderItem.id)
+        ):
+            titles[order_id].append(title)
+    return Page[OrderSummary](
+        items=[
+            OrderSummary(**order_read(row, now).model_dump(), item_titles=titles[row.id])
+            for row in orders
+        ],
         total=count_query(session, query),
         limit=limit,
         offset=offset,

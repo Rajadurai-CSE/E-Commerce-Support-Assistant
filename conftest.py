@@ -17,5 +17,5 @@ def pytest_addoption(parser: pytest.Parser) -> None:
     parser.addoption(
         "--live-agent",
         action="store_true",
-        help="Use Gemini on six synthetic support scenarios, at most three agent calls each",
+        help="Use Gemini for synthetic support and chat selection scenarios",
     )

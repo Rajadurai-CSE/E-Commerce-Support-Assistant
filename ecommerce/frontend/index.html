@@ -37,6 +37,14 @@
   <dialog id="order-dialog" class="wide-dialog" aria-label="Order details"><button class="dialog-close" data-close aria-label="Close order details">×</button><div id="order-details"></div></dialog>
   <dialog id="tickets-dialog" class="wide-dialog" aria-label="Your support tickets"><div class="dialog-heading"><div><p class="eyebrow">WE’RE ON IT</p><h2>Your support tickets</h2></div><button class="dialog-close static-close" data-close aria-label="Close support tickets">×</button></div><div id="tickets-list"></div></dialog>
   <dialog id="notifications-dialog" class="notifications-dialog" aria-label="Your updates"><div class="dialog-heading"><h2>Your updates</h2><button class="dialog-close static-close" data-close aria-label="Close notifications">×</button></div><div id="notifications-list"></div></dialog>
+  <dialog id="clear-chat-dialog" aria-labelledby="clear-chat-title" aria-describedby="clear-chat-description">
+    <h2 id="clear-chat-title">Clear general chat?</h2>
+    <p id="clear-chat-description">This permanently deletes the messages and assistant memory for this chat. Your order chats and support tickets will stay available.</p>
+    <div class="clear-chat-actions">
+      <button type="button" class="secondary-button" data-close autofocus>Cancel</button>
+      <button type="button" class="primary-button" id="confirm-clear-chat">Clear chat</button>
+    </div>
+  </dialog>
   <div id="toast" class="toast" role="status" hidden></div>
 </body>
 </html>

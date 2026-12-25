@@ -17,7 +17,13 @@ from ecommerce_api.ai.guardrails import (
 )
 from ecommerce_api.ai.support_actions import request_ticket
 from ecommerce_api.ai.tool_contracts import TOOLS, Evidence, ToolName, ToolResult
-from ecommerce_api.ai.tool_results import available_tools, failure, order_result, ticket_result
+from ecommerce_api.ai.tool_results import (
+    available_tools,
+    failure,
+    item_scope,
+    order_result,
+    ticket_result,
+)
 from ecommerce_api.ai.tools import AssistantTools
 from ecommerce_api.knowledge.retrieval import RetrievalUnavailable
 from ecommerce_api.support_client import SupportError
@@ -28,8 +34,9 @@ logger = logging.getLogger(__name__)
 class ToolRegistry:
     """Build schemas from the current scope and validate every individual call."""
 
-    def __init__(self, tools: AssistantTools):
+    def __init__(self, tools: AssistantTools, *, deadline: float | None = None):
         self.tools = tools
+        self.deadline = deadline
         self._stale = False
 
     @cached_property
@@ -49,6 +56,18 @@ class ToolRegistry:
             }
             for name in self.names()
         ]
+
+    def chat_definitions(self) -> list[dict]:
+        """The agent can discover orders or read the linked one, never change scope."""
+        linked = bool(self.tools.conversation.get("order_id"))
+        hidden = (
+            {"list_customer_orders"} if linked else {"view_order_details", "create_support_ticket"}
+        )
+        specs = [spec for spec in self.definitions() if spec["name"] not in hidden]
+        for spec in specs:
+            if spec["name"] == "view_order_details":
+                spec["parameters"]["properties"].pop("order_number")
+        return specs
 
     def execute(self, name: str, arguments: dict, *, order: dict | None = None) -> ToolResult:
         started = perf_counter()
@@ -76,7 +95,9 @@ class ToolRegistry:
                 result = failure("support_unavailable", "Support is temporarily unavailable.")
         except HTTPException:
             result = failure("order_unavailable", "Check the order selection.", denied=True)
-        except RetrievalUnavailable:
+        except RetrievalUnavailable as exc:
+            # RetrievalUnavailable carries a safe category, never the underlying driver error.
+            step["retrieval_error"] = str(exc)
             result = failure("retrieval_unavailable", "Policy search is temporarily unavailable.")
         except (RuntimeError, TimeoutError) as exc:
             step["error_type"] = type(exc).__name__
@@ -94,6 +115,7 @@ class ToolRegistry:
             "guard_unavailable",
             "unsafe_tool_result",
             "execution_failed",
+            "turn_timeout",
         }:
             result.allowed_actions = self.names()
         if error == "permission_denied":
@@ -118,6 +140,8 @@ class ToolRegistry:
         )
 
     def _execute(self, name: str, arguments: dict, step: dict, order: dict | None) -> ToolResult:
+        if self.deadline is not None and perf_counter() >= self.deadline:
+            return failure("turn_timeout", "This request timed out. Please try again.")
         if name not in TOOLS:
             return failure("unknown_tool", "Unknown tool.", denied=True)
         if name not in self.names():
@@ -128,6 +152,8 @@ class ToolRegistry:
             return failure("invalid_arguments", "Check the tool arguments.")
         if name in {"get_ticket_details", "create_support_ticket", "escalate_to_human"}:
             self.tools.refresh()
+            if self.deadline is not None and perf_counter() >= self.deadline:
+                return failure("turn_timeout", "This request timed out. Please try again.")
             if name not in self.names():
                 return failure("permission_denied", "This action is unavailable.", denied=True)
         if name == "list_customer_orders":
@@ -150,7 +176,15 @@ class ToolRegistry:
                 return failure("order_conflict", "Start a new chat for another order.", denied=True)
             if match.status == "not_found":
                 return ToolResult(status="not_found", guidance=["Check the order number."])
-            result = order_result(self.tools.view_order_details(match.order_id))
+            order = self.tools.view_order_details(match.order_id)
+            selected = self.tools.conversation.get("selected_order_item_id")
+            if selected:
+                order = item_scope(order, selected)
+                if not order:
+                    return failure(
+                        "invalid_item", "Please refresh and choose an item on this order."
+                    )
+            result = order_result(order)
             if self.output_guard and order_text_blocked(self.output_guard, result.data["order"]):
                 return failure(
                     "unsafe_tool_result", "I couldn't safely verify those details.", denied=True

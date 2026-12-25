@@ -16,6 +16,18 @@ from ecommerce_api.knowledge.retrieval import (
     semantic_ranking,
     validate_vectors,
 )
+from ecommerce_api.knowledge.service import POLICY_SOURCES
+
+
+def test_model_cache_is_shared_across_launch_directories(monkeypatch, tmp_path):
+    root = Path(__file__).resolve().parents[3]
+    monkeypatch.delenv("ECOMMERCE_RETRIEVAL_CACHE_DIR", raising=False)
+    monkeypatch.chdir(tmp_path)
+    assert Path(Settings().retrieval_cache_dir) == root / ".cache" / "huggingface"
+    monkeypatch.setenv("ECOMMERCE_RETRIEVAL_CACHE_DIR", ".cache/huggingface")
+    monkeypatch.chdir(root / "ecommerce" / "backend")
+    assert Path(Settings().retrieval_cache_dir) == root / ".cache" / "huggingface"
+    assert Settings(retrieval_cache_dir=str(tmp_path)).retrieval_cache_dir == str(tmp_path)
 
 
 def test_existing_policy_chunks_keep_exact_text_and_order():
@@ -31,13 +43,7 @@ def test_existing_policy_chunks_keep_exact_text_and_order():
         assert [chunk.content for chunk in new] == old
         assert all(len(chunk.content) <= MAX_CHUNK_CHARS for chunk in new)
         total += len(new)
-    assert {path.name for path in root.glob("*.md")} == {
-        "payments.md",
-        "refunds.md",
-        "returns.md",
-        "shipping.md",
-        "sellers.md",
-    }
+    assert {path.name for path in root.glob("*.md")} == {name for name, _ in POLICY_SOURCES}
     assert total >= 30
 
 

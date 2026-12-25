@@ -1,5 +1,7 @@
 # Phase 5 · Gemini Flash Lite security
 
+This page describes the Phase 5 baseline. [Phases 6–10](phases-6-10.md) introduce local routes, structured operations and updated history rules.
+
 The [turn service](../ecommerce/backend/src/ecommerce_api/ai/service.py) runs a dedicated [security classifier](../ecommerce/backend/src/ecommerce_api/ai/security.py) before opening a checkpoint. A successful verdict lets the [Phase 4 graph](phase-4-agent.md) start. The backend still verifies ownership, ticket eligibility, troubleshooting and handoff consent.
 
 ```mermaid

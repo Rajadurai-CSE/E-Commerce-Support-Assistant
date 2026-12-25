@@ -12,7 +12,7 @@ from pydantic import BaseModel, ConfigDict, model_validator
 
 from ecommerce_api.ai.guardrails import GuardUnavailable
 from ecommerce_api.ai.memory import estimate_tokens
-from ecommerce_api.ai.model import response_text
+from ecommerce_api.ai.model import response_text, unique_fields
 from ecommerce_api.config import Settings
 
 logger = logging.getLogger(__name__)
@@ -100,16 +100,11 @@ def security_payload(text: str, history: list[dict]) -> str:
     )
 
 
-def _unique_fields(pairs):
-    fields = dict(pairs)
-    if len(fields) != len(pairs):
-        raise ValueError("Duplicate security field")
-    return fields
-
-
 class SecurityClassifier:
     def __init__(self, settings: Settings):
         self.settings = settings
+        self.deadline: float | None = None
+        self.requests = 0
         self.usage = {"input_tokens": 0, "output_tokens": 0}
 
     def classify(self, text: str, history: list[dict]) -> SecurityVerdict:
@@ -134,16 +129,23 @@ class SecurityClassifier:
             if estimate_tokens([SYSTEM, payload, schema]) + 32 > settings.llm_input_token_budget:
                 error = "security_input_too_large"
                 raise ValueError
+            timeout = settings.security_timeout_seconds
+            if self.deadline is not None:
+                timeout = min(timeout, self.deadline - perf_counter())
+                if timeout <= 0:
+                    error = "turn_timeout"
+                    raise ValueError
             model = ChatGoogleGenerativeAI(
                 model=settings.security_model,
                 google_api_key=settings.google_api_key.get_secret_value(),
-                timeout=settings.security_timeout_seconds,
+                timeout=timeout,
                 max_retries=1,
                 max_tokens=512,
                 response_mime_type="application/json",
                 response_schema=schema,
             )
             logger.info("gemini.request_started", extra={"fields": fields})
+            self.requests += 1
             message = model.invoke([("system", SYSTEM), ("human", payload)])
             usage = message.usage_metadata or {}
             for key in self.usage:
@@ -157,7 +159,7 @@ class SecurityClassifier:
                 or message.invalid_tool_calls
             ):
                 raise ValueError
-            decoded = json.loads(response_text(message.content), object_pairs_hook=_unique_fields)
+            decoded = json.loads(response_text(message.content), object_pairs_hook=unique_fields)
             verdict = SecurityVerdict.model_validate(decoded)
         except Exception:
             # Never log rejected JSON, validation inputs or exception text.

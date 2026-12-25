@@ -8,14 +8,14 @@ The registry validates each call independently and exposes the tools for the cur
 
 | Tool | Model inputs | Availability and effect |
 |---|---|---|
-| `list_customer_orders` | Optional limit and offset | In AI mode, return up to ten recent owned orders per page. The default is six. |
-| `view_order_details` | Optional order number, focus and item name | In AI mode, resolve a selected or owned order. Ask for clarification when multiple orders match the request. Include items, shipments, refunds and recorded promises. |
+| `list_customer_orders` | Optional limit and offset | General chat shows a clickable order picker. The storefront reads the customer's paginated order list. |
+| `view_order_details` | Optional focus and item name | Order chat reads its linked order. A selected item limits the returned lines, parcels and refunds. |
 | `search_policies` | Query and optional topic | In AI mode, search current store policies. Optionally screen passage text and metadata. Only citable results reach the answer step. |
 | `get_ticket_details` | None | An AI conversation with a linked case can read its status, response deadline, remaining time and progress timestamp. Customer and ticket identifiers come from the conversation. |
 | `create_support_ticket` | Issue type, description and optional item or reference | Requires screened order evidence from this turn. A linked case enables ticket lookup instead. |
 | `escalate_to_human` | Reason and summary | Requests customer confirmation. Live support works without an existing ticket. |
 
-All tools are unavailable in human, waiting, follow-up and closed modes. The registry refreshes the conversation before ticket reads and live handoffs. A changed version or scope invalidates the current turn. Support checks consent and eligibility again in its own transaction. The separate customer Connect button continues to use the Support choice endpoint.
+The agent receives `chat_definitions()` for the current conversation. Only order chats expose the order read and ticket creation tools. The order read schema omits order numbers. The controller uses the linked order even when the model repeats a number. A different-order request returns directions to the order menu. All tools are unavailable in human, waiting, follow-up and closed modes. The registry refreshes the conversation before ticket reads and live handoffs. A changed version or scope invalidates the current turn. Support checks consent and eligibility again in its own transaction. The separate customer Connect button continues to use the Support choice endpoint.
 
 ## What a tool returns
 

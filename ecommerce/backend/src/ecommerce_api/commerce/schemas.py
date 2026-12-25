@@ -94,6 +94,10 @@ class OrderRead(Record):
     delivery_overdue: bool = False
 
 
+class OrderSummary(OrderRead):
+    item_titles: list[str]
+
+
 class OrderItemRead(Record):
     id: UUID
     product_id: UUID

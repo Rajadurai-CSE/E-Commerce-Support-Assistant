@@ -13,7 +13,9 @@ export async function api(path, options = {}) {
     const detail = body?.detail;
     let message = typeof detail === "string" ? detail : detail?.message;
     if (Array.isArray(detail)) message = detail.map(item => item.msg).join(". ");
-    throw new Error(message || "This request couldn’t be completed. Please try again.");
+    const error = new Error(message || "This request couldn’t be completed. Please try again.");
+    error.code = detail?.code;
+    throw error;
   }
   return body;
 }

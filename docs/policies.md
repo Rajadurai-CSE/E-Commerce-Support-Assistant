@@ -4,7 +4,7 @@ Still is the store name across the storefront, customer-care prompts and current
 
 ## Customer policy corpus
 
-Only these five sources are ingested as customer policy evidence:
+The customer policy collection includes the following sources.
 
 | Source | Customer-facing coverage | Retrieval topic |
 | --- | --- | --- |
@@ -12,9 +12,10 @@ Only these five sources are ingested as customer policy evidence:
 | [Refunds](../ecommerce/data/policies/refunds.md) | Grounds for review, amounts, methods, statuses and overdue cases | `refunds` |
 | [Returns and Replacements](../ecommerce/data/policies/returns.md) | Category conditions, 14-day window, problem items, packing, costs and review | `returns` |
 | [Shipping and Delivery](../ecommerce/data/policies/shipping.md) | Delivery dates, tracking, separate parcels, delays and non-receipt | `shipping` |
+| [Receiving Your Delivery](../ecommerce/data/policies/receiving.md) | Rescheduling, address changes, alternative recipients, delivery OTPs, three free attempts per parcel and failed-delivery refunds | `shipping` |
 | [Marketplace and Sellers](../ecommerce/data/policies/sellers.md) | Common terms, ratings, reviews, seller communication and warranties | `seller` |
 
-Policies address the customer. They contain shopping terms and processes, rather than tool names, prompts, database instructions or internal queue rules. Sections remain independently useful when retrieved; inherited headings and complete table rows are preserved within the existing 2,000-character chunk cap. The current five sources produce 34 chunks, with the largest at 852 characters. Search still returns at most three passages.
+Policies explain shopping terms and processes to customers. Each section stands on its own when retrieved. The chunker preserves inherited headings and complete table rows within the 2,000-character limit. Search returns at most three passages.
 
 The 14-day clothing/footwear window and recorded order/refund deadlines are retained. Bags and accessories now have explicit return conditions. Seven days is a recommended reporting interval for delivery/problem-item reports, not an automatic rejection rule for later-discovered faults. Approved return transport responsibility and partial-refund principles are now documented. These are authored Still terms, not claims about another retailer or newly implemented transaction features.
 
@@ -45,7 +46,7 @@ From the repository root, with the existing local environment and cached retriev
 uv run --locked --no-sync --env-file ecommerce/backend/.env ecommerce-retrieval index
 ```
 
-This explicitly ingests the five sources as new versions where content changed, retires the built-in `global:support` source and indexes current chunks. Prior documents, embeddings and citation IDs are retained for history. Merely deleting a source file does not retire an already indexed document; `seed_knowledge` handles this particular retirement explicitly. Startup does not ingest content automatically.
+This command ingests registered sources, creates new versions where content changed, retires the built-in `global:support` source and indexes current chunks. Prior documents, embeddings and citation IDs are retained for history. Deleting a source file alone leaves the indexed document active. The function `seed_knowledge` handles the support retirement explicitly. Startup does not ingest content automatically.
 
 No new PostgreSQL migration, model download, Gemini request or dependency is needed for the rewrite. A missing local model cache still requires the preparation step in [retrieval setup](retrieval.md).
 

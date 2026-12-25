@@ -118,6 +118,7 @@ uv sync --locked --all-packages --extra retrieval
 uv run --locked --no-sync --env-file ecommerce/backend/.env ecommerce-db upgrade
 uv run --locked --no-sync --env-file ecommerce/backend/.env ecommerce-retrieval prepare
 uv run --locked --no-sync --env-file ecommerce/backend/.env ecommerce-retrieval index
+uv run --locked --no-sync --env-file ecommerce/backend/.env ecommerce-retrieval status
 uv run --locked --no-sync --env-file ecommerce/backend/.env ecommerce-retrieval search --query "Can I send my unworn sneakers back?"
 ```
 
@@ -130,6 +131,27 @@ After policy edits, run `ecommerce-retrieval index` again. It ingests authored s
 hydrates lineage on unchanged legacy chunks, and embeds only missing/changed inputs.
 After embedding model/revision changes, prepare the new weights and rerun indexing.
 All processes serving queries must use the same model settings and shared model cache.
+
+### Diagnosing `retrieval_unavailable`
+
+Run `ecommerce-retrieval status` with the API's environment. In hybrid mode it performs a
+read-only search through the current embeddings, MiniLM, FAISS and the reranker. A ready
+database alone cannot establish that the weights are available. The probe reports counts
+without printing policy text. In the application log, `ai.tool_failed` includes a
+`retrieval_error` field identifying the underlying failure.
+
+| Diagnostic | Recovery |
+| --- | --- |
+| `retrieval_models_not_ready` | Install the retrieval extra and run `prepare` for this checkout. |
+| `retrieval_index_not_ready` | Run `index` to prepare current policy chunks and embeddings. |
+| `retrieval_faiss_unavailable` | Check the retrieval extra and FAISS installation. |
+| `retrieval_schema_not_ready` | Apply the commerce migrations before indexing. |
+
+The default cache is `.cache/huggingface` at the repository root. Git excludes it, so
+copying or cloning the source tree can leave a working database without local models.
+Relative `ECOMMERCE_RETRIEVAL_CACHE_DIR` paths resolve from the repository root in a
+source checkout. Use the same absolute directory in each checkout to share prepared
+weights. Changing the cache location alone does not require re-indexing.
 
 ## Verification and reproducible smoke evaluation
 
@@ -156,4 +178,4 @@ before interpreting the new pipeline as a retrieval-quality improvement.
 
 ## Still policy rewrite
 
-The current corpus contains five customer-facing Still policies: payments, refunds, returns, shipping and sellers. The support workflow source is retired during explicit ingestion, with old citations preserved. See [policy content and update commands](policies.md). The historical smoke labels and frozen reranker inputs predate this rewrite and must not be treated as current acceptance labels or silently overwritten.
+The six customer-facing Still policies cover payments, refunds, returns, shipping, receiving deliveries and sellers. Shipping and Delivery and [Receiving Your Delivery](../ecommerce/data/policies/receiving.md) share the `shipping` topic. The support workflow source is retired during explicit ingestion, with old citations preserved. See [policy content and update commands](policies.md). The historical smoke labels and frozen reranker inputs predate this rewrite and must not be treated as current acceptance labels or silently overwritten.

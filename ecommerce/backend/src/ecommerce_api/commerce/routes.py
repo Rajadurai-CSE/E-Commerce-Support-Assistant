@@ -20,7 +20,7 @@ from ecommerce_api.commerce.schemas import (
     CheckoutRequest,
     CustomerRead,
     OrderDetail,
-    OrderRead,
+    OrderSummary,
     Page,
     PaymentMethodRead,
     ProductRead,
@@ -140,7 +140,7 @@ def reviews(product_id: UUID, session: DatabaseSession, limit: Limit = 20, offse
     )
 
 
-@router.get("/customers/{customer_id}/orders", response_model=Page[OrderRead], tags=["Orders"])
+@router.get("/customers/{customer_id}/orders", response_model=Page[OrderSummary], tags=["Orders"])
 def orders(customer_id: UUID, session: DatabaseSession, limit: Limit = 20, offset: Offset = 0):
     return service.list_customer_orders(session, customer_id, limit=limit, offset=offset)
 

@@ -82,10 +82,10 @@ class ToolSpec:
 
 TOOLS: dict[ToolName, ToolSpec] = {
     "list_customer_orders": ToolSpec(
-        "List recent orders for the current customer, newest first.", ListOrders
+        "Show clickable orders for help with a purchase or purchased item.", ListOrders
     ),
     "view_order_details": ToolSpec(
-        "Read a selected or customer-supplied order, its items, shipments and refunds.", ViewOrder
+        "Read this chat's order, scoped to any item selected in the UI.", ViewOrder
     ),
     "search_policies": ToolSpec(
         "Find current store policy passages and citation references.", SearchPolicies

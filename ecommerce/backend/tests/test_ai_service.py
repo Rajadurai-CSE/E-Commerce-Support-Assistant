@@ -34,6 +34,8 @@ class ScriptedModel:
                 raise ModelUnavailable(self.failure)
             return next(self.plans)
         self.answer_calls += 1
+        if args[-1][0]["name"] == "view_order_details":
+            return FinalAnswer(kind="grounded", response="details")
         return FinalAnswer(
             kind="grounded",
             answer="Eligible items have a seven-day return window.",
@@ -143,7 +145,7 @@ def turn(pg_session, support, model, content):
     view = service.process_turn(
         pg_session,
         support,
-        Settings(environment="test"),
+        Settings(environment="test", local_router_enabled=False),
         deepcopy(support.view),
         message,
         model=model,
@@ -181,7 +183,7 @@ def test_greeting_then_policy_on_same_checkpoint_does_not_reuse_old_answer(
     greeting = first["messages"][-1]["content"]
     second, _, second_run = turn(pg_session, support, model, "What is the return policy?")
     assert second["messages"][-1]["content"] != greeting
-    assert "seven days" in second["messages"][-1]["content"]
+    assert second["messages"][-1]["content"] == "Eligible items have a seven-day return window."
     assert second_run.status == "completed"
     assert model.initial_calls == 2 and model.answer_calls == 1
     assert support.publications[-1]["citations"][0]["chunk_id"] == "test-chunk"

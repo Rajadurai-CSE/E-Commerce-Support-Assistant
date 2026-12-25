@@ -1,6 +1,6 @@
 # Still — Architecture and module ownership
 
-This document records the original implementation. For the current assistant, see the [Phase 3 tool contracts](phase-3-agent-tools.md) and [ticket and escalation rules](phase-2-ticket-escalation.md).
+This document records the original implementation. For the current assistant, see [Phases 6–10](phases-6-10.md), [tool contracts](phase-3-agent-tools.md) and [ticket and escalation rules](phase-2-ticket-escalation.md).
 
 Status: Phase 1 architecture implemented: two frontends/backends, PostgreSQL commerce/support schemas, dummy checkout, simple policy RAG, LangGraph, and human support workflows. Final integration results are recorded in [MODULES.md](../MODULES.md). Dedicated role provisioning was declined; current local credentials are preserved. Earlier module review gates are superseded by authorization to finish Phase 1.
 

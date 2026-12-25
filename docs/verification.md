@@ -1,6 +1,6 @@
 # Still — Phase 1 verification — November 9, 2026
 
-The original integration results below describe a historical checkpoint. The later [Still policy rewrite](policies.md) replaces the former six-source corpus with five customer policy sources; its checks are recorded separately here.
+The original integration results below describe a historical checkpoint. The [Still policy rewrite](policies.md) replaced the former six-source corpus with five customer policies. The subsequent addition of [Receiving Your Delivery](../ecommerce/data/policies/receiving.md) brought the collection to six customer policies.
 
 ## Still policy rewrite — 2026-12-05
 

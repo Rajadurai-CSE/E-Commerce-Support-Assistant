@@ -3,21 +3,23 @@
 from typing import Annotated, Literal
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, Query, Request
-from sqlalchemy import func, select
+from fastapi import APIRouter, Body, Depends, Query, Request
+from sqlalchemy import delete, func, select
 
 from support_api import service
 from support_api.commerce_client import Commerce
 from support_api.config import Settings
 from support_api.database import DatabaseSession
-from support_api.models import Conversation, Handoff, Notification, Ticket
+from support_api.models import ChatCleanup, Conversation, Handoff, Notification, Ticket
 from support_api.schemas import (
     Action,
     AssistantMessage,
+    ChatSelection,
     Choice,
+    ClearChat,
     ConversationCreate,
     ConversationView,
-    CustomerMessage,
+    CustomerTurn,
     HandoffCreate,
     HandoffView,
     InternalContext,
@@ -69,6 +71,7 @@ def conversations(
     offset: Offset = 0,
 ):
     service.serialize(session)
+    service.expire_general_chats(session, settings, customer_id)
     query = (
         select(Conversation)
         .where(Conversation.customer_id == customer_id)
@@ -92,8 +95,45 @@ def customer_conversation(
 ):
     service.serialize(session)
     return service.conversation_view(
-        session, settings, service.conversation(session, identifier, customer_id)
+        session, settings, service.conversation(session, settings, identifier, customer_id)
     )
+
+
+@router.post(
+    "/customers/{customer_id}/conversations/{identifier}/clear",
+    response_model=ConversationView,
+    tags=["Customer conversations"],
+)
+def clear_chat(
+    customer_id: UUID,
+    identifier: UUID,
+    payload: ClearChat,
+    session: DatabaseSession,
+    settings: Configuration,
+):
+    return service.clear_general_chat(
+        session, settings, customer_id, identifier, payload.expected_version
+    )
+
+
+@router.post("/internal/general-chat-cleanup", tags=["Internal AI actions"])
+def pending_cleanup(session: DatabaseSession, settings: Configuration) -> list[UUID]:
+    service.serialize(session)
+    service.expire_general_chats(session, settings)
+    return list(
+        session.scalars(
+            select(ChatCleanup.conversation_id)
+            .order_by(ChatCleanup.queued_at, ChatCleanup.conversation_id)
+            .limit(settings.general_chat_cleanup_batch_size)
+        )
+    )
+
+
+@router.post("/internal/general-chat-cleanup/complete", tags=["Internal AI actions"])
+def acknowledge_cleanup(
+    completed: Annotated[list[UUID], Body(embed=True)], session: DatabaseSession
+) -> None:
+    session.execute(delete(ChatCleanup).where(ChatCleanup.conversation_id.in_(completed)))
 
 
 @router.post(
@@ -102,13 +142,33 @@ def customer_conversation(
 def customer_message(
     customer_id: UUID,
     identifier: UUID,
-    payload: CustomerMessage,
+    payload: CustomerTurn,
     session: DatabaseSession,
     settings: Configuration,
 ):
     return service.customer_message(
-        session, settings, customer_id, identifier, payload.content, payload.client_message_id
+        session,
+        settings,
+        customer_id,
+        identifier,
+        payload.content,
+        payload.client_message_id,
+        expected_version=payload.expected_version,
     )
+
+
+@router.post(
+    "/customers/{customer_id}/conversations/{identifier}/selection", tags=["Customer conversations"]
+)
+def select_chat_item(
+    customer_id: UUID,
+    identifier: UUID,
+    payload: ChatSelection,
+    session: DatabaseSession,
+    settings: Configuration,
+    commerce: Commerce,
+):
+    return service.select_chat_item(session, settings, commerce, customer_id, identifier, payload)
 
 
 @router.post(
@@ -346,7 +406,9 @@ def operator_ticket(identifier: UUID, session: DatabaseSession, settings: Config
 )
 def operator_conversation(identifier: UUID, session: DatabaseSession, settings: Configuration):
     service.serialize(session)
-    return service.conversation_view(session, settings, service.conversation(session, identifier))
+    return service.conversation_view(
+        session, settings, service.conversation(session, settings, identifier)
+    )
 
 
 @router.post("/tickets/{identifier}/claim", response_model=TicketView, tags=["Operator workspace"])

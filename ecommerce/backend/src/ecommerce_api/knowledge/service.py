@@ -33,6 +33,7 @@ logger = logging.getLogger(__name__)
 POLICY_DIRECTORY = Path(__file__).resolve().parents[4] / "data" / "policies"
 POLICY_SOURCES = (
     ("shipping.md", "shipping"),
+    ("receiving.md", "shipping"),
     ("refunds.md", "refunds"),
     ("returns.md", "returns"),
     ("sellers.md", "seller"),

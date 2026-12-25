@@ -114,6 +114,20 @@ def propose_live(client, reason="payment_fraud", order=None, existing=None):
     return response
 
 
+def test_item_switch_invalidates_previous_confirmation(support_client):
+    offered = propose_live(support_client, "delivered_not_received", DELIVERED_ORDER).json()
+    assert offered["confirmation_id"]
+    view = support_client.post(
+        f"{CUSTOMER_API}/conversations/{offered['id']}/selection",
+        json={
+            "expected_version": offered["version"],
+            "item_id": str(identifier(f"item:{DELIVERED_ORDER}")),
+        },
+    ).json()["conversation"]
+    assert not view["confirmation_id"] and view["mode"] == "ai"
+    assert choose(support_client, offered, "confirm").status_code == 409
+
+
 def choose(client, conv, choice, key=None):
     return client.post(
         f"{CUSTOMER_API}/conversations/{conv['id']}/choice",
@@ -182,6 +196,22 @@ def test_live_order_checks_and_overdue_eligibility(support_client):
 
 def test_new_message_supersedes_choice_and_decline_never_queues(support_client):
     pending = propose_live(support_client).json()
+    path = f"{CUSTOMER_API}/conversations/{pending['id']}/messages"
+    response = support_client.post(
+        path,
+        json={
+            "content": "Show order details",
+            "expected_version": pending["version"],
+            "client_message_id": str(uuid4()),
+        },
+    )
+    assert (
+        response.status_code == 409 and response.json()["detail"]["code"] == "verification_pending"
+    )
+    assert (
+        support_client.get(path.removesuffix("/messages")).json()["confirmation_id"]
+        == pending["confirmation_id"]
+    )
     customer_message(support_client, pending, "Yes, actually I recognize it")
     assert choose(support_client, pending, "confirm").status_code == 409
     pending = propose_live(support_client).json()

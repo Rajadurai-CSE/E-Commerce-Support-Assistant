@@ -25,6 +25,26 @@ def failure(code: str, message: str, *, denied: bool = False) -> ToolResult:
     )
 
 
+def item_scope(order: dict, item_id: str) -> dict | None:
+    """Limit all downstream reads and action candidates to one purchased line."""
+    items = [row for row in order["items"] if row["id"] == item_id]
+    if len(items) != 1:
+        return None
+    shipments = []
+    for shipment in order["shipments"]:
+        allocations = [a for a in shipment["items"] if a["order_item_id"] == item_id]
+        if allocations:
+            shipments.append({**shipment, "items": allocations})
+    return {
+        **order,
+        "selected_order_item_id": item_id,
+        "items": items,
+        "shipments": shipments,
+        "refunds": [row for row in order["refunds"] if row.get("order_item_id") == item_id],
+        "delivery_overdue": any(row["delivery_overdue"] for row in shipments),
+    }
+
+
 def order_result(order: dict) -> ToolResult:
     evidence = [Evidence(kind="order", id=order["id"])]
     guidance = ["Use recorded dates and statuses. A lookup alone changes nothing."]
@@ -41,6 +61,7 @@ def order_result(order: dict) -> ToolResult:
     # Internal customer identifiers and payment/address snapshots never enter the tool result.
     fields = (
         "id",
+        "selected_order_item_id",
         "order_number",
         "status",
         "placed_at",

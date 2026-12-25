@@ -29,6 +29,8 @@ class Settings(BaseSettings):
     commerce_api_url: str = "http://127.0.0.1:8000"
     live_wait_seconds: int = Field(default=180, ge=1, le=1800)
     ticket_response_hours: int = Field(default=24, ge=1, le=168)
+    general_chat_retention_hours: int = Field(default=24, ge=1, le=87600)
+    general_chat_cleanup_batch_size: int = Field(default=100, ge=1, le=1000)
 
     @property
     def database_configured(self) -> bool:

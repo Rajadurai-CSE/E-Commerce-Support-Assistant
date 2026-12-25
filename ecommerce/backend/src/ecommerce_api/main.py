@@ -5,6 +5,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Literal
 
+from anyio import create_task_group
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
@@ -13,6 +14,7 @@ from pydantic import BaseModel
 from sqlalchemy.exc import SQLAlchemyError
 
 from ecommerce_api import __version__
+from ecommerce_api.ai.retention import run_cleanup
 from ecommerce_api.ai.routes import router as ai_router
 from ecommerce_api.api import router
 from ecommerce_api.commerce.routes import router as commerce_router
@@ -61,7 +63,13 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             )
             application.state.support_client = support
             try:
-                yield
+                async with create_task_group() as workers:
+                    if engine is not None and resolved_settings.environment != "test":
+                        workers.start_soon(run_cleanup, engine, resolved_settings, support)
+                    try:
+                        yield
+                    finally:
+                        workers.cancel_scope.cancel()
             finally:
                 support.close()
                 if engine is not None:

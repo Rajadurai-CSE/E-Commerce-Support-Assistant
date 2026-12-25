@@ -11,13 +11,18 @@ def request_ticket(tools, order, *, issue_type, description, item_name, referenc
     if not order or str(order["id"]) != str(tools.conversation.get("order_id")):
         return failure("missing_order", "Please select an order first.", denied=True)
     kind, identifier = "order", order["id"]
+    if order.get("selected_order_item_id") and not item_name:
+        item_name = order["items"][0]["title_snapshot"]
     if issue_type in {"delivery_delay", "refund_delay"}:
         match = assess_delay(order, issue_type, item_name=item_name, reference=reference)
         if isinstance(match, NeedsSelection):
             refs = ", ".join(match.references)
             return ToolResult(
                 status="clarification_required",
-                data={"question": f"Which {match.kind} do you mean? {refs}".strip()},
+                data={
+                    "question": f"Which {match.kind} do you mean? {refs}".strip(),
+                    "awaiting": f"select_{match.kind}",
+                },
             )
         if not match:
             return failure("promise_not_missed", "I could not verify a missed deadline.")
@@ -26,7 +31,8 @@ def request_ticket(tools, order, *, issue_type, description, item_name, referenc
         item = assess_missing_item(order, item_name)
         if item.outcome == "choose_item":
             return ToolResult(
-                status="clarification_required", data={"question": "Which item do you mean?"}
+                status="clarification_required",
+                data={"question": "Which item do you mean?", "awaiting": "ask_item"},
             )
         if item.outcome == "separate_parcel":
             return ToolResult(

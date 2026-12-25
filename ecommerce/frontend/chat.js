@@ -1,6 +1,9 @@
 import { api, customerPath, post } from "./api.js";
 import { $, button, date, el, empty, humanize, showError, toast } from "./ui.js";
 
+const RECENT_ORDERS = 3;
+const ORDER_PAGE_SIZE = 100;
+
 export function createChat(getCustomer) {
   let conversation = null;
   let busy = false;
@@ -8,9 +11,32 @@ export function createChat(getCustomer) {
   let notifications = [];
   let lastMessages = "";
   let orderOptionsRequest = 0;
+  let orders = [];
+  let orderDetail = null;
+  const itemChoices = el("div", "chat-items");
+  itemChoices.setAttribute("role", "group");
+  itemChoices.setAttribute("aria-label", "Choose an item or the entire order");
+  itemChoices.hidden = true;
   let ticketsRequest = 0;
   let notificationsRequest = 0;
   const requestKeys = new Map();
+  const quick = el("details", "quick-help");
+  const retention = el("div", "chat-retention");
+  const notice = el("span");
+  const clearDialog = $("#clear-chat-dialog");
+  const clearButton = button("Clear chat", "chat-clear", () => {
+    if (busy || !conversation?.general_chat_retention_hours) return;
+    const target = conversation;
+    $("#confirm-clear-chat").onclick = () => clearChat(target);
+    clearDialog.showModal();
+  });
+  clearDialog.addEventListener("close", () => { $("#confirm-clear-chat").onclick = null; });
+  retention.hidden = true;
+  retention.append(notice, clearButton);
+  const shortcuts = el("div", "quick-actions");
+  quick.append(el("summary", "", "Quick help"), shortcuts);
+  $(".chat-order-label").after(retention, itemChoices, quick);
+  let quickScope = "";
 
   const path = () => `${customerPath(getCustomer())}/conversations/${conversation.id}`;
   const isCurrent = (customer, ownGeneration) => getCustomer()?.id === customer.id && generation === ownGeneration;
@@ -52,6 +78,22 @@ export function createChat(getCustomer) {
     const pending = mode === "ai" && Boolean(conversation.confirmation_id);
     const eligible = !pending && mode === "ai" && conversation.escalation_eligible === true;
     const linked = Boolean(conversation?.ticket_id);
+    const hours = conversation?.general_chat_retention_hours;
+    retention.hidden = !hours || mode !== "ai" || linked || Boolean(conversation?.order_id);
+    clearButton.disabled = busy || !conversation?.messages?.length;
+    if (!retention.hidden) {
+      notice.textContent = `Clears after ${hours} ${hours === 1 ? "hour" : "hours"} of inactivity.`;
+    }
+    const scope = JSON.stringify([conversation?.id, conversation?.order_id, conversation?.selected_order_item_id, linked, pending, mode]);
+    if (scope !== quickScope) {
+      quickScope = scope;
+      quick.open = false;
+      renderShortcuts();
+      renderItems();
+    }
+    for (const control of $("#chat-panel").querySelectorAll(".chat-items button, .order-picker button")) control.disabled = busy || mode !== "ai";
+    quick.hidden = mode !== "ai" || pending;
+    for (const control of quick.querySelectorAll("button, select")) control.disabled = busy;
     const waiting = mode === "waiting_for_human" || (mode === "follow_up" && conversation?.handoff_id);
     const expired = waiting && mode === "follow_up";
     $("#chat-choices").hidden = busy || !(pending || waiting || eligible || linked);
@@ -83,7 +125,7 @@ export function createChat(getCustomer) {
 
   function render() {
     const feed = $("#chat-messages");
-    const signature = JSON.stringify(conversation?.messages || []);
+    const signature = JSON.stringify([conversation?.mode, conversation?.messages]);
     if (signature !== lastMessages || !feed.children.length) {
       const nearBottom = feed.scrollHeight - feed.scrollTop - feed.clientHeight < 100;
       const messages = conversation?.messages || [];
@@ -91,7 +133,10 @@ export function createChat(getCustomer) {
         const intro = el("div", "chat-welcome");
         intro.append(el("span", "chat-welcome-mark", "✳"), el("h3", "", "A little help, right here."), el("p", "", "Ask about a delivery, a refund, a support ticket or our policies."));
         const prompts = el("div", "chat-prompts");
-        for (const prompt of ["Where is my order?", "What is the refund policy?", "I need help with a missing item."]) prompts.append(button(prompt, "prompt-button", () => send(prompt)));
+        const questions = conversation?.order_id
+          ? ["Where is my delivery?", "Check my refund status"]
+          : ["I need help with an order", "What is the return window?", "How long does standard delivery take?", "How are refunds paid?"];
+        for (const prompt of questions) prompts.append(button(prompt, "prompt-button", () => send(prompt)));
         intro.append(prompts);
         feed.replaceChildren(intro);
       } else {
@@ -99,9 +144,13 @@ export function createChat(getCustomer) {
           const row = el("div", `chat-message message-${message.sender_type}`);
           row.append(el("span", "message-label", ({ customer: "You", assistant: "STILL. assistant", agent: "Support", system: "Update" })[message.sender_type] || "Update"));
           row.append(el("p", "message-body", message.content));
+          if (message === messages.at(-1) && conversation.mode === "ai" && message.selection === "order" && !conversation.order_id) {
+            row.append(orderPicker(message.id));
+          }
           if (message.citations?.length) {
             const sources = el("div", "message-sources");
-            message.citations.forEach(citation => sources.append(el("span", "source-tag", citation.title || citation.reference || "Policy source")));
+            const labels = new Set(message.citations.map(citation => citation.title || citation.reference || "Policy source"));
+            for (const label of labels) sources.append(el("span", "source-tag", label));
             row.append(sources);
           }
           return row;
@@ -113,21 +162,165 @@ export function createChat(getCustomer) {
     renderControls();
   }
 
+  function orderPicker(promptId) {
+    const picker = el("div", "order-picker");
+    function show(rows) {
+      picker.replaceChildren();
+      for (const order of rows) {
+        const card = button("", "chat-order-card", () => open(order.id, promptId));
+        const label = el("span");
+        label.append(el("strong", "", order.order_number), el("span", "", humanize(order.status)));
+        const titles = order.item_titles || [];
+        card.append(label, el("small", "", titles.join(", ") || date(order.placed_at)));
+        card.title = "Open order chat and continue your question";
+        picker.append(card);
+      }
+      if (!rows.length) picker.append(el("p", "muted", "No orders available."));
+      if (rows.length < orders.length) picker.append(button(`View all orders (${orders.length})`, "prompt-button", () => show(orders)));
+    }
+    show(orders.slice(0, RECENT_ORDERS));
+    return picker;
+  }
+
+  function renderItems() {
+    itemChoices.replaceChildren();
+    itemChoices.hidden = !conversation?.order_id || conversation.mode !== "ai" || orderDetail?.id !== conversation.order_id;
+    if (itemChoices.hidden) return;
+    const selected = conversation.selected_order_item_id || null;
+    const option = (id, label) => {
+      const control = button(label, "chat-item", () => {
+        if (busy) return;
+        const prompt = conversation.messages.at(-1);
+        const promptId = id && prompt?.selection === "item" ? prompt.id : null;
+        if (selected !== id || promptId) selectItem(id, promptId);
+      });
+      control.setAttribute("aria-pressed", String(selected === id));
+      itemChoices.append(control);
+    };
+    option(null, "Entire order");
+    orderDetail.items.forEach((item, index) => {
+      const repeated = orderDetail.items.some(other => other.id !== item.id && other.title_snapshot === item.title_snapshot);
+      const suffix = repeated ? ` · ${item.sku_snapshot} (#${index + 1})` : "";
+      option(item.id, item.title_snapshot + suffix);
+    });
+  }
+
+  async function selectItem(itemId, promptId = null) {
+    const ownGeneration = generation;
+    const endpoint = path();
+    setBusy(true);
+    try {
+      const view = await post(endpoint + "/selection", {
+        item_id: itemId, prompt_id: promptId, expected_version: conversation.version,
+      });
+      if (ownGeneration !== generation) return;
+      conversation = view;
+      render();
+      $("#chat-messages").scrollTop = $("#chat-messages").scrollHeight;
+    } catch (error) {
+      if (ownGeneration === generation) status(error.message, true);
+    } finally {
+      finishRequest(ownGeneration);
+    }
+  }
+
+  function renderShortcuts() {
+    shortcuts.replaceChildren();
+    const add = (label, action) => shortcuts.append(button(label, "prompt-button", () => runAction(action)));
+    if (conversation?.ticket_id) add("Ticket status", "ticket");
+    if (!conversation?.order_id) {
+      shortcuts.append(button("Choose an order above", "prompt-button", () => $("#chat-order").focus()));
+      shortcuts.append(button("My tickets", "prompt-button", () => showTickets()));
+      return;
+    }
+    add("Track delivery", "tracking");
+    add("Check refund", "refund");
+    add("Order details", "details");
+    if (!conversation.ticket_id) {
+      add("Missing item", "missing_item");
+      shortcuts.append(el("p", "quick-note", "A missed delivery or refund promise opens or reuses a support ticket."));
+    }
+  }
+
+  async function runAction(action, subjectId = null) {
+    if (busy || conversation?.mode !== "ai" || conversation.confirmation_id) return;
+    const ownGeneration = generation;
+    const version = conversation.version;
+    setBusy(true);
+    try {
+      if (!subjectId && ["tracking", "refund", "missing_item"].includes(action)) {
+        const order = await api(`${customerPath(getCustomer())}/orders/${conversation.order_id}`);
+        if (ownGeneration !== generation) return;
+        const itemId = conversation.selected_order_item_id;
+        const [rows, field, label] = {
+          tracking: [order.shipments.filter(row => !itemId || row.items.some(item => item.order_item_id === itemId)), "tracking_number", "parcel"],
+          refund: [order.refunds.filter(row => !itemId || row.order_item_id === itemId), "reference", "refund"],
+          missing_item: [order.items, "title_snapshot", "item"],
+        }[action];
+        if (action === "missing_item" && itemId) subjectId = itemId;
+        else if (action === "missing_item" || rows.length > 1) {
+          const select = el("select");
+          const prompt = label === "item" ? "Choose an item" : `Choose a ${label}`;
+          select.setAttribute("aria-label", prompt);
+          select.append(new Option(prompt, ""));
+          rows.forEach((row, i) => select.append(new Option(`${i + 1}. ${row[field] || humanize(row.status)}`, row.id)));
+          const proceed = button(action === "missing_item" ? "Review report" : "Check status", "prompt-button", () => {
+            if (!select.value) return select.focus();
+            runAction(action, select.value);
+          });
+          shortcuts.replaceChildren(select, proceed, button("Back", "prompt-button", renderShortcuts));
+          select.focus();
+          return;
+        }
+      }
+      const result = await postOnce(path() + "/actions", {
+        action, subject_id: subjectId, expected_version: version,
+      });
+      if (ownGeneration !== generation) return;
+      conversation = result;
+      quick.open = false;
+      renderShortcuts();
+      render();
+      $("#chat-messages").scrollTop = $("#chat-messages").scrollHeight;
+    } catch (error) {
+      if (ownGeneration === generation) status(error.message, true);
+    } finally {
+      finishRequest(ownGeneration);
+    }
+  }
+
   async function loadOrderOptions(selected = "") {
     const request = ++orderOptionsRequest;
     const customer = getCustomer();
     const select = $("#chat-order");
     select.replaceChildren(new Option("General question", ""));
+    orders = [];
+    orderDetail = null;
+    itemChoices.hidden = true;
     if (!customer) return;
     try {
-      const result = await api(`${customerPath(customer)}/orders?limit=100`);
+      const root = customerPath(customer) + "/orders";
+      const [first, detail] = await Promise.all([
+        api(root + "?limit=" + ORDER_PAGE_SIZE), selected ? api(root + "/" + selected) : null,
+      ]);
+      const rows = first.items;
+      while (rows.length < first.total) {
+        if (getCustomer()?.id !== customer.id || request !== orderOptionsRequest) return;
+        const next = await api(root + "?limit=" + ORDER_PAGE_SIZE + "&offset=" + rows.length);
+        if (!next.items.length) break;
+        rows.push(...next.items);
+      }
       if (getCustomer()?.id !== customer.id || request !== orderOptionsRequest) return;
-      result.items.forEach(order => select.append(new Option(order.order_number, order.id)));
+      orders = rows;
+      orderDetail = detail;
+      quickScope = "";
+      lastMessages = "";
+      orders.forEach(order => select.append(new Option(order.order_number, order.id)));
       select.value = selected || "";
     } catch (error) { if (getCustomer()?.id === customer.id && request === orderOptionsRequest) status(error.message, true); }
   }
 
-  async function open(orderId) {
+  async function open(orderId, promptId = null) {
     const customer = getCustomer();
     if (!customer) return toast("Please choose a customer first.");
     $("#chat-panel").hidden = false;
@@ -142,25 +335,27 @@ export function createChat(getCustomer) {
     orderId = orderId || null;
     const ownGeneration = ++generation;
     conversation = null;
+    $("#chat-input").value = "";
     lastMessages = "";
     $("#chat-messages").replaceChildren(el("p", "loading-copy", "Opening support…"));
     setBusy(true);
     await loadOrderOptions(orderId);
     if (!isCurrent(customer, ownGeneration)) return;
     try {
-      const conversations = await api(`${customerPath(customer)}/conversations?limit=100`);
-      if (!isCurrent(customer, ownGeneration)) return;
-      const match = conversations.items.find(item => (item.order_id || null) === (orderId || null) && item.mode !== "closed");
-      const result = match ? await api(`${customerPath(customer)}/conversations/${match.id}`) : await post(`${customerPath(customer)}/conversations`, { order_id: orderId, issue_type: null });
+      const result = await post(`${customerPath(customer)}/conversations`, { order_id: orderId, resume: true });
       if (!isCurrent(customer, ownGeneration)) return;
       conversation = result;
       render();
+      if (promptId) {
+        if (result.mode === "ai" && !result.confirmation_id) await selectItem(null, promptId);
+        else status("Your question is still in general chat. Finish the current support request first.", true);
+      }
     } catch (error) {
       if (!isCurrent(customer, ownGeneration)) return;
       status(error.message, true);
       const feed = $("#chat-messages");
       empty(feed, "We couldn’t open support just yet.", error.message);
-      feed.append(button("Try again", "secondary-button", () => open(orderId)));
+      feed.append(button("Try again", "secondary-button", () => open(orderId, promptId)));
     } finally {
       finishRequest(ownGeneration);
     }
@@ -187,16 +382,63 @@ export function createChat(getCustomer) {
     finally { finishRequest(ownGeneration); }
   }
 
+  function chatGone(error) {
+    return conversation?.general_chat_retention_hours &&
+      (error.code === "chat_expired" || error.code === "not_found");
+  }
+
+  async function reopenGeneral(draft = "") {
+    const customer = getCustomer();
+    clearDialog.close();
+    conversation = null;
+    requestKeys.clear();
+    const opening = open(null);
+    const ownGeneration = generation;
+    await opening;
+    if (!isCurrent(customer, ownGeneration) || !conversation || conversation.order_id) return;
+    $("#chat-input").value = draft;
+    toast("The previous general chat was cleared. A fresh chat is ready.");
+  }
+
+  async function clearChat(target) {
+    clearDialog.close();
+    if (busy || target.id !== conversation?.id || target.version !== conversation.version) {
+      toast("The chat changed. Review it before clearing.");
+      return;
+    }
+    const ownGeneration = generation;
+    setBusy(true);
+    try {
+      const fresh = await post(path() + "/clear", { expected_version: target.version });
+      if (ownGeneration !== generation) return;
+      conversation = fresh;
+      requestKeys.clear();
+      $("#chat-input").value = "";
+      render();
+      toast("General chat cleared.");
+    } catch (error) {
+      if (ownGeneration !== generation) return;
+      if (chatGone(error)) return reopenGeneral();
+      status(error.message, true);
+    } finally {
+      finishRequest(ownGeneration);
+    }
+  }
+
   async function refresh() {
     if (busy || !conversation || !getCustomer()) return;
     const id = conversation.id;
     const ownGeneration = generation;
     try {
       const latest = await api(path());
-      if (ownGeneration !== generation || id !== conversation?.id || latest.version < conversation.version) return;
+      if (busy || ownGeneration !== generation || id !== conversation?.id || latest.version < conversation.version) return;
       conversation = latest;
       render();
-    } catch (error) { if (ownGeneration === generation && id === conversation?.id) status(error.message, true); }
+    } catch (error) {
+      if (ownGeneration !== generation || id !== conversation?.id || busy) return;
+      if (chatGone(error)) return reopenGeneral($("#chat-input").value);
+      status(error.message, true);
+    }
   }
 
   async function send(content) {
@@ -207,13 +449,19 @@ export function createChat(getCustomer) {
     setBusy(true);
     $("#chat-input").value = "";
     try {
-      const result = await postOnce(endpoint + "/messages", { content }, "client_message_id");
+      const body = { content };
+      // A different tab may have switched items since this question was composed.
+      if (conversation.order_id && conversation.mode === "ai" && !conversation.confirmation_id) {
+        body.expected_version = conversation.version;
+      }
+      const result = await postOnce(endpoint + "/messages", body, "client_message_id");
       if (ownGeneration !== generation) return;
       conversation = result.conversation || result;
       render();
       $("#chat-messages").scrollTop = $("#chat-messages").scrollHeight;
     } catch (error) {
       if (ownGeneration !== generation) return;
+      if (chatGone(error)) return reopenGeneral(content);
       $("#chat-input").value = content;
       status(error.message, true);
     } finally {
@@ -350,11 +598,19 @@ export function createChat(getCustomer) {
   }
 
   function reset() {
+    clearDialog.close();
+    retention.hidden = true;
     generation++;
     orderOptionsRequest++;
     ticketsRequest++;
     notificationsRequest++;
     conversation = null;
+    orders = [];
+    orderDetail = null;
+    itemChoices.replaceChildren();
+    itemChoices.hidden = true;
+    $("#chat-order").replaceChildren(new Option("General question", ""));
+    requestKeys.clear();
     busy = false;
     lastMessages = "";
     notifications = [];

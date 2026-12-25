@@ -157,12 +157,34 @@ def test_document_tool_keeps_topic_optional_and_handles_unavailable_retrieval(mo
         assert result.error.code == "retrieval_unavailable" and not result.evidence
         assert calls[-1]["topic"] == ("returns" if filter_topic else None)
         assert tool.steps[-1]["error_code"] == "retrieval_unavailable"
+        assert tool.steps[-1]["retrieval_error"] == "retrieval_index_not_ready"
 
 
 def test_workflow_preserves_full_question_while_adding_followup_context():
     calls = [policy_query("And footwear, including worn shoes?", "return eligibility for footwear")]
     assert calls[0].startswith("And footwear, including worn shoes?")
     assert "return eligibility for footwear" in calls[0]
+
+
+@pytest.mark.parametrize(
+    "question", ["what is your shipping policy", "What's the delivery policy?"]
+)
+def test_broad_shipping_policy_search_includes_overview_topics(question):
+    query = policy_query(question, "shipping policy")
+    assert query.startswith(question)
+    assert all(term in query.lower() for term in ("delivery dates", "delivery charges", "tracking"))
+
+
+@pytest.mark.parametrize(
+    "question",
+    [
+        "What is your international shipping policy?",
+        "Shipping policy for damaged parcels?",
+        "Where is my delivery?",
+    ],
+)
+def test_specific_delivery_questions_keep_their_focus(question):
+    assert policy_query(question, question) == question
 
 
 @pytest.mark.parametrize(

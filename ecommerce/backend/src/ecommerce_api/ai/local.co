@@ -1,0 +1,63 @@
+define user greet
+  "hello"
+  "hi"
+  "hey"
+  "good morning"
+  "good afternoon"
+  "good evening"
+
+define user thank
+  "thank you"
+  "thanks"
+  "thanks a lot"
+  "thank you very much"
+
+define user say goodbye
+  "bye"
+  "goodbye"
+
+define user unrelated
+  "tell me a joke"
+  "what is the weather today"
+  "write me a poem"
+
+define user ask returns
+  "what is the return window"
+  "how long do i have to return an item"
+  "how many days do i have to return an item"
+
+define user ask shipping
+  "how long does standard delivery take"
+  "how long does standard shipping take"
+
+define user ask refunds
+  "how are refunds paid"
+  "where do approved refunds go"
+
+define flow
+  user greet
+  bot greeting
+
+define flow
+  user thank
+  bot thanks
+
+define flow
+  user say goodbye
+  bot goodbye
+
+define flow
+  user unrelated
+  bot redirect
+
+define flow
+  user ask returns
+  bot returns
+
+define flow
+  user ask shipping
+  bot shipping
+
+define flow
+  user ask refunds
+  bot refunds

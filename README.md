@@ -2,10 +2,11 @@
 
 A local portfolio project for **Still**, with two independent applications: a storefront with embedded AI support, and a public workspace where a human operator handles tickets and live conversations. Customers stay on the storefront throughout their support experience.
 
-[Phase 5 security](docs/phase-5-security.md) screens messages before the [Phase 4 LangGraph agent](docs/phase-4-agent.md) can use the [tool registry](docs/phase-3-agent-tools.md). Existing installations need the [Architecture 2 support migration](docs/phase-2-ticket-escalation.md#upgrade). Start with the [demo guide](docs/demo-guide.md), [verification results](docs/verification.md), [module map](MODULES.md), and [API contracts](docs/api-contracts.md). Earlier module notes describe historical checkpoints.
+Read [Phases 6–10 and upgrade steps](docs/phases-6-10.md) for the current architecture and benchmark. In chat, select an order and open **Quick help** to check delivery, refunds, order details or a missing item without Gemini. NeMo handles matching greetings, approved policy questions and redirects locally. Other text goes through [security](docs/phase-5-security.md) before the [LangGraph agent](docs/phase-4-agent.md) can use the [tool registry](docs/phase-3-agent-tools.md). See the [demo guide](docs/demo-guide.md), [module map](MODULES.md) and [API contracts](docs/api-contracts.md).
 
 ## Included functionality
 
+- General AI chats expire after 24 hours of inactivity by default. Customers can clear them sooner. [Retention settings and deletion behavior](docs/memory.md#general-chat-retention) apply only to general AI chats.
 - A catalog of 30 products across eight categories, product reviews, seller ratings, customer selection, and customer-scoped shopping bags.
 - Still checkout using saved sample addresses and dummy payment methods, persisted orders, purchase-time snapshots, shipments, and refund records. No money is collected.
 - Gemini can list orders, view order details, search policies, check a linked ticket, request a ticket or offer live assistance.
@@ -19,9 +20,13 @@ A local portfolio project for **Still**, with two independent applications: a st
 flowchart LR
     Customer[Storefront + embedded chat] --> Commerce[E-commerce FastAPI :8000]
     Commerce --> Redact[Payment redaction]
-    Redact --> Security[Gemini Flash Lite security]
+    Commerce -->|Quick help| Registry[Scoped order and ticket operations]
+    Redact --> Router[NeMo dialog flows]
+    Router -->|Approved match| Local[Fixed reply or cited FAQ]
+    Router -->|Other text| Security[Gemini Flash Lite security]
     Security -->|ALLOW| Graph[LangGraph + LangChain Google adapter]
     Graph --> Google[Google-hosted language model]
+    Graph --> Registry
     Commerce --> CommerceDB[(PostgreSQL commerce schema)]
     Commerce -->|HTTP API| Support[Support FastAPI :8001]
     Operator[Public support workspace] --> Support
@@ -33,9 +38,9 @@ Both frontends use HTML, CSS, and JavaScript ES modules served by their own Fast
 
 Policy RAG uses **BM25 + CPU FAISS → reciprocal rank fusion → MiniLM cross-encoder reranking**, returning at most three passages. Structure-aware Markdown chunks are capped at 2,000 characters, with inherited headings and repeated table headers. PostgreSQL keeps source versions, citation IDs, lineage metadata and ordinary numeric-array embeddings; FAISS caches exact similarity indexes in memory. No PostgreSQL extension or separate vector server is needed. Search uses the complete sanitized question, applies current-policy/seller eligibility, and leaves topic filtering off by default. Sources live in [ecommerce/data/policies](ecommerce/data/policies); see [retrieval setup and evaluation](docs/retrieval.md).
 
-Still has five customer-facing policies: payments, refunds, returns, shipping and sellers. Payments remain explicitly dummy. Internal support workflow rules live outside the policy corpus. See [policy coverage, research sources and update procedure](docs/policies.md). Earlier evaluation reports retain the original corpus and are historical results.
+Still has six customer-facing policies covering payments, refunds, returns, shipping, [receiving deliveries](ecommerce/data/policies/receiving.md) and sellers. Payments remain explicitly dummy. Internal support workflow rules live outside the policy corpus. See [policy coverage, research sources and update procedure](docs/policies.md). Earlier evaluation reports retain the original corpus and are historical results.
 
-The agent defaults to `gemini-3.5-flash-lite`, configurable through `ECOMMERCE_LLM_MODEL`. It selects tools, reads verified results and can refine its next request. The backend validates calls, citations, ticket operations and handoff consent. The default limits are three agent rounds and six tool calls per message. Greetings still require model availability. Phase 4 verification used the installed SDK with the network endpoint mocked.
+The agent defaults to `gemini-3.5-flash-lite`, configurable through `ECOMMERCE_LLM_MODEL`. It selects tools, reads verified results and can refine its next request. The backend validates calls, citations, ticket operations and handoff consent. The default limits are three agent rounds and six tool calls per message with a shared 75-second execution budget.
 
 ## Local setup
 
@@ -92,9 +97,10 @@ Prepare the pinned local retrieval models once, then build embeddings after setu
 ```powershell
 uv run --locked --all-packages --extra retrieval --env-file ecommerce/backend/.env ecommerce-retrieval prepare
 uv run --locked --all-packages --extra retrieval --env-file ecommerce/backend/.env ecommerce-retrieval index
+uv run --locked --all-packages --extra retrieval --env-file ecommerce/backend/.env ecommerce-retrieval status
 ```
 
-The first command downloads public model weights; the second uses cached weights and writes embeddings explicitly. Neither calls Gemini. [Prompt Guard for tool outputs](docs/guardrails.md) is optional.
+These commands download the pinned weights, index policy chunks and verify a local search without Gemini. The cache is excluded from Git. For a new checkout with an existing database, see [retrieval troubleshooting](docs/retrieval.md#diagnosing-retrieval_unavailable). [Prompt Guard for tool outputs](docs/guardrails.md) is optional.
 
 ## Run
 
@@ -126,8 +132,8 @@ Both APIs expose `/api/v1` for service information, `/api/v1/health` for livenes
 Conversation memory now combines a token-budgeted recent history, a rolling summary
 of older messages, and structured case state in the existing LangGraph PostgreSQL
 checkpoints. See the [memory implementation and testing guide](docs/memory.md) for
-configuration, log events, quick browser scenarios, and automated checks. No new
-database migration or service is required for memory.
+configuration, log events, quick browser scenarios, and automated checks. Existing
+installations need Support migration `0005` for general chat retention.
 
 Open this repository in VS Code, choose **Full app: AI flow (both APIs)** in Run and Debug
 (Ctrl+Shift+D), and press F5. This starts both backends under the Python debugger using
@@ -141,7 +147,7 @@ no live model or database.
 
 ## Input and output guardrails
 
-Each new AI chat message receives one tool-free Gemini security check after payment redaction. Only `ALLOW` reaches the agent. Other decisions return a fixed refusal or scope redirect. Failed checks stop the turn. See the [security evaluation report](docs/phase-5-security.md#evaluation-report) for the distinction between earlier planner scores and Phase 5 tests.
+After payment redaction, free text outside the local allowlist receives one tool-free Gemini security check. Only `ALLOW` reaches the agent. Other decisions return a fixed refusal or scope redirect. Failed checks stop the turn. See the [security evaluation report](docs/phase-5-security.md#evaluation-report) for the distinction between earlier planner scores and Phase 5 tests.
 
 The same 150 customer messages (54 unsafe, 96 safe) were used in all three experiments:
 

@@ -200,6 +200,9 @@ def test_entire_ai_turn_is_logged_with_http_200_but_polling_is_silent(
     completed = next(event for event in events if event["message"] == "ai.turn_completed")
     started = next(event for event in events if event["message"] == "ai.turn_started")
     assert started["run_id"] == completed["run_id"]
+    assert completed["route"] == "security"
+    assert completed["model_requests"] == (3 if scenario == "policy" else 2)
+    assert completed["tool_count"] == (1 if scenario == "policy" else 0)
     assert completed["decision"] == "ALLOW"
     assert completed["input_tokens"] == (26 if scenario == "policy" else 16)
     assert completed["output_tokens"] == (14 if scenario == "policy" else 9)

@@ -48,21 +48,30 @@ def test_seeding_is_idempotent_and_preserves_source_ids(pg_session: Session) -> 
     second = seed_knowledge(pg_session)
     assert first == second
     assert ids == set(pg_session.scalars(select(PolicyDocument.id)))
+    expected = {"shipping", "receiving", "refunds", "returns", "sellers", "payments"}
     current = list(
         pg_session.scalars(
             select(PolicyDocument).where(
-                PolicyDocument.document_key.in_(
-                    [
-                        f"global:{name}"
-                        for name in ("shipping", "refunds", "returns", "sellers", "payments")
-                    ]
-                ),
+                PolicyDocument.document_key.in_([f"global:{name}" for name in expected]),
                 PolicyDocument.effective_to.is_(None),
             )
         )
     )
-    assert len(current) == 5
+    assert len(current) == len(expected)
     assert all(document.title.startswith("Still ") for document in current)
+
+
+def test_free_third_attempt_has_shipping_evidence(pg_session: Session) -> None:
+    seed_knowledge(pg_session)
+    matches = search_documents(
+        pg_session, "third delivery attempt redelivery free", topic="shipping"
+    )
+    assert any(
+        "policies/receiving.md" in row["reference"]
+        and "third and final attempt, are free" in row["content"]
+        and row["chunk_id"]
+        for row in matches
+    )
 
 
 def test_removed_support_policy_is_retired_but_remains_citable(pg_session: Session) -> None:

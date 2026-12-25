@@ -116,7 +116,14 @@ class AssistantTools:
         fresh = self.support.conversation(self.customer_id, str(current["id"]))
         if any(
             fresh.get(k) != current.get(k)
-            for k in ("id", "customer_id", "version", "ticket_id", "order_id")
+            for k in (
+                "id",
+                "customer_id",
+                "version",
+                "ticket_id",
+                "order_id",
+                "selected_order_item_id",
+            )
         ):
             raise SupportError(409, "conversation_changed", "The conversation changed.")
         self.conversation = fresh
@@ -125,7 +132,9 @@ class AssistantTools:
         page = list_customer_orders(
             self.session, UUID(self.customer_id), limit=limit, offset=offset
         )
-        return page.model_dump(mode="json", exclude={"items": {"__all__": {"payment_status"}}})
+        return page.model_dump(
+            mode="json", exclude={"items": {"__all__": {"payment_status", "item_titles"}}}
+        )
 
     def view_order_details(self, order_id: str) -> dict:
         detail = get_order_detail(self.session, UUID(self.customer_id), UUID(order_id))

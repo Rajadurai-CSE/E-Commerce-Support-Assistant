@@ -6,7 +6,7 @@ from uuid import NAMESPACE_URL, UUID, uuid4, uuid5
 
 from ecommerce_guardrails import redact_payment, sanitize_value
 from fastapi import HTTPException
-from sqlalchemy import func, select, text
+from sqlalchemy import delete, func, select, text
 from sqlalchemy.orm import Session
 
 from support_api import escalation
@@ -14,6 +14,7 @@ from support_api.commerce_client import CommerceClient
 from support_api.config import Settings
 from support_api.models import (
     Agent,
+    ChatCleanup,
     Conversation,
     Handoff,
     Message,
@@ -23,6 +24,7 @@ from support_api.models import (
 )
 from support_api.schemas import (
     AssistantMessage,
+    ChatSelection,
     ConversationCreate,
     ConversationView,
     HandoffCreate,
@@ -49,13 +51,85 @@ def serialize(session: Session) -> None:
     session.execute(text("SELECT pg_advisory_xact_lock(7812403)"))
 
 
+def is_general_chat(conv: Conversation) -> bool:
+    return (
+        conv.mode == "ai"
+        and conv.order_id is None
+        and conv.ticket_id is None
+        and conv.request_state is None
+    )
+
+
+def inactivity_cutoff(settings: Settings) -> datetime:
+    return now() - timedelta(hours=settings.general_chat_retention_hours)
+
+
 def conversation(
-    session: Session, identifier: UUID, customer_id: UUID | None = None
+    session: Session, settings: Settings, identifier: UUID, customer_id: UUID | None = None
 ) -> Conversation:
     value = session.get(Conversation, identifier)
     if value is None or (customer_id is not None and value.customer_id != customer_id):
         fail("not_found", "Conversation was not found.", 404)
+    # Reads, retries and late model publications cannot revive an expired thread.
+    if is_general_chat(value) and (
+        value.last_customer_message_at or value.created_at
+    ) <= inactivity_cutoff(settings):
+        fail("chat_expired", "This general chat expired. Start a new chat.", 410)
     return value
+
+
+def delete_general_chats(session: Session, identifiers: list[UUID]) -> None:
+    """Called under the Support transaction lock after validating the chat scope."""
+    if not identifiers:
+        return
+    # A cancelled queue request can be left behind in a resumed AI chat.
+    session.execute(
+        delete(Handoff).where(
+            Handoff.conversation_id.in_(identifiers),
+            Handoff.ticket_id.is_(None),
+            Handoff.status == "cancelled",
+        )
+    )
+    session.execute(delete(Message).where(Message.conversation_id.in_(identifiers)))
+    session.execute(delete(Conversation).where(Conversation.id.in_(identifiers)))
+    session.add_all(ChatCleanup(conversation_id=key) for key in identifiers)
+    session.flush()
+
+
+def expire_general_chats(
+    session: Session, settings: Settings, customer_id: UUID | None = None
+) -> None:
+    """Expire a customer's old chats on access, or a bounded scheduled batch."""
+    activity = func.coalesce(Conversation.last_customer_message_at, Conversation.created_at)
+    expired = select(Conversation.id).where(
+        Conversation.order_id.is_(None),
+        Conversation.ticket_id.is_(None),
+        Conversation.mode == "ai",
+        Conversation.request_state.is_(None),
+        activity <= inactivity_cutoff(settings),
+    )
+    if customer_id is not None:
+        expired = expired.where(Conversation.customer_id == customer_id)
+    else:
+        expired = expired.order_by(activity, Conversation.id).limit(
+            settings.general_chat_cleanup_batch_size
+        )
+    delete_general_chats(session, list(session.scalars(expired)))
+
+
+def clear_general_chat(
+    session: Session, settings: Settings, customer_id: UUID, identifier: UUID, expected_version: int
+) -> ConversationView:
+    serialize(session)
+    value = conversation(session, settings, identifier, customer_id)
+    if not is_general_chat(value):
+        fail("protected_chat", "Only an AI general chat can be cleared.")
+    check_ai(value, expected_version)
+    delete_general_chats(session, [identifier])
+    # Allocate a fresh LangGraph thread, even if a previous general chat still exists.
+    fresh = Conversation(customer_id=customer_id, created_at=now())
+    session.add(fresh)
+    return conversation_view(session, settings, fresh)
 
 
 def ticket(session: Session, identifier: UUID, customer_id: UUID | None = None) -> Ticket:
@@ -78,6 +152,7 @@ def append_message(
     *,
     client_id: UUID | None = None,
     citations: list | None = None,
+    selection: str | None = None,
 ) -> Message:
     sequence = (
         session.scalar(
@@ -91,10 +166,13 @@ def append_message(
         sender_type=sender,
         content=redact_payment(content),
         client_message_id=client_id,
+        selection=selection,
         citations=sanitize_value(citations or []),
         agent_id=DEFAULT_AGENT_ID if sender == "agent" else None,
     )
     session.add(message)
+    if sender == "customer":
+        value.last_customer_message_at = now()
     value.version += 1
     session.flush()
     return message
@@ -208,6 +286,10 @@ def conversation_view(
         id=value.id,
         customer_id=value.customer_id,
         order_id=value.order_id,
+        selected_order_item_id=value.selected_order_item_id,
+        general_chat_retention_hours=settings.general_chat_retention_hours
+        if is_general_chat(value)
+        else None,
         issue_type=value.issue_type,
         ticket_id=value.ticket_id,
         mode=value.mode,
@@ -301,10 +383,14 @@ def create_conversation(
     commerce.get_customer(customer_id)
     if payload.order_id:
         commerce.get_order(customer_id, payload.order_id)
+    else:
+        expire_general_chats(session, settings, customer_id)
     query = select(Conversation).where(
         Conversation.customer_id == customer_id,
         Conversation.order_id == payload.order_id,
-        Conversation.mode.in_(["waiting_for_human", "follow_up", "human"]),
+        Conversation.mode != "closed"
+        if payload.resume
+        else Conversation.mode.in_(["waiting_for_human", "follow_up", "human"]),
     )
     if payload.issue_type:
         query = query.where(Conversation.issue_type == payload.issue_type)
@@ -313,6 +399,7 @@ def create_conversation(
         return conversation_view(session, settings, existing)
     value = Conversation(
         customer_id=customer_id,
+        created_at=now(),
         order_id=payload.order_id,
         issue_type=payload.issue_type,
         mode="ai",
@@ -331,10 +418,12 @@ def customer_message(
     identifier: UUID,
     content: str,
     message_id: UUID,
+    *,
+    expected_version: int | None = None,
 ) -> dict:
     content = redact_payment(content)
     serialize(session)
-    conv = conversation(session, identifier, customer_id)
+    conv = conversation(session, settings, identifier, customer_id)
     existing = session.scalar(
         select(Message).where(
             Message.conversation_id == identifier, Message.client_message_id == message_id
@@ -349,19 +438,101 @@ def customer_message(
             "reused": True,
         }
     expire_waiting(session, settings, conv)
+    if expected_version is not None:
+        check_ai(conv, expected_version)
+        if conv.pending_action:
+            fail("verification_pending", "Finish the current confirmation first.")
     if conv.mode not in {"ai", "human"}:
         fail(
             "conversation_read_only",
             "This conversation is pending support or closed. Track its status here.",
         )
     # Any new text supersedes a previous choice. Only the scoped UI action can commit it.
+    replaced_confirmation = bool(conv.pending_action)
     conv.pending_action = None
     message = append_message(session, conv, "customer", content, client_id=message_id)
     return {
+        "replaced_confirmation": replaced_confirmation,
         "message": MessageView.model_validate(message),
         "conversation": conversation_view(session, settings, conv),
         "reused": False,
     }
+
+
+def select_chat_item(
+    session: Session,
+    settings: Settings,
+    commerce: CommerceClient,
+    customer_id: UUID,
+    identifier: UUID,
+    payload: ChatSelection,
+) -> dict:
+    """Change the focus within an order. Only a current picker can resume a question."""
+    serialize(session)
+    conv = conversation(session, settings, identifier, customer_id)
+    if not conv.order_id:
+        fail("order_required", "Open an order chat first.")
+    question = None
+    if payload.prompt_id:
+        key = uuid5(NAMESPACE_URL, f"continue-question:{payload.prompt_id}")
+        existing = session.scalar(
+            select(Message).where(
+                Message.conversation_id == identifier, Message.client_message_id == key
+            )
+        )
+        if existing:
+            if conv.selected_order_item_id != payload.item_id:
+                fail("stale_prompt", "The selected item has changed. Please refresh the chat.")
+            return {
+                "conversation": conversation_view(session, settings, conv),
+                "message": MessageView.model_validate(existing),
+                "reused": True,
+            }
+        prompt = session.get(Message, payload.prompt_id)
+        if (
+            not prompt
+            or prompt.sender_type != "assistant"
+            or prompt.selection not in {"order", "item"}
+        ):
+            fail("invalid_prompt", "Please choose from the latest question.")
+        source = conversation(session, settings, prompt.conversation_id, customer_id)
+        if source.mode != "ai" or source.pending_action or conv.pending_action:
+            fail("verification_pending", "Finish the current conversation or confirmation first.")
+        if prompt.selection == "order":
+            if source.order_id or payload.item_id:
+                fail("invalid_prompt", "Choose an order from general chat.")
+        elif source.id != conv.id or not payload.item_id:
+            fail("invalid_prompt", "Choose an item from this order.")
+        recent = list(
+            session.scalars(
+                select(Message)
+                .where(Message.conversation_id == source.id)
+                .order_by(Message.sequence.desc())
+                .limit(2)
+            )
+        )
+        if len(recent) != 2 or recent[0].id != prompt.id or recent[1].sender_type != "customer":
+            fail("stale_prompt", "Please choose from the latest question.")
+        question = recent[1].content
+
+    check_ai(conv, payload.expected_version)
+    order = commerce.get_order(customer_id, conv.order_id)
+    item = next((row for row in order["items"] if row["id"] == str(payload.item_id)), None)
+    if payload.item_id and not item:
+        fail("invalid_item", "Choose an item on this order.", 422)
+    if conv.selected_order_item_id != payload.item_id or question is not None:
+        conv.selected_order_item_id = payload.item_id
+        conv.pending_action = None
+        conv.request_state, conv.human_request_id = None, None
+        if not conv.ticket_id:
+            conv.issue_type = None
+        label = (item.get("title_snapshot") or "Selected item") if item else "Entire order"
+        append_message(session, conv, "system", label, selection="scope_changed")
+    if question is not None:
+        return customer_message(
+            session, settings, customer_id, identifier, question, key, expected_version=conv.version
+        )
+    return {"conversation": conversation_view(session, settings, conv), "message": None}
 
 
 def current_customer_message(
@@ -386,7 +557,7 @@ def update_context(
     payload: InternalContext,
 ) -> ConversationView:
     serialize(session)
-    conv = conversation(session, identifier, payload.customer_id)
+    conv = conversation(session, settings, identifier, payload.customer_id)
     check_ai(conv, payload.expected_version)
     if conv.ticket_id and (
         conv.order_id != payload.order_id or conv.issue_type != payload.issue_type
@@ -408,7 +579,7 @@ def assistant_message(
     session: Session, settings: Settings, identifier: UUID, payload: AssistantMessage
 ) -> ConversationView:
     serialize(session)
-    conv = conversation(session, identifier, payload.customer_id)
+    conv = conversation(session, settings, identifier, payload.customer_id)
     existing = session.scalar(
         select(Message).where(
             Message.conversation_id == identifier,
@@ -427,6 +598,7 @@ def assistant_message(
         payload.content,
         client_id=payload.client_message_id,
         citations=payload.citations,
+        selection=payload.selection,
     )
     return conversation_view(session, settings, conv)
 
@@ -479,6 +651,20 @@ def validate_subject(
         )
         if identifier is None or subject is None:
             fail("invalid_subject", "Ticket subject was not found in the selected order.", 422)
+    if conv.selected_order_item_id and (
+        payload.subject_kind != "order" or payload.issue_type in {"delivery_delay", "refund_delay"}
+    ):
+        selected = str(conv.selected_order_item_id)
+        matches = (
+            (payload.subject_kind == "order_item" and str(identifier) == selected)
+            or (payload.subject_kind == "refund" and str(subject.get("order_item_id")) == selected)
+            or (
+                payload.subject_kind == "shipment"
+                and any(str(row["order_item_id"]) == selected for row in subject.get("items", []))
+            )
+        )
+        if not matches:
+            fail("invalid_subject", "Choose a subject for the selected item.", 422)
     if payload.issue_type == "delivery_delay":
         if payload.subject_kind not in {"order", "shipment"}:
             fail("invalid_subject", "Choose the delayed order or shipment.", 422)
@@ -592,7 +778,7 @@ def create_ticket(
     fallback: bool = False,
 ) -> dict:
     serialize(session)
-    conv = conversation(session, payload.conversation_id, payload.customer_id)
+    conv = conversation(session, settings, payload.conversation_id, payload.customer_id)
     previous = session.scalar(
         select(TicketEvent).where(TicketEvent.operation_key == payload.operation_key)
     )
@@ -722,7 +908,7 @@ def request_handoff(
     from_choice: bool = False,
 ) -> ConversationView:
     serialize(session)
-    conv = conversation(session, payload.conversation_id, payload.customer_id)
+    conv = conversation(session, settings, payload.conversation_id, payload.customer_id)
     existing = session.scalar(select(Handoff).where(Handoff.operation_key == payload.operation_key))
     if existing:
         if existing.conversation_id != conv.id:
@@ -753,6 +939,15 @@ def request_handoff(
             fail("invalid_scope", "Wrong order owner.", 404)
         if reason == "delivered_not_received":
             parcels = order["shipments"]
+            if conv.selected_order_item_id:
+                parcels = [
+                    p
+                    for p in parcels
+                    if any(
+                        str(row["order_item_id"]) == str(conv.selected_order_item_id)
+                        for row in p.get("items", [])
+                    )
+                ]
             if payload.shipment_id:
                 parcels = [p for p in parcels if str(p["id"]) == str(payload.shipment_id)]
             if len(parcels) != 1 or parcels[0]["status"] != "delivered":
@@ -774,7 +969,7 @@ def request_handoff(
         )
         if another:
             return conversation_view(
-                session, settings, conversation(session, another.conversation_id)
+                session, settings, conversation(session, settings, another.conversation_id)
             )
     else:
         conv.issue_type = reason
@@ -837,7 +1032,7 @@ def choose(
     handoff_id: UUID | None = None,
 ) -> ConversationView:
     serialize(session)
-    conv = conversation(session, identifier, customer_id)
+    conv = conversation(session, settings, identifier, customer_id)
     previous = session.scalar(
         select(Message).where(Message.conversation_id == conv.id, Message.client_message_id == key)
     )
@@ -942,7 +1137,7 @@ def choose(
 def handoff_view(session, settings, handoff: Handoff) -> HandoffView:
     view = HandoffView.model_validate(handoff)
     view.conversation = conversation_view(
-        session, settings, conversation(session, handoff.conversation_id), operator=True
+        session, settings, conversation(session, settings, handoff.conversation_id), operator=True
     )
     return view
 
@@ -952,7 +1147,7 @@ def operator_handoff(session, settings, identifier, action, key, content=None) -
     handoff = session.get(Handoff, identifier)
     if not handoff:
         fail("not_found", "Live request was not found.", 404)
-    conv = conversation(session, handoff.conversation_id)
+    conv = conversation(session, settings, handoff.conversation_id)
     existing = session.scalar(
         select(Message).where(Message.conversation_id == conv.id, Message.client_message_id == key)
     )

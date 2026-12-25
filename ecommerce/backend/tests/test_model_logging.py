@@ -37,6 +37,28 @@ def rows(path):
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
 
 
+@pytest.mark.parametrize(
+    "content,reason",
+    [
+        ('{"kind":"social","kind":"unknown"}', "STOP"),
+        ('{"kind":"grounded","response":"policy","additionalProperties":false}', "STOP"),
+        ('{"kind":"social","response":"thanks"}', "MAX_TOKENS"),
+        ('{"kind":"social"}', "SAFETY"),
+    ],
+)
+def test_agent_rejects_extra_duplicate_or_interrupted_replies(
+    monkeypatch, tmp_path, content, reason
+):
+    response = SimpleNamespace(content=content, response_metadata={"finish_reason": reason})
+    monkeypatch.setattr(
+        model_module,
+        "ChatGoogleGenerativeAI",
+        lambda **kwargs: SimpleNamespace(invoke=lambda messages: response),
+    )
+    with pytest.raises(ModelUnavailable, match="invalid_model_output"):
+        ChatModel(settings_for(tmp_path / "model.log")).agent("test", [], {})
+
+
 @pytest.mark.parametrize("multipart", [False, True])
 def test_successful_response_logs_usage_and_validation(monkeypatch, tmp_path, multipart):
     path = tmp_path / "model.log"

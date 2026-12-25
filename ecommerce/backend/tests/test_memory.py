@@ -19,11 +19,26 @@ from ecommerce_api.ai.memory import (
     recent_suffix,
     refresh_case,
     remember_case,
+    restore_case,
 )
 from ecommerce_api.ai.model import ChatModel, FinalAnswer, ModelUnavailable
 from ecommerce_api.ai.workflow import AssistantWorkflow
 from ecommerce_api.config import Settings
 from ecommerce_api.logging_config import configure_logging
+
+
+def test_restore_only_matching_slots_and_refresh_permissions():
+    view = conversation()
+    case = refresh_case(view, {}, awaiting="select_shipment", affected_item="shirt")
+    prior = {"case_state": {**case, "customer_confirmed_checks": True, "escalation_eligible": True}}
+    restored = restore_case(view, prior, True)
+    assert restored["pending_check"] == "select_shipment"
+    assert restored["pending_item_name"] == "shirt"
+    assert not restored["customer_confirmed_checks"] and not restored["escalation_eligible"]
+    assert not restore_case(view, prior, False)["pending_check"]
+    assert not restore_case({**view, "ticket_id": "changed"}, prior, True)["affected_item"]
+    prior["case_state"]["corrupt"] = True
+    assert not restore_case(view, prior, True)["pending_check"]
 
 
 class Model:

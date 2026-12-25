@@ -2,13 +2,21 @@
 
 from typing import Annotated, Literal
 from urllib.parse import urlencode
-from uuid import UUID
+from uuid import NAMESPACE_URL, UUID, uuid5
 
 from ecommerce_guardrails import redact_payment, sanitize_input
 from fastapi import APIRouter, HTTPException, Query, Request
-from pydantic import AfterValidator, BaseModel, BeforeValidator, StringConstraints
-from sqlalchemy import text
+from pydantic import (
+    AfterValidator,
+    BaseModel,
+    BeforeValidator,
+    ConfigDict,
+    Field,
+    StringConstraints,
+)
 
+from ecommerce_api.ai.retention import cleanup_memory, lock_turn
+from ecommerce_api.ai.self_service import StoreAction
 from ecommerce_api.ai.service import process_turn
 from ecommerce_api.commerce.service import require_customer
 from ecommerce_api.database import DatabaseSession
@@ -28,11 +36,25 @@ Content = Annotated[
 class ConversationCreate(BaseModel):
     order_id: UUID | None = None
     issue_type: str | None = None
+    resume: bool = False
+
+
+class ClearChat(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    expected_version: int = Field(ge=1)
+
+
+class ChatSelection(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    expected_version: int = Field(ge=1)
+    item_id: UUID | None
+    prompt_id: UUID | None = None
 
 
 class MessageCreate(BaseModel):
     content: Content
     client_message_id: UUID
+    expected_version: int | None = Field(default=None, ge=1)
 
 
 class ChoiceCreate(BaseModel):
@@ -94,13 +116,34 @@ def send_message(
     request: Request,
     session: DatabaseSession,
 ):
+    return submit_turn(customer_id, conversation_id, payload, request, session)
+
+
+@router.post("/customers/{customer_id}/conversations/{conversation_id}/actions")
+def self_service(
+    customer_id: UUID,
+    conversation_id: UUID,
+    payload: StoreAction,
+    request: Request,
+    session: DatabaseSession,
+):
+    return submit_turn(customer_id, conversation_id, payload, request, session)
+
+
+@router.post("/customers/{customer_id}/conversations/{conversation_id}/selection")
+def select_chat_item(
+    customer_id: UUID,
+    conversation_id: UUID,
+    payload: ChatSelection,
+    request: Request,
+    session: DatabaseSession,
+):
+    return submit_turn(customer_id, conversation_id, payload, request, session)
+
+
+def require_turn_lock(session, customer_id, conversation_id):
     require_customer(session, customer_id)
-    # This transaction-scoped lock serializes only this conversation, not the whole application.
-    acquired = session.scalar(
-        text("SELECT pg_try_advisory_xact_lock(hashtextextended(:key, 0))"),
-        {"key": f"ai-turn:{conversation_id}"},
-    )
-    if not acquired:
+    if not lock_turn(session, conversation_id):
         raise HTTPException(
             409,
             detail={
@@ -108,20 +151,67 @@ def send_message(
                 "message": "The assistant is already answering this conversation. Please wait.",
             },
         )
+
+
+@router.post("/customers/{customer_id}/conversations/{conversation_id}/clear")
+def clear_chat(
+    customer_id: UUID,
+    conversation_id: UUID,
+    payload: ClearChat,
+    request: Request,
+    session: DatabaseSession,
+):
+    require_turn_lock(session, customer_id, conversation_id)
     support = client(request)
+    fresh = support.request(
+        "POST",
+        base(customer_id) + f"/conversations/{conversation_id}/clear",
+        payload.model_dump(mode="json"),
+    )
+    cleanup_memory(session, request.app.state.settings, support, [conversation_id])
+    return fresh
+
+
+def submit_turn(customer_id, conversation_id, payload, request, session):
+    require_turn_lock(session, customer_id, conversation_id)
+    support = client(request)
+    action = payload if isinstance(payload, StoreAction) else None
+    endpoint = "messages"
+    if isinstance(payload, ChatSelection):
+        endpoint = "selection"
+        body = payload.model_dump(mode="json")
+    elif action:
+        current = support.conversation(str(customer_id), str(conversation_id))
+        body = {
+            "content": redact_payment(action.label(session, current)),
+            "client_message_id": str(uuid5(NAMESPACE_URL, f"store-action:{action.request_id}")),
+            "expected_version": action.expected_version,
+        }
+    else:
+        body = {**payload.model_dump(mode="json"), "content": redact_payment(payload.content)}
     saved = support.request(
         "POST",
-        base(customer_id) + f"/conversations/{conversation_id}/messages",
-        {**payload.model_dump(mode="json"), "content": redact_payment(payload.content)},
+        base(customer_id) + f"/conversations/{conversation_id}/{endpoint}",
+        body,
     )
     view = saved["conversation"]
     message = saved["message"]
+    if message is None:
+        session.commit()
+        return view
     already_answered = saved.get("reused") and any(
-        row["sequence"] > message["sequence"] and row["sender_type"] != "customer"
-        for row in view["messages"]
+        row["sequence"] > message["sequence"] for row in view["messages"]
     )
     if view["mode"] == "ai" and not already_answered:
-        view = process_turn(session, support, request.app.state.settings, view, message)
+        view = process_turn(
+            session,
+            support,
+            request.app.state.settings,
+            view,
+            message,
+            action=action,
+            replaced_confirmation=saved.get("replaced_confirmation", False),
+        )
     session.commit()
     return view
 

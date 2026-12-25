@@ -96,6 +96,8 @@ class Conversation(Entity, Base):
     __tablename__ = "conversations"
     customer_id: Mapped[UUID] = mapped_column(index=True)
     order_id: Mapped[UUID | None] = mapped_column(index=True)
+    selected_order_item_id: Mapped[UUID | None]
+    last_customer_message_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     issue_type: Mapped[str | None] = mapped_column(String(40))
     ticket_id: Mapped[UUID | None] = mapped_column(ForeignKey("support.tickets.id"), index=True)
     mode: Mapped[str] = mapped_column(String(30), default="ai")
@@ -118,6 +120,14 @@ class Conversation(Entity, Base):
     )
 
 
+class ChatCleanup(Base):
+    """Durable deletion requests contain no transcript or customer details."""
+
+    __tablename__ = "chat_cleanup"
+    conversation_id: Mapped[UUID] = mapped_column(primary_key=True)
+    queued_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
 class Message(Entity, Base):
     __tablename__ = "messages"
     conversation_id: Mapped[UUID] = mapped_column(
@@ -128,6 +138,7 @@ class Message(Entity, Base):
     agent_id: Mapped[UUID | None] = mapped_column(ForeignKey("support.agents.id"))
     content: Mapped[str] = mapped_column(Text)
     client_message_id: Mapped[UUID | None]
+    selection: Mapped[str | None] = mapped_column(String(20))
     citations: Mapped[list[dict[str, Any]]] = mapped_column(JSONB, default=list)
     __table_args__ = (
         UniqueConstraint("conversation_id", "sequence", name="uq_message_sequence"),

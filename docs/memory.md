@@ -2,9 +2,50 @@
 
 The assistant now uses recent messages within a token budget, a rolling summary of
 older messages, and structured case state. The support service still owns the full
-transcript. Memory changes what the AI sees, without deleting customer messages.
-Both planner and answer calls receive the selected history and memory; the old
-eight/six-message slices have been removed.
+transcript. Summarizing a conversation leaves the original messages in place.
+The agent receives the selected history and memory. [Local and structured turns](phases-6-10.md)
+skip checkpoint access. The next agent turn picks up their accepted transcript entries.
+
+## General chat retention
+
+General AI chats expire after **24 hours of inactivity** by default. The clock starts
+at creation for an empty chat and resets on each new customer message. Reading the
+chat, polling, retrying a message and receiving a reply leave the clock unchanged.
+Order conversations, tickets and queued or active human support are excluded.
+A question already forwarded into an order chat stays in that order's history.
+
+**Clear chat** asks for confirmation and opens an empty conversation with a new ID.
+The storefront posts `expected_version` to
+`/api/v1/customers/{customer_id}/conversations/{conversation_id}/clear`.
+Support checks ownership, scope and version so a stale tab cannot erase newer messages.
+Expired chats reject access immediately. Listing or resuming chats removes expired
+general chats for that customer, and a periodic worker handles unattended chats.
+
+Support permanently deletes the transcript and queues the old ID in the same
+transaction. Commerce attempts cleanup immediately for manual clears. Its worker
+also processes pending IDs on every sweep. It deletes the LangGraph thread
+(including earlier summaries, writes and blobs) and AI run records before
+acknowledging the ID. If either service is unavailable, pending IDs survive a restart.
+Temporary chats suppress model response and memory content debug logging.
+Deletion leaves existing logs and database backups unchanged.
+
+| Setting | Default | Where to configure |
+| --- | ---: | --- |
+| `SUPPORT_GENERAL_CHAT_RETENTION_HOURS` | 24 | [Support environment](../support/backend/.env.example) |
+| `SUPPORT_GENERAL_CHAT_CLEANUP_BATCH_SIZE` | 100 | [Support environment](../support/backend/.env.example) |
+| `ECOMMERCE_GENERAL_CHAT_CLEANUP_INTERVAL_SECONDS` | 3600 | [Commerce environment](../ecommerce/backend/.env.example) |
+
+Set overrides in the corresponding backend's `.env` and restart that service.
+Changing the retention period applies to existing general chats too. The worker
+processes one batch per interval while Commerce runs, so physical deletion can
+lag behind expiry, especially during a backlog.
+
+For an existing installation, apply Support migration `0005` before restarting
+both services. It initializes the clock from each chat's last customer message.
+
+```powershell
+uv run --locked --no-sync --env-file support/backend/.env support-db upgrade
+```
 
 ## What is persisted
 
@@ -15,19 +56,18 @@ The existing commerce-owned LangGraph checkpoints store these additional fields:
 | `conversation_summary` | Compact account of older conversation; historical claims, not fresh evidence. |
 | `summarized_through_sequence` | Last transcript sequence successfully summarized. |
 | `case_state` | Current backend customer/order/ticket links, issue, mode, escalation choice, pending question, affected item, customer-reported check confirmation, and source message IDs. |
-| `memory_scope` | Customer/order identity for invalidating incompatible checkpoint memory. |
+| `memory_scope` | Customer, order and selected order item used to invalidate incompatible checkpoint memory. |
 | `current_message_id` | Provenance for case updates from the current customer message. |
 
 Case links are refreshed from support records, not extracted by a language model.
 Item corrections replace the previous item and clear its old check confirmation.
-Social turns preserve the case. Historical confirmation is supplied as context,
-not fresh authorization for another action. The existing support lifecycle marker
+Social turns preserve unresolved slots. Support alone supplies confirmation state,
+response status and escalation eligibility. The existing support lifecycle marker
 clears unfinished checks and structured customer claims after handoff/reopening;
 the summary remains historical context. Current order/ticket data and retrieved
 policy passages remain the evidence for factual answers.
 
-New fields are written by the existing checkpointer. There is no additional table,
-migration, vector database or embedding dependency. Existing threads start with
+The existing checkpointer stores these fields. Existing threads start with
 an empty summary and progressively summarize their stored transcript.
 
 ## Budgets and failure handling
@@ -90,8 +130,8 @@ saved-message/human-support recovery is used (`context_budget_exceeded`).
    **What can you help with?** until `memory.summary_updated` appears. Ask
    **And for footwear?** The planner should use the older return-policy context
    to retrieve footwear return information and answer with current citations.
-   Inspect `memory.context_debug.summary` to confirm the earlier topic survived
-   after its original message left `recent_sequences`.
+   Check the reply after the original message leaves `recent_sequences`.
+   General chat omits `memory.context_debug` even with content logging enabled.
 
 5. In a separate order chat, select **Aarav / DEMO-1007** and send **My tote bag is
    missing from the delivered box.** The assistant should ask about checking the
@@ -132,7 +172,7 @@ default, even when ordinary development model-response logging is on.
 | `memory.case_updated` | Changed field names, pending check, affected-item presence and customer confirmation. |
 | `memory.context_debug` | Opt-in summary, case state and IDs of selected recent messages before planning. New case updates are visible on the next turn. |
 | `memory.workflow_reset` | Pending workflow state cleared after a support lifecycle change. |
-| `memory.scope_reset` | Incompatible customer/order checkpoint memory discarded. |
+| `memory.scope_reset` | Incompatible customer, order or item checkpoint memory discarded. |
 | `memory.summary_reset` | Summary rebuilt after its configured budget was reduced. |
 | `gemini.request_started` | Whole-input estimate and budget; `operation=ConversationSummary` identifies summary calls. |
 

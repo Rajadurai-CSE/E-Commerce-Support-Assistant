@@ -25,7 +25,7 @@ class AiRun(Entity, Base):
     expected_conversation_version: Mapped[int] = mapped_column(Integer)
     provider: Mapped[str] = mapped_column(String(40))
     model_id: Mapped[str] = mapped_column(String(100))
-    workflow_version: Mapped[str] = mapped_column(String(40), default="phase1-v1")
+    workflow_version: Mapped[str] = mapped_column(String(40))
     status: Mapped[str] = mapped_column(String(24))
     started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
